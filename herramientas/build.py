@@ -1,0 +1,51 @@
+import json,os,sys
+from PIL import Image,ImageDraw,ImageFont
+SRC=sys.argv[1] if len(sys.argv)>1 else '.';OUT=sys.argv[2] if len(sys.argv)>2 else '.'
+SHIM="""<script>/* web: datos de EMAX Base separados de EMAX App en el mismo dominio */
+(function(){var P='base:',S;try{S=window.localStorage}catch(e){return}if(!S)return;
+var ks=function(){var r=[];for(var i=0;i<S.length;i++){var k=S.key(i);if(k&&k.indexOf(P)===0)r.push(k.slice(P.length))}return r};
+var L={getItem:function(k){return S.getItem(P+k)},setItem:function(k,v){S.setItem(P+k,String(v))},removeItem:function(k){S.removeItem(P+k)},
+clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){var a=ks();return i<a.length?a[i]:null},get length(){return ks().length}};
+try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script>"""
+def head(name,short):
+    return f"""<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="{short}"><meta name="theme-color" content="#121212">
+<script>try{{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}}catch(e){{}}</script>"""
+LOCK_OLD="const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);"
+LOCK_NEW="""const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);
+    {const m=String(v).match(/EMAXCOPIA1:([A-Za-z0-9+\\/=]+)/);if(m){try{const s=atob(m[1]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const o=JSON.parse(new TextDecoder().decode(b));
+      if(!o||!o.data)throw 0;if(o.app&&o.app!==document.title){document.getElementById('emaxErr').textContent='Esa copia es de «'+o.app+'». Ábrela en su app.';return}
+      Object.entries(o.data).forEach(([k,x])=>{try{localStorage.setItem(k,x)}catch(e){}});location.reload()}catch(e){document.getElementById('emaxErr').textContent='La copia está incompleta. Copia el mensaje entero.'}return}}"""
+HINT_OLD="'<p id=\"emaxErr\""
+HINT_NEW="'<p style=\"color:#a39d90;font-size:13px;margin:8px 0 0\">¿Vienes de la app antigua? Pega aquí tu copia (EMAXCOPIA1…) y recuperas todo.</p><p id=\"emaxErr\""
+def build(src,dst,name,short,shim,label):
+    s=open(os.path.join(SRC,src)).read()
+    assert s.count(LOCK_OLD)==1 and s.count(HINT_OLD)==1
+    s=s.replace(LOCK_OLD,LOCK_NEW).replace(HINT_OLD,HINT_NEW)
+    i=s.index('<head>')+6
+    s=s[:i]+'\n'+(SHIM if shim else '')+head(name,short)+s[i:]
+    os.makedirs(os.path.join(OUT,dst),exist_ok=True)
+    open(os.path.join(OUT,dst,'index.html'),'w').write(s)
+    json.dump({"name":name,"short_name":short,"start_url":"./","scope":"./","display":"standalone","background_color":"#121212","theme_color":"#121212",
+      "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
+      open(os.path.join(OUT,dst,'manifest.json'),'w'),ensure_ascii=False)
+    for sz in (180,192,512):icon(sz,label).save(os.path.join(OUT,dst,f'icon-{sz}.png'))
+def icon(sz,label):
+    im=Image.new('RGB',(sz,sz),'#121212');d=ImageDraw.Draw(im);G=(201,162,74)
+    fb='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+    f=ImageFont.truetype(fb,int(sz*.26));f2=ImageFont.truetype(fb,int(sz*.11))
+    for k,h in enumerate([.10,.15,.20,.25]):
+        w=sz*.07;x=sz*.29+k*sz*.115;d.rectangle([x,sz*.36-sz*h,x+w,sz*.36],fill=G)
+    d.text((sz/2,sz*.58),'EMAX',font=f,fill=(240,236,228),anchor='mm');d.text((sz/2,sz*.78),label,font=f2,fill=G,anchor='mm')
+    return im
+build('app.html','app','EMAX App · Dosis Máxima','EMAX',False,'DOSIS MÁXIMA')
+build('base.html','base','EMAX Base','EMAX Base',True,'BASE')
+open(os.path.join(OUT,'.nojekyll'),'w').write('')
+open(os.path.join(OUT,'index.html'),'w').write("""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>EMAX · El Club de los Fuertes</title><meta name="theme-color" content="#121212"><link rel="icon" href="app/icon-192.png">
+<style>body{margin:0;min-height:100vh;background:#121212;color:#f0ece4;font:16px/1.5 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+main{max-width:380px;width:100%;text-align:center}.k{color:#c9a24a;letter-spacing:3px;font-weight:700;font-size:13px}h1{font:800 40px/1.05 system-ui,sans-serif;margin:12px 0 24px}
+a{display:block;margin:12px 0;padding:18px;border-radius:14px;border:2px solid #c9a24a;color:#f0ece4;text-decoration:none;font-weight:700;font-size:18px}a.g{background:#c9a24a;color:#121212}small{display:block;font-weight:500;font-size:13px;opacity:.8}</style></head>
+<body><main><div class="k">EL CLUB DE LOS FUERTES</div><h1>EMAX</h1>
+<a class="g" href="app/">Dosis Máxima<small>EMAX App</small></a><a href="base/">Programa Base<small>EMAX Base · 8 meses</small></a>
+<p style="color:#a39d90;font-size:13px;margin-top:20px">Entra en la tuya con el enlace que te ha mandado tu entrenador.</p></main></body></html>""")
+print('ok')

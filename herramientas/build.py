@@ -1,4 +1,5 @@
-import json,os,sys
+import json,os,sys,time
+BUILD=time.strftime('%Y%m%d%H%M%S')
 from PIL import Image,ImageDraw,ImageFont
 SRC=sys.argv[1] if len(sys.argv)>1 else '.';OUT=sys.argv[2] if len(sys.argv)>2 else '.'
 SHIM="""<script>/* web: datos de EMAX Base separados de EMAX App en el mismo dominio */
@@ -10,7 +11,12 @@ try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enume
 def head(name,short):
     return f"""<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="{short}"><meta name="theme-color" content="#121212">
-<script>try{{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}}catch(e){{}}</script>"""
+<script>try{{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}}catch(e){{}}</script>
+<meta name="emax-build" content="{BUILD}">
+<script>/* actualización automática: si hay versión nueva publicada, la carga sola */
+(function(){{var B='{BUILD}';function chk(){{try{{fetch(location.pathname+'?chk='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.text()}}).then(function(t){{var m=t.match(/name="emax-build" content="([^"]+)"/);
+if(m&&m[1]!==B){{var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1])}}}}).catch(function(){{}})}}catch(e){{}}}}
+window.addEventListener('load',function(){{setTimeout(chk,1500)}});document.addEventListener('visibilitychange',function(){{if(!document.hidden)chk()}})}})();</script>"""
 LOCK_OLD="const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);"
 LOCK_NEW="""const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);
     {const m=String(v).match(/EMAXCOPIA1:([A-Za-z0-9+\\/=]+)/);if(m){try{const s=atob(m[1]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const o=JSON.parse(new TextDecoder().decode(b));

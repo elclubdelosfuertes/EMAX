@@ -471,7 +471,7 @@ function calc(){
   store();
 }
 
-function verdict(ctx){
+function verdict(ctx){window._upTM=null;
   const v=$('verdict'),P=phase(),n=P.n;$('r3L').hidden=n<3;{const cb=$('cab'),o=cb.options;$('cabL').textContent=n>2?`En la 3.ª serie (la de ${P.lo}), ¿te cabía la ${P.lo+1}.ª repetición?`:`¿Te cabía la ${P.hi+1}.ª repetición en alguna serie?`;o[0].text=n>2?'No, llegué justo':'No, llegué justo al tope';o[1].text=n>2?'Sí, me cabía una más':'Sí, en una de las series';o[2].hidden=n>2;if(n>2&&cb.value==='2')cb.value='1'}
   const reps=['r1','r2','r3'].slice(0,n).map(k=>parseInt($(k).value)).filter((x,i)=>!(i===2&&P.sets==='2–3'&&!(x>=0)));
   if(!ctx||reps.some(x=>!(x>=0))){v.className='verdict';v.textContent=`Mete tu peso de trabajo y las repeticiones de tus ${n} series.`;return}
@@ -479,7 +479,7 @@ function verdict(ctx){
   const tag=reps.join(' + ');
   const exN=$('name').value.trim(),prev=logs().filter(x=>x.ex===exN&&x.date<today()).sort((p,q)=>p.date<q.date?-1:1).pop(),topOk=(r,hi,lo)=>r.every((x,i)=>x>=(i>=2?lo:hi)),prevTop=!!(prev&&Array.isArray(prev.reps)&&prev.reps.length&&topOk(prev.reps,prev.hi||P.hi,prev.lo||P.lo)),meta=reps.length>2?`${P.hi} + ${P.hi} + ${P.lo} o más`:`${P.hi} en todas`,cabN=Math.max(+$('cab').value||0,reps.filter((x,i)=>x>(i>=2?P.lo:P.hi)).length);
   if(topOk(reps,P.hi,P.lo)&&!cabN&&!prevTop){v.className='verdict';v.innerHTML=`<span class="v">${tag} · CONSOLIDA</span>Has cerrado ${tag} justo, sin una más. Repite este mismo peso la próxima sesión: si lo vuelves a cerrar (o te cabe alguna más), toca subir.`}
-  else if(topOk(reps,P.hi,P.lo)){const c=fit(ctx.o,ctx.T+j[0],'ceil');v.className='verdict up';v.innerHTML=`<span class="v">${tag} · SUBE</span>${cabN>=2?'<b>Subida obligada:</b> te cabían más repeticiones en varias series.':cabN?(reps.length>2?`En la 3.ª serie te cabía la ${P.lo+1}.ª con el cansancio acumulado: el peso está dominado.`:'Te cabía alguna más del tope en una serie: ya es señal de subir.'):'Segunda sesión seguida cerrando '+meta+': peso dominado.'} Nuevo peso de trabajo: <b>${txt(c)}</b>. Vuelve a empezar desde ${P.lo} repeticiones.`}
+  else if(topOk(reps,P.hi,P.lo)){const c=fit(ctx.o,ctx.T+j[0],'ceil');window._upTM=c.v;v.className='verdict up';v.innerHTML=`<span class="v">${tag} · SUBE</span>${cabN>=2?'<b>Subida obligada:</b> te cabían más repeticiones en varias series.':cabN?(reps.length>2?`En la 3.ª serie te cabía la ${P.lo+1}.ª con el cansancio acumulado: el peso está dominado.`:'Te cabía alguna más del tope en una serie: ya es señal de subir.'):'Segunda sesión seguida cerrando '+meta+': peso dominado.'} Nuevo peso de trabajo: <b>${txt(c)}</b>. Vuelve a empezar desde ${P.lo} repeticiones.`}
   else if(reps[0]<P.lo){const c=fit(ctx.o,ctx.T-j[0],'floor');v.className='verdict';v.innerHTML=`<span class="v">${tag} · BAJA</span>No llegas a ${P.lo} en la primera serie: el peso es demasiado alto. Prueba con <b>${txt(c)}</b>.`}
   else{v.className='verdict';v.innerHTML=`<span class="v">${tag} · MANTÉN</span>Mismo peso. Suma 1–2 repeticiones limpias por sesión hasta cerrar ${meta}${reps.length>2?' (la tercera ya llega cansada: con el mínimo vale)':''}. Subes cuando lo cierres dos sesiones seguidas, o cuando además te quepa alguna más en una serie.`}
 }
@@ -1750,6 +1750,43 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
     if(!ok){try{ok=document.execCommand('copy')}catch(e){}}
     $('bkCopyMsg').textContent=ok?`✅ Copiada entera (${t.value.length.toLocaleString('es-ES')} caracteres). Ya puedes pegarla.`:'Mantén pulsado el texto del recuadro → «Seleccionar todo» → «Copiar».'});
 })();
+// ---------- «📈 Próxima sesión»: se calcula sola al guardar (sustituye a la calculadora manual de subir) ----------
+(function(){if(!$('r1')||!$('verdict')||!$('logSave'))return;
+  const BASE=!!$('lR3'),NK=RUT.key+'Nx',sh=n=>String(n).split('·').pop().trim();
+  const nxGet=()=>{try{return JSON.parse(localStorage.getItem(NK)||'{}')}catch(e){return{}}};
+  const nxSet=o=>{try{localStorage.setItem(NK,JSON.stringify(o))}catch(e){}};
+  const num=v=>parseFloat(String(v??'').replace(',','.'));
+  // tarjeta nueva en lugar de la calculadora (la calculadora sigue funcionando por dentro, oculta)
+  const old=$('r1').closest('.card');old.style.setProperty('display','none','important');
+  old.insertAdjacentHTML('beforebegin','<div class="card" id="nxCard" data-view="calc"><h2>📈 Próxima sesión</h2><p class="hint" style="margin:0 0 8px">Se calcula sola cuando guardas cada ejercicio en Registrar: tus repeticiones, si te cabía alguna más y tu esfuerzo. No tienes que rellenar nada.</p><div id="nxList" style="display:grid;gap:8px"></div></div>');
+  // al guardar: preparar datos, subir la carga si toca y apuntar el veredicto
+  let pre=null;
+  $('logSave').addEventListener('click',()=>{const ex=$('name').value.trim(),s=rutEj().find(y=>y.name===ex)||{};pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
+    if(BASE&&$('cab')){const r=+$('lRir1').value;$('cab').value=$('lRir1').value===''?'0':r>=2?'2':r>=1?'1':'0'}},true);
+  $('logSave').addEventListener('click',()=>{if(!pre)return;const P0=pre;pre=null;const L=logs();if(L.length<=P0.n)return;const e=L[L.length-1],v=$('verdict');
+    const tag=(v.querySelector('.v')||{}).textContent||'',body=v.textContent.replace(tag,'').trim(),up=v.classList.contains('up');
+    const l=rutEj(),i=l.findIndex(y=>y.name===e.ex),s=i>=0?l[i]:null,unit=s?rutUnit(s):' kg';let rec;
+    if(up){let cur=num(s&&s.tm!==''?s.tm:$('tm').value),nt=cur;
+      if(window._upTM&&isFinite(window._upTM)&&cur===P0.tm&&window._upTM>cur){nt=window._upTM;
+        if(s){s.tm=String(nt);rutEjSet(l)}if($('name').value.trim()===e.ex){$('tm').value=String(nt);try{calc();store()}catch(x){}}
+        const m=$('logMsg');if(m&&!/sube solo/.test(m.textContent))m.textContent=(m.textContent?m.textContent+' ':'')+`📈 Tu carga sube a ${String(nt).replace('.',',')}${unit} para la próxima sesión.`}
+      rec={k:'up',tm:nt,u:unit}}
+    else rec={k:/BAJA/.test(tag)?'down':/CONSOLIDA/.test(tag)?'cons':'keep',h:body.split(/(?<=\.)\s/)[0],u:unit};
+    Object.assign(rec,{d:e.date,load:e.load,reps:BASE?(e.reps||[]).join(' + '):`${e.r1} + ${e.r2}`,rpes:e.rpes||[]});
+    const o=nxGet();o[e.ex]=rec;nxSet(o);try{nxDraw()}catch(x){}});
+  window.nxDraw=function(){const box=$('nxList');if(!box)return;const o=nxGet(),r=rutGet();let d=null;try{d=r&&r.days&&r.days[rutD]}catch(e){}
+    const names=d?d.ex:Object.keys(o).sort((a,b)=>o[a].d<o[b].d?1:-1).slice(0,9);
+    if(!names.length){box.innerHTML='<div class="empty">Cuando guardes tus primeros ejercicios, aquí verás qué toca la próxima vez en cada uno.</div>';return}
+    const head=d?`<b style="color:var(--gold)">${esc(d.n)}</b>`:'';
+    box.innerHTML=head+names.map(nm=>{const x=o[nm];
+      if(!x)return `<div style="border:1px solid var(--line);border-radius:12px;padding:10px"><b>${esc(sh(nm))}</b><br><span class="hint" style="margin:0">Aún sin registrar.</span></div>`;
+      const B={up:['⬆️ SUBE','var(--gold)'],cons:['🔒 CONSOLIDA','var(--line)'],keep:['= MANTÉN','var(--line)'],down:['⬇️ BAJA','var(--red)']}[x.k];
+      const nx=x.k==='up'?`Próxima sesión: <b>${String(x.tm).replace('.',',')}${esc(x.u||'')}</b>`:x.k==='cons'?`Repite <b>${esc(x.load)}</b>: si vuelves a cerrar el tope, subes.`:x.k==='keep'?`Repite <b>${esc(x.load)}</b> y suma repeticiones limpias.`:esc(x.h||'Baja un escalón la carga.');
+      const rp=(x.rpes||[]).filter(Boolean),low=!BASE&&rp.length&&Math.max(...rp)<9&&x.k!=='up';
+      return `<div style="border:1px solid ${B[1]};border-radius:12px;padding:10px;display:grid;gap:4px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(sh(nm))}</b><b style="white-space:nowrap;color:${x.k==='up'?'var(--gold)':'inherit'}">${B[0]}</b></div>
+        <span class="hint" style="margin:0">${esc(dmy(x.d))} · ${esc(x.load)} · ${esc(x.reps)}${rp.length?' · esfuerzo '+rp.join(' / ').replace(/\./g,','):''}</span><span>${nx}</span>${low?'<span class="hint" style="margin:0">💡 Tu esfuerzo no llegó a 9: las efectivas van al fallo técnico. Apura más la próxima vez.</span>':''}</div>`}).join('');};
+  const dr=drawRut;drawRut=function(){const r=dr.apply(this,arguments);try{nxDraw()}catch(e){}return r};
+  nxDraw()})();
 // ---------- mapa muscular de la semana, logros e insignias, recordatorio de copia ----------
 const xToast=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);let t=document.getElementById('xToast');if(t)t.remove();t=document.createElement('div');t.id='xToast';t.setAttribute('role','status');
   t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';t.innerHTML=h;document.body.appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.remove()},ms||6000)};

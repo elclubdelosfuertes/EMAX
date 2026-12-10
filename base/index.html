@@ -1577,9 +1577,10 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
     if(nx){const k=d.ex.filter(n=>doneToday().has(n)).length;
       setTimeout(()=>{pick(i,nx);goSala();sToast(`<b>✅ Guardado.</b> Siguiente: <b>${esc(nx.split('·').pop().trim())}</b> (${k+1} de ${d.ex.length})`,5000)},1300)}
     else setTimeout(()=>sumShow(i),1500)});
-  window.sesAfter=function(ex){const r=rutGet();if(!r)return;const i=r.days.findIndex(d=>d.ex.includes(ex));sesDraw();if(i<0)return;const nx=nextEx(i),d=r.days[i];
-    if(nx){const k=d.ex.filter(n=>doneToday().has(n)).length;setTimeout(()=>{pick(i,nx);goSala();sToast(`<b>✅ Hecho.</b> Siguiente: <b>${esc(nx.split('·').pop().trim())}</b> (${k+1} de ${d.ex.length})`,5000)},1600)}
-    else setTimeout(()=>{go('reg',true);sToast('<b>🏁 ¡Rutina del día hecha!</b> Revisa aquí todos los ejercicios y guárdalos de una vez.',7000)},1600)};
+  window.sesAfter=function(ex,ms){if(ms==null)ms=1600;const r=rutGet();if(!r)return;const i=r.days.findIndex(d=>d.ex.includes(ex));sesDraw();if(i<0)return;const nx=nextEx(i),d=r.days[i];
+    if(nx){const k=d.ex.filter(n=>doneToday().has(n)).length;setTimeout(()=>{pick(i,nx);goSala();sToast(`<b>✅ Hecho.</b> Siguiente: <b>${esc(nx.split('·').pop().trim())}</b> (${k+1} de ${d.ex.length})`,5000)},ms)}
+    else setTimeout(()=>{go('reg',true);sToast('<b>🏁 ¡Rutina del día hecha!</b> Revisa aquí todos los ejercicios y guárdalos de una vez.',7000)},ms)};
+  window.sesNextName=function(ex){const r=rutGet();if(!r)return null;const i=r.days.findIndex(d=>d.ex.includes(ex));if(i<0)return null;const dn=doneToday();return r.days[i].ex.find(n=>n!==ex&&!dn.has(n))||null};
   window.sesDayIdx=()=>dayToday();
   // ---- resumen de la sesión ----
   function stats(i){const td=today(),L=logs().filter(e=>e.date===td),o=sesGet();let recs=[];try{recs=recWeek(td)}catch(e){}
@@ -1628,7 +1629,8 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
   function dAll(){try{const o=JSON.parse(localStorage.getItem(DK)||'null');return o&&o.date===today()?o.it||{}:{}}catch(e){return{}}}
   function dSave(it){try{localStorage.setItem(DK,JSON.stringify({date:today(),it}))}catch(e){}}
   window.BT_dGet=dAll;
-  window.BT_doneSet=()=>new Set(Object.keys(dAll()).filter(k=>dAll()[k].ok));
+  window.BT_doneSet=()=>{const it=dAll();return new Set(Object.keys(it).filter(k=>it[k].ok||it[k].done))};
+  window.BT_markDone=function(ex){const it=dAll(),x=it[ex]||{};x.done=1;x.sala=1;if(x.load==null)x.load=lastLoad(ex);x.ok=complete(ex,x);it[ex]=x;dSave(it);try{btDraw()}catch(e){}};
   window.BT_nDraft=()=>Object.values(dAll()).filter(x=>x.ok).length;
   // día elegido a mano en «Mi rutina» (solo vale para hoy)
   window.BT_ovGet=()=>{try{const o=JSON.parse(localStorage.getItem(OK)||'null');return o&&o.date===today()?o.i:null}catch(e){return null}};
@@ -1685,7 +1687,7 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
       const rir=BASE?`<label>¿Cuántas más te cabían en la última serie?<select data-k="rir">${RIRB.replace(`value="${S[lastIdx(S,p)]&&S[lastIdx(S,p)].rir}"`,`value="${S[lastIdx(S,p)]&&S[lastIdx(S,p)].rir}" selected`)}</select></label>`
         :[0,1].map(i=>`<label>¿Cabía más? · ef. ${i+1}<select data-k="rir${i}">${RIRA.replace(`value="${S[i]&&S[i].rir}"`,`value="${S[i]&&S[i].rir}" selected`)}</select></label>`).join('');
       const ok=complete(nm,x);
-      return `<div class="btR${ok?' ok':''}" data-n="${esc(nm)}"><div class="btH"><b>${k+1}. ${esc(sh(nm))}</b><span class="hint" style="margin:0">${ok?(x.sala?'✅ Hecho en sala':'✅ Listo'):'Sin apuntar'}</span></div>
+      return `<div class="btR${ok?' ok':''}" data-n="${esc(nm)}"><div class="btH"><b>${k+1}. ${esc(sh(nm))}</b><span class="hint" style="margin:0">${ok?(x.sala?'✅ Hecho en sala':'✅ Listo'):x.done?'⏳ Hecho · falta apuntar':'Sin apuntar'}</span></div>
         <div class="btG"><label>Carga<input data-k="load" value="${esc(ld||'')}" placeholder="kg"></label>${reps}</div><div class="btG">${rir}</div></div>`}).join('');
     btCount()};
   function btCount(){const it=dAll(),n=[...document.querySelectorAll('#btList .btR[data-n]')].filter(r=>it[r.dataset.n]&&it[r.dataset.n].ok).length;
@@ -1695,7 +1697,7 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
     if(BASE){const v=row.querySelector('[data-k="rir"]').value;S.forEach(s=>s.rir='');S[lastIdx(S,p)].rir=v}
     else[0,1].forEach(i=>S[i].rir=row.querySelector(`[data-k="rir${i}"]`).value);
     x.load=row.querySelector('[data-k="load"]').value;x.sets=S;x.ok=complete(nm,x);it[nm]=x;dSave(it);
-    row.classList.toggle('ok',x.ok);row.querySelector('.btH .hint').textContent=x.ok?(x.sala?'✅ Hecho en sala':'✅ Listo'):'A medias';btCount();try{sesDraw()}catch(e){}}
+    row.classList.toggle('ok',x.ok);row.querySelector('.btH .hint').textContent=x.ok?(x.sala?'✅ Hecho en sala':'✅ Listo'):x.done?'⏳ Hecho · falta apuntar':'A medias';btCount();try{sesDraw()}catch(e){}}
   $('btList').addEventListener('input',e=>{const r=e.target.closest('.btR[data-n]');if(r)rowRead(r)});
   $('btList').addEventListener('change',e=>{const r=e.target.closest('.btR[data-n]');if(r)rowRead(r)});
   $('btDay').addEventListener('change',()=>{dayI=+$('btDay').value;btDraw()});
@@ -1802,6 +1804,14 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
       d.addEventListener('toggle',()=>{open=d.open})}}catch(e){}
     return r};
   try{drawRut()}catch(e){}})();
+// ---------- En sala: al terminar el ejercicio, «Hecho · siguiente» (se apunta todo al final) ----------
+(function(){if(!$('mSer')||typeof arDraw!=='function')return;const sh=n=>String(n).split('·').pop().trim();
+  function fin(){const T=$('mSerT');let b=$('btNext');if(!T||T.textContent!=='Ejercicio terminado'||!rutGet()){if(b)b.remove();return}
+    const ex=$('name').value.trim(),nx=window.sesNextName?sesNextName(ex):null;$('mSerH').textContent='Lo apuntas todo al final, en Registrar.';
+    if(!b){b=document.createElement('button');b.type='button';b.id='btNext';b.className='btn';b.style.cssText='width:100%;margin:0 0 10px';$('mSer').insertAdjacentElement('afterend',b)}
+    b.textContent=nx?`✅ Hecho · Siguiente: ${sh(nx)}`:'📝 Terminar y apuntar el entreno';
+    b.onclick=()=>{if(ex&&window.BT_markDone)BT_markDone(ex);b.remove();if(nx&&window.sesAfter)sesAfter(ex,0);else{go('reg',true)}}}
+  const ad=arDraw;arDraw=function(){ad.apply(this,arguments);try{fin()}catch(e){}};try{fin()}catch(e){}})();
 // ---------- mapa muscular de la semana, logros e insignias, recordatorio de copia ----------
 const xToast=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);let t=document.getElementById('xToast');if(t)t.remove();t=document.createElement('div');t.id='xToast';t.setAttribute('role','status');
   t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';t.innerHTML=h;document.body.appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.remove()},ms||6000)};

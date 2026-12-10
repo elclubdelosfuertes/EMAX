@@ -155,7 +155,7 @@ input,select{width:100%;min-height:46px;border:1px solid var(--line);border-radi
 
       <label id="tmL">Training Max
         <input id="tm" type="number" inputmode="decimal" step="0.5" placeholder="Tu carga de las series efectivas">
-        <span class="hint" id="tmHint">La carga más alta con la que controlas 3 s de negativa.</span>
+        <span class="hint" id="tmHint">La carga más alta con la que controlas 3–5 s de negativa.</span>
       </label>
       <label>Aproximación 4
         <select id="a4"><option value="pct">95% del TM</option><option value="m5">5 kg por debajo del TM</option></select>
@@ -307,7 +307,7 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--gold);background:
         <label><span>Dolor o molestia: <b id="lPainV">0</b> / 10</span><input id="lPain" type="range" min="0" max="10" step="1" value="0"></label>
         <label id="lZoneL" hidden>¿Dónde?<input id="lZone" placeholder="Ej. hombro derecho, rodilla…"></label>
         <div class="row2">
-          <label>¿Negativa de 3 s en todas?<select id="lNeg"><option value="">— elige —</option><option value="si">Sí</option><option value="no">No, se me escapó</option></select></label>
+          <label>¿Negativa de 3–5 s en todas?<select id="lNeg"><option value="">— elige —</option><option value="si">Sí</option><option value="no">No, se me escapó</option></select></label>
           <label>Test del día<select id="lTest"><option value="">— elige —</option><option value="subi">Subí el TM</option><option value="mantuve">Mantuve el TM</option><option value="quede">Me quedé en la aprox. 4</option></select></label>
         </div>
         <label>Notas<input id="lNotes" placeholder="Sueño, energía, técnica…"></label>
@@ -1361,102 +1361,102 @@ function fatDraw(){const s=fatState();['fatReg','fatHist'].forEach(id=>{const b=
 const GUIA=[
  [/hack|sentadilla|perfect squat|p[eé]ndulo/i,{t:'Sentadilla en máquina',
   col:['Pies a la anchura de los hombros, en el centro de la plataforma y con las puntas un poco hacia fuera.','Espalda y cadera bien pegadas al respaldo; hombros bajo las almohadillas, sin encogerlos.','Agarra las asas y quita los seguros antes de empezar.'],
-  mov:['Baja en 3 segundos doblando rodillas y cadera a la vez, como si te sentaras.','Las rodillas siguen la dirección de las puntas de los pies: nunca hacia dentro.','Baja hasta donde mantengas la espalda pegada (muslos paralelos o algo más).','Sube empujando con todo el pie, sobre todo con el talón, sin bloquear las rodillas arriba.'],
+  mov:['Baja en 3–5 segundos doblando rodillas y cadera a la vez, como si te sentaras.','Las rodillas siguen la dirección de las puntas de los pies: nunca hacia dentro.','Baja hasta donde mantengas la espalda pegada (muslos paralelos o algo más).','Sube empujando con todo el pie, sobre todo con el talón, sin bloquear las rodillas arriba.'],
   resp:'Coge aire arriba, aguántalo mientras bajas y suéltalo al pasar la parte más dura de la subida.',sie:'Cuádriceps (parte delantera del muslo) y glúteo.',
   err:['Despegar los talones.','Que las rodillas se vayan hacia dentro.','Despegar la zona lumbar del respaldo abajo.','Rebotar abajo para subir.'],seg:'Pon siempre los seguros al terminar. Si notas pinchazo en rodilla o lumbar, para y avisa a tu entrenador.'}],
  [/prensa/i,{t:'Prensa de piernas',
   col:['Siéntate con la espalda y la cadera totalmente apoyadas en el respaldo.','Pies en el centro de la plataforma, a la anchura de los hombros.','Quita los seguros con las piernas casi estiradas, sin bloquear las rodillas.'],
-  mov:['Baja la plataforma en 3 segundos llevando las rodillas hacia el pecho.','Para cuando la cadera esté a punto de despegarse del asiento.','Empuja con todo el pie hasta casi estirar, sin bloquear las rodillas.'],
+  mov:['Baja la plataforma en 3–5 segundos llevando las rodillas hacia el pecho.','Para cuando la cadera esté a punto de despegarse del asiento.','Empuja con todo el pie hasta casi estirar, sin bloquear las rodillas.'],
   resp:'Aire al bajar, suéltalo al empujar.',sie:'Cuádriceps y glúteo.',
   err:['Despegar el culo del asiento abajo (redondea la lumbar).','Bloquear las rodillas arriba.','Bajar con prisa y rebotar.'],seg:'Nunca bloquees las rodillas con carga. Vuelve a poner los seguros al terminar.'}],
  [/extensi[oó]n de cu[aá]dr|extensi[oó]n de pierna/i,{t:'Extensión de cuádriceps',
   col:['Ajusta el respaldo para que la rodilla quede justo en el eje de la máquina (el punto que gira).','El rodillo apoyado sobre el tobillo, no sobre el pie.','Espalda pegada y agarra las asas del asiento.'],
-  mov:['Estira las piernas hasta arriba sin dar tirón.','Aprieta el cuádriceps 1 segundo arriba.','Baja en 3 segundos sin dejar caer el peso.'],
+  mov:['Estira las piernas hasta arriba sin dar tirón.','Aprieta el cuádriceps 1 segundo arriba.','Baja en 3–5 segundos sin dejar caer el peso.'],
   resp:'Suelta el aire al subir, cógelo al bajar.',sie:'Cuádriceps, sobre todo arriba.',
   err:['Dar un tirón para subir.','Levantar el culo del asiento.','Bajar dejando caer el peso.'],seg:'Si te molesta la rodilla, reduce el recorrido y avisa a tu entrenador.'}],
  [/femoral/i,{t:'Curl femoral',
   col:['La rodilla alineada con el eje de la máquina.','El rodillo justo por encima del talón.','Cadera bien pegada al banco y agárrate fuerte.'],
-  mov:['Lleva los talones hacia el culo sin levantar la cadera.','Aprieta 1 segundo cuando más doblada esté la rodilla.','Vuelve en 3 segundos hasta casi estirar.'],
+  mov:['Lleva los talones hacia el culo sin levantar la cadera.','Aprieta 1 segundo cuando más doblada esté la rodilla.','Vuelve en 3–5 segundos hasta casi estirar.'],
   resp:'Suelta el aire al doblar, cógelo al estirar.',sie:'Parte de atrás del muslo (isquiotibiales).',
   err:['Levantar la cadera para ayudarte.','Hacer el movimiento a medias.','Soltar de golpe al volver.'],seg:'Si te da un tirón detrás de la rodilla, baja la carga.'}],
  [/hip thrust|puente de gl/i,{t:'Hip thrust',
   col:['La parte baja de los omóplatos apoyada en el banco.','Pies a la anchura de la cadera; con la cadera arriba, las rodillas a 90°.','Barra sobre la cadera con almohadilla.'],
-  mov:['Barbilla hacia el pecho, mirando al frente, no al techo.','Sube la cadera empujando con los talones hasta quedar recto de rodillas a hombros.','Aprieta el glúteo 1 segundo arriba sin arquear la lumbar.','Baja en 3 segundos.'],
+  mov:['Barbilla hacia el pecho, mirando al frente, no al techo.','Sube la cadera empujando con los talones hasta quedar recto de rodillas a hombros.','Aprieta el glúteo 1 segundo arriba sin arquear la lumbar.','Baja en 3–5 segundos.'],
   resp:'Aire abajo, suéltalo arriba al apretar.',sie:'Glúteo. Si lo notas en la lumbar, estás arqueando.',
   err:['Arquear la espalda arriba en vez de apretar el glúteo.','Empujar con las puntas de los pies.','Mirar al techo.'],seg:'Usa almohadilla en la barra y sube y baja la carga con cuidado.'}],
  [/peso muerto|rumano/i,{t:'Peso muerto rumano',
   col:['De pie, pies a la anchura de la cadera, barra o mancuernas pegadas a los muslos.','Rodillas un poco dobladas y fijas.','Pecho fuera y hombros atrás: espalda neutra.'],
-  mov:['Lleva la cadera hacia atrás como si cerraras una puerta con el culo.','La barra baja pegada a las piernas.','Baja en 3 segundos hasta notar el estiramiento detrás del muslo (suele ser por debajo de la rodilla).','Sube empujando la cadera hacia delante y aprieta el glúteo.'],
+  mov:['Lleva la cadera hacia atrás como si cerraras una puerta con el culo.','La barra baja pegada a las piernas.','Baja en 3–5 segundos hasta notar el estiramiento detrás del muslo (suele ser por debajo de la rodilla).','Sube empujando la cadera hacia delante y aprieta el glúteo.'],
   resp:'Aire arriba, aguántalo al bajar y suéltalo al terminar de subir.',sie:'Parte de atrás del muslo y glúteo. Nunca en la lumbar.',
   err:['Redondear la espalda.','Separar la barra de las piernas.','Doblar mucho las rodillas (se convierte en sentadilla).'],seg:'Si la espalda se redondea, la carga es demasiada: bájala.'}],
  [/zancada|b[uú]lgara|lunge|split/i,{t:'Zancada / sentadilla búlgara',
   col:['Paso largo: el pie de delante plano en el suelo.','Tronco recto o un poco inclinado hacia delante.','Busca un punto fijo delante para no perder el equilibrio.'],
-  mov:['Baja en 3 segundos en vertical, como un ascensor.','La rodilla de delante sigue la punta del pie.','Sube empujando con el talón de la pierna de delante.'],
+  mov:['Baja en 3–5 segundos en vertical, como un ascensor.','La rodilla de delante sigue la punta del pie.','Sube empujando con el talón de la pierna de delante.'],
   resp:'Aire al bajar, suéltalo al subir.',sie:'Glúteo y cuádriceps de la pierna de delante.',
   err:['Paso demasiado corto (todo el peso a la rodilla).','Rodilla hacia dentro.','Impulsarte con la pierna de atrás.'],seg:'Empieza sin peso hasta dominar el equilibrio.'}],
  [/aductor|abductor/i,{t:'Aductor / abductor en máquina',
   col:['Espalda pegada al respaldo.','Las almohadillas por la parte de la rodilla, no en el pie.','Ajusta la apertura a lo que tu cadera permita sin dolor.'],
-  mov:['Junta (aductor) o abre (abductor) las piernas sin tirón.','Aprieta 1 segundo.','Vuelve en 3 segundos sin que choquen las placas.'],
+  mov:['Junta (aductor) o abre (abductor) las piernas sin tirón.','Aprieta 1 segundo.','Vuelve en 3–5 segundos sin que choquen las placas.'],
   resp:'Suelta el aire al apretar.',sie:'Interior del muslo (aductor) o lateral de la cadera (abductor).',
   err:['Balancear el cuerpo.','Abrir más de lo que tu cadera permite.'],seg:'Sin dolor en la ingle: si aparece, reduce el recorrido.'}],
  [/gemelo|pantorrilla|soleo/i,{t:'Gemelo',
   col:['La parte delantera del pie en el borde, talones libres.','Rodillas estiradas (gemelo) o dobladas (sóleo), según la máquina.'],
-  mov:['Baja el talón todo lo que puedas y aguanta 1 segundo estirando.','Sube hasta ponerte de puntillas lo más alto posible.','Aprieta 1 segundo arriba y baja en 3 segundos.'],
+  mov:['Baja el talón todo lo que puedas y aguanta 1 segundo estirando.','Sube hasta ponerte de puntillas lo más alto posible.','Aprieta 1 segundo arriba y baja en 3–5 segundos.'],
   resp:'Respira normal, sin aguantar el aire.',sie:'Pantorrilla.',
   err:['Rebotar abajo.','Hacer medio recorrido.'],seg:'Pisa firme para que el pie no se resbale del borde.'}],
  [/fondos/i,{t:'Fondos',
   col:['Agarra las paralelas (o asas) a la anchura de los hombros.','Hombros abajo, lejos de las orejas, y pecho fuera.','Para tríceps, cuerpo recto; para pecho, un poco inclinado hacia delante.'],
-  mov:['Baja en 3 segundos doblando los codos hacia atrás.','Para cuando el brazo quede más o menos paralelo al suelo (o antes si te molesta el hombro).','Sube empujando sin bloquear del todo los codos.'],
+  mov:['Baja en 3–5 segundos doblando los codos hacia atrás.','Para cuando el brazo quede más o menos paralelo al suelo (o antes si te molesta el hombro).','Sube empujando sin bloquear del todo los codos.'],
   resp:'Aire al bajar, suéltalo al subir.',sie:'Tríceps y pecho.',
   err:['Encoger los hombros hacia las orejas.','Bajar demasiado y forzar el hombro.','Rebotar abajo.'],seg:'Si notas molestia delante del hombro, reduce el recorrido.'}],
  [/press (militar|de hombro)|militar|hombro.*press|press.*hombro|arnold/i,{t:'Press de hombro',
   col:['Ajusta el asiento para que las asas queden a la altura de la barbilla.','Espalda pegada al respaldo, core firme.','Agarre a la anchura de los hombros o algo más, muñecas rectas.'],
-  mov:['Empuja hacia arriba sin bloquear del todo los codos.','Baja en 3 segundos hasta la altura de la barbilla.','Los codos un poco por delante del cuerpo, no totalmente abiertos.'],
+  mov:['Empuja hacia arriba sin bloquear del todo los codos.','Baja en 3–5 segundos hasta la altura de la barbilla.','Los codos un poco por delante del cuerpo, no totalmente abiertos.'],
   resp:'Aire abajo, suéltalo al empujar.',sie:'Hombro (parte delantera y lateral) y tríceps.',
   err:['Arquear la lumbar para empujar.','Bajar demasiado rápido.','Doblar las muñecas hacia atrás.'],seg:'Si arqueas la espalda, la carga es demasiada.'}],
  [/apertura|contractor|cruce|pec deck|flye/i,{t:'Aperturas',
   col:['Espalda pegada al respaldo (o de pie, estable, con un pie adelantado en poleas).','Codos un poco doblados y fijos en todo el movimiento.','Pecho fuera y hombros atrás.'],
-  mov:['Abre los brazos en 3 segundos hasta notar estiramiento en el pecho, sin pasarte.','Junta las manos como si abrazaras un árbol.','Aprieta el pecho 1 segundo.'],
+  mov:['Abre los brazos en 3–5 segundos hasta notar estiramiento en el pecho, sin pasarte.','Junta las manos como si abrazaras un árbol.','Aprieta el pecho 1 segundo.'],
   resp:'Aire al abrir, suéltalo al juntar.',sie:'Pecho. Si lo notas en el hombro, estás abriendo demasiado.',
   err:['Doblar y estirar los codos (se convierte en un press).','Abrir demasiado.','Encoger los hombros.'],seg:'El estiramiento tiene que ser cómodo, nunca un pinchazo en el hombro.'}],
  [/press|banca|pecho/i,{t:'Press de pecho',
   col:['Ajusta el asiento para que las asas queden a la altura del pecho (en el superior, a la parte alta del pecho).','Junta las escápulas y llévalas hacia abajo: pecho fuera.','Pies firmes en el suelo y espalda apoyada.'],
-  mov:['Empuja hacia delante sin bloquear del todo los codos.','Vuelve en 3 segundos hasta notar estiramiento en el pecho.','Codos a unos 45° del cuerpo, ni pegados ni totalmente abiertos.'],
+  mov:['Empuja hacia delante sin bloquear del todo los codos.','Vuelve en 3–5 segundos hasta notar estiramiento en el pecho.','Codos a unos 45° del cuerpo, ni pegados ni totalmente abiertos.'],
   resp:'Aire al bajar o volver, suéltalo al empujar.',sie:'Pecho, con ayuda de hombro y tríceps.',
   err:['Despegar los hombros del respaldo al empujar.','Codos totalmente abiertos (castiga el hombro).','Recorrido corto.'],seg:'Con barra libre, siempre con ayudante o con los seguros puestos.'}],
  [/\blaterale?s?\b/i,{t:'Elevaciones laterales',
   col:['De pie o sentado, espalda recta.','Codo un poco doblado y fijo.','La mancuerna o el agarre a un lado del muslo.'],
-  mov:['Sube el brazo hacia el lado hasta la altura del hombro.','Imagina que empujas la pared con el codo, no que subes la mano.','Baja en 3 segundos.'],
+  mov:['Sube el brazo hacia el lado hasta la altura del hombro.','Imagina que empujas la pared con el codo, no que subes la mano.','Baja en 3–5 segundos.'],
   resp:'Suelta el aire al subir.',sie:'Parte lateral del hombro.',
   err:['Balancearte para subir.','Subir por encima del hombro y encoger el trapecio.','Bajar dejando caer.'],seg:'Aquí manda la técnica: poco peso y muy controlado.'}],
  [/frontal/i,{t:'Elevaciones frontales',
   col:['De pie, espalda recta y core firme.','Codo un poco doblado y fijo.','El agarre delante de los muslos.'],
-  mov:['Sube el brazo por delante hasta la altura de los ojos.','Sin balancear el cuerpo.','Baja en 3 segundos.'],
+  mov:['Sube el brazo por delante hasta la altura de los ojos.','Sin balancear el cuerpo.','Baja en 3–5 segundos.'],
   resp:'Suelta el aire al subir.',sie:'Parte delantera del hombro.',
   err:['Balancearte para subir.','Subir por encima de la cabeza.','Echar el cuerpo hacia atrás.'],seg:'Poco peso y mucho control: el hombro delantero ya trabaja mucho en los press.'}],
  [/posterior|face pull|p[aá]jaro|deltoides posterior|reverse/i,{t:'Hombro posterior',
   col:['Pecho apoyado en el respaldo (máquina) o tronco inclinado.','Brazos estirados delante, codos un poco doblados.'],
-  mov:['Abre los brazos hacia atrás llevando los codos hacia fuera.','Pausa 1 segundo atrás.','Vuelve en 3 segundos.'],
+  mov:['Abre los brazos hacia atrás llevando los codos hacia fuera.','Pausa 1 segundo atrás.','Vuelve en 3–5 segundos.'],
   resp:'Suelta el aire al abrir.',sie:'Parte de atrás del hombro.',
   err:['Encoger los hombros.','Juntar las escápulas demasiado (trabaja la espalda en vez del hombro).'],seg:'Poco peso y mucho control.'}],
  [/dominada|jal[oó]n|pull ?up|chin/i,{t:'Dominadas / jalón',
   col:['Agarre según el ejercicio (prono, supino o neutro), un poco más ancho que los hombros.','En jalón, ajusta el rodillo para que los muslos queden bien sujetos.','Pecho arriba y hombros abajo antes de tirar.'],
-  mov:['Tira llevando los codos hacia los bolsillos.','La barra baja hacia la parte alta del pecho (en dominadas, el pecho sube hacia la barra).','Vuelve en 3 segundos hasta estirar los brazos y notar la espalda.'],
+  mov:['Tira llevando los codos hacia los bolsillos.','La barra baja hacia la parte alta del pecho (en dominadas, el pecho sube hacia la barra).','Vuelve en 3–5 segundos hasta estirar los brazos y notar la espalda.'],
   resp:'Suelta el aire al tirar, cógelo al volver.',sie:'Dorsal (los laterales de la espalda).',
   err:['Echarte hacia atrás para tirar.','Tirar con los brazos en vez de con los codos.','Hacer medio recorrido arriba.'],seg:'En dominadas, si no puedes controlar la bajada, usa ayuda (máquina o goma).'}],
  [/remo/i,{t:'Remo',
   col:['Espalda neutra: pecho fuera y sin redondear.','Si es en máquina, pecho apoyado en el respaldo.','Brazos estirados y hombros hacia delante al empezar, notando la espalda.'],
-  mov:['Tira llevando el codo hacia atrás, pegado al cuerpo.','Junta la escápula y aprieta 1 segundo.','Vuelve en 3 segundos estirando bien.'],
+  mov:['Tira llevando el codo hacia atrás, pegado al cuerpo.','Junta la escápula y aprieta 1 segundo.','Vuelve en 3–5 segundos estirando bien.'],
   resp:'Suelta el aire al tirar.',sie:'Mitad de la espalda y dorsal.',
   err:['Tirar con el bíceps (la mano manda en vez del codo).','Balancear el tronco.','Encoger los hombros.'],seg:'Si notas la lumbar, apoya el pecho o reduce la carga.'}],
  [/curl/i,{t:'Curl de bíceps',
   col:['De pie o sentado, espalda recta.','Codos pegados al cuerpo y quietos (en el banco inclinado, colgando por detrás del cuerpo; en el araña, colgando por delante).','Agarre firme, muñecas rectas.'],
-  mov:['Sube doblando solo el codo, sin mover el hombro.','Aprieta el bíceps 1 segundo arriba.','Baja en 3 segundos hasta estirar del todo.'],
+  mov:['Sube doblando solo el codo, sin mover el hombro.','Aprieta el bíceps 1 segundo arriba.','Baja en 3–5 segundos hasta estirar del todo.'],
   resp:'Suelta el aire al subir.',sie:'Bíceps. En el martillo, también el antebrazo.',
   err:['Balancear el cuerpo para subir.','Mover los codos hacia delante.','No estirar del todo abajo.'],seg:'Si tienes que balancearte, la carga es demasiada.'}],
  [/tr[ií]ceps|trasnuca|franc[eé]s|patada|extensi[oó]n/i,{t:'Extensión de tríceps',
   col:['Codos fijos: pegados al cuerpo en la polea alta y apuntando al techo en trasnuca.','Tronco estable, un poco inclinado hacia delante en polea.','Agarre firme de la cuerda o la barra.'],
-  mov:['Estira los brazos del todo moviendo solo el antebrazo.','Aprieta el tríceps 1 segundo con el brazo estirado.','Vuelve en 3 segundos sin que se muevan los codos.'],
+  mov:['Estira los brazos del todo moviendo solo el antebrazo.','Aprieta el tríceps 1 segundo con el brazo estirado.','Vuelve en 3–5 segundos sin que se muevan los codos.'],
   resp:'Suelta el aire al estirar.',sie:'Parte de atrás del brazo (tríceps).',
   err:['Mover los codos (se convierte en press).','Echar el cuerpo encima para empujar.','Hacer medio recorrido.'],seg:'En trasnuca, si te molesta el codo, baja la carga y no vayas tan atrás.'}],
  [/abdom|crunch|plancha|rueda|elevaci[oó]n de piernas/i,{t:'Abdomen',
@@ -1466,16 +1466,16 @@ const GUIA=[
   err:['Tirar del cuello con las manos.','Usar el impulso.'],seg:'Si notas la lumbar, reduce el recorrido.'}]];
 // músculos, lesiones que previene y por qué controlar protege la articulación
 const GUIA_X={
- 'Sentadilla en máquina':{mus:['Cuádriceps','Glúteo mayor','Aductores','Core (estabiliza)'],les:['Dolor de rodilla (condromalacia, tendinopatía rotuliana): un cuádriceps fuerte reparte la carga y alinea la rótula.','Esguinces y roturas de ligamento de rodilla: glúteo y aductores fuertes evitan que la rodilla se vaya hacia dentro.','Lumbalgia: piernas fuertes hacen que levantes cosas del suelo sin cargar la espalda.'],ctrl:'Bajar en 3 segundos mantiene la tensión en el músculo y no en los ligamentos. Si rebotas abajo, el peso se lo come la rodilla y el menisco; si controlas, se lo come el cuádriceps.'},
+ 'Sentadilla en máquina':{mus:['Cuádriceps','Glúteo mayor','Aductores','Core (estabiliza)'],les:['Dolor de rodilla (condromalacia, tendinopatía rotuliana): un cuádriceps fuerte reparte la carga y alinea la rótula.','Esguinces y roturas de ligamento de rodilla: glúteo y aductores fuertes evitan que la rodilla se vaya hacia dentro.','Lumbalgia: piernas fuertes hacen que levantes cosas del suelo sin cargar la espalda.'],ctrl:'Bajar en 3–5 segundos mantiene la tensión en el músculo y no en los ligamentos. Si rebotas abajo, el peso se lo come la rodilla y el menisco; si controlas, se lo come el cuádriceps.'},
  'Prensa de piernas':{mus:['Cuádriceps','Glúteo mayor','Aductores'],les:['Dolor de rodilla: cuádriceps fuerte = rótula estable.','Lesiones de cadera: glúteo fuerte estabiliza la articulación.','Caídas y torceduras en el día a día.'],ctrl:'Si despegas la cadera abajo, la carga pasa a tus discos lumbares. Controlando el recorrido y sin bloquear arriba, proteges la rodilla y la espalda.'},
- 'Extensión de cuádriceps':{mus:['Cuádriceps (sobre todo el recto femoral y el vasto interno)'],les:['Tendinopatía rotuliana y dolor delante de la rodilla.','Recaídas tras lesiones de ligamento cruzado: es uno de los ejercicios clave en la readaptación.'],ctrl:'El tendón rotuliano odia los tirones. Subir sin impulso y bajar en 3 segundos lo carga de forma progresiva, que es justo lo que lo hace más fuerte.'},
- 'Curl femoral':{mus:['Isquiotibiales (bíceps femoral, semitendinoso, semimembranoso)','Gemelo (ayuda)'],les:['Roturas de isquiotibiales (la lesión más típica al correr o esprintar).','Lesiones de ligamento cruzado anterior: el femoral frena la tibia hacia delante.','Dolor lumbar por desequilibrio entre la parte delantera y trasera del muslo.'],ctrl:'El femoral se lesiona sobre todo cuando se estira con fuerza. Controlar la vuelta en 3 segundos lo entrena justo en esa fase y lo hace más resistente.'},
+ 'Extensión de cuádriceps':{mus:['Cuádriceps (sobre todo el recto femoral y el vasto interno)'],les:['Tendinopatía rotuliana y dolor delante de la rodilla.','Recaídas tras lesiones de ligamento cruzado: es uno de los ejercicios clave en la readaptación.'],ctrl:'El tendón rotuliano odia los tirones. Subir sin impulso y bajar en 3–5 segundos lo carga de forma progresiva, que es justo lo que lo hace más fuerte.'},
+ 'Curl femoral':{mus:['Isquiotibiales (bíceps femoral, semitendinoso, semimembranoso)','Gemelo (ayuda)'],les:['Roturas de isquiotibiales (la lesión más típica al correr o esprintar).','Lesiones de ligamento cruzado anterior: el femoral frena la tibia hacia delante.','Dolor lumbar por desequilibrio entre la parte delantera y trasera del muslo.'],ctrl:'El femoral se lesiona sobre todo cuando se estira con fuerza. Controlar la vuelta en 3–5 segundos lo entrena justo en esa fase y lo hace más resistente.'},
  'Hip thrust':{mus:['Glúteo mayor','Isquiotibiales','Core'],les:['Dolor lumbar: si el glúteo no trabaja, la espalda compensa.','Dolor de rodilla: el glúteo controla que la rodilla no se vaya hacia dentro.','Lesiones de cadera.'],ctrl:'Aprender a extender la cadera con el glúteo y no arqueando la lumbar es la base para cuidar la espalda en todo lo demás (levantar peso, correr, saltar).'},
  'Peso muerto rumano':{mus:['Isquiotibiales','Glúteo mayor','Erectores de la columna (estabilizan)','Agarre y trapecio'],les:['Lumbalgia: enseña a doblarte con la cadera y no con la espalda.','Roturas de isquiotibiales.','Lesiones al levantar peso del suelo en la vida diaria.'],ctrl:'Espalda neutra y bajada lenta = los discos de la columna reciben la carga de forma segura. Con prisa y la espalda redondeada, el riesgo de lesión lumbar se dispara.'},
  'Zancada / sentadilla búlgara':{mus:['Cuádriceps','Glúteo mayor y medio','Aductores','Core'],les:['Desequilibrios entre piernas que acaban en dolor de rodilla o cadera.','Esguinces de tobillo y rodilla: mejora el equilibrio y la estabilidad.'],ctrl:'Trabajar a una pierna obliga a estabilizar. Si lo haces despacio, tu rodilla aprende a mantenerse alineada: eso es protección de por vida.'},
  'Aductor / abductor en máquina':{mus:['Aductores (interior del muslo)','Glúteo medio y menor (abductor)'],les:['Pubalgia y tirones en la ingle.','Dolor de rodilla y de cadera por mala alineación.'],ctrl:'Son músculos que se tiran con facilidad si se usan con impulso. Recorrido cómodo y control = ingle y cadera protegidas.'},
  'Gemelo':{mus:['Gemelos','Sóleo'],les:['Rotura de fibras del gemelo y tendinopatía de Aquiles.','Esguinces de tobillo.','Fascitis plantar.'],ctrl:'El tendón de Aquiles se fortalece con carga lenta. Rebotar abajo lo castiga; parar 1 segundo abajo y subir controlado lo hace más fuerte.'},
- 'Fondos':{mus:['Tríceps','Pectoral (sobre todo la parte baja)','Hombro anterior'],les:['Dolor de codo: tríceps fuerte = codo estable.','Lesiones de hombro al empujar o caerte con las manos.'],ctrl:'Abajo del todo el hombro está en una posición delicada. Bajar en 3 segundos y sin rebote evita forzar la parte delantera de la articulación.'},
+ 'Fondos':{mus:['Tríceps','Pectoral (sobre todo la parte baja)','Hombro anterior'],les:['Dolor de codo: tríceps fuerte = codo estable.','Lesiones de hombro al empujar o caerte con las manos.'],ctrl:'Abajo del todo el hombro está en una posición delicada. Bajar en 3–5 segundos y sin rebote evita forzar la parte delantera de la articulación.'},
  'Press de hombro':{mus:['Deltoides anterior y medio','Tríceps','Trapecio superior (estabiliza)'],les:['Lesiones del manguito rotador al levantar cosas por encima de la cabeza.','Dolor de cuello y trapecio por hombros débiles.'],ctrl:'Con el core firme y sin arquear la lumbar, la carga va al hombro y no a la espalda. Bajar controlado mantiene la cabeza del húmero centrada.'},
  'Aperturas':{mus:['Pectoral mayor','Deltoides anterior'],les:['Desgarros de pectoral por estirarlo de golpe.','Dolor delante del hombro.'],ctrl:'En la apertura el pecho está muy estirado: si dejas caer el peso, el tirón lo absorbe el hombro. Controlando el estiramiento lo fortaleces en esa posición.'},
  'Press de pecho':{mus:['Pectoral mayor','Deltoides anterior','Tríceps'],les:['Lesiones de hombro al empujar (caídas, deportes de contacto).','Dolor de codo.'],ctrl:'Escápulas atrás y codos a 45° protegen el hombro. Si los abres del todo o rebotas, el que sufre es el tendón del hombro.'},
@@ -1484,7 +1484,7 @@ const GUIA_X={
  'Hombro posterior':{mus:['Deltoides posterior','Romboides','Trapecio medio','Manguito rotador (rotadores externos)'],les:['Hombros adelantados y dolor de cuello por pasar horas sentado.','Lesiones de hombro por desequilibrio entre empujar y tirar.'],ctrl:'Equilibra todo el trabajo de pecho y press. Controlado, mejora la postura y centra la articulación del hombro.'},
  'Dominadas / jalón':{mus:['Dorsal ancho','Redondo mayor','Bíceps y braquial','Trapecio inferior y romboides'],les:['Dolor de hombro: una espalda fuerte coloca bien la escápula.','Dolor de cuello y espalda alta por mala postura.'],ctrl:'Estirar del todo arriba y bajar controlado mantiene el hombro sano y con movilidad. Tirar con tirones o echarte atrás castiga el codo y la lumbar.'},
  'Remo':{mus:['Dorsal ancho','Romboides','Trapecio medio','Deltoides posterior','Bíceps'],les:['Dolor de espalda alta y cuello por postura encorvada.','Lesiones de hombro por desequilibrio con el pecho.','Lumbalgia: aprendes a mantener la espalda neutra con carga.'],ctrl:'Tirar con el codo y apretar la escápula enseña a tu espalda a sujetar el hombro. Con balanceo, la carga se la lleva la zona lumbar.'},
- 'Curl de bíceps':{mus:['Bíceps braquial','Braquial','Braquiorradial (antebrazo)'],les:['Tendinitis de codo (epicondilitis, “codo de golfista”).','Roturas del tendón del bíceps al levantar peso de golpe.'],ctrl:'El tendón del bíceps sufre en la bajada si dejas caer el peso. Bajar en 3 segundos lo fortalece y protege el codo.'},
+ 'Curl de bíceps':{mus:['Bíceps braquial','Braquial','Braquiorradial (antebrazo)'],les:['Tendinitis de codo (epicondilitis, “codo de golfista”).','Roturas del tendón del bíceps al levantar peso de golpe.'],ctrl:'El tendón del bíceps sufre en la bajada si dejas caer el peso. Bajar en 3–5 segundos lo fortalece y protege el codo.'},
  'Extensión de tríceps':{mus:['Tríceps (cabeza larga, lateral y medial)'],les:['Dolor de codo (epicondilitis, “codo de tenista”).','Inestabilidad de hombro: la cabeza larga del tríceps ayuda a sujetarlo.'],ctrl:'Codos quietos y recorrido completo cargan el tríceps y no la articulación del codo. Con tirones, el codo se resiente.'},
  'Abdomen':{mus:['Recto abdominal','Oblicuos','Transverso del abdomen'],les:['Lumbalgia: un core fuerte protege la columna en todos los ejercicios.','Hernias y molestias por levantar peso sin estabilidad.'],ctrl:'El abdomen se entrena para estabilizar, no para dar tirones. Movimientos lentos sin tirar del cuello lo hacen fuerte sin castigar las cervicales.'}};
 function guiaFor(n){if(!n)return null;const s=n.split('·').pop();const g=GUIA.find(([r])=>r.test(s));return g?Object.assign({},g[1],GUIA_X[g[1].t]||{}):null}
@@ -1499,11 +1499,11 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxLearn')||'[]'
     if(!n){b.innerHTML='<p class="hint">Elige un ejercicio de tu rutina y aquí te explico paso a paso cómo colocarte y cómo hacerlo.</p>';return}
     if(!g){b.innerHTML='<p class="hint">Para este ejercicio aún no tengo la guía. Fíjate en la foto de arriba y pídele las claves a tu entrenador.</p>';return}
     const L=learned(),ok=L.includes(n),NG=($('mNeg')&&$('mNeg').value)||'4';
-    b.innerHTML=`<p class="hint" style="margin:0">${esc(g.t)} · en Dosis Máxima la técnica perfecta es lo que te deja llegar al fallo sin lesionarte. Negativa de ${NG} segundos.</p>
+    b.innerHTML=`<p class="hint" style="margin:0">${esc(g.t)} · en Dosis Máxima la técnica perfecta es lo que te deja llegar al fallo sin lesionarte. Negativa de 3 a 5 segundos, nunca más de 5.</p>
       ${sec('📍','1 · Colócate',ol(g.col),true)}${sec('▶️','2 · El movimiento',ol(g.mov),true)}${sec('🌬️','3 · Respira',esc(g.resp))}${sec('🎯','4 · Dónde lo tienes que notar',esc(g.sie))}${sec('❌','5 · Errores típicos',ul(g.err))}${sec('🛡️','6 · Seguridad',esc(g.seg))}${g.mus?sec('💪','7 · Músculos que trabajas',ul(g.mus)):''}${g.les?sec('🩺','8 · Lesiones que te ayuda a prevenir',ul(g.les)):''}${g.ctrl?sec('🧠','9 · Por qué controlar protege tu articulación',esc(g.ctrl)):''}
       <button type="button" class="btn${ok?' alt':''}" id="guiaOk">${ok?'✅ Ya lo domino':'✓ Entendido: ya sé colocarme'}</button>
       <p class="hint" style="margin:0">📚 Técnica dominada: <b>${L.length}</b> ejercicio${L.length===1?'':'s'}</p>`;
-    b.innerHTML=b.innerHTML.replace(/en 3 segundos/g,'en '+NG+' segundos');
+    b.innerHTML=b.innerHTML.replace(/en 3 segundos/g,'en 3–5 segundos');
     $('guiaOk').onclick=()=>{let L=learned();if(L.includes(n))L=L.filter(x=>x!==n);else{L.push(n);try{buzz([40])}catch(e){}}try{localStorage.setItem('emaxLearn',JSON.stringify(L))}catch(e){}guiaDraw();try{wkDraw()}catch(e){}}};
   $('name').addEventListener('input',guiaDraw);
   const c0=calc;calc=function(){const r=c0.apply(this,arguments);try{guiaDraw()}catch(e){}return r};
@@ -1644,7 +1644,7 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxLearn')||'[]'
     <div id="btList" style="display:grid;gap:10px"></div>
     <div id="btCom" style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:10px">
       <b>Para toda la sesión</b>
-      <div class="row2"><label>¿Negativa de 3 s en todas?<select id="btNeg"><option value="">— elige —</option><option value="si">Sí</option><option value="no">No, se me escapó</option></select></label>
+      <div class="row2"><label>¿Negativa de 3–5 s en todas?<select id="btNeg"><option value="">— elige —</option><option value="si">Sí</option><option value="no">No, se me escapó</option></select></label>
       ${BASE?'<label>¿Técnica limpia?<select id="btTec"><option value="">— elige —</option><option value="si">Sí, limpia en todas</option><option value="no">Me costó en alguna</option></select></label>'
             :'<label>Test del día<select id="btTest"><option value="">— elige —</option><option value="subi">Subí el TM</option><option value="mantuve">Mantuve el TM</option><option value="quede">Me quedé en la aprox. 4</option></select></label>'}</div>
       <label><span>Dolor o molestia: <b id="btPainV">0</b> / 10</span><input id="btPain" type="range" min="0" max="10" step="1" value="0"></label>
@@ -2163,7 +2163,7 @@ TIPS_ALL.push(
 TIPS_DM.push(
 ['🏋️','Dosis Máxima','Las efectivas no se repiten si fallas antes de 5: la app te baja la carga para la segunda y sigues. 2 series y a otra cosa.'],
 ['🧠','Dosis Máxima','Si mantienes el TM varias semanas, no es un fracaso: es el método ajustándose. No existe el estancamiento, existe el ajuste.'],
-['🫁','Ahora mismo','Antes de la efectiva, repasa los 3 segundos de bajada: es lo que separa la Dosis Máxima de mover peso sin más.'],
+['🫁','Ahora mismo','Antes de la efectiva, repasa los 3–5 segundos de bajada: es lo que separa la Dosis Máxima de mover peso sin más.'],
 ['🧠','Dosis Máxima','Las aproximaciones también llevan negativa controlada: son el ensayo general de las efectivas.'],
 ['😴','Recuperación','Ir al fallo cansa el sistema nervioso más que el músculo. Por eso duerme bien antes de los días de piernas y espalda.'],
 );

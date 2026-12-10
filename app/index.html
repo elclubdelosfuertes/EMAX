@@ -1772,6 +1772,21 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxLearn')||'[]'
         <span class="hint" style="margin:0">${esc(dmy(x.d))} · ${esc(x.load)} · ${esc(x.reps)}${rp.length?' · esfuerzo '+rp.join(' / ').replace(/\./g,','):''}</span><span>${nx}</span>${low?'<span class="hint" style="margin:0">💡 Tu esfuerzo no llegó a 9: las efectivas van al fallo técnico. Apura más la próxima vez.</span>':''}</div>`}).join('');};
   const dr=drawRut;drawRut=function(){const r=dr.apply(this,arguments);try{nxDraw()}catch(e){}return r};
   nxDraw()})();
+// ---------- al abrir un ejercicio de «Mi rutina», sus ajustes (equipo, lastre, máquina…) van dentro de la misma tarjeta ----------
+(function(){const F=$('f');if(!F||!$('rutList'))return;
+  const ph=document.createComment('f-home');F.parentNode.insertBefore(ph,F);
+  const st=document.createElement('style');st.textContent=`.rutCfg{border-top:1px solid var(--line);margin-top:4px;padding-top:6px}.rutCfg>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--gold);list-style:none}.rutCfg>summary::-webkit-details-marker{display:none}
+    .rutCfg #f{border:0;background:none;box-shadow:none;padding:0;margin:0}.rutCfg #f>h2{display:none}.rutCfg #f .tmL{display:none}`;document.head.appendChild(st);
+  const tmL=$('tm')&&$('tm').closest('label');if(tmL)tmL.classList.add('tmL');
+  let open=false;
+  function home(){const d=F.closest('.rutCfg');if(d){open=d.open;ph.parentNode.insertBefore(F,ph.nextSibling)}}
+  const dr=drawRut;drawRut=function(){home();const r=dr.apply(this,arguments);
+    try{const x=document.querySelector('.rutI.on .rutX');if(x&&rutCur){const d=document.createElement('details');d.className='rutCfg';d.open=open;
+      d.innerHTML='<summary>⚙️ Ajustes de este ejercicio · equipo, máquina, lastre ▾</summary>';d.appendChild(F);
+      const btns=x.querySelector('[data-go2]');(btns?btns.parentNode:x).insertAdjacentElement(btns?'beforebegin':'beforeend',d);
+      d.addEventListener('toggle',()=>{open=d.open})}}catch(e){}
+    return r};
+  try{drawRut()}catch(e){}})();
 // ---------- mapa muscular de la semana, logros e insignias, recordatorio de copia ----------
 const xToast=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);let t=document.getElementById('xToast');if(t)t.remove();t=document.createElement('div');t.id='xToast';t.setAttribute('role','status');
   t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';t.innerHTML=h;document.body.appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.remove()},ms||6000)};

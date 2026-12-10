@@ -2,9 +2,9 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211005035">
+<meta name="emax-build" content="20261211005321">
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211005035';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211005321';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
@@ -2621,10 +2621,8 @@ const last=+ls.g('emaxWelT')||0;if(last&&new Date(last).toDateString()===new Dat
   const css=document.createElement('style');css.textContent='.stepBar{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--gold,#d4af37);background:rgba(212,175,55,.10);font-size:14px;line-height:1.35}.stepBar b{color:var(--gold,#d4af37)}.stepBar .stepGo{display:block;width:100%;margin-top:8px;min-height:48px;border-radius:12px;border:0;background:var(--gold,#d4af37);color:#111;font-weight:700;font-size:15px}';document.head.appendChild(css);
   const add=(view,html)=>{const c=document.querySelector('[data-view="'+view+'"]');if(!c||c.querySelector('.stepBar'))return null;const d=document.createElement('div');d.className='stepBar';d.innerHTML=html;const h=c.querySelector('h2');if(h)h.insertAdjacentElement('afterend',d);else c.prepend(d);return d};
   function init(){
-    add('calc','<b>Paso 1 de 3 · Qué toca hoy.</b> Mira el ejercicio y el peso de cada serie y pulsa «▶ Empezar sesión».');
-    const s=add('sala','<b>Paso 2 de 3 · Haz tus series.</b> Usa el metrónomo para bajar lento y el cronómetro para descansar. Aquí no se apunta nada.<button type="button" class="stepGo" id="stepToReg">✅ Ya he terminado → Apuntar peso y repeticiones</button>');
-    if(s)s.querySelector('#stepToReg').onclick=()=>go('reg');
-    add('reg','<b>Paso 3 de 3 · Apunta lo que has hecho.</b> Pon el peso y las repeticiones de cada serie y pulsa «Guardar». Es lo que cuenta para tu progreso; al guardar pasas solo al siguiente ejercicio.');
+    add('calc','<b>Paso 1 · Qué toca hoy.</b> Mira el ejercicio y el peso de cada serie y pulsa «▶ Empezar sesión».');
+    add('reg','<b>Al acabar · Apunta tu entreno.</b> En «📝 Registrar toda la sesión» tienes todos los ejercicios del día: revisa o completa cada uno y guárdalo todo de una vez.');
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
   setTimeout(init,1500);

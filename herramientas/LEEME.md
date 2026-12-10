@@ -6,3 +6,10 @@
    - Hace que la pantalla del código acepte también una copia EMAXCOPIA1.
    - En EMAX Base separa los datos con el prefijo `base:` para que no se mezclen con EMAX App en el mismo dominio.
 3. Commit y push a `main`. GitHub Pages publica en 1–2 minutos.
+
+## Fotos, voces y demás archivos (¡importante!)
+Los artefactos no son solo `index.html`: también tienen `ex.json`, `fotos/*.jpg`, `voz/*.mp3` y `awake.mp4`. Todos tienen que estar en `app/` **y** en `base/`; git guarda una sola vez los archivos idénticos.
+Cuando se añadan ejercicios con foto nueva:
+1. Usa `list_files` del artefacto y compara los sha256 con los de `app/`.
+2. Descarga solo los que falten o hayan cambiado, con `read_file paths`, máximo 4 MB por llamada.
+3. Cópialos a `app/` y `base/` con la misma ruta.

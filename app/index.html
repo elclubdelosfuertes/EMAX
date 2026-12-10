@@ -1720,6 +1720,21 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxLearn')||'[]'
   {const dr=drawRut;drawRut=function(){const r=dr.apply(this,arguments);try{if(document.body.dataset.v!=='reg')btDraw()}catch(e){}return r}}
   btDraw();try{sesDraw()}catch(e){}})();
 
+// ---------- copia de seguridad a prueba de cortes: recuadro para copiar entera + lectura tolerante ----------
+(function(){if(!$('bkCard')||typeof bkParse!=='function')return;
+  const p0=bkParse;
+  bkParse=function(t){t=String(t||'');const i=t.indexOf('EMAXCOPIA1:');if(i<0)return null;
+    const b=t.slice(i+11).replace(/[^A-Za-z0-9+/=]/g,'');return p0('EMAXCOPIA1:'+b)};
+  const s0=bkShow;bkShow=function(o){s0.apply(this,arguments);if(!o&&/EMAXCOPIA1/.test($('bkTxt').value))$('bkMsg').textContent='La copia está cortada: le falta el final. Vuelve a la app antigua, pulsa «💾 Hacer copia» y cópiala desde el recuadro con «📋 Copiar entera» (no desde WhatsApp).'};
+  const box=document.createElement('div');box.id='bkOutBox';box.hidden=true;box.style.cssText='display:grid;gap:8px;margin-top:8px';
+  box.innerHTML='<span class="hint" style="margin:0">Tu copia entera está en este recuadro. Pulsa el botón para copiarla y pégala donde quieras (Notas, WhatsApp a ti mismo, la web nueva…).</span><textarea id="bkOut" readonly rows="4" style="font:12px ui-monospace,Menlo,monospace"></textarea><button type="button" class="btn" id="bkCopy">📋 Copiar entera</button><span class="note" id="bkCopyMsg" role="status"></span>';
+  const wa=$('bkWa');(wa||$('bkSave')).closest('.card').querySelector('#bkTxt').insertAdjacentElement('beforebegin',box);
+  $('bkSave').addEventListener('click',()=>{setTimeout(()=>{try{$('bkOut').value=bkCode();box.hidden=false;$('bkCopyMsg').textContent=''}catch(e){}},50)});
+  $('bkCopy').addEventListener('click',async()=>{const t=$('bkOut');t.focus();t.select();try{t.setSelectionRange(0,t.value.length)}catch(e){}
+    let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}
+    if(!ok){try{ok=document.execCommand('copy')}catch(e){}}
+    $('bkCopyMsg').textContent=ok?`✅ Copiada entera (${t.value.length.toLocaleString('es-ES')} caracteres). Ya puedes pegarla.`:'Mantén pulsado el texto del recuadro → «Seleccionar todo» → «Copiar».'});
+})();
 // ---------- mapa muscular de la semana, logros e insignias, recordatorio de copia ----------
 const xToast=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);let t=document.getElementById('xToast');if(t)t.remove();t=document.createElement('div');t.id='xToast';t.setAttribute('role','status');
   t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';t.innerHTML=h;document.body.appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.remove()},ms||6000)};

@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211070743">
+<meta name="emax-build" content="20261211144359">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211070743';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211144359';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -2183,6 +2183,16 @@ function isoStop(){const t=(performance.now()-ISO.t0)/1000-ISO.prep;ISO.run=0;ca
 {const _ri=rutImport;rutImport=function(txt){const R={},T={},N={};const t2=String(txt||'').split(/\r?\n/).map(l=>{if(!l.includes('|'))return l;const nm=l.split('|')[0].trim().replace(/^[*_~]+|[*_~]+$/g,'').trim();
     l=l.replace(/\|\s*desc:(\d+)\s*/i,(m0,v)=>{R[nm]=+v;return''}).replace(/\|\s*seg:(\d+)-(\d+)(?:x(\d+))?\s*/i,(m0,a,b,c)=>{T[nm]=[+a,+b];if(c)N[nm]=+c;return''});return l}).join('\n');
   const r=_ri(t2);try{if(r&&r.ok){if(Object.keys(R).length){const m=arMap();Object.assign(m,R);localStorage.setItem('emaxRestEx',JSON.stringify(m))}if(Object.keys(T).length){const m=isoLS('emaxIsoT',{});Object.assign(m,T);isoSV('emaxIsoT',m);const q=isoLS('emaxIsoN',{});Object.assign(q,N);isoSV('emaxIsoN',q)}}}catch(e){}return r}}
+// días de descanso del plan: se guardan en su sitio dentro de la rutina
+{const _ri2=rutImport;rutImport=function(txt){const H=[];let last=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();let m=x.match(/^==\s*(.+)$/);if(m){last={n:m[1].trim(),rest:/descanso/i.test(m[1])};H.push(last);return}
+    m=x.match(/^#\s*nota:\s*(.+)$/i);if(m&&last)last.note=m[1].trim();if(last&&x.includes('|'))last.has=1});
+  const r=_ri2(txt);try{if(r&&r.ok&&H.some(h=>h.rest&&!h.has)){const R0=JSON.parse(localStorage.getItem(RUT.key)||'null');if(R0&&R0.days){const out=[];let k=0;
+    H.forEach(h=>{if(h.rest&&!h.has)out.push({n:h.n,ex:[],rest:1,note:h.note||''});else if(h.has&&R0.days[k])out.push(R0.days[k++])});while(k<R0.days.length)out.push(R0.days[k++]);
+    R0.days=out;localStorage.setItem(RUT.key,JSON.stringify(R0))}}}catch(e){}return r}}
+{const _dr=drawRut;drawRut=function(){const r0=_dr.apply(this,arguments);try{const r=rutGet();if(!r||!r.days)return r0;
+  [...$('rutDays').querySelectorAll('button[data-d]')].forEach(b=>{const d=r.days[+b.dataset.d];if(d&&d.rest&&!/😴/.test(b.textContent))b.textContent='😴 '+b.textContent});
+  const d=r.days[rutD];if(d&&d.rest){$('rutName').textContent=L('Día de descanso','Rest day');$('rutPend').textContent='';
+    $('rutList').innerHTML=`<div class="cpgBox" data-notr style="text-align:left"><b>😴 ${L('Hoy toca descansar','Today is a rest day')}</b><p>${esc(d.note||L('Descanso absoluto o 30–45 min de cardio suave','Full rest or 30–45 min of easy cardio'))}</p><p>${L('El músculo crece descansando: duerme 7–9 h, come lo que te toca y bebe agua. Si haces cardio, suave: tienes que poder hablar.','Muscle grows while you rest: sleep 7–9 h, eat your plan and drink water. If you do cardio, keep it easy: you should be able to talk.')}</p></div>`}}catch(e){}return r0}}
 function all(){try{isoInit();isoDraw()}catch(e){}try{bar();deco()}catch(e){}}
 setTimeout(all,0);window.addEventListener('load',()=>setTimeout(all,300));
 $('name')&&$('name').addEventListener('input',()=>{ISO.sets=[];setTimeout(()=>{isoDraw();deco()},0)});

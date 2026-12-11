@@ -8,6 +8,32 @@ var ks=function(){var r=[];for(var i=0;i<S.length;i++){var k=S.key(i);if(k&&k.in
 var L={getItem:function(k){return S.getItem(P+k)},setItem:function(k,v){S.setItem(P+k,String(v))},removeItem:function(k){S.removeItem(P+k)},
 clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){var a=ks();return i<a.length?a[i]:null},get length(){return ks().length}};
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script>"""
+INST=r'''
+<script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */
+(function(){
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(standalone)return;
+  var K='emaxInstNo',ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+      iab=/FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\//i.test(ua)||(ios&&!/Safari/i.test(ua)),iosOther=ios&&/CriOS|FxiOS|EdgiOS/i.test(ua);
+  try{var t=+localStorage.getItem(K)||0;if(Date.now()-t<3*864e5)return}catch(e){}
+  var dp=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show()});
+  function box(){var b=document.getElementById('instBox');if(b)return b;b=document.createElement('div');b.id='instBox';
+    b.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:90;background:#151515;border:2px solid #c9a24a;border-radius:16px;padding:14px;color:#f0ece4;font:15px/1.45 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6);display:grid;gap:10px';
+    document.body.appendChild(b);return b}
+  function close(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}var b=document.getElementById('instBox');if(b)b.remove()}
+  function show(){var b=box(),h='<b style="font-size:17px;color:#c9a24a">📲 Esta es la versión web</b>';
+    if(dp){h+='<span>Instálala como app en tu móvil: icono propio, pantalla completa y funciona sin conexión.</span><button type="button" id="instGo" style="min-height:48px;border:0;border-radius:12px;background:#c9a24a;color:#111;font-weight:700;font-size:16px">Instalar la app</button>'}
+    else if(ios&&(iab||iosOther)){h+='<span>Para instalarla, ábrela en <b>Safari</b>: toca ⋯ o el icono de la brújula y elige «Abrir en Safari». Allí podrás añadirla a tu pantalla de inicio.</span>'}
+    else if(ios){h+='<span>Instálala como app: pulsa el botón <b>Compartir</b> <span style="display:inline-block;border:1px solid #c9a24a;border-radius:6px;padding:0 6px">⬆︎</span> de Safari y elige <b>«Añadir a pantalla de inicio»</b>. Luego entra siempre desde ese icono.</span>'}
+    else{h+='<span>Instálala como app: menú <b>⋮</b> del navegador → <b>«Instalar app»</b> o <b>«Añadir a pantalla de inicio»</b>.</span>'}
+    h+='<button type="button" id="instNo" style="min-height:40px;border:1px solid #3a352c;border-radius:12px;background:transparent;color:#a39d90;font-size:14px">Ahora no</button>';
+    b.innerHTML=h;var g=document.getElementById('instGo');if(g)g.onclick=function(){dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==='accepted'){var x=document.getElementById('instBox');if(x)x.remove()}dp=null})};
+    document.getElementById('instNo').onclick=close}
+  window.addEventListener('appinstalled',function(){var x=document.getElementById('instBox');if(x)x.remove()});
+  // espera a que haya entrado (sin pantalla de código delante) y lo enseña
+  setTimeout(function w(){var busy=document.getElementById('emaxLock')||[].some.call(document.querySelectorAll('button'),function(x){return x.offsetParent!==null&&/^Saltar$/.test(x.textContent.trim())});if(busy){setTimeout(w,1500);return}if(!document.getElementById('instBox'))show()},4000);
+})();
+</script>
+'''
 SW="""/* EMAX: funciona sin conexión. La página se pide primero a internet (para tener siempre la última versión) y si no hay, sale la guardada. Fotos, voces y ejercicios se guardan al verlos. */
 const C='emax-__B__';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','ex.json']).catch(()=>{})));self.skipWaiting()});
@@ -43,6 +69,7 @@ def build(src,dst,name,short,shim,label):
     s=s.replace("Tus entrenos solo están en este móvil. Si se borra el navegador, se pierden. Haz la copia y guárdala en tu WhatsApp: 10 segundos.","Por si cambias de móvil: haz una copia de vez en cuando y guárdala en tus Notas (Historial → Hacer copia → Copiar entera).")
     i=s.index('<head>')+6
     s=s[:i]+'\n'+(SHIM if shim else '')+head(name,short)+s[i:]
+    j=s.rfind('</body>');s=s[:j]+INST+s[j:]
     os.makedirs(os.path.join(OUT,dst),exist_ok=True)
     open(os.path.join(OUT,dst,'index.html'),'w').write(s)
     json.dump({"name":name,"short_name":short,"scope":"./","display":"standalone","background_color":"#121212","theme_color":"#121212",

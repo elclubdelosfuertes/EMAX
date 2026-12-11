@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211180156">
+<meta name="emax-build" content="20261211181246">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211180156';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211181246';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -2108,14 +2108,35 @@ function cpTxt(){const E=window.EMAX_EN,_e=(a,b)=>E?b:a,s=window._seq||[],n=curS
   if(DUO.on()&&n.e&&!rInt)L.push(_e(`👥 ${esc(DUO.who())}: no te toca en la bajada; solo si te clavas subiendo.`,`👥 ${esc(DUO.who())}: no touching on the way down; only if you get stuck going up.`));
   return '🧠 '+L.join('<br>')}
 function cpDraw(){const c=$('cpSala');if(!c)return;const h=cpTxt();if(c.innerHTML!==h)c.innerHTML=h}
-// --- carga directa desde En sala (si el ejercicio aún no tiene carga) ---
-(function(){const c=$('cpSala');if(!c||$('salaLoad'))return;c.insertAdjacentHTML('afterend','<div id="salaLoad" hidden style="border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:8px 0 0;background:var(--goldbg)"><label style="display:block;font-weight:700;margin-bottom:6px" id="salaLoadL">Escribe aquí la carga de tus series efectivas</label><div style="display:flex;gap:8px"><input id="salaTm" type="number" inputmode="decimal" step="0.5" placeholder="kg o nº de la pila" style="flex:1;min-height:48px;font-size:18px"><button type="button" class="btn" id="salaTmGo" style="min-height:48px">Listo</button></div><span class="hint" style="margin:6px 0 0;display:block">Se guarda en tu rutina y te salen las aproximaciones y las efectivas con su peso.</span></div>');
-  const go=()=>{const v=String($('salaTm').value||'').replace(',','.').trim();if(!(+v>0)){$('salaTm').focus();return}const nm=exN();
+// --- ⚖️ peso de las efectivas + con/sin aproximaciones, siempre a mano en En sala ---
+(function(){const c=$('cpSala');if(!c||$('salaLoad'))return;
+  const NA=()=>{try{return JSON.parse(localStorage.getItem('emaxNoAp')||'{}')}catch(e){return{}}};
+  const noAp=n=>!!NA()[n];
+  try{const _as=arSync;arSync=function(){try{const n=exN();if(n&&noAp(n)&&(window._seq||[]).some(x=>x.e))window._seq=window._seq.filter(x=>x.e)}catch(e){}return _as.apply(this,arguments)}}catch(e){}
+  c.insertAdjacentHTML('afterend','<div id="salaLoad" hidden style="border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:8px 0 0;background:var(--goldbg)"><div id="slTop" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b id="slTxt"></b><button type="button" class="chipb" id="slChg"></button></div><div id="slEdit" hidden style="margin-top:8px"><div id="slBwR" hidden style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span id="slBwL" style="font-size:14px;flex:1"></span><input id="slBw" type="number" inputmode="decimal" step="0.1" style="width:110px;min-height:44px;font-size:17px"></div><div style="display:flex;gap:8px"><input id="salaTm" type="number" inputmode="decimal" step="0.5" style="flex:1;min-height:48px;font-size:18px"><button type="button" class="btn" id="salaTmGo" style="min-height:48px"></button></div></div><div style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap"><span id="slApL" style="font-size:14px"></span><button type="button" class="chip" id="slApY"></button><button type="button" class="chip" id="slApN"></button></div><span class="hint" id="slHint" style="margin:6px 0 0;display:block"></span></div>');
+  const T=(a,b)=>window.EMAX_EN?b:a;let open=false,lastN='';
+  const cur=()=>String(($('tm')||{}).value||'').trim();
+  const draw=()=>{const b=$('salaLoad'),n=exN();if(!b)return;if(!n){b.hidden=true;return}b.hidden=false;if(n!==lastN){lastN=n;open=false}
+    const v=cur(),corp=(($('eq')||{}).value)==='corp',nv=parseFloat(String(v).replace(',','.')),bwOk=+(($('bw')||{}).value||0)>0,seqOk=(window._seq||[]).length>0,has=corp?(v!==''&&isFinite(nv)&&(bwOk||seqOk)):nv>0;const ed=open||!has;
+    const t1=has?(corp?(nv>0?T('⚖️ Efectivas con lastre de ','⚖️ Working sets with ')+String(v).replace('.',',')+T(' kg',' kg added'):nv<0?T('⚖️ Efectivas con ayuda de ','⚖️ Working sets with assistance of ')+String(-nv).replace('.',',')+' kg':T('⚖️ Efectivas sin lastre','⚖️ Working sets, bodyweight only')):T('⚖️ Efectivas: ','⚖️ Working sets: ')+String(v).replace('.',',')+(/pila/i.test((($('eq')||{}).value)||'')?T(' (pila)',' (stack)'):' kg')):(corp?T('⚖️ Pon el lastre de tus efectivas (0 si es sin lastre)','⚖️ Enter the added weight for your working sets (0 if none)'):T('⚖️ Pon el peso de tus efectivas','⚖️ Enter the weight for your working sets'));
+    $('slBwR').hidden=!(corp&&!bwOk);if(corp&&!bwOk&&!open&&!seqOk)open=true;$('slBwL').textContent=T('Tu peso corporal (kg):','Your body weight (kg):');
+    if($('slTxt').textContent!==t1)$('slTxt').textContent=t1;
+    $('slChg').hidden=!has;$('slChg').textContent=ed?T('✅ Me quedo en este peso','✅ Keep this weight'):T('⬆️ Subí / cambié el peso','⬆️ I changed the weight');
+    if($('slEdit').hidden===ed)$('slEdit').hidden=!ed;$('salaTmGo').textContent=T('Guardar','Save');$('salaTm').placeholder=corp?T('Lastre en kg (0 = sin lastre)','Added kg (0 = none)'):T('Nuevo peso (kg o nº de pila)','New weight (kg or stack number)');
+    const na=noAp(n);$('slApL').textContent=T('Aproximaciones:','Warm-up sets:');$('slApY').textContent=T('Con','With');$('slApN').textContent=T('Sin','Without');
+    $('slApY').setAttribute('aria-pressed',String(!na));$('slApN').setAttribute('aria-pressed',String(na));
+    $('slHint').textContent=T('Cambia el peso cuando subas o bajes y quita las aproximaciones donde no tocan (por ejemplo, dominadas neutras). Se guarda para la próxima vez.','Change the weight when you go up or down, and remove warm-up sets where they don\'t apply (e.g. neutral-grip pull-ups). Saved for next time.')};
+  const recalc=()=>{const t=$('tm');if(t){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}setTimeout(()=>{try{arSync()}catch(e){}try{cpDraw()}catch(e){}draw()},120)};
+  const save=()=>{const corp=(($('eq')||{}).value)==='corp';const bwv=String(($('slBw')||{}).value||'').replace(',','.').trim();if(corp&&+bwv>0){const bw=$('bw');if(bw){bw.value=bwv;bw.dispatchEvent(new Event('input',{bubbles:true}));bw.dispatchEvent(new Event('change',{bubbles:true}))}$('slBw').value=''}
+    let v=String($('salaTm').value||'').replace(',','.').trim();if(corp&&v===''&&cur()!=='')v=cur();if(corp?!(v!==''&&isFinite(+v)):!(+v>0)){$('salaTm').focus();return}const nm=exN();
     try{if(typeof rutEj==='function'){const l=rutEj(),i=l.findIndex(y=>y.name===nm);if(i>=0){l[i].tm=v;rutEjSet(l)}}}catch(e){}
-    const t=$('tm');if(t){t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}
-    try{if(typeof rutDraw==='function')rutDraw()}catch(e){}$('salaTm').value='';setTimeout(()=>{try{cpDraw()}catch(e){}},150)};
-  $('salaTmGo').addEventListener('click',go);$('salaTm').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
-  setInterval(()=>{const b=$('salaLoad');if(!b)return;const need=!!exN()&&!((window._seq||[]).length);if(b.hidden===need)b.hidden=!need;if(window.EMAX_EN){$('salaLoadL').textContent='Type the load for your working sets here'}},500)})();
+    const t=$('tm');if(t){t.value=v;t.dispatchEvent(new Event('change',{bubbles:true}))}try{if(typeof rutDraw==='function')rutDraw()}catch(e){}
+    $('salaTm').value='';open=false;recalc()};
+  $('slChg').addEventListener('click',()=>{open=!open;draw();if(open)setTimeout(()=>$('salaTm').focus(),50)});
+  $('salaTmGo').addEventListener('click',save);$('salaTm').addEventListener('keydown',e=>{if(e.key==='Enter')save()});
+  const setAp=on=>{const n=exN();if(!n)return;const m=NA();if(on)delete m[n];else m[n]=1;try{localStorage.setItem('emaxNoAp',JSON.stringify(m))}catch(e){}draw();recalc()};
+  $('slApY').addEventListener('click',()=>setAp(true));$('slApN').addEventListener('click',()=>setAp(false));
+  setInterval(draw,600);draw()})();
 
 {const _a=arDraw;arDraw=function(){const r=_a.apply(this,arguments);try{uniDraw();duoDraw()}catch(e){}return r}}
 setInterval(()=>{try{cpDraw();if($('uniSide'))$('uniSide').textContent=UNI.on()?`Lado ${UNI.side} de 2 · entre lados ${mmss(UNI.chgFor())}`:''}catch(e){}},1000);

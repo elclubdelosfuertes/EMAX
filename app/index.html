@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211181246">
+<meta name="emax-build" content="20261211181826">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211181246';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211181826';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -451,7 +451,7 @@ function calc(){
   if(!o.length){{const em=$('empty');em.dataset.t=em.dataset.t||em.innerHTML;em.textContent='Escribe los pesos de tus mancuernas en «Pesos disponibles» (ej.: 2, 4, 6, 8…).'}$('empty').hidden=false;$('res').hidden=true;$('big').textContent='—';verdict(null);return} // sin pesos disponibles (p. ej. «Lista exacta» vacía)
   const eff=fit(o,T,'near');
   let sch=mode==='principal'?[{n:'Aprox. 1',p:.5,r:'4'},{n:'Aprox. 2',p:.7,r:'4'},{n:'Aprox. 3',p:.85,r:'4'},{n:'Aprox. 4',p:.95,r:'3',t:1}]
-         :mode==='accesorio'?[{n:'Aprox. 1',p:.85,r:'3–4'},{n:'Aprox. 2',p:.95,r:'2–3',t:1}]:mode==='sin'?[]:[{n:'Aprox.',p:null,r:'3',t:1}];
+         :mode==='accesorio'?[{n:'Aprox. 1',p:.85,r:'3–4'},{n:'Aprox. 2',p:.95,r:'2–3',t:1}]:mode==='sin'?[]:[{n:'Aprox. 1',p:.85,r:'3–4'},{n:'Aprox. 2',p:.95,r:'2–3',t:1}];
   const rows=sch.map(s=>{
     const bwv=num('bw'),lst=eq==='corp'&&T>=bwv;
     const LP=mode==='principal'?{'Aprox. 1':0,'Aprox. 2':.25,'Aprox. 3':.5,'Aprox. 4':.75}:{'Aprox. 1':.5,'Aprox. 2':.75};// con lastre: escalones de lastre (0, 25, 50, 75 %)

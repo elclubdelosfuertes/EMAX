@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211011401">
+<meta name="emax-build" content="20261211013208">
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211011401';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
-if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}catch(e){}}
+(function(){var B='20261211013208';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="es">
@@ -2531,6 +2531,9 @@ const today=()=>(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'
 const left=exp=>Math.floor((new Date(exp+'T23:59:59')-new Date())/864e5);
 const dmy=d=>d.split('-').reverse().join('/');
 let code=null;try{code=localStorage.getItem(KEY)}catch(e){}
+// enlace personal: …/app/?c=NOMBRE-000000-XXXX entra solo, en cualquier navegador o icono
+try{const q=new URLSearchParams(location.search).get('c')||((location.hash||'').match(/[#&]c=([^&]+)/)||[])[1];const pq=q&&parse(decodeURIComponent(q));
+  if(pq){const v=decodeURIComponent(q).toUpperCase().replace(/\s+/g,''),pc=parse(code);if(!pc||pc.exp<pq.exp||left(pc.exp)<0){try{localStorage.setItem(KEY,v)}catch(e){}code=v}}}catch(e){}
 const info=parse(code);
 function bar(txt,red,btn){const b=document.createElement('div');b.style.cssText='position:sticky;top:0;z-index:50;padding:10px 14px;font:600 13px Inter,system-ui,sans-serif;text-align:center;'+(red?'background:#b2412f;color:#fff':'background:var(--goldbg);color:var(--ink);border-bottom:1px solid var(--gold)');b.textContent=txt;
   if(btn){const k=document.createElement('button');k.type='button';k.textContent=btn;k.style.cssText='margin-left:8px;border:0;border-radius:8px;padding:6px 12px;background:#121212;color:#c9a24a;font:700 13px Inter,system-ui,sans-serif;cursor:pointer';k.onclick=()=>lock('',true);b.appendChild(k)}document.body.prepend(b)}

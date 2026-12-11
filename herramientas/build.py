@@ -15,7 +15,7 @@ def head(name,short):
 <meta name="emax-build" content="{BUILD}">
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
 (function(){{var B='{BUILD}';function chk(){{try{{fetch(location.pathname+'?chk='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.text()}}).then(function(t){{var m=t.match(/name="emax-build" content="([^"]+)"/);
-if(m&&m[1]!==B){{var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1])}}}}).catch(function(){{}})}}catch(e){{}}}}
+if(m&&m[1]!==B){{var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}}}).catch(function(){{}})}}catch(e){{}}}}
 window.addEventListener('load',function(){{setTimeout(chk,1500)}});document.addEventListener('visibilitychange',function(){{if(!document.hidden)chk()}})}})();</script>"""
 LOCK_OLD="const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);"
 LOCK_NEW="""const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);
@@ -35,7 +35,7 @@ def build(src,dst,name,short,shim,label):
     s=s[:i]+'\n'+(SHIM if shim else '')+head(name,short)+s[i:]
     os.makedirs(os.path.join(OUT,dst),exist_ok=True)
     open(os.path.join(OUT,dst,'index.html'),'w').write(s)
-    json.dump({"name":name,"short_name":short,"start_url":"./","scope":"./","display":"standalone","background_color":"#121212","theme_color":"#121212",
+    json.dump({"name":name,"short_name":short,"scope":"./","display":"standalone","background_color":"#121212","theme_color":"#121212",
       "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
       open(os.path.join(OUT,dst,'manifest.json'),'w'),ensure_ascii=False)
     for sz in (180,192,512):icon(sz,label).save(os.path.join(OUT,dst,f'icon-{sz}.png'))

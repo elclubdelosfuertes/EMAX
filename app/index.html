@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211144359">
+<meta name="emax-build" content="20261211150454">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211144359';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211150454';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -2180,12 +2180,12 @@ function isoTick(){cancelAnimationFrame(ISO.raf);const el=$('isoT');if(!ISO.run|
   else{const h=Math.floor(t-ISO.prep);if(el.dataset.h!==String(h)){el.dataset.h=h;el.textContent=Math.floor(h/60)+':'+String(h%60).padStart(2,'0');if(h===0)try{beep(990,.25);buzz(200)}catch(e){}if(h===a)try{beep(880,.15);buzz([80,60,80])}catch(e){}if(h===z){try{beep(1200,.4);buzz([200,100,200])}catch(e){}}if(h>=z+120){isoStop();return}}}
   ISO.raf=requestAnimationFrame(isoTick)}
 function isoStop(){const t=(performance.now()-ISO.t0)/1000-ISO.prep;ISO.run=0;cancelAnimationFrame(ISO.raf);if(t>=3){ISO.sets.push(Math.round(t));try{if(typeof rStart==='function')rStart(60)}catch(e){}}isoDraw()}
-{const _ri=rutImport;rutImport=function(txt){const R={},T={},N={};const t2=String(txt||'').split(/\r?\n/).map(l=>{if(!l.includes('|'))return l;const nm=l.split('|')[0].trim().replace(/^[*_~]+|[*_~]+$/g,'').trim();
-    l=l.replace(/\|\s*desc:(\d+)\s*/i,(m0,v)=>{R[nm]=+v;return''}).replace(/\|\s*seg:(\d+)-(\d+)(?:x(\d+))?\s*/i,(m0,a,b,c)=>{T[nm]=[+a,+b];if(c)N[nm]=+c;return''});return l}).join('\n');
-  const r=_ri(t2);try{if(r&&r.ok){if(Object.keys(R).length){const m=arMap();Object.assign(m,R);localStorage.setItem('emaxRestEx',JSON.stringify(m))}if(Object.keys(T).length){const m=isoLS('emaxIsoT',{});Object.assign(m,T);isoSV('emaxIsoT',m);const q=isoLS('emaxIsoN',{});Object.assign(q,N);isoSV('emaxIsoN',q)}}}catch(e){}return r}}
+{const _ri=rutImport;rutImport=function(txt){const R={},T={},N={},PL={};const t2=String(txt||'').split(/\r?\n/).map(l=>{if(!l.includes('|'))return l;const nm=l.split('|')[0].trim().replace(/^[*_~]+|[*_~]+$/g,'').trim();
+    l=l.replace(/\|\s*desc:(\d+)\s*/i,(m0,v)=>{R[nm]=+v;return''}).replace(/\|\s*plan:([^|]+?)\s*(?=\||$)/i,(m0,v)=>{PL[nm]=v.trim();return''}).replace(/\|\s*seg:(\d+)-(\d+)(?:x(\d+))?\s*/i,(m0,a,b,c)=>{T[nm]=[+a,+b];if(c)N[nm]=+c;return''});return l}).join('\n');
+  const r=_ri(t2);try{if(r&&r.ok){if(Object.keys(R).length){const m=arMap();Object.assign(m,R);localStorage.setItem('emaxRestEx',JSON.stringify(m))}if(Object.keys(PL).length){const m=isoLS('emaxPlanEx',{});Object.assign(m,PL);isoSV('emaxPlanEx',m)}if(Object.keys(T).length){const m=isoLS('emaxIsoT',{});Object.assign(m,T);isoSV('emaxIsoT',m);const q=isoLS('emaxIsoN',{});Object.assign(q,N);isoSV('emaxIsoN',q)}}}catch(e){}return r}}
 // días de descanso del plan: se guardan en su sitio dentro de la rutina
 {const _ri2=rutImport;rutImport=function(txt){const H=[];let last=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();let m=x.match(/^==\s*(.+)$/);if(m){last={n:m[1].trim(),rest:/descanso/i.test(m[1])};H.push(last);return}
-    m=x.match(/^#\s*nota:\s*(.+)$/i);if(m&&last)last.note=m[1].trim();if(last&&x.includes('|'))last.has=1});
+    m=x.match(/^#\s*nota:\s*(.+)$/i);if(m&&last)last.note=m[1].trim();if(last&&!x.startsWith('#')&&x.includes('|'))last.has=1});
   const r=_ri2(txt);try{if(r&&r.ok&&H.some(h=>h.rest&&!h.has)){const R0=JSON.parse(localStorage.getItem(RUT.key)||'null');if(R0&&R0.days){const out=[];let k=0;
     H.forEach(h=>{if(h.rest&&!h.has)out.push({n:h.n,ex:[],rest:1,note:h.note||''});else if(h.has&&R0.days[k])out.push(R0.days[k++])});while(k<R0.days.length)out.push(R0.days[k++]);
     R0.days=out;localStorage.setItem(RUT.key,JSON.stringify(R0))}}}catch(e){}return r}}
@@ -2196,6 +2196,13 @@ function isoStop(){const t=(performance.now()-ISO.t0)/1000-ISO.prep;ISO.run=0;ca
 function all(){try{isoInit();isoDraw()}catch(e){}try{bar();deco()}catch(e){}}
 setTimeout(all,0);window.addEventListener('load',()=>setTimeout(all,300));
 $('name')&&$('name').addEventListener('input',()=>{ISO.sets=[];setTimeout(()=>{isoDraw();deco()},0)});
+if(typeof PH!=='undefined'){const _cP=calc;calc=function(){const k=($('ph')||{}).value,P=PH[k],pl=(isoLS('emaxPlanEx',{})[($('name')||{}).value||'']||'');
+  if(!P||!pl)return _cP.apply(this,arguments);const m=pl.match(/^([^/]*)\/(\d+)x(\d+)-(\d+)$/);if(!m)return _cP.apply(this,arguments);
+  const w=m[1]==='-'?[]:m[1].split(',').map((t,i,a)=>{const[p,r]=t.split('x');return{p:+p/100,r,n:a.length>1?'Aproximación '+(i+1):(+p<=60&&+r>=8?'Serie suave':'Aproximación')}});
+  let sec=0;try{sec=+(arMap()[($('name')||{}).value||'']||0)}catch(e){}const bak={warm:P.warm,next:P.next,n:P.n,sets:P.sets,lo:P.lo,hi:P.hi,d:P.d};Object.assign(P,{warm:w,next:w,n:+m[2],sets:m[2],lo:+m[3],hi:+m[4]});if(sec)P.d=sec%60?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' min':sec/60+' min';
+  try{return _cP.apply(this,arguments)}finally{Object.assign(P,bak)}};
+  Object.assign(PH.m45,{n:2,sets:'2',lo:6,hi:8,d:'3–5 min',neg:'3–5 s',warm:[{p:.6,r:'5',n:'Aproximación 1'},{p:.8,r:'3',n:'Aproximación 2'}],next:[{p:.8,r:'3',n:'Aproximación'}]});
+  if(PH.m68)Object.assign(PH.m68,{n:2,sets:'2',lo:6,hi:6,d:'3 min',warm:[{p:.5,r:'4',n:'Aproximación 1'},{p:.7,r:'4',n:'Aproximación 2'},{p:.85,r:'3',n:'Aproximación 3'},{p:.95,r:'2',n:'Aproximación 4'}],next:[{p:.8,r:'4',n:'Aproximación 1'},{p:.9,r:'3',n:'Aproximación 2'}]})}
 {const c1=calc;calc=function(){const r=c1.apply(this,arguments);try{isoDraw();const fb=$('f')&&$('f').querySelector(':scope .cpgBox');if(fb&&!fb.hidden)fb.innerHTML=box('f')}catch(e){}return r}}
 new MutationObserver(M=>{if(M.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.classList.contains('card')||n.querySelector&&n.querySelector('.card')))))setTimeout(deco,0)}).observe(document.body,{childList:true,subtree:true});
 })();

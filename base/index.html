@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211014922">
+<meta name="emax-build" content="20261211015932">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211014922';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211015932';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
@@ -1862,6 +1862,31 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
   try{drawRut()}catch(e){}
   setInterval(()=>{if(!TE&&$('tec')){try{drawRut()}catch(e){}}},1000)}
   if(document.readyState==='complete')setTimeout(LAY,0);else window.addEventListener('load',()=>setTimeout(LAY,0))})();
+// ---------- Desmarcar un ejercicio marcado como hecho (en «Hoy toca» y en Registrar) ----------
+(function(){if(!$('sesCard')||!window.BT_dGet||typeof window.sesDraw!=='function')return;
+  const DK=RUT.key+'Bt',sh=n=>String(n).split('·').pop().trim();
+  window.BT_unmark=function(ex){try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(o&&o.it&&o.it[ex]){delete o.it[ex];localStorage.setItem(DK,JSON.stringify(o))}}catch(e){}
+    try{btDraw()}catch(e){}try{sesDraw()}catch(e){}try{drawRut()}catch(e){}};
+  function ask(ex,saved){let o=$('unBox');if(o)o.remove();o=document.createElement('div');o.id='unBox';o.setAttribute('role','dialog');
+    o.style.cssText='position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.8);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+    o.innerHTML=`<div style="max-width:420px;width:100%;background:#151515;border:2px solid var(--gold);border-radius:16px;padding:16px;display:grid;gap:10px">
+      <b style="font-size:17px">${esc(sh(ex))}</b>${saved?'<span>Este ejercicio ya está <b>guardado en tu historial</b> de hoy. Para quitarlo, bórralo en Historial (la ✕ de esa sesión).</span><button type="button" class="btn" id="unHist">Ir a Historial</button>'
+      :'<span>¿Lo desmarcas? Vuelve a salir como pendiente y se borra lo que hubieras apuntado de él hoy.</span><button type="button" class="btn" id="unGo">↩️ Sí, desmarcar</button>'}
+      <button type="button" class="chipb" id="unX">Cancelar</button></div>`;
+    document.body.appendChild(o);o.onclick=e=>{if(e.target===o)o.remove()};$('unX').onclick=()=>o.remove();
+    const g=$('unGo');if(g)g.onclick=()=>{o.remove();BT_unmark(ex)};const h=$('unHist');if(h)h.onclick=()=>{o.remove();go('hist',true)}}
+  const s0=window.sesDraw;window.sesDraw=sesDraw=function(){const r=s0.apply(this,arguments);try{post()}catch(e){}return r};
+  function post(){const R=rutGet(),i=window.sesDayIdx?sesDayIdx():null;if(!R||i==null||!R.days[i])return;const d=R.days[i],td=today(),it=BT_dGet(),
+      logged=new Set(logs().filter(e=>e.date===td).map(e=>e.ex));let any=false;
+    document.querySelectorAll('#sesCard ol li').forEach((li,k)=>{const ex=d.ex[k];if(!ex)return;const dr=it[ex]&&(it[ex].ok||it[ex].done),lg=logged.has(ex);if(!dr&&!lg)return;any=true;
+      li.style.cursor='pointer';li.title='Toca para desmarcar';li.onclick=()=>ask(ex,lg&&!dr)});
+    if(any&&!$('unHint')){const ol=document.querySelector('#sesCard ol');if(ol)ol.insertAdjacentHTML('afterend','<span class="hint" id="unHint" style="margin:0">¿Marcaste uno sin querer? Tócalo para desmarcarlo.</span>')}}
+  // en Registrar: botón «Desmarcar» en los ejercicios hechos y aún sin guardar
+  if(typeof window.btDraw==='function'){const b0=window.btDraw;window.btDraw=btDraw=function(){const r=b0.apply(this,arguments);try{const it=BT_dGet();
+      document.querySelectorAll('#btList .btR[data-n]').forEach(row=>{const nm=row.dataset.n,x=it[nm];if(!x||!(x.done||x.sala)||row.querySelector('.btUn'))return;
+        row.querySelector('.btH').insertAdjacentHTML('beforeend',`<button type="button" class="chipb btUn" style="min-height:36px;padding:4px 10px;font-size:13px">↩️ Desmarcar</button>`);
+        row.querySelector('.btUn').onclick=()=>ask(nm,false)})}catch(e){}return r}}
+  try{sesDraw()}catch(e){}})();
 // ---------- mapa muscular de la semana, logros e insignias, recordatorio de copia ----------
 const xToast=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);let t=document.getElementById('xToast');if(t)t.remove();t=document.createElement('div');t.id='xToast';t.setAttribute('role','status');
   t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';t.innerHTML=h;document.body.appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.remove()},ms||6000)};

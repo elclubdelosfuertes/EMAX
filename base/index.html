@@ -7,9 +7,9 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211005321">
+<meta name="emax-build" content="20261211010041">
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211005321';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211010041';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
@@ -1817,6 +1817,49 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
     b.textContent=nx?`✅ Hecho · Siguiente: ${sh(nx)}`:'📝 Terminar y apuntar el entreno';
     b.onclick=()=>{if(ex&&window.BT_markDone)BT_markDone(ex);b.remove();if(nx&&window.sesAfter)sesAfter(ex,0);else{go('reg',true)}}}
   const ad=arDraw;arDraw=function(){ad.apply(this,arguments);try{fin()}catch(e){}};try{fin()}catch(e){}})();
+// ---------- Cargas más limpia: todo lo de un ejercicio dentro de su tarjeta; consejos y técnica plegados ----------
+(function(){function LAY(){if(!$('rutList')||!$('sesCard')||window._layOn)return;window._layOn=1;
+  const CC=$('big')&&$('big').closest('.card'),GU=$('guiaCard'),NX=$('nxCard'),CO=$('coachCard');let TE=null;
+  const st=document.createElement('style');st.textContent=`
+    .rutX .layIn{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
+    .rutX .layIn>h2{display:none}.layHide{display:none!important}
+    .layBox{border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+    .layBox>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--gold);list-style:none}.layBox>summary::-webkit-details-marker{display:none}
+    .rutI small .nxL{display:block;margin-top:2px}
+    #coachTog{width:100%;text-align:left;justify-content:flex-start}`;document.head.appendChild(st);
+  // RIR 0 plegado dentro de las cargas
+  const rb=CC&&CC.querySelector('.rirbox');if(rb){const d=document.createElement('details');d.className='layBox';const bt=((rb.querySelector('b')||{}).textContent||'RIR').replace(/[:：]\s*$/,'').trim();d.innerHTML=`<summary>${esc(/^¿/.test(bt)?bt:'¿Qué significa «'+bt+'»?')} ▾</summary>`;rb.parentNode.insertBefore(d,rb);d.appendChild(rb);new MutationObserver(()=>{d.hidden=rb.hidden}).observe(rb,{attributes:true,attributeFilter:['hidden']});d.hidden=rb.hidden}
+  // marcadores para devolver cada bloque a su sitio
+  const homes=new Map(),reg=n=>{if(!n||homes.has(n))return;const c=document.createComment('lay');n.parentNode.insertBefore(c,n);homes.set(n,c)};[CC,GU].forEach(reg);
+  const getTE=()=>{if(!TE&&$('tec')){TE=$('tec');reg(TE)}return TE};
+  const hasRut=()=>{try{const r=rutGet();return !!(r&&r.days&&r.days.length)}catch(e){return false}};
+  let gOpen=false;
+  function homeAll(){homes.forEach((c,n)=>{if(n.parentNode!==c.parentNode||n.previousSibling!==c){c.parentNode.insertBefore(n,c.nextSibling)}n.classList.remove('layIn')});
+    const gd=document.querySelector('.rutX .layGuia');if(gd)gOpen=gd.open}
+  function nxLine(nm){let o={};try{o=JSON.parse(localStorage.getItem(RUT.key+'Nx')||'{}')}catch(e){}const x=o[nm];if(!x)return '';
+    return x.k==='up'?`⬆️ Próxima: ${String(x.tm).replace('.',',')}${x.u||''}`:x.k==='down'?'⬇️ Próxima: baja un escalón':x.k==='cons'?`🔒 Próxima: repite ${x.load}`:`= Próxima: repite ${x.load}`}
+  const dr=drawRut;drawRut=function(){getTE();homeAll();const r=dr.apply(this,arguments);
+    try{const on=hasRut();
+      [CC,GU,TE].forEach(n=>n&&n.classList.toggle('layHide',on));{const F=$('f');if(F&&!F.closest('.rutCfg'))F.classList.toggle('layHide',on)}if(NX)NX.classList.toggle('layHide',on);
+      // próxima sesión en cada ejercicio de la lista
+      document.querySelectorAll('#rutList .rutH').forEach(h=>{const t=nxLine(h.dataset.n),sm=h.querySelector('small');if(t&&sm&&!sm.querySelector('.nxL'))sm.insertAdjacentHTML('beforeend',`<span class="nxL" style="color:var(--gold)">${esc(t)}</span>`)});
+      const x=document.querySelector('.rutI.on .rutX');
+      if(on&&x&&rutCur){const cfg=x.querySelector('.rutCfg'),btns=x.querySelector('[data-go2]'),row=btns?btns.parentNode:null,anchor=cfg||row;
+        if(CC){CC.classList.add('layIn');CC.classList.remove('layHide');anchor?x.insertBefore(CC,anchor):x.appendChild(CC)}
+        if(GU){const d=document.createElement('details');d.className='layBox layGuia';d.open=gOpen;d.innerHTML='<summary>📚 Técnica paso a paso ▾</summary>';GU.classList.add('layIn');GU.classList.remove('layHide');d.appendChild(GU);anchor?x.insertBefore(d,anchor):x.appendChild(d);d.addEventListener('toggle',()=>{gOpen=d.open})}
+        if(TE&&cfg){TE.classList.add('layIn');TE.classList.remove('layHide');cfg.appendChild(TE)}
+        const vc=x.querySelector('[data-go2="calc"]');if(vc)vc.classList.add('layHide')}}catch(e){}
+    return r};
+  // consejos del entrenador: al final y plegados
+  if(CO){const last=GU||TE||$('rutCard');(homes.get(GU)||last).parentNode.appendChild(CO);
+    const body=$('coachBody');body.hidden=true;let open=false;
+    const tog=document.createElement('button');tog.type='button';tog.id='coachTog';tog.className='chipb';body.parentNode.insertBefore(tog,body);
+    tog.onclick=()=>{open=!open;body.hidden=!open;lab()};
+    function lab(){const n=body.children.length,t=(body.querySelector('b')||{}).textContent||'';tog.textContent=open?'Ocultar ▴':`${t}${n>1?` · y ${n-1} consejo${n>2?'s':''} más`:''} ▾`}
+    const cd=coachDraw;window.coachDraw=coachDraw=function(){const r=cd.apply(this,arguments);try{body.hidden=!open;lab()}catch(e){}return r};try{coachDraw()}catch(e){}}
+  try{drawRut()}catch(e){}
+  setInterval(()=>{if(!TE&&$('tec')){try{drawRut()}catch(e){}}},1000)}
+  if(document.readyState==='complete')setTimeout(LAY,0);else window.addEventListener('load',()=>setTimeout(LAY,0))})();
 // ---------- mapa muscular de la semana, logros e insignias, recordatorio de copia ----------
 const xToast=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);let t=document.getElementById('xToast');if(t)t.remove();t=document.createElement('div');t.id='xToast';t.setAttribute('role','status');
   t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';t.innerHTML=h;document.body.appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.remove()},ms||6000)};

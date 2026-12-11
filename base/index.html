@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211152555">
+<meta name="emax-build" content="20261211153306">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211152555';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211153306';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -1281,7 +1281,7 @@ const tgtTxt=t=>t[1]===0?'ninguna: al fallo técnico':t[0]===t[1]?`${t[0]} en re
 // negativa máxima de 3 s en toda la Base
 Object.values(PH).forEach(p=>p.neg='3 s');
 function phSync(){const w=wkNow();if(!w)return;const want=phForWk(Math.min(w,TOT));
-  PH.m68.rir=failWk()?'1 · última serie al fallo técnico':'1';
+  PH.m68.rir=failWk()?'1 · última serie al fallo técnico':'1';PH.m68.neg=failWk()?'3–5 s':'3 s';
   if($('ph').value!==want){$('ph').value=want;$('ph').dispatchEvent(new Event('input',{bubbles:true}));$('ph').dispatchEvent(new Event('change',{bubbles:true}))}else{try{calc()}catch(e){}}}
 {const l0=load;load=function(){const r=l0.apply(this,arguments);try{if(wkNow())phSync()}catch(e){}return r}}
 function toast(html,ms){let t=$('bToast');if(t)t.remove();t=document.createElement('div');t.id='bToast';t.setAttribute('role','status');
@@ -2216,7 +2216,7 @@ if(typeof PH!=='undefined'){const _cP=calc;calc=function(){const k=($('ph')||{})
   const w=m[1]==='-'?[]:m[1].split(',').map((t,i,a)=>{const[p,r]=t.split('x');return{p:+p/100,r,n:a.length>1?'Aproximación '+(i+1):(+p<=60&&+r>=8?'Serie suave':'Aproximación')}});
   let sec=0;try{sec=+(arMap()[($('name')||{}).value||'']||0)}catch(e){}const bak={warm:P.warm,next:P.next,n:P.n,sets:P.sets,lo:P.lo,hi:P.hi,d:P.d};Object.assign(P,{warm:w,next:w,n:+m[2],sets:m[2],lo:+m[3],hi:+m[4]});if(sec)P.d=sec%60?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' min':sec/60+' min';
   try{return _cP.apply(this,arguments)}finally{Object.assign(P,bak)}};
-  Object.assign(PH.m45,{n:2,sets:'2',lo:6,hi:8,d:'3–5 min',neg:'3–5 s',warm:[{p:.6,r:'5',n:'Aproximación 1'},{p:.8,r:'3',n:'Aproximación 2'}],next:[{p:.8,r:'3',n:'Aproximación'}]});
+  Object.assign(PH.m45,{n:2,sets:'2',lo:6,hi:8,d:'3–5 min',neg:'3 s',warm:[{p:.6,r:'5',n:'Aproximación 1'},{p:.8,r:'3',n:'Aproximación 2'}],next:[{p:.8,r:'3',n:'Aproximación'}]});
   if(PH.m68)Object.assign(PH.m68,{n:2,sets:'2',lo:6,hi:6,d:'3 min',warm:[{p:.5,r:'4',n:'Aproximación 1'},{p:.7,r:'4',n:'Aproximación 2'},{p:.85,r:'3',n:'Aproximación 3'},{p:.95,r:'2',n:'Aproximación 4'}],next:[{p:.8,r:'4',n:'Aproximación 1'},{p:.9,r:'3',n:'Aproximación 2'}]})}
 {const c1=calc;calc=function(){const r=c1.apply(this,arguments);try{isoDraw();const fb=$('f')&&$('f').querySelector(':scope .cpgBox');if(fb&&!fb.hidden)fb.innerHTML=box('f')}catch(e){}return r}}
 new MutationObserver(M=>{if(M.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.classList.contains('card')||n.querySelector&&n.querySelector('.card')))))setTimeout(deco,0)}).observe(document.body,{childList:true,subtree:true});

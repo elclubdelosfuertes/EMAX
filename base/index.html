@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211212231">
+<meta name="emax-build" content="20261211224158">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211212231';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211224158';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -773,7 +773,7 @@ function semText(){
   const l=logs().filter(e=>e.date>=f&&e.date<=t).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.id<b.id?-1:1));
   const who=$('who').value.trim();
   const days=[...new Set(l.map(e=>e.date))];
-  let rd=0;try{const r=rutGet();rd=r&&r.days?new Set(r.days.map(x=>{const m=x.n.match(/^d[ií]a\s*(\d+)/i);return m?m[1]:x.n})).size:0}catch(e){}
+  let rd=0;try{const r=rutGet();rd=(()=>{if(!r||!r.days)return 0;const b=x=>{const m=x.n.match(/^d[ií]a\s*(\d+)/i);return m?m[1]:x.n},all=new Set(r.days.map(b)),tr=new Set(r.days.filter(x=>!x.rest&&x.ex&&x.ex.length).map(b));return tr.size<all.size?Math.round(7*tr.size/all.size):tr.size})()}catch(e){}
   let txt=`📊 Mi semana EMAX${who?' · '+who:''}${socio()?' · Socio Nº '+socio():''}\n${dmy(f)} al ${dmy(t)}\n\nEntrené ${days.length} día${days.length===1?'':'s'}${rd?' de los '+rd+' de mi rutina':''} · ${l.length} ejercicio${l.length===1?'':'s'}`;
   if(!l.length)txt+='\n\nEsta semana no he registrado sesiones.';
   days.forEach(d=>{
@@ -803,7 +803,7 @@ async function semSend(msgEl){
 // copia de seguridad: todo lo de la app en este móvil (claves emax…)
 function bkData(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('emax'))d[k]=localStorage.getItem(k)}return d}
 function bkCode(){const o={app:document.title,v:1,at:today(),data:bkData()};const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return 'EMAXCOPIA1:'+btoa(s)}
-function bkParse(t){t=String(t||'').trim();const m=t.match(/EMAXCOPIA1:([A-Za-z0-9+/=]+)/);if(!m)return null;
+function bkParse(t){t=String(t||'').replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g,'');const m=t.match(/EMAXCOPIA1:([A-Za-z0-9+/=]+)/);if(!m)return null;
   try{const s=atob(m[1]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const o=JSON.parse(new TextDecoder().decode(b));return o&&o.data?o:null}catch(e){return null}}
 function bkCount(o){let n=0;Object.entries(o.data).forEach(([k,v])=>{if(/Log$/.test(k)){try{n+=JSON.parse(v).length}catch(e){}}});return n}
 let bkPend=null;
@@ -1300,7 +1300,7 @@ function toast(html,ms){let t=$('bToast');if(t)t.remove();t=document.createEleme
     const ph=phForWk(w),P=PH[ph],fw=w>=FAILW,pct=Math.round(w/TOT*100);
     b.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><b>📅 Mes ${mesOf(w)} de 8 · semana ${w} de ${TOT} · ${PHF[ph]}</b><button type="button" id="wkEd" style="background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;cursor:pointer">cambiar</button></div>
       <div style="height:8px;border-radius:4px;background:var(--line);overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--gold)"></div></div>
-      <span style="font-size:14px">${(()=>{try{const n=learned().length;return n?'📚 '+n+' ejercicio'+(n===1?'':'s')+' dominado'+(n===1?'':'s')+' · ':''}catch(e){return ''}})()}${P.lo===P.hi?P.lo:P.lo+'–'+P.hi} reps · deja ${tgtTxt(TGT[ph])} · negativa 3 s${fw?' · <b style="color:var(--gold)">🔥 última serie de cada ejercicio al fallo técnico</b>':''}</span><div id="wkEdBox" hidden>${sel(w)}</div>`;
+      <span style="font-size:14px">${(()=>{try{const n=learned().length;return n?'📚 '+n+' ejercicio'+(n===1?'':'s')+' dominado'+(n===1?'':'s')+' · ':''}catch(e){return ''}})()}${P.lo===P.hi?P.lo:P.lo+'–'+P.hi} reps · deja ${tgtTxt(TGT[ph])} · negativa ${fw?'3–5 s':'3 s'}${fw?' · <b style="color:var(--gold)">🔥 última serie de cada ejercicio al fallo técnico</b>':''}</span><div id="wkEdBox" hidden>${sel(w)}</div>`;
     $('wkEd').onclick=()=>{const e=$('wkEdBox');e.hidden=!e.hidden};
     $('wkSel').onchange=()=>{wkSet(+$('wkSel').value);phSync();wkDraw();try{coachDraw()}catch(e){}};
     // aviso de cambio de fase
@@ -1574,7 +1574,14 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
   // tiempo bajo tensión y series de hoy, desde el metrónomo
   $('mGo').addEventListener('click',()=>{const o=sesGet();if(mRun){if(!o.t0)o.t0=Date.now();sesSet(o);return}
     if(mReps>0){try{o.tut+=mTutFor(mReps)}catch(e){}o.sets++;sesSet(o)}});
-  function dayToday(){const r=rutGet();if(!r||!r.days||!r.days.length)return null;const D=r.days,L=logs(),td=today();{const ov=window.BT_ovGet?BT_ovGet():null;if(ov!=null&&D[ov])return ov}
+  function dayToday(){const i0=dayToday0();try{const r=rutGet();if(i0==null||!r||!r.days[i0]||!r.days[i0].rest)return i0;const ov=window.BT_ovGet?BT_ovGet():null;if(ov!=null&&r.days[ov])return i0;
+      const D=r.days,td=today(),L=logs().filter(e=>e.date<td&&D.some(d=>d.ex.includes(e.ex)));if(!L.length)return i0;
+      const last=L.map(e=>e.date).sort().pop(),gap=Math.round((new Date(td+'T12:00:00')-new Date(last+'T12:00:00'))/864e5);
+      const bases=[...new Set(D.map(d=>baseOf(d.n)))],dayOf=n=>D.findIndex(d=>d.ex.includes(n));
+      const adv=p=>{const nb=bases[(bases.indexOf(baseOf(D[p].n))+1)%bases.length],cand=D.map((d,j)=>j).filter(j=>baseOf(D[j].n)===nb);if(cand.length<2)return cand[0];
+        const prev=logs().filter(e=>e.date<td).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);for(let q=prev.length-1;q>=0;q--){const j=dayOf(prev[q].ex);if(cand.includes(j))return cand.find(c=>c!==j)}return cand[0]};
+      let pos=i0,rem=gap-1,guard=0;while(D[pos]&&D[pos].rest&&rem>0&&guard++<20){pos=adv(pos);rem--}return pos}catch(e){return i0}}
+  function dayToday0(){const r=rutGet();if(!r||!r.days||!r.days.length)return null;const D=r.days,L=logs(),td=today();{const ov=window.BT_ovGet?BT_ovGet():null;if(ov!=null&&D[ov])return ov}
     const dayOf=n=>D.findIndex(d=>d.ex.includes(n));
     const tl=L.filter(e=>e.date===td);for(let k=tl.length-1;k>=0;k--){const i=dayOf(tl[k].ex);if(i>=0)return i}
     const prev=L.filter(e=>e.date<td).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
@@ -1961,7 +1968,7 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
   // ===== 1 · 📅 Resumen del mes para el entrenador (lo lee EMAX Nutrición) =====
   window.monthText=function(){const f=daysAgo(27),t=today(),who=($('who')&&$('who').value.trim())||'';
     const l=logs().filter(e=>e.date>=f&&e.date<=t).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),days=[...new Set(l.map(e=>e.date))];
-    let rd=0;try{const r=rutGet();rd=r&&r.days?new Set(r.days.map(x=>{const m=x.n.match(/^d[ií]a\s*(\d+)/i);return m?m[1]:x.n})).size:0}catch(e){}
+    let rd=0;try{const r=rutGet();rd=(()=>{if(!r||!r.days)return 0;const b=x=>{const m=x.n.match(/^d[ií]a\s*(\d+)/i);return m?m[1]:x.n},all=new Set(r.days.map(b)),tr=new Set(r.days.filter(x=>!x.rest&&x.ex&&x.ex.length).map(b));return tr.size<all.size?Math.round(7*tr.size/all.size):tr.size})()}catch(e){}
     let tx=`📊 Mi mes EMAX${who?' · '+who:''}${socio()?' · Socio Nº '+socio():''}\n${dmy(f)} al ${dmy(t)}\n\nEntrené ${days.length} día${days.length===1?'':'s'}${rd?' de los '+rd*4+' de mi rutina':''} · ${l.length} ejercicio${l.length===1?'':'s'}`;
     if(!l.length)tx+='\n\nEste mes no he registrado sesiones.';
     const by={};l.forEach(e=>{(by[e.ex]=by[e.ex]||[]).push(e)});const prog=[];
@@ -2923,7 +2930,7 @@ drawSaved();ui();syncLogDefaults();drawHist();drawRpes();
 const K='CdlF-EMAX-2026-k7',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',GRACE='2026-12-16',KEY='emaxAccess';
 const sig=s=>{let h=0x811c9dc5;for(const c of K+s){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}let o='';for(let i=0;i<4;i++){o+=A[h%32];h=Math.floor(h/32)}return o};
 let OLD=null;try{OLD=(localStorage.getItem(KEY)||'').toUpperCase()}catch(e){}
-const parse=c=>{const cc=String(c||'').toUpperCase().replace(/\s+/g,''),m=cc.match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);if(!m)return null;const okN=sig(m[1]+'|'+m[2]+'|BASE')===m[3],okL=sig(m[1]+'|'+m[2])===m[3]&&cc===OLD;if(!okN&&!okL)return null;
+const parse=c=>{const cc=String(c||'').toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-'),m=cc.match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);if(!m)return null;const okN=sig(m[1]+'|'+m[2]+'|BASE')===m[3],okL=sig(m[1]+'|'+m[2])===m[3]&&cc===OLD;if(!okN&&!okL)return null;
   const d='20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4,6);return{name:m[1],exp:d}};
 const today=()=>(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 const left=exp=>Math.floor((new Date(exp+'T23:59:59')-new Date())/864e5);
@@ -2931,7 +2938,7 @@ const dmy=d=>d.split('-').reverse().join('/');
 let code=null;try{code=localStorage.getItem(KEY)}catch(e){}
 // enlace personal: …/app/?c=NOMBRE-000000-XXXX entra solo, en cualquier navegador o icono
 try{const q=new URLSearchParams(location.search).get('c')||((location.hash||'').match(/[#&]c=([^&]+)/)||[])[1];const pq=q&&parse(decodeURIComponent(q));
-  if(pq){const v=decodeURIComponent(q).toUpperCase().replace(/\s+/g,''),pc=parse(code);if(!pc||pc.exp<pq.exp||left(pc.exp)<0){try{localStorage.setItem(KEY,v)}catch(e){}code=v}}}catch(e){}
+  if(pq){const v=decodeURIComponent(q).toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-'),pc=parse(code);if(!pc||pc.exp<pq.exp||left(pc.exp)<0){try{localStorage.setItem(KEY,v)}catch(e){}code=v}}}catch(e){}
 const info=parse(code);
 function bar(txt,red,btn){const b=document.createElement('div');b.style.cssText='position:sticky;top:0;z-index:50;padding:10px 14px;font:600 13px Inter,system-ui,sans-serif;text-align:center;'+(red?'background:#b2412f;color:#fff':'background:var(--goldbg);color:var(--ink);border-bottom:1px solid var(--gold)');b.textContent=txt;
   if(btn){const k=document.createElement('button');k.type='button';k.textContent=btn;k.style.cssText='margin-left:8px;border:0;border-radius:8px;padding:6px 12px;background:#121212;color:#c9a24a;font:700 13px Inter,system-ui,sans-serif;cursor:pointer';k.onclick=()=>lock('',true);b.appendChild(k)}document.body.prepend(b)}
@@ -2951,7 +2958,7 @@ function lock(msg,closable){const o=document.createElement('div');o.id='emaxLock
       Object.entries(o.data).forEach(([k,x])=>{try{localStorage.setItem(k,x)}catch(e){}});location.reload()}catch(e){document.getElementById('emaxErr').textContent='La copia está incompleta. Copia el mensaje entero.'}return}}
     if(!p){document.getElementById('emaxErr').textContent='Código no válido. Revísalo o pídeselo a tu entrenador.';return}
     if(left(p.exp)<0){document.getElementById('emaxErr').textContent='Ese código caducó el '+dmy(p.exp)+'.';return}
-    try{localStorage.setItem(KEY,v.toUpperCase().replace(/\s+/g,''))}catch(e){}location.reload()};
+    try{localStorage.setItem(KEY,v.toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-'))}catch(e){}location.reload()};
   if(closable)document.getElementById('emaxX').onclick=()=>{o.remove();document.documentElement.style.overflow=''};
   document.getElementById('emaxGo').addEventListener('click',go);document.getElementById('emaxCode').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
 if(info){const n=left(info.exp);
@@ -3091,7 +3098,7 @@ const last=+ls.g('emaxWelT')||0;if(last&&new Date(last).toDateString()===new Dat
   // 1) al abrir sin datos: recuperar la última copia
   function askRestore(){if(nLogs()>0||G('emaxNombre')||sessionStorage.getItem('iosSkip'))return;
     const b=box('<h3>📱 Recupera tu progreso</h3><p style="margin:0">En iPhone, Safari borra lo que guarda esta app cada vez que la cierras. Pega aquí tu <b>última copia</b> (el mensaje que empieza por <b>EMAXCOPIA1</b>, en tu WhatsApp o en Notas) y sigues donde lo dejaste. <b>Si es la primera vez</b>, pega aquí tu <b>código de acceso</b> (NOMBRE-000000-XXXX).</p><textarea id="iosTxt" placeholder="Mantén pulsado aquí y elige «Pegar»"></textarea><div class="msg" id="iosMsg"></div><button type="button" class="go" id="iosGo">Recuperar mi progreso</button><button type="button" class="alt" id="iosNo">Es la primera vez / empezar de cero</button>');
-    b.querySelector('#iosGo').onclick=()=>{const tv=b.querySelector('#iosTxt').value,o=parse(tv),ac=String(tv).toUpperCase().replace(/\s+/g,'').match(/[A-Z]{1,10}-\d{6}-[A-Z2-9]{4}/);if(!o&&ac){try{localStorage.setItem('emaxAccess',ac[0])}catch(e){}sessionStorage.setItem('iosSkip','1');location.reload();return}if(!o){b.querySelector('#iosMsg').textContent='Eso no es una copia ni un código de EMAX. Pega el mensaje entero que empieza por EMAXCOPIA1 o tu código de acceso.';return}
+    b.querySelector('#iosGo').onclick=()=>{const tv=b.querySelector('#iosTxt').value,o=parse(tv),ac=String(tv).toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-').match(/[A-Z]{1,10}-\d{6}-[A-Z2-9]{4}/);if(!o&&ac){try{localStorage.setItem('emaxAccess',ac[0])}catch(e){}sessionStorage.setItem('iosSkip','1');location.reload();return}if(!o){b.querySelector('#iosMsg').textContent='Eso no es una copia ni un código de EMAX. Pega el mensaje entero que empieza por EMAXCOPIA1 o tu código de acceso.';return}
       try{Object.entries(o.data).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e){}sessionStorage.setItem('iosSkip','1');location.reload()};
     b.querySelector('#iosNo').onclick=()=>{sessionStorage.setItem('iosSkip','1');b.remove()}}
   // 2) después de guardar una sesión: guardar la copia con un toque
@@ -3148,6 +3155,10 @@ node(document.body);document.title=tr(document.title);
 fetch('ex.json').then(r=>r.json()).then(L=>{L.forEach(e=>{const k=String(e.n||'').replace(NUM,'#');if(e.en&&D[k]==null)D[k]=String(e.en).replace(NUM,'#')});node(document.body)}).catch(()=>{});
 new MutationObserver(M=>{for(const m of M){if(m.type==='characterData')node(m.target);else if(m.type==='attributes')attrs(m.target);else m.addedNodes.forEach(node)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
 })();
+
+// texto pegado desde WhatsApp: quita marcas invisibles, espacios duros y negritas
+(function(){const N=t=>String(t||'').replace(/[​-‏‪-‮⁠﻿]/g,'').replace(/ /g,' ').split(/\r?\n/).map(l=>l.trim().replace(/^[*_~]+(?=\s*\S)/,'').replace(/(?<=\S)\s*[*_~]+$/,'')).join('\n');
+  const _a=window.rutDo;if(typeof _a==='function'){const f=function(t){return _a.call(this,N(t))};window.rutDo=f;try{rutDo=f}catch(e){}}})();
 </script>
 
 <script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */

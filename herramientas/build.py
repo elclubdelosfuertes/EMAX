@@ -8,11 +8,21 @@ var ks=function(){var r=[];for(var i=0;i<S.length;i++){var k=S.key(i);if(k&&k.in
 var L={getItem:function(k){return S.getItem(P+k)},setItem:function(k,v){S.setItem(P+k,String(v))},removeItem:function(k){S.removeItem(P+k)},
 clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){var a=ks();return i<a.length?a[i]:null},get length(){return ks().length}};
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script>"""
+SW="""/* EMAX: funciona sin conexión. La página se pide primero a internet (para tener siempre la última versión) y si no hay, sale la guardada. Fotos, voces y ejercicios se guardan al verlos. */
+const C='emax-__B__';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','ex.json']).catch(()=>{})));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('emax-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.searchParams.has('chk'))return;
+  const page=r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html');
+  if(page){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put('./',cp));return res}).catch(()=>caches.match('./',{ignoreSearch:true})));return}
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})))});
+"""
 def head(name,short):
     return f"""<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="{short}"><meta name="theme-color" content="#121212">
 <script>try{{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}}catch(e){{}}</script>
 <meta name="emax-build" content="{BUILD}">
+<script>if('serviceWorker' in navigator){{window.addEventListener('load',function(){{navigator.serviceWorker.register('sw.js').catch(function(){{}})}})}}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
 (function(){{var B='{BUILD}';function chk(){{try{{fetch(location.pathname+'?chk='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.text()}}).then(function(t){{var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){{var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}}}).catch(function(){{}})}}catch(e){{}}}}
@@ -39,6 +49,7 @@ def build(src,dst,name,short,shim,label):
       "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
       open(os.path.join(OUT,dst,'manifest.json'),'w'),ensure_ascii=False)
     for sz in (180,192,512):icon(sz,label).save(os.path.join(OUT,dst,f'icon-{sz}.png'))
+    open(os.path.join(OUT,dst,'sw.js'),'w').write(SW.replace('__B__',BUILD))
 def icon(sz,label):
     im=Image.new('RGB',(sz,sz),'#121212');d=ImageDraw.Draw(im);G=(201,162,74)
     fb='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'

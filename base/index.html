@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211015932">
+<meta name="emax-build" content="20261211020735">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211015932';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211020735';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
@@ -1887,6 +1887,46 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
         row.querySelector('.btH').insertAdjacentHTML('beforeend',`<button type="button" class="chipb btUn" style="min-height:36px;padding:4px 10px;font-size:13px">↩️ Desmarcar</button>`);
         row.querySelector('.btUn').onclick=()=>ask(nm,false)})}catch(e){}return r}}
   try{sesDraw()}catch(e){}})();
+// ---------- 🎵 Tu música dentro de la app (YouTube o Spotify), para quien no tiene música de pago ----------
+(function(){const S=$('sala');if(!S)return;const MK='emaxMus';
+  const get=()=>{try{return JSON.parse(localStorage.getItem(MK)||'null')||{lists:[],cur:0,shuf:false,ext:false}}catch(e){return{lists:[],cur:0,shuf:false,ext:false}}};
+  const put=o=>{try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}};
+  function parse(t){t=String(t||'');const yt=[],seen=new Set();let pl=null,sp=null;
+    (t.match(/https?:\/\/\S+/g)||[]).forEach(u=>{let m=u.match(/[?&]list=([\w-]+)/);if(m&&!pl)pl=m[1];
+      m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);if(m&&!seen.has(m[1])){seen.add(m[1]);yt.push(m[1])}
+      m=u.match(/open\.spotify\.com\/(?:intl-\w+\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]+)/);if(m&&!sp)sp=m[1]+'/'+m[2]});
+    if(pl)return{t:'ytl',src:pl};if(yt.length)return{t:'ytv',src:yt};if(sp)return{t:'sp',src:sp};return null}
+  function url(l,shuf){if(l.t==='ytl')return`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(l.src)}&playsinline=1&rel=0&loop=1`;
+    if(l.t==='ytv'){let v=l.src.slice();if(shuf)v=v.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return`https://www.youtube-nocookie.com/embed/${v[0]}?playlist=${v.join(',')}&playsinline=1&rel=0&loop=1`}
+    return`https://open.spotify.com/embed/${l.src}?utm_source=generator&theme=0`}
+  const ttl=l=>l.t==='sp'?'Spotify':l.t==='ytl'?'Lista de YouTube':`${l.src.length} tema${l.src.length>1?'s':''} de YouTube`;
+  const box=document.createElement('details');box.id='musCard';box.className='layBox';box.style.cssText='border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin:8px 0';
+  const h=S.querySelector('h2');(h||S.firstChild).insertAdjacentElement(h?'afterend':'beforebegin',box);
+  box.innerHTML=`<summary>🎵 Tu música ▾</summary><div id="musPl" style="padding-top:4px"></div><div id="musIn" style="display:grid;gap:10px;padding:8px 0 10px"></div>`;
+  let shown='';
+  function draw(){const o=get(),b=$('musIn'),L=o.lists,l=L[o.cur]||L[0];
+    const chips=L.map((x,i)=>`<button type="button" class="chipb" data-mi="${i}" aria-pressed="${x===l}" style="min-height:36px;padding:4px 10px">${esc(x.n||ttl(x))}</button>`).join('');
+    b.innerHTML=(L.length?`<div style="display:flex;gap:6px;flex-wrap:wrap">${chips}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${l&&l.t==='ytv'&&l.src.length>1?`<button type="button" class="chipb" id="musShuf" aria-pressed="${o.shuf}">🔀 Aleatorio${o.shuf?' ✓':''}</button>`:''}<button type="button" class="chipb" id="musAdd">➕ Otra lista</button><button type="button" class="chipb" id="musDel">🗑️ Quitar esta</button></div>`:'')+
+      `<div id="musForm" style="display:${L.length?'none':'grid'};gap:8px"><span class="hint" style="margin:0">Pega tu <b>lista de YouTube</b> entera, o los enlaces de los temas que quieras (todos los que quieras, uno por línea). También vale una lista de <b>Spotify</b>.</span>
+        <textarea id="musTxt" rows="4" placeholder="https://www.youtube.com/playlist?list=…&#10;https://youtu.be/…&#10;https://youtu.be/…"></textarea>
+        <input id="musName" placeholder="Nombre (opcional): Pierna, Motivación…"><button type="button" class="btn" id="musSave">Guardar mi música</button><span class="hint" id="musMsg" style="margin:0"></span></div>
+      <span class="hint" style="margin:0">Mientras estés en «En sala» la pantalla no se apaga y la música sigue sonando con los pitidos del metrónomo. Si sales de la app o bloqueas el móvil, YouTube gratis se para.${l&&l.t==='sp'?' Spotify: si no tienes la sesión iniciada en este navegador, solo suenan 30 s de cada canción.':''}</span>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input type="checkbox" id="musExt" ${o.ext?'checked':''} style="width:22px;height:22px;flex:none"> <span>Pongo la música con otra app (Spotify, Amazon Music…): que los pitidos no la paren.${o.ext?' <span class="hint" style="margin:0">Con el móvil en silencio, en iPhone los pitidos no suenan: usa la vibración.</span>':''}</span></label>`;
+    const pl=$('musPl');if(pl&&l){const u=url(l,o.shuf);if(shown!==u||!pl.firstChild){shown=u;pl.innerHTML=`<iframe src="${u}" title="Tu música" style="width:100%;height:${l.t==='sp'?152:200}px;border:0;border-radius:12px" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" loading="lazy"></iframe>`}}
+    else{shown='';if(pl)pl.innerHTML=''}audio()}
+  function audio(){try{if(navigator.audioSession)navigator.audioSession.type=get().ext?'ambient':'auto'}catch(e){}}
+  box.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const o=get();
+    if(t.dataset.mi!=null){o.cur=+t.dataset.mi;put(o);shown='';draw()}
+    else if(t.id==='musAdd'){$('musForm').style.display='grid';$('musTxt').focus()}
+    else if(t.id==='musShuf'){o.shuf=!o.shuf;put(o);shown='';draw()}
+    else if(t.id==='musDel'){o.lists.splice(o.cur,1);o.cur=0;put(o);shown='';draw()}
+    else if(t.id==='musSave'){const p=parse($('musTxt').value);if(!p){$('musMsg').textContent='No encuentro ningún enlace de YouTube o Spotify. Cópialo desde «Compartir → Copiar enlace».';return}
+      p.n=$('musName').value.trim()||ttl(p);o.lists.push(p);o.cur=o.lists.length-1;put(o);shown='';draw();box.open=true}});
+  box.addEventListener('change',e=>{if(e.target.id==='musExt'){const o=get();o.ext=e.target.checked;put(o);draw()}});
+  box.addEventListener('toggle',()=>{try{localStorage.setItem(MK+'Open',box.open?'1':'0')}catch(e){}});
+  try{box.open=localStorage.getItem(MK+'Open')==='1'}catch(e){}
+  draw()})();
 // ---------- mapa muscular de la semana, logros e insignias, recordatorio de copia ----------
 const xToast=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);let t=document.getElementById('xToast');if(t)t.remove();t=document.createElement('div');t.id='xToast';t.setAttribute('role','status');
   t.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';t.innerHTML=h;document.body.appendChild(t);t.onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.remove()},ms||6000)};

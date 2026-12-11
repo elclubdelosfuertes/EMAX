@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211070040">
+<meta name="emax-build" content="20261211070743">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211070040';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211070743';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -2154,24 +2154,35 @@ function bar(){let b=$('cpgBar');const top=document.querySelector('.grid');if(!t
   $('cpgTg').onclick=()=>{on=!on;try{localStorage.setItem('emaxCpOn',on?'1':'0')}catch(e){}document.querySelectorAll('.cpgBox').forEach(x=>x.hidden=!on);bar();deco()}}
 // ---------- ⏱️ ejercicios de aguantar: cronómetro en lugar de cargas ----------
 const ISO={t0:0,run:0,raf:0,sets:[],prep:0};
-function isoTgt(){let f='';try{f=(rutGet()||{}).fase||''}catch(e){}return f==='adapt'?[20,30]:[30,45]}
+const ISO_LV=[[20,30],[30,45],[45,60],[60,90],[60,120],[120,180]];
+const isoLS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}},isoSV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const isoFmt=([a,z])=>a===z?(z>=120&&z%60===0?`${z/60} min`:`${z} s`):z>=120&&a%60===0&&z%60===0?`${a/60}–${z/60} min`:`${a}–${z} s`,mmS=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function isoTgt(){const n=($('name')||{}).value||'',m=isoLS('emaxIsoT',{});if(m[n])return m[n];let f='';try{f=(rutGet()||{}).fase||''}catch(e){}
+  return({adapt:[20,30],m2:[30,45],m3:[45,60],m45:[60,90],m68:[60,120],dm:[120,180]})[f]||(typeof PH==='undefined'?[120,180]:[30,45])}
+function isoN(){return +(isoLS('emaxIsoN',{})[($('name')||{}).value||''])||2}
+function isoKg(){const n=($('name')||{}).value||'';return +(isoLS('emaxIsoKg',{})[n]||0)}
 function isoInit(){const f=$('f');if(!f||$('isoBox'))return;f.querySelector('h2').insertAdjacentHTML('afterend',`<div id="isoBox" data-notr hidden style="border:2px solid var(--gold);border-radius:14px;padding:12px;margin:8px 0 12px;text-align:center"></div>`)}
 function isoDraw(){const b=$('isoBox');if(!b)return;const n=($('name')||{}).value||'',iso=isoRx.test(n);b.hidden=!iso;
   ['res','empty','platesBox','tmL','tmHint','a4'].forEach(id=>{const e=$(id);if(e){if(iso){e.dataset.isoH=e.hidden?'1':'0';e.style.setProperty('display','none','important')}else if(e.style.display==='none'&&e.dataset.isoH!==undefined){e.style.removeProperty('display');delete e.dataset.isoH}}});
   if(!iso)return;const[a,z]=isoTgt(),s=ISO.sets;
   b.innerHTML=`<div style="font-size:15px">⏱️ <b>${esc(n)}</b> · ${L('se hace por tiempo, sin kilos','done by time, no weights')}</div>
-   <div style="font-size:15px;margin:4px 0">${L(`2 series de ${a}–${z} s · descanso 1 min`,`2 sets of ${a}–${z} s · 1 min rest`)}</div>
+   <div style="display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0"><span>${isoN()} ${L('series de','sets of')}</span><select id="isoSel" style="width:auto">${(ISO_LV.some(v=>v[0]===a&&v[1]===z)?ISO_LV:[[a,z],...ISO_LV]).map(v=>`<option value="${v}"${v[0]===a&&v[1]===z?' selected':''}>${isoFmt(v)}</option>`).join('')}</select><span>· ${L('lastre','extra weight')}</span><input id="isoKg" inputmode="decimal" style="width:64px" placeholder="0" value="${isoKg()||''}"><span>kg · ${L('descanso 1 min','1 min rest')}</span></div>
    <div id="isoT" style="font-size:56px;font-weight:800;color:var(--gold);line-height:1.1">${ISO.run?'':'0:00'}</div>
-   <div id="isoM" class="hint" style="min-height:20px">${s.length?s.map((x,i)=>L(`Serie ${i+1}: ${x} s`,`Set ${i+1}: ${x} s`)).join(' · '):L(`Objetivo: aguantar ${a}–${z} s con el cuerpo recto`,`Goal: hold ${a}–${z} s with a straight body`)}</div>
-   <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn" id="isoGo">${ISO.run?L('Terminar serie','End set'):s.length>=2?L('Otra serie','One more set'):L(`Empezar serie ${s.length+1}`,`Start set ${s.length+1}`)}</button>${s.length?`<button type="button" class="btn" id="isoClr" style="background:transparent;color:var(--ink)">${L('Borrar','Clear')}</button>`:''}</div>
-   <p class="hint" style="margin:8px 0 0">${L('Cuando lo apuntes en Registrar, pon los segundos donde van las repeticiones. Cuando aguantes el máximo en las 2 series, súbele 10 s o ponle un disco en la espalda.','When you log it, enter the seconds where the reps go. When you hold the top time on both sets, add 10 s or put a plate on your back.')}</p>`;
+   <div id="isoM" class="hint" style="min-height:20px">${s.length?s.map((x,i)=>L(`Serie ${i+1}: ${mmS(x)}`,`Set ${i+1}: ${mmS(x)}`)).join(' · ')+(s.length>=isoN()&&s.every(x=>x>=z)?'<br><b>'+(z>=180?L(`¡Aguantas el máximo! La próxima vez ponte ${isoKg()+5} kg en la espalda (5 kg más) y vuelve a 1–2 min.`,`You hold the max! Next time put ${isoKg()+5} kg on your back (5 kg more) and go back to 1–2 min.`):L(`¡Aguantas el máximo! La próxima vez sube a ${isoFmt(ISO_LV[Math.min(ISO_LV.length-1,ISO_LV.findIndex(v=>v[1]===z)+1)])}.`,`You hold the max! Next time go up to ${isoFmt(ISO_LV[Math.min(ISO_LV.length-1,ISO_LV.findIndex(v=>v[1]===z)+1)])}.`))+'</b>':''):L(`Objetivo: aguantar ${isoFmt([a,z])} con el cuerpo recto${isoKg()?' y '+isoKg()+' kg en la espalda':''}`,`Goal: hold ${isoFmt([a,z])} with a straight body${isoKg()?' and '+isoKg()+' kg on your back':''}`)}</div>
+   <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn" id="isoGo">${ISO.run?L('Terminar serie','End set'):s.length>=isoN()?L('Otra serie','One more set'):L(`Empezar serie ${s.length+1}`,`Start set ${s.length+1}`)}</button>${s.length?`<button type="button" class="btn" id="isoClr" style="background:transparent;color:var(--ink)">${L('Borrar','Clear')}</button>`:''}</div>
+   <p class="hint" style="margin:8px 0 0">${L('Cuando lo apuntes en Registrar, pon los segundos donde van las repeticiones (y el lastre en el peso). Si ya aguantas 2–3 min, lo siguiente es ponerte un disco en la espalda.','When you log it, enter the seconds where the reps go (and the extra weight as the load). Once you hold 2–3 min, the next step is a plate on your back.')}</p>`;
+  $('isoSel').onchange=()=>{const m=isoLS('emaxIsoT',{});m[n]=$('isoSel').value.split(',').map(Number);isoSV('emaxIsoT',m);ISO.sets=[];isoDraw()};
+  $('isoKg').onchange=()=>{const m=isoLS('emaxIsoKg',{});m[n]=parseFloat(String($('isoKg').value).replace(',','.'))||0;isoSV('emaxIsoKg',m);isoDraw()};
   $('isoGo').onclick=()=>{if(ISO.run){isoStop();return}ISO.prep=5;ISO.t0=performance.now();ISO.run=1;isoTick();isoDraw();$('isoT').textContent=L('Prepárate…','Get ready…')};
   const c=$('isoClr');if(c)c.onclick=()=>{ISO.sets=[];isoDraw()}}
 function isoTick(){cancelAnimationFrame(ISO.raf);const el=$('isoT');if(!ISO.run||!el)return;const t=(performance.now()-ISO.t0)/1000,[a,z]=isoTgt();
   if(t<ISO.prep){const r=Math.ceil(ISO.prep-t);if(el.dataset.p!==String(r)){el.dataset.p=r;el.textContent=r;try{beep(660,.08)}catch(e){}}}
-  else{const h=Math.floor(t-ISO.prep);if(el.dataset.h!==String(h)){el.dataset.h=h;el.textContent=Math.floor(h/60)+':'+String(h%60).padStart(2,'0');if(h===0)try{beep(990,.25);buzz(200)}catch(e){}if(h===a)try{beep(880,.15);buzz([80,60,80])}catch(e){}if(h===z){try{beep(1200,.4);buzz([200,100,200])}catch(e){}}if(h>=z+15){isoStop();return}}}
+  else{const h=Math.floor(t-ISO.prep);if(el.dataset.h!==String(h)){el.dataset.h=h;el.textContent=Math.floor(h/60)+':'+String(h%60).padStart(2,'0');if(h===0)try{beep(990,.25);buzz(200)}catch(e){}if(h===a)try{beep(880,.15);buzz([80,60,80])}catch(e){}if(h===z){try{beep(1200,.4);buzz([200,100,200])}catch(e){}}if(h>=z+120){isoStop();return}}}
   ISO.raf=requestAnimationFrame(isoTick)}
 function isoStop(){const t=(performance.now()-ISO.t0)/1000-ISO.prep;ISO.run=0;cancelAnimationFrame(ISO.raf);if(t>=3){ISO.sets.push(Math.round(t));try{if(typeof rStart==='function')rStart(60)}catch(e){}}isoDraw()}
+{const _ri=rutImport;rutImport=function(txt){const R={},T={},N={};const t2=String(txt||'').split(/\r?\n/).map(l=>{if(!l.includes('|'))return l;const nm=l.split('|')[0].trim().replace(/^[*_~]+|[*_~]+$/g,'').trim();
+    l=l.replace(/\|\s*desc:(\d+)\s*/i,(m0,v)=>{R[nm]=+v;return''}).replace(/\|\s*seg:(\d+)-(\d+)(?:x(\d+))?\s*/i,(m0,a,b,c)=>{T[nm]=[+a,+b];if(c)N[nm]=+c;return''});return l}).join('\n');
+  const r=_ri(t2);try{if(r&&r.ok){if(Object.keys(R).length){const m=arMap();Object.assign(m,R);localStorage.setItem('emaxRestEx',JSON.stringify(m))}if(Object.keys(T).length){const m=isoLS('emaxIsoT',{});Object.assign(m,T);isoSV('emaxIsoT',m);const q=isoLS('emaxIsoN',{});Object.assign(q,N);isoSV('emaxIsoN',q)}}}catch(e){}return r}}
 function all(){try{isoInit();isoDraw()}catch(e){}try{bar();deco()}catch(e){}}
 setTimeout(all,0);window.addEventListener('load',()=>setTimeout(all,300));
 $('name')&&$('name').addEventListener('input',()=>{ISO.sets=[];setTimeout(()=>{isoDraw();deco()},0)});

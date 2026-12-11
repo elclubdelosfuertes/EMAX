@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211234517">
+<meta name="emax-build" content="20261212000926">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211234517';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261212000926';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -713,7 +713,8 @@ function gymApply(){const g=GYMS[$('gym').value];if(!g)return;if(g.db){$('dbSet'
 try{$('gym').value=localStorage.getItem('emaxGym')||''}catch(e){}
 $('gym').addEventListener('change',()=>{try{localStorage.setItem('emaxGym',$('gym').value)}catch(e){}gymApply();ui()});
 // ---------- registro de sesiones (local) ----------
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+// el día de entreno cambia a las 4:00: una sesión que pasa de medianoche cuenta en el día en que empezó
+const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dmy=s=>{const [y,m,d]=String(s).split('-');return d&&m?`${d}/${m}`:s};
 function logs(){try{return JSON.parse(localStorage.getItem('emaxLog')||'[]')}catch(e){return[]}}
 function saveLogs(l){try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){return false}}
@@ -2059,7 +2060,7 @@ $('mSer').insertAdjacentHTML('afterend',`<div id="uniBox" style="border:1px soli
 $('uniChg').value=String(UNI.chg());$('uniRest').value=String(UNI.rest());
 $('uniChg').addEventListener('change',()=>{LSs('emaxUniChg',$('uniChg').value);uniDraw()});$('uniRest').addEventListener('change',()=>{LSs('emaxUniRest',+$('uniRest').value);arDraw()});
 $('uniTg').addEventListener('click',()=>{if(mRun)return;const m=LSg('emaxUniEx',{});m[exN()]=!UNI.on();LSs('emaxUniEx',m);UNI.side=1;uniDraw();arDraw()});
-function uniDraw(){const on=UNI.on();$('uniTg').setAttribute('aria-pressed',String(on));$('uniOpt').hidden=!on;$('uniSide').textContent=on?`Lado ${UNI.side} de 2 · entre lados ${mmss(UNI.chgFor())}`:'';cpDraw()}
+function uniDraw(){const on=UNI.on();$('uniTg').setAttribute('aria-pressed',String(on));$('uniOpt').hidden=!on;$('uniSide').textContent=on?`Lado ${UNI.side} de 2 · entre lados ${mmss(UNI.chgFor())}`:'';try{window.UNI_post&&UNI_post()}catch(e){}cpDraw()}
 // al parar el metrónomo en el lado 1: cambio de lado y arranca el lado 2
 $('mGo').addEventListener('click',()=>{if(mRun||!(mReps>0)||!UNI.on())return;
   if(UNI.side===1){UNI.skip=arAuto()&&(window._seq||[]).length>0;UNI.side=2;uniDraw();
@@ -2070,6 +2071,34 @@ setInterval(()=>{if(!UNI.wait||rInt||mRun)return;UNI.wait=false;tab(true);const 
 {const _d=arDone;arDone=function(){if(UNI.skip){UNI.skip=false;return}UNI.side=1;const r=_d.apply(this,arguments);uniDraw();return r}}
 {const _r=arRestFor;arRestFor=function(nx){const v=_r.apply(this,arguments);return UNI.on()&&UNI.rest()?UNI.rest():v}}
 {const _s=arSync;arSync=function(){const a=AR.sig,r=_s.apply(this,arguments);if(AR.sig!==a){UNI.side=1;uniDraw()}return r}}
+
+// --- unilaterales: lado débil primero, misma carga y mismas repeticiones en los dos lados ---
+(function(){const T=(a,b)=>window.EMAX_EN?b:a;
+  const isUni=n=>{const m=LSg('emaxUniEx',{});return n in m?!!m[n]:UNI_RE.test(String(n).split('·').pop())};
+  const limb=n=>/cu[aá]dr|femoral|gl[uú]te|pierna|gemelo|b[uú]lgara|zancad|lunge|step|prensa|abductor|aductor|curl femoral|extensi[oó]n de cu|hip thrust|pistol/i.test(String(n))?'pierna':'brazo';
+  const W=()=>LSg('emaxWeak',{brazo:'',pierna:''});
+  const nm=(l,k)=>l==='pierna'?(k==='izq'?T('pierna izquierda','left leg'):T('pierna derecha','right leg')):(k==='izq'?T('brazo izquierdo','left arm'):T('brazo derecho','right arm'));
+  UNI.t=0;
+  $('uniOpt').insertAdjacentHTML('afterbegin',`<div id="uniRule" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--goldbg);border:1px solid var(--gold);font-size:14px;line-height:1.45"></div>
+   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px"><span id="uniWL" style="font-size:14px"></span><button type="button" class="chip" data-w="izq"></button><button type="button" class="chip" data-w="der"></button></div>`);
+  document.querySelectorAll('#uniOpt [data-w]').forEach(b=>b.addEventListener('click',()=>{const w=W();w[limb(exN())]=b.dataset.w;LSs('emaxWeak',w);uniDraw()}));
+  window.UNI_post=function(){const r=undefined;try{const on=UNI.on(),l=limb(exN()),wk=W()[l],st=wk==='izq'?'der':wk==='der'?'izq':'';
+      $('uniRule').innerHTML=T('<b>Regla de los unilaterales:</b> misma carga y mismas repeticiones en los dos lados, para no descompensarte. Empieza siempre por el lado más débil; el otro hace exactamente las mismas repeticiones aunque pudiera hacer más.','<b>Unilateral rule:</b> same load and same reps on both sides so you don\'t create imbalances. Always start with your weaker side; the other side does exactly the same reps even if it could do more.');
+      $('uniWL').textContent=l==='pierna'?T('Tu pierna más débil:','Your weaker leg:'):T('Tu brazo más débil:','Your weaker arm:');
+      document.querySelectorAll('#uniOpt [data-w]').forEach(b=>{b.textContent=b.dataset.w==='izq'?T('Izquierda','Left'):T('Derecha','Right');b.setAttribute('aria-pressed',String(wk===b.dataset.w))});
+      if(on){const sd=UNI.side===1?(wk?nm(l,wk)+(l==='pierna'?T(' (la más débil)',' (weaker)'):T(' (el más débil)',' (weaker)')):T('empieza por el lado más débil','start with your weaker side')):(st?nm(l,st):T('el otro lado','the other side'))+(UNI.t?T(` · exactamente ${UNI.t} repeticiones, las mismas`,` · exactly ${UNI.t} reps, the same`):T(' · las mismas repeticiones',' · the same reps'));
+        $('uniSide').textContent=T(`Lado ${UNI.side} de 2 · `,`Side ${UNI.side} of 2 · `)+sd}}catch(e){}return r};
+  // repeticiones del lado débil = objetivo del otro lado
+  $('mGo').addEventListener('click',()=>{if(!mRun){try{$('mRep').textContent=mReps}catch(e){}}if(mRun||!UNI.on())return;if(UNI.side===2&&!UNI.t&&mReps>0){UNI.t=mReps;uniDraw()}else if(UNI.side===1){UNI.t=0}});
+  {const _d=arDone;arDone=function(){const r=_d.apply(this,arguments);if(UNI.side===1)UNI.t=0;return r}}
+  // el segundo lado para solo al llegar a las mismas repeticiones
+  let stopping=false;setInterval(()=>{if(stopping||!mRun||!UNI.on()||UNI.side!==2||!(UNI.t>0)||!(mReps>=UNI.t))return;const ph=$('mPh').textContent;if(ph==='SUBE'||/Arriba|Top/i.test(ph))return;
+    stopping=true;try{beep(1200,0.3,0.9,'square');buzz([150,80,150])}catch(e){}$('mGo').click();setTimeout(()=>{stopping=false},800);
+    try{const tt=(h,ms)=>{if(typeof toast==='function')return toast(h,ms);const d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:70;background:#151515;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;line-height:1.4';d.innerHTML=h;document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>d.remove(),ms||4000)};tt(T(`<b>✅ ${UNI.t} y ${UNI.t}.</b> Los dos lados igual: así no te descompensas.`,`<b>✅ ${UNI.t} and ${UNI.t}.</b> Both sides equal: that's how you avoid imbalances.`),4000)}catch(e){}},150);
+  const regNote=()=>{const L=document.getElementById('btList');if(!L)return;L.querySelectorAll('.btR[data-n]').forEach(r=>{if(r.querySelector('.uniNote')||!isUni(r.dataset.n))return;const l=limb(r.dataset.n),wk=W()[l];
+      r.insertAdjacentHTML('beforeend',`<div class="uniNote hint" style="margin:6px 0 0;font-size:13px">🦵 ${T('Unilateral: misma carga y mismas repeticiones en los dos lados. Apunta las del lado más débil','Unilateral: same load and same reps on both sides. Log the reps of your weaker side')}${wk?' ('+nm(l,wk)+')':''}${T('; el otro hace las mismas.','; the other side does the same.')}</div>`)})};
+  setInterval(regNote,700);
+  window.UNI_isUni=isUni;uniDraw()})();
 // --- 👥 pareja ---
 const DUO={on:()=>!!LSg('emaxDuo',false),who:()=>LSg('emaxDuoWho','')||'Compañero/a',kg(){return (LSg('emaxDuoKg',{})[exN()])||''},chg:()=>+LSg('emaxDuoChg',20)||20};
 $('uniBox').insertAdjacentHTML('afterend',`<div id="duoBox" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px">

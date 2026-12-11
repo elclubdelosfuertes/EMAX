@@ -7,9 +7,9 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211010554">
+<meta name="emax-build" content="20261211011401">
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211010554';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211011401';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
@@ -1839,8 +1839,9 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
   function nxLine(nm){let o={};try{o=JSON.parse(localStorage.getItem(RUT.key+'Nx')||'{}')}catch(e){}const x=o[nm];if(!x)return '';
     return x.k==='up'?`⬆️ Próxima: ${String(x.tm).replace('.',',')}${x.u||''}`:x.k==='down'?'⬇️ Próxima: baja un escalón':x.k==='cons'?`🔒 Próxima: repite ${x.load}`:`= Próxima: repite ${x.load}`}
   const dr=drawRut;drawRut=function(){getTE();homeAll();const r=dr.apply(this,arguments);
-    try{const on=hasRut();
-      [CC,GU,TE].forEach(n=>n&&n.classList.toggle('layHide',on));{const F=$('f');if(F&&!F.closest('.rutCfg'))F.classList.toggle('layHide',on)}if(NX)NX.classList.toggle('layHide',on);
+    try{const on=hasRut();let man=false;try{man=localStorage.getItem(RUT.key+'Man')==='1'}catch(e){}if(!man&&$('name').value.trim()&&!on)man=true;const hide=on||!man;
+      [CC,GU,TE].forEach(n=>n&&n.classList.toggle('layHide',hide));{const F=$('f');if(F&&!F.closest('.rutCfg'))F.classList.toggle('layHide',hide)}if(NX)NX.classList.toggle('layHide',hide);
+      {const re=$('rutEmpty');if(re&&!$('layMan')){re.insertAdjacentHTML('beforeend','<button type="button" class="chipb" id="layMan" style="margin-top:10px">✍️ ¿Sin rutina? Añade un ejercicio a mano</button>');$('layMan').onclick=()=>{try{localStorage.setItem(RUT.key+'Man','1')}catch(e){}drawRut();const F=$('f');if(F)F.scrollIntoView({behavior:'smooth',block:'start'})}}const lm=$('layMan');if(lm)lm.hidden=man}
       // próxima sesión en cada ejercicio de la lista
       document.querySelectorAll('#rutList .rutH').forEach(h=>{const t=nxLine(h.dataset.n),sm=h.querySelector('small');if(t&&sm&&!sm.querySelector('.nxL'))sm.insertAdjacentHTML('beforeend',`<span class="nxL" style="color:var(--gold)">${esc(t)}</span>`)});
       const x=document.querySelector('.rutI.on .rutX');

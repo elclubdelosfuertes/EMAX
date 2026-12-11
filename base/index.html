@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211175435">
+<meta name="emax-build" content="20261211180156">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211175435';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211180156';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -932,7 +932,7 @@ function mLoop(){
   if(mCtl){mCtlTick();mRaf=requestAnimationFrame(mLoop);return}
   const up=upDur(rep),u=t-acc,pos=mPos();
   let ph,num,frac,key;
-  if(pos){if(u<up){ph='SUBE';num='';frac=u/up;key='u'+rep}else if(u<up+top){ph='Arriba · aprieta';num='';frac=1;key='top'+rep}else if(u<up+top+neg){const x=u-up-top;num=String(Math.floor(x)+1);ph='BAJA';frac=1-x/neg;key='d'+rep+'-'+num}else{ph='PAUSA';num='';frac=0;key='p'+rep}}
+  if(pos){if(u<up){ph='SUBE';num=String(rep+1);frac=u/up;key='u'+rep}else if(u<up+top){ph='Arriba · aprieta';num='';frac=1;key='top'+rep}else if(u<up+top+neg){const x=u-up-top;num=String(Math.floor(x)+1);ph='BAJA';frac=1-x/neg;key='d'+rep+'-'+num}else{ph='PAUSA';num='';frac=0;key='p'+rep}}
   else if(u<top){ph='Arriba · prepárate';num='';frac=0;key='top'+rep}
   else if(u<top+neg){const x=u-top;num=String(Math.floor(x)+1);ph='BAJA';frac=x/neg;key='d'+rep+'-'+num}
   else if(u<top+neg+pau){ph='PAUSA';num='';frac=1;key='p'+rep}
@@ -943,7 +943,7 @@ function mLoop(){
     if(pos&&key==='u0'&&mPrepS)beep(1200,0.3,0.9,'square');
     if(key.startsWith('d'))beep(440,0.1);
     if(key.startsWith('p')){beep(880,0.18);buzz(80)}
-    if(key.startsWith('u')){beep(660,0.08);setTimeout(()=>beep(660,0.08),130);if(!pos){mReps=rep+1;$('mRep').textContent=mReps}}
+    if(key.startsWith('u')){beep(660,0.08);setTimeout(()=>beep(660,0.08),130);if(!pos){mReps=rep+1;$('mRep').textContent=mReps}else{$('mRep').textContent=rep+1}}
     if(key==='top0'&&mPrepS)beep(1200,0.3,0.9,'square');
     mLast=key;
   }
@@ -2108,6 +2108,15 @@ function cpTxt(){const E=window.EMAX_EN,_e=(a,b)=>E?b:a,s=window._seq||[],n=curS
   if(DUO.on()&&n.e&&!rInt)L.push(_e(`👥 ${esc(DUO.who())}: no te toca en la bajada; solo si te clavas subiendo.`,`👥 ${esc(DUO.who())}: no touching on the way down; only if you get stuck going up.`));
   return '🧠 '+L.join('<br>')}
 function cpDraw(){const c=$('cpSala');if(!c)return;const h=cpTxt();if(c.innerHTML!==h)c.innerHTML=h}
+// --- carga directa desde En sala (si el ejercicio aún no tiene carga) ---
+(function(){const c=$('cpSala');if(!c||$('salaLoad'))return;c.insertAdjacentHTML('afterend','<div id="salaLoad" hidden style="border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:8px 0 0;background:var(--goldbg)"><label style="display:block;font-weight:700;margin-bottom:6px" id="salaLoadL">Escribe aquí la carga de tus series efectivas</label><div style="display:flex;gap:8px"><input id="salaTm" type="number" inputmode="decimal" step="0.5" placeholder="kg o nº de la pila" style="flex:1;min-height:48px;font-size:18px"><button type="button" class="btn" id="salaTmGo" style="min-height:48px">Listo</button></div><span class="hint" style="margin:6px 0 0;display:block">Se guarda en tu rutina y te salen las aproximaciones y las efectivas con su peso.</span></div>');
+  const go=()=>{const v=String($('salaTm').value||'').replace(',','.').trim();if(!(+v>0)){$('salaTm').focus();return}const nm=exN();
+    try{if(typeof rutEj==='function'){const l=rutEj(),i=l.findIndex(y=>y.name===nm);if(i>=0){l[i].tm=v;rutEjSet(l)}}}catch(e){}
+    const t=$('tm');if(t){t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}
+    try{if(typeof rutDraw==='function')rutDraw()}catch(e){}$('salaTm').value='';setTimeout(()=>{try{cpDraw()}catch(e){}},150)};
+  $('salaTmGo').addEventListener('click',go);$('salaTm').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  setInterval(()=>{const b=$('salaLoad');if(!b)return;const need=!!exN()&&!((window._seq||[]).length);if(b.hidden===need)b.hidden=!need;if(window.EMAX_EN){$('salaLoadL').textContent='Type the load for your working sets here'}},500)})();
+
 {const _a=arDraw;arDraw=function(){const r=_a.apply(this,arguments);try{uniDraw();duoDraw()}catch(e){}return r}}
 setInterval(()=>{try{cpDraw();if($('uniSide'))$('uniSide').textContent=UNI.on()?`Lado ${UNI.side} de 2 · entre lados ${mmss(UNI.chgFor())}`:''}catch(e){}},1000);
 $('name')&&$('name').addEventListener('input',()=>{UNI.side=1;uniDraw();duoDraw()});

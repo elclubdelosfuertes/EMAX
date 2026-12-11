@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211022158">
+<meta name="emax-build" content="20261211043310">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211022158';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211043310';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
@@ -1213,7 +1213,8 @@ function recDraw(){const b=$('recBody');if(!b)return;const l=recList();
   if(!l.length){b.innerHTML='<div class="empty">Cuando registres sesiones aquí verás tu mejor marca en cada ejercicio.</div>';return}
   const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10),nm=recWeek(lim).length;
   b.innerHTML=(nm?`<p style="margin:0 0 10px"><b>🏆 ${nm} récord${nm>1?'s':''} en los últimos 30 días.</b></p>`:'')+
-    l.map(x=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)"><span>${esc(x.ex)}</span><span style="text-align:right;white-space:nowrap"><b style="color:var(--gold)">${String(x.v).replace('.',',')} kg</b> · ${esc(semReps(x.e))}<br><span class="hint">${dmy(x.date)}</span></span></div>`).join('')}
+    (()=>{const G=[],M={};l.forEach(x=>{const k=String(x.ex).indexOf(' · '),g=k>0?x.ex.slice(0,k):'Otros',n=k>0?x.ex.slice(k+3):x.ex;if(!M[g]){M[g]=[];G.push(g)}M[g].push({x,n})});
+      return G.map(g=>`<div style="margin:16px 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700">${esc(g)}</div>`+M[g].map(({x,n})=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)"><span style="line-height:1.3;font-size:15px">${esc(n)}</span><span style="text-align:right;line-height:1.25"><b style="color:var(--gold);font-size:17px;white-space:nowrap">${String(x.v).replace('.',',')} kg</b><br><span class="hint" style="white-space:nowrap;font-size:12.5px">${esc(semReps(x.e))} · ${dmy(x.date)}</span></span></div>`).join('')).join('')})()}
 function recShow(r,ex){
   const o=document.createElement('div');o.id='recPop';o.setAttribute('role','alertdialog');o.setAttribute('aria-label','Nuevo récord');
   o.style.cssText='position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.82)';

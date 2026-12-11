@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211044528">
+<meta name="emax-build" content="20261211050915">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211044528';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211050915';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
@@ -2008,26 +2008,26 @@ const exN=()=>($('name')?$('name').value.trim():'');
 const UNI_RE=/unilateral|un brazo|una mano|una pierna|a un lado|b[uú]lgara|zancad|lunge|step[- ]?up|concentrad|iso-?lateral|pistol|alterno|alternad|remo con mancuerna|patada de gl[uú]teo/i;
 const UNI={side:1,skip:false,
   on(){const m=LSg('emaxUniEx',{}),n=exN();return n in m?!!m[n]:UNI_RE.test(n.split('·').pop())},
-  chg(){return +LSg('emaxUniChg',10)||10},rest(){return +LSg('emaxUniRest',0)||0}};
+  chg(){return LSg('emaxUniChg','auto')},chgFor(){const v=UNI.chg();if(v!=='auto'&&+v>0)return +v;const n=exN().split('·').pop();return /b[uú]lgara|zancad|lunge|step|remo|peso muerto|rumano|sentadilla|prensa|hip|pistol|dominad/i.test(n)&&!/polea|cable/i.test(n)?150:90},rest(){return +LSg('emaxUniRest',0)||0}};
 window.UNI=UNI;
 const fmt=v=>String(Math.round(v*100)/100).replace('.',',');
 // --- interfaz unilateral ---
 $('mSer').insertAdjacentHTML('afterend',`<div id="uniBox" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px">
   <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><button type="button" class="chipb" id="uniTg" aria-pressed="false">🦵 Unilateral</button><b id="uniSide" style="color:var(--gold)"></b></div>
-  <div id="uniOpt" hidden><div class="row2" style="margin-top:8px"><label>Cambio de lado<select id="uniChg">${[5,10,15,20,30].map(v=>`<option value="${v}">${v} s</option>`).join('')}</select></label>
+  <div id="uniOpt" hidden><div class="row2" style="margin-top:8px"><label>Descanso entre lados<select id="uniChg"><option value="auto">Automático (según el ejercicio)</option>${[30,60,90,120,150,180].map(v=>`<option value="${v}">${mmss(v)}</option>`).join('')}</select></label>
   <label>Descanso tras los dos lados<select id="uniRest"><option value="0">El de la serie</option>${[45,60,90,120,150,180].map(v=>`<option value="${v}">${mmss(v)}</option>`).join('')}</select></label></div>
-  <p class="hint" style="margin:6px 0 0">Haces un lado con el metrónomo, cuenta atrás para cambiar y arranca solo el otro lado. Al acabar los dos, empieza el descanso.</p></div></div>`);
+  <p class="hint" style="margin:6px 0 0">Haces un lado, descansas y el otro lado arranca solo. Automático: 2–3 min en búlgaras, zancadas y remos; hasta 2 min en poleas y máquinas (bíceps, tríceps, hombro). Al acabar los dos lados, descanso normal.</p></div></div>`);
 $('uniChg').value=String(UNI.chg());$('uniRest').value=String(UNI.rest());
-$('uniChg').addEventListener('change',()=>LSs('emaxUniChg',+$('uniChg').value));$('uniRest').addEventListener('change',()=>{LSs('emaxUniRest',+$('uniRest').value);arDraw()});
+$('uniChg').addEventListener('change',()=>{LSs('emaxUniChg',$('uniChg').value);uniDraw()});$('uniRest').addEventListener('change',()=>{LSs('emaxUniRest',+$('uniRest').value);arDraw()});
 $('uniTg').addEventListener('click',()=>{if(mRun)return;const m=LSg('emaxUniEx',{});m[exN()]=!UNI.on();LSs('emaxUniEx',m);UNI.side=1;uniDraw();arDraw()});
-function uniDraw(){const on=UNI.on();$('uniTg').setAttribute('aria-pressed',String(on));$('uniOpt').hidden=!on;$('uniSide').textContent=on?`Lado ${UNI.side} de 2`:'';cpDraw()}
+function uniDraw(){const on=UNI.on();$('uniTg').setAttribute('aria-pressed',String(on));$('uniOpt').hidden=!on;$('uniSide').textContent=on?`Lado ${UNI.side} de 2 · entre lados ${mmss(UNI.chgFor())}`:'';cpDraw()}
 // al parar el metrónomo en el lado 1: cambio de lado y arranca el lado 2
 $('mGo').addEventListener('click',()=>{if(mRun||!(mReps>0)||!UNI.on())return;
   if(UNI.side===1){UNI.skip=arAuto()&&(window._seq||[]).length>0;UNI.side=2;uniDraw();
     setTimeout(()=>{const e=$('efBox');if(e)e.remove()},260);
-    setTimeout(()=>{if(mRun)return;const p=$('mPrep'),old=p.value,v=String(UNI.chg());if(!p.querySelector(`option[value="${v}"]`))p.insertAdjacentHTML('beforeend',`<option value="${v}">${v} s</option>`);
-      p.value=v;window._uniPrep='CAMBIA DE LADO';beep(990,0.15,0.9,'square');buzz([100,60,100]);$('mGo').click();setTimeout(()=>{p.value=old;window._uniPrep=''},50+UNI.chg()*1000)},700)}
+    setTimeout(()=>{if(mRun)return;tab(false);rStart(UNI.chgFor(),'Descanso entre lados · luego lado 2');UNI.wait=true;beep(990,0.15,0.9,'square');buzz([100,60,100])},500)}
   else{UNI.side=1;uniDraw()}});
+setInterval(()=>{if(!UNI.wait||rInt||mRun)return;UNI.wait=false;tab(true);const p=$('mPrep'),old=p.value;if(!p.querySelector('option[value="10"]'))p.insertAdjacentHTML('beforeend','<option value="10">10 s</option>');p.value='10';window._uniPrep='LADO 2 · COLÓCATE';$('mGo').click();setTimeout(()=>{p.value=old;window._uniPrep=''},11000)},400);
 {const _d=arDone;arDone=function(){if(UNI.skip){UNI.skip=false;return}UNI.side=1;const r=_d.apply(this,arguments);uniDraw();return r}}
 {const _r=arRestFor;arRestFor=function(nx){const v=_r.apply(this,arguments);return UNI.on()&&UNI.rest()?UNI.rest():v}}
 {const _s=arSync;arSync=function(){const a=AR.sig,r=_s.apply(this,arguments);if(AR.sig!==a){UNI.side=1;uniDraw()}return r}}
@@ -2067,7 +2067,7 @@ setInterval(()=>{const el=$('duoPh');if(!el)return;if(!DUO.on()||!rInt){el.hidde
   else if(t<c+pset){ph=`👤 Turno de ${who} · ${mmss(c+pset-t)}`;k='b'}
   else if(left>c){ph='🫁 Descansa los dos';k='c'}
   else{ph=`🔄 Vuelve a tu peso${me!=null?': '+fmt(me)+' '+u:''} · tu turno`;k='d'}
-  el.hidden=false;el.textContent=ph;if(k!==duoLast){duoLast=k;if(k!=='c')try{beep(k==='b'?700:990,0.12,0.7,'square');buzz(80)}catch(e){}}},400);
+  el.hidden=false;el.innerHTML=esc(ph)+`<br><span style="font-weight:400;font-size:13px">⏱️ Según el ejercicio: ${mmss(rDur)} de descanso para cada uno${UNI.on()?' (y '+mmss(UNI.chgFor())+' entre lados)':''}</span>`;if(k!==duoLast){duoLast=k;if(k!=='c')try{beep(k==='b'?700:990,0.12,0.7,'square');buzz(80)}catch(e){}}},400);
 // --- 🧠 copiloto en sala ---
 $('mSer').insertAdjacentHTML('beforebegin','<div id="cpSala" role="status" style="border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.45"></div>');
 const ISO=/curl|elevaci|apertura|extensi[oó]n|pec deck|cruce|face pull|pullover|patada|abductor|aductor|gemelo|femoral|crunch|encogimiento/i;
@@ -2076,7 +2076,8 @@ function cpTxt(){const s=window._seq||[],n=curSer(),nm=exN().split('·').pop().t
   if(!s.length)return`Pon tu carga de trabajo en Cargas y te digo cada serie de «${esc(nm)}».`;
   if(!n){const nx=$('btNext');return`✅ «${esc(nm)}» terminado. ${nx&&!nx.hidden?'Pulsa «Hecho · Siguiente» y vamos con el siguiente.':'Apúntalo al final en Registrar.'}`}
   const i=s.indexOf(n),nA=s.filter(x=>!x.e).length,eIdx=i-nA,L=[];
-  if(rInt){const nx=n;L.push(`🫁 Descansa. Ahora viene: <b>${esc(nx.e?(dm?'efectiva ':'serie de trabajo ')+(eIdx+1):nx.n)}</b> · ${esc(nx.how)} × ${esc(nx.r)}.`);L.push(nx.e?'Bebe agua, respira hondo y visualiza la primera repetición lenta.':'Aprovecha para colocar el peso.')}
+  if(rInt&&UNI.wait){L.push(`🦵 <b>Descanso entre lados</b> (${mmss(UNI.chgFor())}). Luego el <b>lado 2</b> con el mismo peso y las mismas repeticiones que el lado 1.`)}
+  else if(rInt){const nx=n;L.push(`🫁 Descansa. Ahora viene: <b>${esc(nx.e?(dm?'efectiva ':'serie de trabajo ')+(eIdx+1):nx.n)}</b> · ${esc(nx.how)} × ${esc(nx.r)}.`);L.push(nx.e?'Bebe agua, respira hondo y visualiza la primera repetición lenta.':'Aprovecha para colocar el peso.')}
   else if(!n.e){L.push(n.n==='Test'?`🧪 <b>Test del día:</b> si sale fácil y limpio, hoy subes el TM. Si cuesta, lo mantienes.`:`🔥 <b>Aproximación ${i+1} de ${nA}:</b> ${esc(n.r)} reps fluidas, sin cansarte. Es para calentar y ver cómo estás hoy.`)}
   else{L.push(dm?`💥 <b>Efectiva ${eIdx+1} de ${s.length-nA}:</b> ${esc(n.how)} × ${esc(n.r)} hasta el fallo técnico.`:`💪 <b>Serie de trabajo ${eIdx+1} de ${s.length-nA}:</b> ${esc(n.how)} × ${esc(n.r)}. Para cuando te queden las repeticiones en recámara que marca.`);L.push(dm?`Bajada de ${neg} s (nunca más de 5), sin rebotes. Cuando la técnica se rompa, para.`:`Bajada controlada de ${neg} s y técnica perfecta en todas: hoy se construye la base.`);
     if(eIdx>0)L.push('Si en la anterior te sobraron repeticiones, en esta aprieta más el control.')}
@@ -2086,7 +2087,7 @@ function cpTxt(){const s=window._seq||[],n=curSer(),nm=exN().split('·').pop().t
   return '🧠 '+L.join('<br>')}
 function cpDraw(){const c=$('cpSala');if(!c)return;const h=cpTxt();if(c.innerHTML!==h)c.innerHTML=h}
 {const _a=arDraw;arDraw=function(){const r=_a.apply(this,arguments);try{uniDraw();duoDraw()}catch(e){}return r}}
-setInterval(()=>{try{cpDraw();if($('uniSide'))$('uniSide').textContent=UNI.on()?`Lado ${UNI.side} de 2`:''}catch(e){}},1000);
+setInterval(()=>{try{cpDraw();if($('uniSide'))$('uniSide').textContent=UNI.on()?`Lado ${UNI.side} de 2 · entre lados ${mmss(UNI.chgFor())}`:''}catch(e){}},1000);
 $('name')&&$('name').addEventListener('input',()=>{UNI.side=1;uniDraw();duoDraw()});
 uniDraw();duoDraw();
 })();
@@ -2898,7 +2899,7 @@ const last=+ls.g('emaxWelT')||0;if(last&&new Date(last).toDateString()===new Dat
 (function(){
   const go=v=>{const b=document.querySelector('nav [data-go="'+v+'"],[data-go="'+v+'"]');if(b)b.click();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
   const css=document.createElement('style');css.textContent='.stepBar{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid var(--gold,#d4af37);background:rgba(212,175,55,.10);font-size:14px;line-height:1.35}.stepBar b{color:var(--gold,#d4af37)}.stepBar .stepGo{display:block;width:100%;margin-top:8px;min-height:48px;border-radius:12px;border:0;background:var(--gold,#d4af37);color:#111;font-weight:700;font-size:15px}';document.head.appendChild(css);
-  const add=(view,html)=>{const c=document.querySelector('[data-view="'+view+'"]');if(!c||c.querySelector('.stepBar'))return null;const d=document.createElement('div');d.className='stepBar';d.innerHTML=html;const h=c.querySelector('h2');if(h)h.insertAdjacentElement('afterend',d);else c.prepend(d);return d};
+  const add=(view,html)=>{const c=document.querySelector('[data-view="'+view+'"]');if(!c||c.querySelector('.stepBar'))return null;const d=document.createElement('div');d.className='stepBar';d.innerHTML=html;const h=c.querySelector('h2'),t=h&&h.parentElement!==c&&c.contains(h.parentElement)?h.parentElement:h;if(t)t.insertAdjacentElement('afterend',d);else c.prepend(d);return d};
   function init(){
     add('calc','<b>Paso 1 · Qué toca hoy.</b> Mira el ejercicio y el peso de cada serie y pulsa «▶ Empezar sesión».');
     add('reg','<b>Al acabar · Apunta tu entreno.</b> En «📝 Registrar toda la sesión» tienes todos los ejercicios del día: revisa o completa cada uno y guárdalo todo de una vez.');

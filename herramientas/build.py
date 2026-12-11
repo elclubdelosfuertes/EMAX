@@ -78,12 +78,13 @@ def build(src,dst,name,short,shim,label):
     for sz in (180,192,512):icon(sz,label).save(os.path.join(OUT,dst,f'icon-{sz}.png'))
     open(os.path.join(OUT,dst,'sw.js'),'w').write(SW.replace('__B__',BUILD))
 def icon(sz,label):
+    # todo dentro de la zona segura (círculo del 80 %) para que Android no recorte el texto
     im=Image.new('RGB',(sz,sz),'#121212');d=ImageDraw.Draw(im);G=(201,162,74)
     fb='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
-    f=ImageFont.truetype(fb,int(sz*.26));f2=ImageFont.truetype(fb,int(sz*.11))
-    for k,h in enumerate([.10,.15,.20,.25]):
-        w=sz*.07;x=sz*.29+k*sz*.115;d.rectangle([x,sz*.36-sz*h,x+w,sz*.36],fill=G)
-    d.text((sz/2,sz*.58),'EMAX',font=f,fill=(240,236,228),anchor='mm');d.text((sz/2,sz*.78),label,font=f2,fill=G,anchor='mm')
+    f=ImageFont.truetype(fb,int(sz*.19));fs=.075 if len(label)>6 else .095;f2=ImageFont.truetype(fb,int(sz*fs))
+    for k,h in enumerate([.06,.09,.12,.15]):
+        w=sz*.045;x=sz*.40+k*sz*.0625;d.rectangle([x,sz*.43-sz*h,x+w,sz*.43],fill=G)
+    d.text((sz/2,sz*.54),'EMAX',font=f,fill=(240,236,228),anchor='mm');d.text((sz/2,sz*.67),label,font=f2,fill=G,anchor='mm')
     return im
 build('app.html','app','EMAX App · Dosis Máxima','EMAX',False,'DOSIS MÁXIMA')
 build('base.html','base','EMAX Base','EMAX Base',True,'BASE')

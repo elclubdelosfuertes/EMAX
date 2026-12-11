@@ -28,6 +28,9 @@ def build(src,dst,name,short,shim,label):
     s=open(os.path.join(SRC,src)).read()
     assert s.count(LOCK_OLD)==1 and s.count(HINT_OLD)==1
     s=s.replace(LOCK_OLD,LOCK_NEW).replace(HINT_OLD,HINT_NEW)
+    # en la web los datos no se borran: recordatorio de copia solo cada 30 días y más suave
+    s=s.replace("show=L>=3&&days>=7","show=L>=3&&days>=30")
+    s=s.replace("Tus entrenos solo están en este móvil. Si se borra el navegador, se pierden. Haz la copia y guárdala en tu WhatsApp: 10 segundos.","Por si cambias de móvil: haz una copia de vez en cuando y guárdala en tus Notas (Historial → Hacer copia → Copiar entera).")
     i=s.index('<head>')+6
     s=s[:i]+'\n'+(SHIM if shim else '')+head(name,short)+s[i:]
     os.makedirs(os.path.join(OUT,dst),exist_ok=True)

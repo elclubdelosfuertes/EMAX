@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211150454">
+<meta name="emax-build" content="20261211152555">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211150454';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211152555';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -464,12 +464,12 @@ function calc(){
   const P=phase();
   const sch=mode==='primero'?P.warm:P.next;
   const rows=sch.map(x=>{let c=fit(o,T*x.p,'near');if(c.v>=eff.v)c=fit(o,eff.v-1e-3,'floor');return{...x,c,pct:Math.round(c.v/T*100),d:'1 min'}});
-  const effRow={n:`Series de trabajo × ${P.sets}`,c:eff,pct:100,r:`${P.lo}–${P.hi}`,d:P.d,e:1};
+  const effRow={n:`Series de trabajo × ${P.sets}`,c:eff,pct:100,r:`${P.lo===P.hi?P.lo:P.lo+'–'+P.hi}`,d:P.d,e:1};
   const all=[...rows,effRow];
   window._seq=[...rows.map(r=>({n:r.t?'Test':r.n,how:r.c.how,v:r.c.v,r:r.r,d:r.d})),...Array.from({length:P.n},(_,k)=>({n:'Efectiva '+(k+1),how:eff.how,v:eff.v,r:effRow.r,d:effRow.d,e:1}))];try{arSync()}catch(e){}
   const shownV=r=>eq==='corp'?r.c.lastre:r.c.v;
   const lbl=r=>eq==='corp'?(r.c.lastre>0?'+'+f2(r.c.lastre):r.c.lastre<0?f2(-r.c.lastre)+' ay.':'0'):f2(r.c.v);
-  $('big').innerHTML=`${lbl(effRow)} <small>${eq==='corp'?(eff.lastre<0?'kg ayuda':'kg lastre'):u} × ${P.lo}–${P.hi}</small>`;
+  $('big').innerHTML=`${lbl(effRow)} <small>${eq==='corp'?(eff.lastre<0?'kg ayuda':'kg lastre'):u} × ${P.lo===P.hi?P.lo:P.lo+'–'+P.hi}</small>`;
   $('rirBox').hidden=!!P.norir;$('sub').textContent=`${P.sets} series · ${P.norir?'sin llegar al fallo':'RIR '+P.rir} · negativa ${P.neg} · descanso ${P.d}`;
   const mx=Math.max(...all.map(r=>r.c.v),1);
   $('stairs').innerHTML=all.map(r=>`<div class="step${r.e?' eff':''}${r.t?' test':''}"><div class="bar" style="height:${Math.max(30,r.c.v/mx*100)}%"><b>${lbl(r)}</b><span>${r.pct}%</span></div><div class="cap"><b>× ${r.r}</b>${r.e?'Trabajo':esc(r.n.replace('Calentamiento','Calent.').replace('Aproximación','Aprox.').replace(' (opcional)',''))}</div></div>`).join('');
@@ -1247,7 +1247,7 @@ function fatDraw(){const s=fatState();['fatReg','fatHist'].forEach(id=>{const b=
     const T=$('mSerT'),H=$('mSerH');
     if(!s.length){const nb=$('eq').value==='corp'&&!(parseFloat(String($('bw').value).replace(',','.'))>0);T.textContent=nb?'Falta tu peso corporal':'Elige tu ejercicio';H.textContent=nb?'Ponlo en Cargas (o tu peso en el check-in) y te saldrá cada serie con su lastre.':'En Cargas o en Mi rutina: aquí te saldrá cada serie con su carga.';$('mSerP').disabled=$('mSerN').disabled=true}
     else if(!n){T.textContent='Ejercicio terminado';H.textContent='Ve a Registrar y apunta tus efectivas.';$('mSerP').disabled=false;$('mSerN').disabled=true}
-    else{const tot=($('eq').value!=='corp'&&isFinite(n.v)&&!/^\s*\d/.test(n.how))?String(Math.round(n.v*100)/100).replace('.',',')+' '+unit()+' · ':'';T.textContent=serLab(s,i);const isL=n.e&&!s.slice(i+1).some(x=>x.e);H.textContent=`${tot}${n.how} · ${n.r} reps${n.e?' · '+(typeof failWk==='function'&&failWk()&&isL?'al fallo técnico':'deja '+(typeof tgtTxt==='function'?tgtTxt(tgtFor(isL)):'1–2 en recámara')):''}`;$('mSerP').disabled=i===0;$('mSerN').disabled=false}
+    else{const tot=($('eq').value!=='corp'&&isFinite(n.v)&&!/^\s*\d/.test(n.how))?String(Math.round(n.v*100)/100).replace('.',',')+' '+unit()+' · ':'';T.textContent=serLab(s,i);const isL=n.e&&!s.slice(i+1).some(x=>x.e);H.textContent=`${tot}${n.how} · ${n.r} reps${n.e?' · '+((()=>{try{return failWk()}catch(e){return false}})()&&isL?'al fallo técnico':'deja '+(()=>{try{return tgtTxt(tgtFor(isL))}catch(e){return'1–2 en recámara'}})()):''}`;$('mSerP').disabled=i===0;$('mSerN').disabled=false}
     const f=$('fsSer');if(f)f.textContent=n?`${serLab(s,i)} · ${n.how} · ${n.r} reps`:'';
     const sn=$('seqNow');if(sn&&n)sn.innerHTML=`<b>${esc(serLab(s,i))} · ${esc($('name').value.trim()||'')}</b><br>${esc(n.how)} × ${esc(n.r)}`}
   const ad=arDraw;arDraw=function(){ad.apply(this,arguments);try{serDraw()}catch(e){}};
@@ -1298,11 +1298,11 @@ function toast(html,ms){let t=$('bToast');if(t)t.remove();t=document.createEleme
     const ph=phForWk(w),P=PH[ph],fw=w>=FAILW,pct=Math.round(w/TOT*100);
     b.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><b>📅 Mes ${mesOf(w)} de 8 · semana ${w} de ${TOT} · ${PHF[ph]}</b><button type="button" id="wkEd" style="background:none;border:0;color:var(--soft);text-decoration:underline;font-size:13px;cursor:pointer">cambiar</button></div>
       <div style="height:8px;border-radius:4px;background:var(--line);overflow:hidden"><div style="height:100%;width:${pct}%;background:var(--gold)"></div></div>
-      <span style="font-size:14px">${(()=>{try{const n=learned().length;return n?'📚 '+n+' ejercicio'+(n===1?'':'s')+' dominado'+(n===1?'':'s')+' · ':''}catch(e){return ''}})()}${P.lo}–${P.hi} reps · deja ${tgtTxt(TGT[ph])} · negativa 3 s${fw?' · <b style="color:var(--gold)">🔥 última serie de cada ejercicio al fallo técnico</b>':''}</span><div id="wkEdBox" hidden>${sel(w)}</div>`;
+      <span style="font-size:14px">${(()=>{try{const n=learned().length;return n?'📚 '+n+' ejercicio'+(n===1?'':'s')+' dominado'+(n===1?'':'s')+' · ':''}catch(e){return ''}})()}${P.lo===P.hi?P.lo:P.lo+'–'+P.hi} reps · deja ${tgtTxt(TGT[ph])} · negativa 3 s${fw?' · <b style="color:var(--gold)">🔥 última serie de cada ejercicio al fallo técnico</b>':''}</span><div id="wkEdBox" hidden>${sel(w)}</div>`;
     $('wkEd').onclick=()=>{const e=$('wkEdBox');e.hidden=!e.hidden};
     $('wkSel').onchange=()=>{wkSet(+$('wkSel').value);phSync();wkDraw();try{coachDraw()}catch(e){}};
     // aviso de cambio de fase
-    try{const seen=localStorage.getItem('emaxBasePhSeen');if(seen&&seen!==ph){toast(`<b>🎉 Empiezas la ${PHF[ph]}</b><br>${P.lo}–${P.hi} repeticiones · deja ${tgtTxt(TGT[ph])}${fw?' · la última serie de cada ejercicio, al fallo técnico':''}.`,9000)}localStorage.setItem('emaxBasePhSeen',ph)}catch(e){}
+    try{const seen=localStorage.getItem('emaxBasePhSeen');if(seen&&seen!==ph){toast(`<b>🎉 Empiezas la ${PHF[ph]}</b><br>${P.lo===P.hi?P.lo:P.lo+'–'+P.hi} repeticiones · deja ${tgtTxt(TGT[ph])}${fw?' · la última serie de cada ejercicio, al fallo técnico':''}.`,9000)}localStorage.setItem('emaxBasePhSeen',ph)}catch(e){}
     };
   // # semana:N en la rutina que manda el entrenador
   if(typeof rutDo==='function'){const r0=rutDo;window.rutDo=rutDo=function(t){const m=String(t||'').match(/#\s*semana:\s*(\d{1,2})/i);if(m)wkSet(Math.min(TOT,Math.max(1,+m[1])));tecLoad(t);const r=r0.apply(this,arguments);phSync();wkDraw();return r}}
@@ -1329,13 +1329,13 @@ function tecFor(n){if(!n)return '';const m=tecMap();if(m[n])return m[n];const s=
   $('mGo').addEventListener('click',()=>{if(mRun||!pend)return;const p=pend;pend=null;const reps=mReps;setTimeout(()=>show(p,reps),120)});
   function show(p,reps){let c=$('efBox');if(c)c.remove();const host=!$('restBox').hidden?$('restBox'):$('metBox');const P=phase(),last=p.k===p.nE-1,tg=tgtFor(last);
     c=document.createElement('div');c.id='efBox';c.style.cssText='border:2px solid var(--gold);border-radius:14px;padding:12px;margin:0 0 10px;display:grid;gap:10px';
-    c.innerHTML=`<b style="font-size:16px">✍️ Serie de trabajo ${p.k+1} de ${p.nE}</b><span class="hint" style="margin:0">${esc(p.n.how)} · objetivo ${P.lo}–${P.hi} reps · deja ${tgtTxt(tg)}</span>
+    c.innerHTML=`<b style="font-size:16px">✍️ Serie de trabajo ${p.k+1} de ${p.nE}</b><span class="hint" style="margin:0">${esc(p.n.how)} · objetivo ${P.lo===P.hi?P.lo:P.lo+'–'+P.hi} reps · deja ${tgtTxt(tg)}</span>
       <div style="display:flex;align-items:center;gap:10px"><span style="flex:1">Repeticiones hechas</span><button type="button" class="chipb" data-d="-1" style="min-width:48px">−</button><b id="efR" style="font:400 34px/1 Anton,Impact,sans-serif;min-width:40px;text-align:center">${reps}</b><button type="button" class="chipb" data-d="1" style="min-width:48px">+</button></div>
       <div><span style="display:block;margin-bottom:6px">¿Cuántas más te cabían con buena técnica?</span><div class="plates" id="efRir">${[0,1,2,3,4].map(v=>`<button type="button" data-v="${v}">${v===0?'Ninguna':v===4?'4 o más':v}</button>`).join('')}</div></div>
       <button type="button" class="btn" id="efOk" disabled>Guardar serie</button>`;
     host.insertBefore(c,host.firstChild);let r=reps,rir=null;
     c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-      if(b.dataset.d){r=Math.max(0,Math.min(40,r+(+b.dataset.d)));c.querySelector('#efR').textContent=r;try{window._tutAdj(r,`${P.lo}–${P.hi}`)}catch(x){}}
+      if(b.dataset.d){r=Math.max(0,Math.min(40,r+(+b.dataset.d)));c.querySelector('#efR').textContent=r;try{window._tutAdj(r,`${P.lo===P.hi?P.lo:P.lo+'–'+P.hi}`)}catch(x){}}
       else if(b.dataset.v!=null&&!b.dataset.f&&!b.dataset.n&&!b.dataset.t){rir=+b.dataset.v;c.querySelectorAll('#efRir button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));c.querySelector('#efOk').disabled=false}
       else if(b.id==='efOk'){const k=key();EF[k]=EF[k]||{sets:[]};EF[k].sets[p.k]={r,rir};fill(EF[k],p.nE);
         let fb='';if(rir<tg[0])fb=`⚠️ Te has pasado: en esta fase deja ${tgtTxt(tg)}. Aún estás construyendo la técnica; no hace falta llegar al fallo.`;
@@ -1543,7 +1543,7 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxBaseLearn')||
     if(!n){b.innerHTML='<p class="hint">Elige un ejercicio de tu rutina y aquí te explico paso a paso cómo colocarte y cómo hacerlo.</p>';return}
     if(!g){b.innerHTML='<p class="hint">Para este ejercicio aún no tengo la guía. Fíjate en la foto de arriba y pídele las claves a tu entrenador.</p>';return}
     const L=learned(),ok=L.includes(n),P=phase();
-    b.innerHTML=`<p class="hint" style="margin:0">${esc(g.t)} · léelo antes de tu primera serie. En esta fase: ${P.lo}–${P.hi} repeticiones, bajando siempre en 3 segundos.</p>
+    b.innerHTML=`<p class="hint" style="margin:0">${esc(g.t)} · léelo antes de tu primera serie. En esta fase: ${P.lo===P.hi?P.lo:P.lo+'–'+P.hi} repeticiones, bajando siempre en 3 segundos.</p>
       ${sec('📍','1 · Colócate',ol(g.col),true)}${sec('▶️','2 · El movimiento',ol(g.mov),true)}${sec('🌬️','3 · Respira',esc(g.resp))}${sec('🎯','4 · Dónde lo tienes que notar',esc(g.sie))}${sec('❌','5 · Errores típicos',ul(g.err))}${sec('🛡️','6 · Seguridad',esc(g.seg))}${g.mus?sec('💪','7 · Músculos que trabajas',ul(g.mus)):''}${g.les?sec('🩺','8 · Lesiones que te ayuda a prevenir',ul(g.les)):''}${g.ctrl?sec('🧠','9 · Por qué controlar protege tu articulación',esc(g.ctrl)):''}
       <button type="button" class="btn${ok?' alt':''}" id="guiaOk">${ok?'✅ Ya lo domino':'✓ Entendido: ya sé colocarme'}</button>
       <p class="hint" style="margin:0">📚 Técnica aprendida: <b>${L.length}</b> ejercicio${L.length===1?'':'s'}</p>`;
@@ -2318,7 +2318,7 @@ function coachMsgs(){const L=logs(),C=checks().slice().sort((a,b)=>a.date<b.date
   const ds=x=>new Date(x+'T12:00:00'),age=x=>Math.round((ds(td)-ds(x))/864e5);
   const first=L.length?L.map(e=>e.date).sort()[0]:null,wk=first?Math.floor(age(first)/7)+1:0;
   // 1 · en qué fase de adaptación estás
-  if(!IS_DM&&typeof wkNow==='function'&&wkNow()){const w=wkNow(),ph=phForWk(Math.min(w,TOT)),P=PH[ph];
+  if(!IS_DM&&(()=>{try{return wkNow()}catch(e){return 0}})()){const w=wkNow(),ph=phForWk(Math.min(w,TOT)),P=PH[ph];
     M.push(['🧭',`Mes ${mesOf(Math.min(w,TOT))} de 8 de la Base · ${PHF[ph]}`,ph==='m1'?'Estás en plena adaptación: tu sistema nervioso está aprendiendo a mover cada ejercicio. Por eso al principio subes rápido de fuerza sin haber ganado aún mucho músculo.':ph==='m2'?'Tu cuerpo ya coordina mejor. Ahora empiezan a adaptarse los tendones y el músculo: más carga con la misma técnica limpia.':ph==='m3'?'Fase de construir: ya controlas la técnica y te acercas al esfuerzo real. Cada semana tus articulaciones toleran más carga.':ph==='m45'?'Fase de fuerza: ya trabajas en 6–8 repeticiones, cerca del fallo y con técnica limpia. Aquí se gana la base de fuerza para la Dosis Máxima.':'Preparación para la Dosis Máxima: intensidad alta con técnica impecable. Cada semana estás más cerca.'])}
   else if(wk&&IS_DM){M.push(['🧭',`Semana ${wk} en la Dosis Máxima`,wk<=2?'Ya vienes de 8 meses de Base: aquí no hay adaptación. Ahora toca aprender a llegar al fallo técnico de verdad en cada serie efectiva, con la técnica limpia que ya dominas.':wk<=8?'Estás asentando la Dosis Máxima: frecuencia 1, una serie efectiva al fallo y cargas que suben cuando completas el rango. Cuida el descanso entre sesiones para llegar fresco.':'Dosis Máxima consolidada: cada kilo cuesta más, así que mandan la intensidad, el sueño y la comida. Apunta todo y deja que la app te diga cuándo subir.'])}
   else if(wk){M.push(['🧭',`Llevas ${wk} semana${wk>1?'s':''} entrenando`,wk<=4?'Fase de adaptación: tu sistema nervioso aprende a reclutar más fibras. Por eso ganas fuerza muy rápido al principio. Lo importante ahora es la técnica.':wk<=12?'Fase de progreso: tus músculos y tendones ya se han adaptado al ritmo. Ahora toca ir sumando carga semana a semana.':'Fase avanzada: cada progreso cuesta más, por eso la intensidad y la recuperación mandan. Cada kilo cuenta.'])}

@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211150454">
+<meta name="emax-build" content="20261211152555">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211150454';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211152555';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -463,11 +463,11 @@ function calc(){
   });
   const effRow={n:'Efectivas 1 y 2',c:eff,pct:100,r:'5–6',d:heavy?'3–5 min':'2–3 min',e:1};
   const all=[...rows,effRow];
-  window._seq=[...rows.map(r=>({n:r.t?'Test':r.n,how:r.c.how,v:r.c.v,r:r.r,d:r.d})),...Array.from({length:2},(_,k)=>({n:'Efectiva '+(k+1),how:eff.how,v:eff.v,r:effRow.r,d:effRow.d,e:1}))];try{arSync()}catch(e){}
+  window._seq=[...rows.map(r=>({n:r.t?'Test':r.n,how:r.c.how,v:r.c.v,r:r.r,d:r.d})),...Array.from({length:(window._effN||2)},(_,k)=>({n:'Efectiva '+(k+1),how:eff.how,v:eff.v,r:effRow.r,d:effRow.d,e:1}))];try{arSync()}catch(e){}
   const shownV=r=>eq==='corp'?r.c.lastre:r.c.v;
   const lbl=r=>eq==='corp'?(r.c.lastre>0?'+'+f2(r.c.lastre):r.c.lastre<0?f2(-r.c.lastre)+' ay.':'0'):f2(r.c.v);
   $('big').innerHTML=`${lbl(effRow)} <small>${eq==='corp'?(eff.lastre<0?'kg ayuda':'kg lastre'):u} × 5–6</small>`;
-  $('sub').textContent=`2 efectivas · negativa 3–5 s · hasta FTT · descanso ${effRow.d}`;
+  $('sub').textContent=`${window._effN||2} efectivas · negativa 3–5 s · hasta FTT · descanso ${effRow.d}`;
   const mx=Math.max(...all.map(r=>r.c.v),1);
   $('stairs').innerHTML=all.map(r=>`<div class="step${r.e?' eff':''}${r.t?' test':''}"><div class="bar" style="height:${Math.max(30,r.c.v/mx*100)}%"><b>${lbl(r)}</b><span>${r.pct}%</span></div><div class="cap"><b>× ${r.r}</b>${r.e?'Efectivas':r.t?'Test':esc(r.n)}</div></div>`).join('');
   $('list').innerHTML=all.map(r=>{
@@ -2196,6 +2196,7 @@ function isoStop(){const t=(performance.now()-ISO.t0)/1000-ISO.prep;ISO.run=0;ca
 function all(){try{isoInit();isoDraw()}catch(e){}try{bar();deco()}catch(e){}}
 setTimeout(all,0);window.addEventListener('load',()=>setTimeout(all,300));
 $('name')&&$('name').addEventListener('input',()=>{ISO.sets=[];setTimeout(()=>{isoDraw();deco()},0)});
+if(typeof PH==='undefined'){const _cD=calc;calc=function(){const pl=(isoLS('emaxPlanEx',{})[($('name')||{}).value||'']||''),m=pl.match(/\/(\d+)x/);window._effN=m?+m[1]:2;try{return _cD.apply(this,arguments)}finally{window._effN=2}}}
 if(typeof PH!=='undefined'){const _cP=calc;calc=function(){const k=($('ph')||{}).value,P=PH[k],pl=(isoLS('emaxPlanEx',{})[($('name')||{}).value||'']||'');
   if(!P||!pl)return _cP.apply(this,arguments);const m=pl.match(/^([^/]*)\/(\d+)x(\d+)-(\d+)$/);if(!m)return _cP.apply(this,arguments);
   const w=m[1]==='-'?[]:m[1].split(',').map((t,i,a)=>{const[p,r]=t.split('x');return{p:+p/100,r,n:a.length>1?'Aproximación '+(i+1):(+p<=60&&+r>=8?'Serie suave':'Aproximación')}});

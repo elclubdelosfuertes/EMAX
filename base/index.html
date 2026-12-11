@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261211164526">
+<meta name="emax-build" content="20261211165331">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261211164526';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261211165331';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
@@ -2888,7 +2888,8 @@ drawSaved();ui();syncLogDefaults();drawHist();drawRpes();
 (function(){
 const K='CdlF-EMAX-2026-k7',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',GRACE='2026-12-16',KEY='emaxAccess';
 const sig=s=>{let h=0x811c9dc5;for(const c of K+s){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}let o='';for(let i=0;i<4;i++){o+=A[h%32];h=Math.floor(h/32)}return o};
-const parse=c=>{const m=String(c||'').toUpperCase().replace(/\s+/g,'').match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);if(!m||sig(m[1]+'|'+m[2])!==m[3])return null;
+let OLD=null;try{OLD=(localStorage.getItem(KEY)||'').toUpperCase()}catch(e){}
+const parse=c=>{const cc=String(c||'').toUpperCase().replace(/\s+/g,''),m=cc.match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);if(!m)return null;const okN=sig(m[1]+'|'+m[2]+'|BASE')===m[3],okL=sig(m[1]+'|'+m[2])===m[3]&&cc===OLD;if(!okN&&!okL)return null;
   const d='20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4,6);return{name:m[1],exp:d}};
 const today=()=>(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 const left=exp=>Math.floor((new Date(exp+'T23:59:59')-new Date())/864e5);

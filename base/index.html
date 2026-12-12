@@ -7,15 +7,16 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261212132613">
+<meta name="emax-build" content="20261212141156">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261212132613';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261212141156';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
-window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
+window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no" class="notranslate">
 <head><meta name="theme-color" content="#111111">
 <meta name="color-scheme" content="dark">
 <meta charset="utf-8">
@@ -2372,7 +2373,7 @@ function bpmOf(t){t=String(t||'');let m=t.match(/(\d{2,3})\s*[–-]\s*(\d{2,3})\
 function dayNow(){try{const R=rutGet();if(!R||!R.days)return null;const c=$('sesCard'),nm=c&&c.querySelector('b')?c.querySelector('b').textContent.trim():'';let d=R.days.find(x=>x.n===nm);if(!d){const i=dayToday();d=i!=null?R.days[i]:null}return d}catch(e){return null}}
 function rxOf(d){if(!d)return'';return d.rest?(d.note||''):(d.cardio||'')}
 // --- estado (sobrevive a recargas: se guarda la hora de inicio) ---
-const SK='emaxCdRun';let st=LG(SK,null),tk=0,lastTip=-1,lastMark=-1,lastPh='';
+const SK='emaxCdRun';let endArm=0;let st=LG(SK,null),tk=0,lastTip=-1,lastMark=-1,lastPh='';
 function save(){LS(SK,st)}
 function elapsed(){if(!st)return 0;return (st.acc||0)+(st.t0?(Date.now()-st.t0)/1000:0)}
 function voiceOn(){const v=$('mVoice');return !(v&&v.value==='0')}
@@ -2410,16 +2411,16 @@ function open(){const d=forDay||dayNow(),rx=st&&st.rx!=null?st.rx:rxOf(d);cfg.rx
   $('cdBox').hidden=false;document.documentElement.style.overflow='hidden';chips();draw();try{const sel=$('cdD').querySelector('[style*="var(--gold)"]');if(sel)$('cdD').scrollLeft=sel.offsetLeft-$('cdD').offsetLeft-60}catch(e){}
   if(!st)tipShow(0)}
 function close(){$('cdBox').hidden=true;document.documentElement.style.overflow=''}
-function tipShow(i){const L=tipList();if(!L.length)return;const t=L[i%L.length];$('cdTip').innerHTML='💡 '+esc(T(t[0],t[1]))}
+function tipShow(i){const L=tipList();if(!L.length)return;const t=L[i%L.length],h='💡 '+esc(T(t[0],t[1]));if($('cdTip').innerHTML!==h)$('cdTip').innerHTML=h}
 function phase(){if(!st||!st.int)return null;const e=elapsed(),c=st.int.h+st.int.e,p=e%c;return p<st.int.h?{k:'h',left:st.int.h-p}:{k:'e',left:c-p}}
 function draw(){const run=!!(st&&st.t0),dur=((st&&st.d)||cfg.d)*60,e=elapsed(),left=dur-e;
-  $('cdSet').style.opacity=st?'.55':'1';$('cdSet').style.pointerEvents=st?'none':'';
-  $('cdClk').textContent=st?mmss(Math.max(0,left)):mmss(dur);$('cdBar').style.width=Math.min(100,dur?e/dur*100:0)+'%';
-  const ph=phase();$('cdPh').textContent=!st?T('Listo cuando quieras','Ready when you are'):!run?T('En pausa','Paused'):ph?(ph.k==='h'?T('🔥 FUERTE · ','🔥 HARD · '):T('😮‍💨 SUAVE · ','😮‍💨 EASY · '))+mmss(ph.left):T('A buen ritmo','Steady pace');
-  $('cdSub').textContent=st?T(`Llevas ${mmss(e)} · quedan ${mmss(Math.max(0,left))}`,`${mmss(e)} done · ${mmss(Math.max(0,left))} to go`):T('Toca Empezar y deja el móvil a la vista: te aviso de cada tramo.','Tap Start and keep your phone in sight: I\'ll call out every stretch.');
-  $('cdGo').textContent=!st?T('▶ Empezar','▶ Start'):run?T('⏸ Pausa','⏸ Pause'):T('▶ Seguir','▶ Resume');
-  $('cdEnd').textContent=st?T('🏁 Terminar','🏁 Finish'):T('Cerrar','Close');
-  $('cdFoot').textContent=T('Al terminar se apunta solo y mañana te sale en el check-in («Cardio de ayer»).','When you finish it is saved and tomorrow it appears in your check-in («Yesterday\'s cardio»).')}
+  {const o=st?'.55':'1';if($('cdSet').style.opacity!==o){$('cdSet').style.opacity=o;$('cdSet').style.pointerEvents=st?'none':''}}
+  const sx=(id,v)=>{const el=$(id);if(el.textContent!==v)el.textContent=v};sx('cdClk',st?mmss(Math.max(0,left)):mmss(dur));const bw=Math.min(100,dur?e/dur*100:0).toFixed(1)+'%';if($('cdBar').style.width!==bw)$('cdBar').style.width=bw;
+  const ph=phase();sx('cdPh',!st?T('Listo cuando quieras','Ready when you are'):!run?T('En pausa','Paused'):ph?(ph.k==='h'?T('🔥 FUERTE · ','🔥 HARD · '):T('😮‍💨 SUAVE · ','😮‍💨 EASY · '))+mmss(ph.left):T('A buen ritmo','Steady pace'));
+  sx('cdSub',st?T(`Llevas ${mmss(e)} · quedan ${mmss(Math.max(0,left))}`,`${mmss(e)} done · ${mmss(Math.max(0,left))} to go`):T('Toca Empezar y deja el móvil a la vista: te aviso de cada tramo.','Tap Start and keep your phone in sight: I\'ll call out every stretch.'));
+  sx('cdGo',!st?T('▶ Empezar','▶ Start'):run?T('⏸ Pausa','⏸ Pause'):T('▶ Seguir','▶ Resume'));
+  if(!endArm)sx('cdEnd',st?T('🏁 Terminar','🏁 Finish'):T('Cerrar','Close'));
+  sx('cdFoot',T('Al terminar se apunta solo y mañana te sale en el check-in («Cardio de ayer»).','When you finish it is saved and tomorrow it appears in your check-in («Yesterday\'s cardio»).'))}
 function tick(){if(!st||!st.t0)return;const dur=st.d*60,e=elapsed();
   // tramos de intervalos
   const ph=phase();if(ph&&ph.k!==lastPh){if(lastPh){try{beep(ph.k==='h'?1100:660,0.25,0.9,'square');setTimeout(()=>beep(ph.k==='h'?1100:660,0.25,0.9,'square'),350)}catch(x){}buzz([200,100,200]);speak(ph.k==='h'?T('Fuerte','Hard'):T('Suave','Easy'))}lastPh=ph.k}
@@ -2443,7 +2444,7 @@ function finish(full){if(!st)return;clearInterval(tk);const e=elapsed(),min=Math
   setTimeout(()=>{if(!st){draw();$('cdClk').textContent=min+'′'}},50);try{if(window.sesDraw)sesDraw()}catch(x){}}
 $('cdX').onclick=close;
 $('cdGo').onclick=start;
-let endArm=0;$('cdEnd').onclick=()=>{if(!st){close();return}if(elapsed()<60||Date.now()-endArm<4000){endArm=0;finish(false);return}endArm=Date.now();$('cdEnd').textContent=T('¿Seguro? Toca otra vez','Sure? Tap again');setTimeout(()=>{if(st)draw()},4000)};
+$('cdEnd').onclick=()=>{if(!st){close();return}if(elapsed()<60||Date.now()-endArm<4000){endArm=0;finish(false);return}endArm=Date.now();$('cdEnd').textContent=T('¿Seguro? Toca otra vez','Sure? Tap again');setTimeout(()=>{endArm=0;if(st)draw()},4000)};
 $('cdM').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||st)return;cfg.m=b.dataset.m;chips();tipShow(0)});
 $('cdD').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||st)return;cfg.d=+b.dataset.d;const sl=$('cdD').scrollLeft;chips();$('cdD').scrollLeft=sl;draw()});
 $('cdI').addEventListener('change',draw);

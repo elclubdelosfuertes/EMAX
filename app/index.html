@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261214142802">
+<meta name="emax-build" content="20261214151057">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261214142802';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261214151057';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2313,7 +2313,7 @@ window.addEventListener('load',()=>{lay();qDraw()});
 })();
 // la rutina trae el cardio de cada día de entreno («# cardio: …» tras sus ejercicios)
 {const _ri3=rutImport;rutImport=function(txt){const H=[];let last=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();let m=x.match(/^==\s*(.+)$/);if(m){last={n:m[1].trim(),rest:/descanso/i.test(m[1]),has:0,c:''};H.push(last);return}
-    m=x.match(/^#\s*cardio:\s*(.+)$/i);if(m&&last)last.c=m[1].trim();if(last&&!x.startsWith('#')&&x.includes('|'))last.has=1});
+    m=x.match(/^#\s*cardio:\s*(.+)$/i);if(m&&last)last.c=m[1].trim();{const q=x.match(/^#\s*sexo:\s*([mf])/i);if(q)try{localStorage.setItem('emaxSexo',JSON.stringify(q[1].toLowerCase()))}catch(e){}const p=x.match(/^#\s*peso:\s*([\d.,]+)/i);if(p)try{localStorage.setItem('emaxPesoRef',JSON.stringify(parseFloat(p[1].replace(',','.'))))}catch(e){}}if(last&&!x.startsWith('#')&&x.includes('|'))last.has=1});
   const r=_ri3(txt);try{if(r&&r.ok&&H.some(h=>h.c)){const R0=JSON.parse(localStorage.getItem(RUT.key)||'null');if(R0&&R0.days){const used=new Set();
     H.forEach(h=>{if(!h.has||!h.c)return;const i=R0.days.findIndex((d,j)=>!used.has(j)&&!d.rest&&String(d.n).trim()===h.n);if(i<0)return;used.add(i);R0.days[i].cardio=h.c});
     localStorage.setItem(RUT.key,JSON.stringify(R0))}}}catch(e){}return r}}
@@ -2446,6 +2446,85 @@ if(st){if(st.t0){tk=setInterval(tick,500)}}
 // --- check-in: «Cardio de ayer» se rellena solo con lo que hiciste con el reloj ---
 setInterval(()=>{try{const c=$('ckC'),dt=$('ckDate');if(!c||!dt||c.value!==''||c.dataset.cdAuto===dt.value)return;const d=new Date((dt.value||today())+'T12:00:00');d.setDate(d.getDate()-1);const k=d.toISOString().slice(0,10),L=LG('emaxCardioLog',{});if(+L[k]>0){c.value=String(L[k]);c.dataset.cdAuto=dt.value;c.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}},1000);
 window._CD={open,close,start,finish,st:()=>st,elapsed,cfg:()=>cfg,minsOf,intOf,bpmOf,machOf};
+})();
+// ---------- 💪 TU NIVEL DE FUERZA: máximo estimado con tus registros, comparado con millones de levantamientos (Strength Level) según tu peso y sexo ----------
+(function(){if($('fzCard'))return;
+const T=(a,b)=>window.EMAX_EN?b:a;
+const LG=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},LS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const IS_BASE=typeof PH!=='undefined';
+const f1=v=>(Math.round(v*10)/10).toString().replace('.',window.EMAX_EN?'.':','),f2r=v=>(Math.round(v*100)/100).toString().replace('.',window.EMAX_EN?'.':',');
+// niveles de Strength Level: máximo a 1 repetición / peso corporal (mujer ~62 kg, hombre ~82 kg)
+const LV=[['Principiante','Beginner',5],['Novato','Novice',20],['Intermedio','Intermediate',50],['Avanzado','Advanced',80],['Élite','Elite',95]];
+const STD={f:{pierna:[.53,.81,1.18,1.61,2.09],gluteo:[.58,1.01,1.62,2.37,3.19],empuje:[.32,.51,.76,1.06,1.39],traccion:[.35,.5,.7,.93,1.17]},
+           m:{pierna:[.94,1.27,1.66,2.09,2.57],gluteo:[.72,1.13,1.86,2.77,3.55],empuje:[.71,.94,1.22,1.54,1.88],traccion:[.59,.79,1.05,1.34,1.64]}};
+const PAT=[['pierna','🦵',T('Pierna','Legs'),T('sentadilla, hack o prensa','squat, hack squat or leg press')],['gluteo','🍑',T('Glúteo','Glutes'),T('hip thrust','hip thrust')],['empuje','🏋️',T('Empuje','Push'),T('press de pecho','chest press')],['traccion','🧗',T('Tracción','Pull'),T('jalón, remo o dominadas','pulldown, row or pull-ups')]];
+// qué ejercicio cuenta para cada patrón y cómo se pasa a su equivalente (prensa ≈ sentadilla/0,6; press inclinado ≈ banca/0,9)
+function patOf(ex){const n=String(ex||'').toLowerCase().split('·').pop();
+  if(/mancuerna|goblet|b[uú]lgara|sissy|zancada|step|una pierna|un brazo|una mano|unilateral|gemelo|al ment[oó]n|meadows|landmine/.test(n))return null;
+  if(/hip thrust/.test(n))return['gluteo',1];
+  if(/prensa/.test(n))return['pierna',.6];
+  if(/sentadilla|hack|p[eé]ndulo|v-squat|perfect squat|belt squat/.test(n))return['pierna',1];
+  if(/press (de )?banca|press plano|press superior|press inclinado|press declinado|press de pecho|press (plano|inclinado) convergente/.test(n))return['empuje',/inclinado|superior/.test(n)?1/.9:1];
+  if(/dominada/.test(n))return['traccion',1,'corp'];
+  if(/jal[oó]n|remo/.test(n))return['traccion',1];
+  return null}
+function bw(){try{const c=checks().filter(x=>+x.w>0).sort((a,b)=>a.date<b.date?1:-1);if(c.length)return +c[0].w}catch(e){}const v=+String(($('bw')||{}).value||'').replace(',','.');if(v>0)return v;return +LG('emaxPesoRef',0)||0}
+function sex(){const s=LG('emaxSexo','');return s==='f'||s==='m'?s:''}
+function loadKg(e,pat,B){const t=String(e.load||'').trim();if(!t)return null;
+  if(pat[2]==='corp'){if(!B)return null;let m=t.match(/^\+\s*([\d.,]+)/);if(m)return B+parseFloat(m[1].replace(/\./g,'').replace(',','.'));m=t.match(/([\d.,]+)\s*ay/);if(m)return B-parseFloat(m[1].replace(',','.'));if(/^0\b/.test(t))return B;return null}
+  if(/ay\.|^\+|placa|pl\b|\bpin\b/i.test(t)&&!/kg/i.test(t))return null;
+  const m=t.match(/([\d.]*\d(?:,\d+)?)/);if(!m)return null;const v=parseFloat(m[1].replace(/\.(?=\d{3}\b)/g,'').replace(',','.'));return v>0?v:null}
+function repsOf(e){const a=Array.isArray(e.reps)?e.reps:[e.r1,e.r2,e.r3];return a.map(Number).filter(x=>x>0&&x<=15)}
+// mejor máximo estimado de los últimos 56 días (Epley: carga × (1 + reps/30))
+function best(){const B=bw(),out={},lim=(()=>{const d=new Date(today()+'T12:00:00');d.setDate(d.getDate()-56);return d.toISOString().slice(0,10)})();
+  logs().filter(e=>e.date>=lim).forEach(e=>{const p=patOf(e.ex);if(!p)return;const w=loadKg(e,p,B);if(!w)return;const r=Math.max(0,...repsOf(e));if(!r)return;
+    const one=w*(1+r/30)*p[1];if(!out[p[0]]||one>out[p[0]].one)out[p[0]]={one,ex:e.ex.split('·').pop().trim(),w,r,date:e.date}});return out}
+function levelOf(ratio,th){let i=0;while(i<th.length&&ratio>=th[i])i++;return i}// 0 = aún no principiante · 1..5
+function state(){const S=sex(),B=bw(),bb=best(),R={S,B,pat:{}};if(!S||!B)return R;
+  PAT.forEach(([k])=>{const th=STD[S][k],b=bb[k];if(!b){R.pat[k]=null;return}const ratio=b.one/B,lv=levelOf(ratio,th);R.pat[k]={...b,ratio,lv,next:lv<5?th[lv]:null}});return R}
+// Dosis Máxima: fuerza de Novato en 3 de 4 patrones · constancia (≥ 80 % de las semanas en los últimos 6 meses) · sin dolor fuerte 3 semanas · negativa controlada
+function dmReady(R){const L=logs(),t=new Date(today()+'T12:00:00'),dago=n=>{const d=new Date(t);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+  const okF=PAT.filter(([k])=>R.pat[k]&&R.pat[k].lv>=2).length;
+  const first=L.length?L.map(e=>e.date).sort()[0]:null,span=first?Math.min(26,Math.floor((t-new Date(first+'T12:00:00'))/(7*864e5))+1):0;
+  const wk=new Set(L.filter(e=>e.date>=dago(182)).map(e=>{const d=new Date(e.date+'T12:00:00');return Math.floor((t-d)/(7*864e5))}));
+  const okW=wk.size,needW=21;
+  const pain=L.filter(e=>e.date>=dago(21)&&+e.pain>=5);
+  const ng=L.filter(e=>e.date>=dago(21)&&(e.neg==='si'||e.neg==='no')),negOk=!ng.length||ng.filter(e=>e.neg==='si').length/ng.length>=.9;
+  const items=[
+   {ok:okF>=3,t:T(`Fuerza de Novato en 3 de 4 patrones (llevas ${okF})`,`Novice strength in 3 of 4 patterns (you have ${okF})`)},
+   {ok:okW>=needW,t:T(`Constancia: 21 de las últimas 26 semanas entrenando (llevas ${okW}${span<26?' de '+span:''})`,`Consistency: 21 of the last 26 weeks training (you have ${okW}${span<26?' of '+span:''})`)},
+   {ok:!pain.length,t:pain.length?T(`Sin dolor fuerte 3 semanas (tienes ${pain.length} registro${pain.length>1?'s':''} con dolor 5/10 o más)`,`No strong pain for 3 weeks (${pain.length} log${pain.length>1?'s':''} with pain 5/10+)`):T('Sin dolor fuerte en las últimas 3 semanas','No strong pain in the last 3 weeks')},
+   {ok:negOk,t:T('Negativa de 3 s controlada hasta la última repetición','3 s eccentric under control to the last rep')}];
+  return{ok:items.every(x=>x.ok),items,okF,okW}}
+// --- tarjeta en Historial ---
+const first=document.querySelector('.card[data-view="hist"]');if(!first)return;
+first.insertAdjacentHTML('beforebegin',`<div class="card" data-view="hist" id="fzCard"><h2 id="fzT"></h2><p class="hint" id="fzS" style="margin:0 0 8px"></p><div id="fzB"></div></div>`);
+function bar(p){return`<div style="height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 2px"><div style="height:100%;width:${Math.max(3,Math.min(100,p))}%;background:var(--gold)"></div></div>`}
+function draw(){const c=$('fzCard');if(!c)return;$('fzT').textContent=T('💪 Tu nivel de fuerza','💪 Your strength level');
+  $('fzS').textContent=T('Tu máximo estimado con tus mejores series de las últimas 8 semanas, comparado con millones de levantamientos reales (Strength Level) según tu peso y sexo.','Your estimated max from your best sets of the last 8 weeks, compared with millions of real lifts (Strength Level) for your bodyweight and sex.');
+  const R=state();let h='';
+  if(!R.S||!R.B){h=`<div style="display:grid;gap:8px">${!R.S?`<div><b>${T('Para calcularlo, ¿eres…?','To work it out, are you…?')}</b><div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="chipb" data-fzs="f" style="min-height:44px;flex:1">${T('Mujer','Woman')}</button><button type="button" class="chipb" data-fzs="m" style="min-height:44px;flex:1">${T('Hombre','Man')}</button></div></div>`:''}${!R.B?`<label>${T('Tu peso corporal (kg)','Your bodyweight (kg)')}<input id="fzW" inputmode="decimal" placeholder="62" style="margin-top:4px"></label><button type="button" class="btn" id="fzWGo" style="min-height:44px">${T('Guardar','Save')}</button>`:''}</div>`;if(c.dataset.h!==h){$('fzB').innerHTML=h;c.dataset.h=h}return}
+  let lvs=[];
+  h+=PAT.map(([k,e,n,hint])=>{const p=R.pat[k];if(!p)return`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${e} ${n}</b> · <span class="hint" style="margin:0">${T('sin datos aún: registra ','no data yet: log ')}${hint}</span></div>`;
+    lvs.push(p.lv);const L=p.lv?LV[p.lv-1]:null,th=STD[R.S][k],lo=p.lv?th[p.lv-1]:0,hi=p.next,pc=hi?((p.ratio-lo)/(hi-lo))*100:100;
+    const need=hi?Math.ceil(hi*R.B/(1+7/30)/(PAT_F[k]||1)/2.5)*2.5:null;
+    return`<div style="padding:8px 0;border-top:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>${e} ${n}</b><b style="color:var(--gold)">${L?T(L[0],L[1]):T('Empezando','Starting out')}</b></div>
+      <div class="hint" style="margin:2px 0 0">${T(`${esc(p.ex)}: ${f1(p.w)} kg × ${p.r} → máximo ≈ ${Math.round(p.one)} kg · ${f2r(p.ratio)} × tu peso`,`${esc(p.ex)}: ${f1(p.w)} kg × ${p.r} → max ≈ ${Math.round(p.one)} kg · ${f2r(p.ratio)} × bodyweight`)}${L?T(` · más fuerte que el ${L[2]} % de la gente que entrena`,` · stronger than ${L[2]}% of lifters`):''}</div>
+      ${bar(pc)}${hi?`<div class="hint" style="margin:0">${T(`Para ${LV[p.lv][0]}: ≈ ${f1(need)} kg × 7 en ${k==='pierna'?'sentadilla o hack':k==='gluteo'?'hip thrust':k==='empuje'?'press de banca':'jalón'}`,`For ${LV[p.lv][1]}: ≈ ${f1(need)} kg × 7 on ${k==='pierna'?'squat or hack squat':k==='gluteo'?'hip thrust':k==='empuje'?'bench press':'pulldown'}`)}</div>`:`<div class="hint" style="margin:0">${T('Nivel máximo. 👑','Top level. 👑')}</div>`}</div>`}).join('');
+  if(lvs.length){const med=lvs.slice().sort((a,b)=>a-b)[Math.floor((lvs.length-1)/2)],L=med?LV[med-1]:null;h=`<div style="font-size:16px;margin:0 0 6px">${T('Tu nivel global','Overall level')}: <b style="color:var(--gold)">${L?T(L[0],L[1]):T('Empezando','Starting out')}</b>${L?T(` · más fuerte que el ${L[2]} % de la gente que entrena`,` · stronger than ${L[2]}% of lifters`):''}</div>`+h}
+  if(IS_BASE){const D=dmReady(R);h+=`<div style="margin-top:10px;border:1px solid var(--gold);border-radius:12px;padding:10px 12px"><b>${D.ok?T('✅ Cumples los mínimos para la Dosis Máxima','✅ You meet the minimums for Dosis Máxima'):T('🎯 Camino a la Dosis Máxima','🎯 Road to Dosis Máxima')}</b>
+    <div style="display:grid;gap:4px;margin-top:6px;font-size:14.5px;line-height:1.35">${D.items.map(x=>`<div>${x.ok?'✅':'⬜'} ${esc(x.t)}</div>`).join('')}</div>
+    <p class="hint" style="margin:6px 0 0">${D.ok?T('Díselo a tu entrenador: él decide cuándo das el salto.','Tell your coach: they decide when you make the jump.'):T('La Dosis Máxima va al fallo técnico: primero hace falta una base de fuerza, técnica y constancia. Cada serie bien hecha te acerca.','Dosis Máxima goes to technical failure: first you need a base of strength, technique and consistency. Every good set gets you closer.')}</p></div>`}
+  h+=`<p class="hint" style="margin:8px 0 0">${T('En máquinas el peso varía según el modelo: tómalo como orientación. Fuente: strengthlevel.com.','On machines the load varies by model: take it as a guide. Source: strengthlevel.com.')} <button type="button" class="chipb" data-fzs="x" style="min-height:32px;font-size:13px">${T('Cambiar sexo','Change sex')}</button></p>`;
+  if(c.dataset.h!==h){$('fzB').innerHTML=h;c.dataset.h=h}}
+const PAT_F={pierna:1,gluteo:1,empuje:1,traccion:1};
+$('fzCard').addEventListener('click',e=>{const s=e.target.closest('[data-fzs]');if(s){if(s.dataset.fzs==='x')LS('emaxSexo','');else LS('emaxSexo',s.dataset.fzs);$('fzCard').dataset.h='';draw();return}
+  if(e.target.id==='fzWGo'){const v=parseFloat(String($('fzW').value).replace(',','.'));if(v>30&&v<250){LS('emaxPesoRef',v);$('fzCard').dataset.h='';draw()}}});
+setInterval(()=>{if(!$('fzCard').offsetParent)return;draw()},1500);draw();
+// --- en «Mandar mi semana» ---
+{const _s=semText;semText=function(){let t=_s();try{const R=state();if(R.S&&R.B){const ES={pierna:'Pierna',gluteo:'Glúteo',empuje:'Empuje',traccion:'Tracción'};const parts=PAT.map(([k])=>{const n=ES[k];const p=R.pat[k];return`${n} ${p?(p.lv?LV[p.lv-1][0]:'Empezando')+' '+f2r(p.ratio)+'×':'—'}`});t+=`\n💪 Fuerza: ${parts.join(' · ')}`;
+  if(IS_BASE){const D=dmReady(R);t+=D.ok?'\n🎯 Dosis Máxima: ✅ cumple los mínimos':`\n🎯 Dosis Máxima: aún no · fuerza ${D.okF}/4 · constancia ${D.okW}/26 semanas${D.items[2].ok?'':' · dolor reciente'}`}}}catch(e){}return t}}
+window._FZ={state,dmReady,best,patOf,STD};
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

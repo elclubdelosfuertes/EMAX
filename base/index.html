@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217163744">
+<meta name="emax-build" content="20261217165244">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217163744';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217165244';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -1296,6 +1296,33 @@ const WKK='emaxBaseWk';
 function wkStart(){try{return localStorage.getItem(WKK)||''}catch(e){return ''}}
 function wkSet(n){const t=new Date(today()+'T12:00:00');const dow=(t.getDay()+6)%7;t.setDate(t.getDate()-dow-7*(n-1));try{localStorage.setItem(WKK,t.toISOString().slice(0,10))}catch(e){}}
 function wkNow(){const s=wkStart();if(!s)return null;return Math.max(1,Math.floor((new Date(today()+'T12:00:00')-new Date(s+'T12:00:00'))/864e5/7)+1)}
+// ---------- 📅 SEMANAS QUE AVANZAN SOLO SI ENTRENAS + AVISO DE RUTINA NUEVA AL CAMBIAR DE FASE ----------
+(function(){if(typeof wkNow!=='function'||typeof wkSet!=='function')return;const AK='emaxBaseWkA',RK='emaxBaseRutPh';
+  const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};
+  const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  const mon=d=>{const t=new Date(String(d).slice(0,10)+'T12:00:00');if(isNaN(t))return '';t.setDate(t.getDate()-((t.getDay()+6)%7));return iso(t)};
+  const getA=()=>{try{return JSON.parse(localStorage.getItem(AK)||'null')}catch(e){return null}};
+  const setA=w=>{try{localStorage.setItem(AK,JSON.stringify({w,d:mon(today())}))}catch(e){}};
+  const _set=wkSet;wkSet=function(n){const r=_set.apply(this,arguments);setA(n);return r};
+  const _now=wkNow;wkNow=function(){const cal=_now.apply(this,arguments);if(cal==null)return null;const a=getA();if(!a||!a.d){setA(cal);return cal}
+    const tr=new Set(logs().map(e=>mon(e.date||'')).filter(Boolean)),cur=mon(today());let w=+a.w||1;const t=new Date(a.d+'T12:00:00');
+    for(let k=0;k<400;k++){const s=iso(t);if(s>=cur)break;if(tr.has(s))w++;t.setDate(t.getDate()+7)}
+    return Math.max(1,w)};
+  // fase de la rutina que mandó el entrenador (# semana:N)
+  setTimeout(()=>{const _rd=window.rutDo;if(typeof _rd==='function'){window.rutDo=rutDo=function(t){const m=String(t||'').match(/#\s*semana:\s*(\d{1,2})/i);const r=_rd.apply(this,arguments);if(m){try{localStorage.setItem(RK,phForWk(Math.min(TOT,Math.max(1,+m[1]))))}catch(e){}}try{rnDraw()}catch(e){}return r}}},0);
+  const needNew=()=>{let rp='';try{rp=localStorage.getItem(RK)||''}catch(e){}const w=wkNow();if(!rp||!w||w>TOT)return null;const ph=phForWk(w);return ph!==rp?{w,mes:mesOf(w),ph}:null};
+  function rnDraw(){const n=needNew(),old=document.getElementById('rutNewPh');if(!n){old&&old.remove();return}
+    let k='';try{k=localStorage.getItem('emaxRutNewNo')||''}catch(e){}if(k===today()){old&&old.remove();return}
+    if(old)return;const d=document.createElement('div');d.id='rutNewPh';d.className='card';d.style.cssText='border:2px solid var(--gold,#d4a72c);margin:10px 0';
+    d.innerHTML=`<b>🎉 ${L(`Empiezas el Mes ${n.mes}: toca rutina nueva`,`You're starting Month ${n.mes}: time for a new routine`)}</b><p class="note" style="margin:6px 0">${L('Pídele a tu entrenador tu rutina del mes nuevo. Mientras llega, sigue con la que tienes: no pasa nada.','Ask your coach for your new month\'s routine. Until it arrives, keep going with the one you have.')}</p><button class="chipb" type="button" id="rutNewNo">${L('Entendido','Got it')}</button>`;
+    const at=document.querySelector('header')||document.querySelector('.card');if(at&&at.parentNode)at.parentNode.insertBefore(d,at.nextSibling);
+    document.getElementById('rutNewNo').addEventListener('click',()=>{try{localStorage.setItem('emaxRutNewNo',today())}catch(e){}d.remove()})}
+  setTimeout(()=>{try{rnDraw()}catch(e){}},1600);
+  // resumen semanal para el entrenador
+  if(typeof semText==='function'){const _st=semText;semText=function(){let t=_st.apply(this,arguments);try{const n=needNew();if(n)t+=`\n🔁 ${L(`Toca rutina nueva: ya está en el Mes ${n.mes} (semana ${n.w})`,`New routine needed: now in Month ${n.mes} (week ${n.w})`)}`}catch(e){}return t}}
+  // aviso en el selector de semana
+  setInterval(()=>{try{const b=document.getElementById('wkEdBox');if(b&&!b.querySelector('.wkWarn'))b.insertAdjacentHTML('beforeend',`<p class="hint wkWarn" style="margin-top:6px">⚠️ ${L('Cámbiala solo si te lo dice tu entrenador. La semana avanza sola cada lunes si esa semana has entrenado; si no entrenas, no avanza.','Only change it if your coach tells you. The week moves on by itself every Monday if you trained that week; if you didn\'t train, it doesn\'t move.')}</p>`)}catch(e){}},1500);
+})();
 const TOT=35,FAILW=33;const mesOf=w=>Math.min(8,Math.max(1,Math.ceil(w*8/TOT)));
 const phForWk=w=>{const m=mesOf(w);return m<=1?'m1':m<=2?'m2':m<=3?'m3':m<=5?'m45':'m68'};
 const PHF={m1:'Fase 1 (mes 1)',m2:'Fase 2 (mes 2)',m3:'Fase 3 (mes 3)',m45:'Fase 4 (meses 4–5)',m68:'Fase 5 (meses 6–8)'};

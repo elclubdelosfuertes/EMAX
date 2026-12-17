@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217165244">
+<meta name="emax-build" content="20261217170451">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217165244';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217170451';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -961,7 +961,7 @@ function mLoop(){
   else if(u<top+neg){const x=u-top;num=String(Math.floor(x)+1);ph='BAJA';frac=x/neg;key='d'+rep+'-'+num}
   else if(u<top+neg+pau){ph='PAUSA';num='';frac=1;key='p'+rep}
   else{ph='SUBE';num='';frac=1-(u-top-neg-pau)/up;key='u'+rep}
-  {const pre=pos?((u>=up+top-0.45&&u<up+top)?'a'+rep:(pau>=0.6&&u>=up+top+neg+pau-0.35)?'b'+rep:''):(u>=top-0.45&&u<top)?'a'+rep:(pau>=0.6&&u>=top+neg+pau-0.35&&u<top+neg+pau)?'b'+rep:'';if(pre&&pre!==mPre){mPre=pre;beep(1000,0.04,0.5)}}
+  {const T0=pos?up+top:top,pre=(u>=T0-0.8&&u<T0-0.4)?'a'+rep+'x':(u>=T0-0.4&&u<T0)?'a'+rep+'y':(pos?(pau>=0.6&&u>=up+top+neg+pau-0.35):(pau>=0.6&&u>=top+neg+pau-0.35&&u<top+neg+pau))?'b'+rep:'';if(pre&&pre!==mPre){mPre=pre;if(pre[0]==='a'){beep(pre.endsWith('y')?1250:1000,0.06,0.8,'square');buzz(25)}else beep(1000,0.04,0.5)}}
   if(key!==mLast){
     if(pos&&key.startsWith('p')){mReps=rep+1;$('mRep').textContent=mReps}
     if(pos&&key==='u0'&&mPrepS)beep(1200,0.3,0.9,'square');
@@ -2627,6 +2627,32 @@ window._FZ={state,dmReady,best,patOf,STD};
       const st=document.getElementById('wuStop');st&&st.addEventListener('click',()=>{try{sessionStorage.setItem(K,String(Date.now()-1))}catch(_){}tick()});
       if(left===0&&!b.dataset.done){b.dataset.done='1';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}}}}
   setInterval(tick,1000);setTimeout(tick,300);
+})();
+// ---------- 🆓 SUBIDA LIBRE: la app solo marca la negativa; la subida se adapta y la puedes marcar tú tocando la pantalla ----------
+(function(){const sel=$('mUp');if(!sel||typeof upDur!=='function')return;const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};
+  if(!sel.querySelector('option[value="libre"]'))sel.insertAdjacentHTML('afterbegin',`<option value="libre">${L('Libre (recomendada)','Free (recommended)')}</option>`);
+  try{if(!localStorage.getItem('emaxUpLibre1')){localStorage.setItem('emaxUpLibre1','1');sel.value='libre';localStorage.setItem('emaxUp','libre')}else{const v=localStorage.getItem('emaxUp');if(v==='libre')sel.value='libre'}}catch(e){sel.value='libre'}
+  try{sel.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
+  const ST={upd:[],learn:null,t0:-1};
+  const lib=()=>sel.value==='libre';
+  const gl=()=>{if(ST.learn!=null)return ST.learn;try{const v=+localStorage.getItem('emaxUpLearn');if(v>0.4&&v<4)return v}catch(e){}return 1.2};
+  // tiempo de subida previsto: lo que tardas tú (aprendido), y más en las últimas repes, que cuestan más
+  function auto(rep){const base=gl(),tg=(typeof mTarget==='function'?mTarget():0)||8,left=tg-rep;let x=base+0.5;if(left<=3)x+=0.6*(4-Math.max(1,left));return Math.min(4.5,Math.max(0.8,x))}
+  const _ud=upDur;upDur=function(rep){if(!lib())return _ud.apply(this,arguments);if(ST.t0!==mT0){ST.t0=mT0;ST.upd=[]}return ST.upd[rep]!=null?ST.upd[rep]:auto(rep)};
+  // fase actual (misma cuenta que mLoop)
+  function where(){const neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
+    const u=t-acc,up=upDur(rep),pos=mPos();if(pos)return{rep,u,ph:u<up?'up':u<up+top?'top':'other',upStart:0};
+    const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
+  function mark(){if(!mRun||!lib()||mCtl)return false;const w=where();if(!w||w.ph!=='up')return false;const el=w.u-w.upStart;if(el<0.25)return false;
+    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)))}catch(e){}}
+    try{buzz(30)}catch(e){}return true}
+  // tocar en cualquier parte del metrónomo (o pantalla completa) = «ya estoy arriba»
+  document.addEventListener('pointerdown',e=>{if(!mRun||!lib())return;if(e.target.closest('button,select,input,a,label,summary'))return;const box=e.target.closest('#metBox,.dial,#fsBox');if(!box)return;if(mark()){ST.sw=performance.now();e.preventDefault()}},true);
+  document.addEventListener('click',e=>{if(ST.sw&&performance.now()-ST.sw<700){ST.sw=0;e.stopPropagation();e.preventDefault()}},true);
+  // texto durante la subida
+  const _ml=mLoop;mLoop=function(){const r=_ml.apply(this,arguments);try{if(mRun&&lib()&&!mCtl){const p=$('mPh');if(p&&p.textContent==='SUBE')p.textContent=L('SUBE · toca al llegar arriba','UP · tap when at the top')}}catch(e){}return r};
+  // ayuda en Ajustes
+  try{const lab=sel.closest('label');if(lab&&!lab.querySelector('.upHelp'))lab.insertAdjacentHTML('beforeend',`<span class="hint upHelp" style="display:block;font-weight:400">${L('Libre: subes a tu ritmo (con cargas máximas cada repe cuesta distinto). La app solo marca la negativa, avisa «tic-tic-BAJA» y alarga sola la subida en las últimas repes. Si quieres, toca la pantalla al llegar arriba y aprende tu ritmo.','Free: lift at your own pace. The app only times the eccentric, warns “tick-tick-DOWN” and gives more time on the last reps. Tap the screen at the top if you want; it learns your pace.')}</span>`)}catch(e){}
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

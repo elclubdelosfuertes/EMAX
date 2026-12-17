@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217161529">
+<meta name="emax-build" content="20261217163744">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217161529';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217163744';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2581,6 +2581,25 @@ window._FZ={state,dmReady,best,patOf,STD};
     if(has&&days>=7&&!(sn&&now-(+sn)<3*864e5)){const d=bar('bkRem',`<b>💾 ${at?L(`Hace ${days} días que no haces copia de seguridad`,`${days} days since your last backup`):L('Aún no has hecho ninguna copia de seguridad','You haven\'t made a backup yet')}</b><p class="note" style="margin:6px 0">${L('Tus cargas y entrenos solo están en este móvil. Hazla en 10 segundos y envíatela por WhatsApp.','Your loads and workouts are only on this phone. It takes 10 seconds: send it to yourself on WhatsApp.')}</p><div class="row2"><button class="btn" type="button" id="bkRemGo">💾 ${L('Hacer copia ahora','Back up now')}</button><button class="chipb" type="button" id="bkRemNo">${L('Luego','Later')}</button></div>`,'var(--gold,#d4a72c)');
       if(d){document.getElementById('bkRemNo').addEventListener('click',()=>{try{localStorage.setItem('emaxBkSnooze',String(Date.now()))}catch(e){}d.remove()});
         document.getElementById('bkRemGo').addEventListener('click',()=>{try{go('hist')}catch(e){const n=document.querySelector('.nav [data-go=hist]');n&&n.click()}setTimeout(()=>{const s=document.getElementById('bkSave');if(s){s.scrollIntoView({block:'center'});s.click()}d.remove()},250)})}}}catch(e){}},1500);
+})();
+// ---------- 🔥 CALENTAMIENTO GENERAL OPCIONAL: 5 min de cardio suave antes de empezar (sin movilidad) ----------
+(function(){const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};const K='emaxWuEnd';
+  const end=()=>{try{return +sessionStorage.getItem(K)||0}catch(e){return 0}};
+  function txt(){const e=end(),left=Math.max(0,Math.round((e-Date.now())/1000));
+    if(!e)return `<b>🔥 ${L('Opcional · 5 min de cardio suave','Optional · 5 min easy cardio')}</b><span class="note" style="display:block;margin:2px 0 6px">${L('Bici, elíptica o cinta, suave, para entrar en calor. Luego directo a las aproximaciones.','Bike, elliptical or treadmill, easy, to warm up. Then straight to your warm-up sets.')}</span><button type="button" class="chipb" id="wuGo">▶ ${L('Empezar 5 min','Start 5 min')}</button>`;
+    if(left>0)return `<b>🔥 ${L('Calentando','Warming up')} · ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b> <button type="button" class="chipb" id="wuStop" style="margin-left:6px">${L('Ya estoy','Done')}</button>`;
+    return `<b>✅ ${L('Calentado. ¡A por la primera serie!','Warmed up. Go for your first set!')}</b>`}
+  let lastLeft=-1;
+  function tick(){const g=document.getElementById('sesGo');if(!g){return}
+    const first=/Empezar|Start/.test(g.textContent);let b=document.getElementById('wuBox');
+    if(!first&&end()<=Date.now()){b&&b.remove();return}
+    if(!b){b=document.createElement('div');b.id='wuBox';b.style.cssText='margin:8px 0;padding:8px 10px;border:1px dashed var(--line,#444);border-radius:12px;font-size:14px';g.parentNode.insertBefore(b,g);lastLeft=-2}
+    const e=end(),left=e?Math.max(0,Math.round((e-Date.now())/1000)):-1;
+    if(left!==lastLeft){lastLeft=left;b.innerHTML=txt();
+      const go=document.getElementById('wuGo');go&&go.addEventListener('click',()=>{try{sessionStorage.setItem(K,String(Date.now()+300000))}catch(_){}tick()});
+      const st=document.getElementById('wuStop');st&&st.addEventListener('click',()=>{try{sessionStorage.setItem(K,String(Date.now()-1))}catch(_){}tick()});
+      if(left===0&&!b.dataset.done){b.dataset.done='1';try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(_){}}}}
+  setInterval(tick,1000);setTimeout(tick,300);
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

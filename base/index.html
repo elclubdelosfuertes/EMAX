@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217170912">
+<meta name="emax-build" content="20261217171740">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217170912';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217171740';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2574,6 +2574,7 @@ window._FZ={state,dmReady,best,patOf,STD};
   const mark=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
   const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};
   function body(){const s=window._seq||[],ap=s.filter(x=>!x.e),ef=s.filter(x=>x.e);
+    if(ap.length===1&&/suave/i.test(ap[0].n)&&ef.length&&/^[1-9]$|^1[0-5]$/.test(String(ap[0].r))&&+ap[0].r>=10)return `<p style="margin:6px 0">${L('<b>Serie suave de calentamiento:</b> antes de tus series, haz','<b>Easy warm-up set:</b> before your sets, do')} ${esc(ap[0].r)} ${L('repes con la mitad de peso (la app te lo pone). Muy fácil, sin cansarte y con la negativa controlada.','reps with half the weight (the app shows it). Very easy, no fatigue, controlled eccentric.')}</p><ul style="margin:4px 0 4px 18px;padding:0"><li>${L('<b>No cuenta</b> como serie: tus series siguen siendo las','It <b>doesn\'t count</b> as a set: your sets are still the')} ${ef.length} ${L('de','of')} ${esc(ef[0].r)}.</li><li>${L('Solo en el primer ejercicio de cada músculo: en los siguientes ya estás caliente.','Only on the first exercise for each muscle: after that you\'re already warm.')}</li><li>${L('Descansa ~1 min y empieza tus series.','Rest ~1 min and start your sets.')}</li></ul>`;
     const reps=ap.map(x=>x.r).join(L(' y ',' and ')),er=ef.length?ef[0].r:'';
     return `<p style="margin:6px 0"><b>${L('En este ejercicio','In this exercise')}:</b> ${ap.length} ${ap.length===1?L('serie previa','warm-up set'):L('series previas','warm-up sets')} (${esc(reps)} ${L('repes','reps')}) ${L('y luego tus','then your')} ${ef.length} ${L('series efectivas','working sets')} ${L('de','of')} ${esc(er)}.</p>
 <ul style="margin:4px 0 4px 18px;padding:0">
@@ -2584,7 +2585,7 @@ window._FZ={state,dmReady,best,patOf,STD};
 </ul>`}
   function put(anchor,id){if(!anchor||!anchor.parentNode)return null;let d=document.getElementById(id);
     if(!d){d=document.createElement('details');d.id=id;d.className='apHelp';d.style.cssText='margin:8px 0;border:1px solid var(--line,#3a3a3a);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.45';
-      d.innerHTML=`<summary style="cursor:pointer;font-weight:700">❓ ${L('¿Por qué hago aproximaciones?','Why do I do warm-up sets?')}</summary><div class="apB"></div>`;
+      d.innerHTML=`<summary style="cursor:pointer;font-weight:700">❓ ${L('¿Por qué hago series previas?','Why do I do warm-up sets?')}</summary><div class="apB"></div>`;
       d.addEventListener('toggle',()=>{if(!d.open)mark()});anchor.parentNode.insertBefore(d,anchor.nextSibling)}
     return d}
   function upd(){const s=window._seq||[],has=s.some(x=>!x.e);
@@ -2683,6 +2684,24 @@ window._FZ={state,dmReady,best,patOf,STD};
       x.insertAdjacentHTML('beforeend',`<button type="button" class="chipb swGo" style="margin-top:8px">🔁 ${L('Cambiar ejercicio (otra máquina u otro gimnasio)','Swap exercise (other machine or gym)')}</button>${a?`<button type="button" class="chipb swUndo" style="margin-top:8px">↩ ${L('Volver a','Back to')} ${esc(rutShort(a.from))}</button>`:''}`);
       x.querySelector('.swGo').addEventListener('click',ev=>{ev.stopPropagation();const b=x.querySelector('.swBox');if(b){b.remove();return}x.insertAdjacentHTML('beforeend',form(nm));x.querySelectorAll('[data-sw]').forEach(bt=>bt.addEventListener('click',e=>{e.stopPropagation();doSwap(nm,bt.dataset.sw)}));const i=document.getElementById('swName');i&&i.focus()});
       const u=x.querySelector('.swUndo');u&&u.addEventListener('click',ev=>{ev.stopPropagation();const r2=rG(),k=r2.days[a.d]?r2.days[a.d].ex.indexOf(a.to):-1;if(k>=0){r2.days[a.d].ex[k]=a.from;rS(r2)}swapsSet(swaps().filter(s=>s!==a&&!(s.to===a.to&&s.date===a.date)));rutCur='';drawRut();try{rutPick(a.from)}catch(e){}})}}catch(e){}return r};
+})();
+// ---------- 🧪 TEST DE LA ÚLTIMA APROXIMACIÓN: ¿cómo se ha movido? → ajusta las efectivas de hoy ----------
+(function(){if(typeof arDone!=='function')return;const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};
+  const rnd=v=>v<25?Math.round(v):Math.round(v/2.5)*2.5;const fmt=v=>String(v).replace('.',',');
+  function box(){let b=document.getElementById('apTest');if(b)return b;const sb=document.getElementById('seqBox');if(!sb||!sb.parentNode)return null;b=document.createElement('div');b.id='apTest';b.className='card';b.style.cssText='border:2px solid var(--gold,#d4a72c);margin:8px 0';sb.parentNode.insertBefore(b,sb.nextSibling);return b}
+  function show(){const b=box();if(!b)return;const tm=+$('tm').value||0;
+    b.innerHTML=`<b>🧪 ${L('¿Cómo se ha movido la última aproximación?','How did your last warm-up set move?')}</b><p class="note" style="margin:4px 0 8px">${L('Es tu test del día: dime cómo ha ido y ajusto tus efectivas de hoy.','It\'s your daily test: tell me how it went and I\'ll adjust today\'s working sets.')}</p>
+      <div class="row2" style="grid-template-columns:1fr 1fr 1fr"><button type="button" class="chipb" data-t="l">🪶 ${L('Ligera','Light')}</button><button type="button" class="chipb" data-t="n">👍 ${L('Normal','Normal')}</button><button type="button" class="chipb" data-t="p">🧱 ${L('Pesada','Heavy')}</button></div><p class="note" id="apTestM" style="margin-top:8px"></p>`;
+    b.querySelectorAll('[data-t]').forEach(x=>x.addEventListener('click',()=>{const t=x.dataset.t,m=document.getElementById('apTestM');b.querySelectorAll('[data-t]').forEach(y=>y.setAttribute('aria-pressed',y===x));
+      if(t==='n'){m.innerHTML=L('Perfecto: haz tus efectivas con lo planeado. 💪','Perfect: do your working sets as planned. 💪');setTimeout(()=>b.remove(),2500);return}
+      if(!tm){m.textContent=L('Pon tu carga de trabajo para que pueda ajustarla.','Enter your working load so I can adjust it.');return}
+      if(t==='p'){const v=rnd(tm*0.95);m.innerHTML=L(`Hoy no es tu mejor día y no pasa nada: <b>efectivas con ${fmt(v)}</b> (−5 %), solo hoy. Técnica y negativa perfectas.`,`Not your best day, that's fine: <b>working sets with ${v}</b> (−5 %), today only.`)+` <button type="button" class="chipb" id="apTestGo">${L('Aplicar solo hoy','Apply today only')}</button>`;
+        document.getElementById('apTestGo').addEventListener('click',()=>{const i=$('tm');i.value=String(v);i.dispatchEvent(new Event('input',{bubbles:true}));m.innerHTML='✅ '+L(`Hoy con ${fmt(v)}. Mañana vuelve tu carga normal (${fmt(tm)}).`,`Today with ${v}. Tomorrow your normal load (${tm}) comes back.`);setTimeout(()=>b.remove(),4000)})}
+      else{const v=rnd(tm*1.025)>tm?rnd(tm*1.025):tm+(tm<25?1:2.5);m.innerHTML=L(`Si te ha ido muy fácil, tu carga de trabajo se te ha quedado corta: <b>prueba hoy con ${fmt(v)}</b>.`,`If it felt very easy, your working load is too low: <b>try ${v} today</b>.`)+` <button type="button" class="chipb" id="apTestGo">${L('Subir mi carga','Raise my load')}</button>`;
+        document.getElementById('apTestGo').addEventListener('click',()=>{const i=$('tm');i.value=String(v);i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));m.innerHTML='✅ '+L(`Tu carga de trabajo ahora es ${fmt(v)}.`,`Your working load is now ${v}.`);setTimeout(()=>b.remove(),4000)})}}))}
+  // vigila cada avance de serie (botón «Serie hecha», descanso automático, etc.)
+  let pI=-1,pSig='';setInterval(()=>{try{const s=window._seq||[];if(AR.sig!==pSig){pSig=AR.sig;pI=AR.i;return}if(AR.i===pI+1){const a=s[pI],n=s[AR.i];if(a&&!a.e&&n&&n.e&&!/suave|calent|warm/i.test(a.n))show()}else if(AR.i!==pI){const b=document.getElementById('apTest');if(b&&!(s[AR.i]&&s[AR.i].e))b.remove()}pI=AR.i}catch(e){}},400);
+  const _sy=arSync;arSync=function(){const sig=AR.sig;const r=_sy.apply(this,arguments);if(AR.sig!==sig){const b=document.getElementById('apTest');b&&b.remove()}return r};
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

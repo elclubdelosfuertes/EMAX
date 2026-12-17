@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261214151057">
+<meta name="emax-build" content="20261217124939">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261214151057';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217124939';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2540,6 +2540,31 @@ setInterval(()=>{if(!$('fzCard').offsetParent)return;draw()},1500);draw();
 {const _s=semText;semText=function(){let t=_s();try{const R=state();if(R.S&&R.B){const ES={pierna:'Pierna',gluteo:'Glúteo',empuje:'Empuje',traccion:'Tracción'};const parts=PAT.map(([k])=>{const n=ES[k];const p=R.pat[k];return`${n} ${p?(p.lv?LV[p.lv-1][0]:'Empezando')+' '+f2r(p.ratio)+'×':'—'}`});t+=`\n💪 Fuerza: ${parts.join(' · ')}`;
   if(IS_BASE){const D=dmReady(R);t+=D.ok?'\n🎯 Dosis Máxima: ✅ cumple los mínimos':`\n🎯 Dosis Máxima: aún no · fuerza ${D.okF}/4 · constancia ${D.okW}/26 semanas${D.items[2].ok?'':' · dolor reciente'}`}}}catch(e){}return t}}
 window._FZ={state,dmReady,best,patOf,STD};
+})();
+// ---------- ❓ ¿POR QUÉ APROXIMACIONES? (sala y calculadora; se abre sola la primera vez) ----------
+(function(){const KEY='emaxApHelp';
+  const seen=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return true}};
+  const mark=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+  const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};
+  function body(){const s=window._seq||[],ap=s.filter(x=>!x.e),ef=s.filter(x=>x.e);
+    const reps=ap.map(x=>x.r).join(L(' y ',' and ')),er=ef.length?ef[0].r:'';
+    return `<p style="margin:6px 0"><b>${L('En este ejercicio','In this exercise')}:</b> ${ap.length} ${ap.length===1?L('serie previa','warm-up set'):L('series previas','warm-up sets')} (${esc(reps)} ${L('repes','reps')}) ${L('y luego tus','then your')} ${ef.length} ${L('series efectivas','working sets')} ${L('de','of')} ${esc(er)}.</p>
+<ul style="margin:4px 0 4px 18px;padding:0">
+<li>${L('<b>Qué son:</b> series cortas y más ligeras antes de tus series de trabajo. <b>No cuentan</b> como series: tus «3 series» (o 2) son solo las efectivas.','<b>What they are:</b> short, lighter sets before your working sets. They <b>don\'t count</b> as sets: your sets are only the working ones.')}</li>
+<li>${L('<b>Para qué:</b> calientan el músculo y la articulación, ensayan la técnica con la negativa y la última te dice cómo estás hoy. Si pesa más de lo normal, hoy no subas peso.','<b>Why:</b> they warm up the muscle and joint, rehearse the technique and the eccentric, and the last one tells you how you are today. If it feels heavier than usual, don\'t add weight today.')}</li>
+<li>${L('<b>Cuántas:</b> el primer ejercicio de cada músculo lleva más; los siguientes del mismo músculo llevan 1 o una serie suave, porque ya estás caliente. La app las pone sola con su peso y sus repes.','<b>How many:</b> the first exercise for each muscle gets more; the next ones for the same muscle get 1 or an easy set, because you\'re already warm. The app sets them with their weight and reps.')}</li>
+<li>${L('<b>Cómo:</b> nunca cerca del fallo, con la negativa controlada y ~1 min de descanso entre ellas. Las repes las marca la app; no hagas más.','<b>How:</b> never close to failure, controlled eccentric and ~1 min rest between them. The app sets the reps; don\'t do more.')}</li>
+</ul>`}
+  function put(anchor,id){if(!anchor||!anchor.parentNode)return null;let d=document.getElementById(id);
+    if(!d){d=document.createElement('details');d.id=id;d.className='apHelp';d.style.cssText='margin:8px 0;border:1px solid var(--line,#3a3a3a);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.45';
+      d.innerHTML=`<summary style="cursor:pointer;font-weight:700">❓ ${L('¿Por qué hago aproximaciones?','Why do I do warm-up sets?')}</summary><div class="apB"></div>`;
+      d.addEventListener('toggle',()=>{if(!d.open)mark()});anchor.parentNode.insertBefore(d,anchor.nextSibling)}
+    return d}
+  function upd(){const s=window._seq||[],has=s.some(x=>!x.e);
+    [[document.getElementById('seqBox'),'apHelpS'],[document.getElementById('stairs'),'apHelpC']].forEach(([a,id])=>{const d=put(a,id);if(!d)return;d.hidden=!has;if(!has)return;
+      const h=body(),b=d.querySelector('.apB');if(b.innerHTML!==h)b.innerHTML=h;if(!seen()&&!d.dataset.auto){d.dataset.auto='1';d.open=true}})}
+  const _s=arSync;arSync=function(){const r=_s.apply(this,arguments);try{upd()}catch(e){}return r};
+  try{upd()}catch(e){}
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

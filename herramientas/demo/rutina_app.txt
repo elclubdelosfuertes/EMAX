@@ -1,0 +1,47 @@
+# RUTINA EMAX · Demo · Dosis Máxima
+# fase:dm
+# Copia este mensaje entero, abre tu app EMAX desde el icono y pulsa «Pegar rutina»
+== Día 1 (semanas impares) · Pierna enfocada en cuádriceps
+Cuádriceps · Sentadilla hack | maquina 0 | 0 | principal | desc:240
+Cuádriceps · Sentadilla en Perfect Squat | maquina 0 | 0 | accesorio | desc:150
+Cuádriceps · Prensa inclinada 40–45° | maquina 0 | 0 | accesorio | desc:150
+Cuádriceps · Extensión de cuádriceps | pila | 0 | aislamiento | ais | desc:120
+Cuádriceps · Aductor en máquina | pila | 0 | aislamiento | ais | desc:120
+== Día 1 (semanas pares) · Pierna enfocada en femoral y glúteo
+Femoral y glúteo · Peso muerto | barra 20 | 0 | principal | img:Barbell_Deadlift | desc:240
+Femoral y glúteo · Hip thrust | barra 20 | 0 | accesorio | img:Barbell_Hip_Thrust | desc:150
+Cuádriceps · Sentadilla búlgara en multipower | smith 0 | 0 | principal | img:CdlF_Bulgara_Smith | desc:120
+Femoral y glúteo · Curl femoral sentado | pila salto 2.5 | 0 | aislamiento | ais | img:Seated_Leg_Curl | desc:120
+Femoral y glúteo · Abductor en máquina | pila salto 7 +2.3 | 0 | aislamiento | ais | img:Thigh_Abductor | desc:120
+== Día 2 · Pectoral
+Pecho · Press superior en máquina | maquina 0 | 0 | principal | desc:240
+Pecho · Press plano en máquina | maquina 0 | 0 | accesorio | desc:150
+Pecho · Aperturas en polea (pecho superior) | polea | 0 | aislamiento | ais | img:Incline_Cable_Flye | desc:120
+Pecho · Aperturas en máquina (contractor) | pila | 0 | aislamiento | ais | desc:120
+Pecho · Fondos en máquina | pila | 0 | accesorio | desc:150
+== Día 3 · Descanso
+# nota: Descanso absoluto o 30–45 min de cardio suave (caminar, bici o elíptica)
+== Día 4 · Espalda
+Espalda · Dominadas pronas | corporal | 0 | principal | desc:240
+Espalda · Dominadas agarre neutro | corporal | 0 | sin aproximaciones | desc:150
+Espalda · Remo unilateral en máquina de discos | maquina un brazo 0 | 0 | accesorio | img:Leverage_Iso_Row | desc:150
+Espalda · Remo sentado agarre neutro | pila | 0 | accesorio | desc:150
+Espalda · Remo supino con barra Z | barra 10 | 0 | accesorio | desc:150
+Espalda · Jalón agarre supino | pila | 0 | accesorio | desc:150
+== Día 5 · Hombros
+Hombro · Press militar en máquina | maquina 0 | 0 | principal | desc:240
+Hombro · Press militar agarre neutro | maquina 0 | 0 | accesorio | desc:150
+Hombro · Elevaciones laterales unilaterales (polea o tobillera) | polea | 0 | aislamiento | ais | desc:120
+Hombro · Elevaciones frontales en polea | polea | 0 | aislamiento | ais | img:Front_Cable_Raise | desc:120
+Hombro · Hombro posterior en máquina | pila | 0 | aislamiento | ais | desc:120
+== Día 6 · Descanso
+# nota: Descanso absoluto o 30–45 min de cardio suave (caminar, bici o elíptica)
+== Día 7 · Tríceps y bíceps
+Tríceps · Fondos de tríceps con lastre | corporal | lastre 40 | principal | desc:240
+Tríceps · Extensión de tríceps en polea alta | polea | 0 | accesorio | desc:150
+Tríceps · Extensión de tríceps trasnuca en polea | polea | 0 | accesorio | desc:150
+Bíceps · Curl martillo con mancuernas | mancuernas de 2 | 0 | principal | img:Hammer_Curls | desc:240
+Bíceps · Curl bayesian tumbado en banco inclinado | mancuernas de 2 | 0 | accesorio | img:CdlF_Curl_Inclinado | desc:150
+Bíceps · Curl araña con barra recta | barra 20 | 0 | accesorio | img:Spider_Curl | desc:150
+== Día 8 · Descanso · cierra el ciclo de 8 días
+# nota: Descanso absoluto o 30–45 min de cardio suave (caminar, bici o elíptica)

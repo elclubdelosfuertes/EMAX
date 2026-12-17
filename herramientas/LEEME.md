@@ -13,3 +13,6 @@ Cuando se añadan ejercicios con foto nueva:
 1. Usa `list_files` del artefacto y compara los sha256 con los de `app/`.
 2. Descarga solo los que falten o hayan cambiado, con `read_file paths`, máximo 4 MB por llamada.
 3. Cópialos a `app/` y `base/` con la misma ruta.
+
+## Vídeos guía (se regraban cada lunes)
+`python3 herramientas/videos.py . guias` graba `guias/app.mp4` y `guias/base.mp4` con la web real (rutinas de demo en `herramientas/demo/`). Hazlo después de `build.py` y súbelo en el mismo commit. Las apps los abren desde Historial → ❓ Ayuda → «▶ Ver el vídeo guía». Si cambian los botones, revisa los selectores de `steps_for()`.

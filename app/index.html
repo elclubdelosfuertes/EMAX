@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217124939">
+<meta name="emax-build" content="20261217161529">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217124939';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217161529';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2550,6 +2550,22 @@ window._FZ={state,dmReady,best,patOf,STD};
       const h=body(),b=d.querySelector('.apB');if(b.innerHTML!==h)b.innerHTML=h;if(!seen()&&!d.dataset.auto){d.dataset.auto='1';d.open=true}})}
   const _s=arSync;arSync=function(){const r=_s.apply(this,arguments);try{upd()}catch(e){}return r};
   try{upd()}catch(e){}
+})();
+// ---------- 🛟 QUE NO SE PIERDAN DATOS: almacenamiento persistente, aviso de navegador de WhatsApp/Instagram o privado y recordatorio de copia ----------
+(function(){const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persisted().then(p=>{if(!p)navigator.storage.persist()})}catch(e){}
+  const ua=navigator.userAgent||'',inApp=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|TikTok|musical_ly|Snapchat/i.test(ua);
+  function bar(id,html,col){if(document.getElementById(id))return null;const d=document.createElement('div');d.id=id;d.className='card';d.style.cssText=`border:2px solid ${col};margin:10px 0`;d.innerHTML=html;
+    const at=document.querySelector('header')||document.querySelector('.card');if(at&&at.parentNode)at.parentNode.insertBefore(d,at.nextSibling);else document.body.prepend(d);return d}
+  function warnBrowser(why){bar('dsWarn',`<b>⚠️ ${L('Aquí tus datos se pueden borrar','Your data can be wiped here')}</b><p class="note" style="margin:6px 0">${why} ${L('Abre este mismo enlace en <b>Safari</b> (iPhone) o <b>Chrome</b> (Android) y añádela a la pantalla de inicio: entra siempre desde ese icono.','Open this same link in <b>Safari</b> (iPhone) or <b>Chrome</b> (Android) and add it to your home screen: always open it from that icon.')}</p><button class="chipb" type="button" id="dsCopy">📋 ${L('Copiar enlace','Copy link')}</button> <span class="note" id="dsMsg"></span>`,'#e5484d');
+    const b=document.getElementById('dsCopy');b&&b.addEventListener('click',()=>{const u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{document.getElementById('dsMsg').textContent=L('Copiado. Pégalo en Safari o Chrome.','Copied. Paste it in Safari or Chrome.')}).catch(()=>{document.getElementById('dsMsg').textContent=u})})}
+  setTimeout(()=>{if(inApp)warnBrowser(L('Has abierto la app dentro de WhatsApp, Instagram u otra app.','You opened the app inside WhatsApp, Instagram or another app.'));
+  else try{navigator.storage&&navigator.storage.estimate&&navigator.storage.estimate().then(e=>{if(e&&e.quota&&e.quota<130*1048576&&!/iPhone|iPad|Macintosh/.test(ua))warnBrowser(L('Parece que estás en navegación privada (incógnito).','It looks like you are in private (incognito) browsing.'))})}catch(e){}},1500);
+  // recordatorio semanal de copia: solo si ya hay entrenos guardados (con retraso: la portada se redibuja al arrancar)
+  setTimeout(()=>{try{const has=Object.keys(localStorage).some(k=>/Log$/.test(k)&&(localStorage.getItem(k)||'').length>40);const at=ls('emaxBkAt'),sn=ls('emaxBkSnooze'),now=Date.now(),days=at?Math.floor((now-new Date(at).getTime())/864e5):999;
+    if(has&&days>=7&&!(sn&&now-(+sn)<3*864e5)){const d=bar('bkRem',`<b>💾 ${at?L(`Hace ${days} días que no haces copia de seguridad`,`${days} days since your last backup`):L('Aún no has hecho ninguna copia de seguridad','You haven\'t made a backup yet')}</b><p class="note" style="margin:6px 0">${L('Tus cargas y entrenos solo están en este móvil. Hazla en 10 segundos y envíatela por WhatsApp.','Your loads and workouts are only on this phone. It takes 10 seconds: send it to yourself on WhatsApp.')}</p><div class="row2"><button class="btn" type="button" id="bkRemGo">💾 ${L('Hacer copia ahora','Back up now')}</button><button class="chipb" type="button" id="bkRemNo">${L('Luego','Later')}</button></div>`,'var(--gold,#d4a72c)');
+      if(d){document.getElementById('bkRemNo').addEventListener('click',()=>{try{localStorage.setItem('emaxBkSnooze',String(Date.now()))}catch(e){}d.remove()});
+        document.getElementById('bkRemGo').addEventListener('click',()=>{try{go('hist')}catch(e){const n=document.querySelector('.nav [data-go=hist]');n&&n.click()}setTimeout(()=>{const s=document.getElementById('bkSave');if(s){s.scrollIntoView({block:'center'});s.click()}d.remove()},250)})}}}catch(e){}},1500);
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

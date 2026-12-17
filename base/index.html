@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217170451">
+<meta name="emax-build" content="20261217170912">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217170451';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217170912';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2653,6 +2653,36 @@ window._FZ={state,dmReady,best,patOf,STD};
   const _ml=mLoop;mLoop=function(){const r=_ml.apply(this,arguments);try{if(mRun&&lib()&&!mCtl){const p=$('mPh');if(p&&p.textContent==='SUBE')p.textContent=L('SUBE · toca al llegar arriba','UP · tap when at the top')}}catch(e){}return r};
   // ayuda en Ajustes
   try{const lab=sel.closest('label');if(lab&&!lab.querySelector('.upHelp'))lab.insertAdjacentHTML('beforeend',`<span class="hint upHelp" style="display:block;font-weight:400">${L('Libre: subes a tu ritmo (con cargas máximas cada repe cuesta distinto). La app solo marca la negativa, avisa «tic-tic-BAJA» y alarga sola la subida en las últimas repes. Si quieres, toca la pantalla al llegar arriba y aprende tu ritmo.','Free: lift at your own pace. The app only times the eccentric, warns “tick-tick-DOWN” and gives more time on the last reps. Tap the screen at the top if you want; it learns your pace.')}</span>`)}catch(e){}
+})();
+// ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
+(function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};const SK=RUT.key+'Swap';
+  const today_=()=>{try{return today()}catch(e){return new Date().toISOString().slice(0,10)}};
+  const rG=()=>rutGet(),rS=r=>{try{localStorage.setItem(RUT.key,JSON.stringify(r))}catch(e){}};
+  const swaps=()=>{try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return[]}},swapsSet=a=>{try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){}};
+  // los cambios «solo hoy» se deshacen solos al día siguiente
+  (function revert(){const a=swaps(),t=today_(),keep=[];let ch=false;const r=rG();a.forEach(x=>{if(x.date!==t&&r&&r.days&&r.days[x.d]){const k=r.days[x.d].ex.indexOf(x.to);if(k>=0){r.days[x.d].ex[k]=x.from;ch=true}}else if(x.date===t)keep.push(x)});if(ch)rS(r);if(keep.length!==a.length)swapsSet(keep)})();
+  const ROUND=(v,s)=>{const st=s.eq==='pila'?1:s.eq==='manc'?1:2.5;return Math.max(0,Math.round(v/st)*st)};
+  function form(old){const s=rutEj().find(y=>y.name===old)||{},sh=rutShort(old);const eqs=[['discos',L('Máquina con discos','Plate-loaded machine')],['pila',L('Máquina de pila (placas)','Stack machine')],['barra',L('Barra libre','Free barbell')],['smith',L('Multipower','Smith machine')],['manc',L('Mancuernas','Dumbbells')],['corp',L('Peso corporal / lastre','Bodyweight / extra load')]];
+    return `<div class="swBox" style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px">
+      <b>🔁 ${L('Cambiar','Swap')} «${esc(sh)}»</b>
+      <span class="hint">${L('Para cuando en tu gimnasio no está esa máquina o haces otra. El resto de la rutina no cambia y cada ejercicio recuerda su propia carga.','For when your gym doesn\'t have that machine or you do another one. The rest of the routine stays and each exercise remembers its own load.')}</span>
+      <label>${L('¿Qué ejercicio haces en su lugar?','Which exercise do you do instead?')}<input id="swName" type="text" placeholder="${L('Ej.: Prensa horizontal','e.g. Horizontal leg press')}" style="width:100%"></label>
+      <label>${L('Tipo de equipo','Equipment')}<select id="swEq">${eqs.map(([v,t])=>`<option value="${v}"${v===s.eq?' selected':''}>${t}</option>`).join('')}</select></label>
+      <label>${L('Comparado con el anterior, ¿cómo te cuesta?','Compared with the previous one, how hard is it?')}<select id="swF"><option value="0.85">${L('Más duro (te pongo −15 %)','Harder (−15 %)')}</option><option value="1" selected>${L('Parecido (misma carga)','Similar (same load)')}</option><option value="1.15">${L('Más fácil (te pongo +15 %)','Easier (+15 %)')}</option></select></label>
+      <div class="row2"><button type="button" class="chipb" data-sw="hoy">${L('Solo hoy','Today only')}</button><button type="button" class="btn" data-sw="fijo">${L('Desde ahora','From now on')}</button></div>
+      <span class="hint" id="swMsg"></span></div>`}
+  function doSwap(old,mode){const nmIn=(document.getElementById('swName').value||'').trim();if(nmIn.length<3){document.getElementById('swMsg').textContent=L('Escribe el nombre del ejercicio.','Type the exercise name.');return}
+    const pre=String(old).includes(' · ')?String(old).split(' · ')[0]+' · ':'',nm=pre+nmIn.replace(/^.*·\s*/,'');if(nm===old)return;
+    const l=rutEj(),o=l.find(y=>y.name===old)||{},f=+document.getElementById('swF').value||1,eq=document.getElementById('swEq').value;let ex=l.find(y=>y.name===nm),msg;
+    if(ex){msg=rutHasTM(ex)?L(`Recuerdo tu carga de la última vez: ${String(ex.tm).replace('.',',')}.`,`I remember your last load: ${ex.tm}.`):''}
+    else{ex=JSON.parse(JSON.stringify(o));ex.name=nm;ex.img='';ex.eq=eq;if(eq!==o.eq){ex.tm='';msg=L('Equipo distinto: pon tu carga la primera vez y la recordaré.','Different equipment: enter your load the first time and I\'ll remember it.')}else if(rutHasTM(o)){ex.tm=String(ROUND(+o.tm*f,ex));msg=L(`Carga de partida: ${ex.tm.replace('.',',')} (calculada de tu ${rutShort(old)}). Ajústala si hace falta.`,`Starting load: ${ex.tm} (from your ${rutShort(old)}). Adjust if needed.`)}else{ex.tm='';msg=''}l.push(ex);rutEjSet(l)}
+    const r=rG();if(!r||!r.days)return;let d=rutD;if(mode==='fijo'){r.days.forEach(x=>{x.ex=x.ex.map(n=>n===old?nm:n)})}else{const k=r.days[d].ex.indexOf(old);if(k>=0)r.days[d].ex[k]=nm;const a=swaps();a.push({date:today_(),d,from:old,to:nm});swapsSet(a)}
+    rS(r);rutCur='';drawRut();try{rutPick(nm)}catch(e){}const m=document.getElementById('rutMsg');if(m)m.textContent='🔁 '+(mode==='fijo'?L('Cambiado desde ahora. ','Swapped from now on. '):L('Cambiado solo hoy: mañana vuelve el original. ','Swapped for today only: tomorrow the original comes back. '))+(msg||'')}
+  const _dr=drawRut;drawRut=function(){const r=_dr.apply(this,arguments);try{const x=document.querySelector('.rutI.on .rutX');if(x&&!x.querySelector('.swGo')){const nm=rutCur;
+      const a=swaps().find(s=>s.to===nm&&s.date===today_());
+      x.insertAdjacentHTML('beforeend',`<button type="button" class="chipb swGo" style="margin-top:8px">🔁 ${L('Cambiar ejercicio (otra máquina u otro gimnasio)','Swap exercise (other machine or gym)')}</button>${a?`<button type="button" class="chipb swUndo" style="margin-top:8px">↩ ${L('Volver a','Back to')} ${esc(rutShort(a.from))}</button>`:''}`);
+      x.querySelector('.swGo').addEventListener('click',ev=>{ev.stopPropagation();const b=x.querySelector('.swBox');if(b){b.remove();return}x.insertAdjacentHTML('beforeend',form(nm));x.querySelectorAll('[data-sw]').forEach(bt=>bt.addEventListener('click',e=>{e.stopPropagation();doSwap(nm,bt.dataset.sw)}));const i=document.getElementById('swName');i&&i.focus()});
+      const u=x.querySelector('.swUndo');u&&u.addEventListener('click',ev=>{ev.stopPropagation();const r2=rG(),k=r2.days[a.d]?r2.days[a.d].ex.indexOf(a.to):-1;if(k>=0){r2.days[a.d].ex[k]=a.from;rS(r2)}swapsSet(swaps().filter(s=>s!==a&&!(s.to===a.to&&s.date===a.date)));rutCur='';drawRut();try{rutPick(a.from)}catch(e){}})}}catch(e){}return r};
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217181631">
+<meta name="emax-build" content="20261217210229">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217181631';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217210229';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2778,6 +2778,29 @@ window._FZ={state,dmReady,best,patOf,STD};
   setTimeout(()=>{const sg=$('semGo');if(!sg||$('shGo'))return;const row=sg.parentElement;row.insertAdjacentHTML('afterend',`<button type="button" class="chipb" id="shGo" style="margin-top:8px">📸 ${L('Compartir mi progreso (Instagram)','Share my progress (Instagram)')}</button><span class="hint" id="shMsg"></span>`);
     $('shGo').addEventListener('click',()=>{if(!logs().length){$('shMsg').textContent=' '+L('Primero registra algún entreno.','Log a workout first.');return}share($('shMsg'))})},1200);
   window._SHARE=()=>draw();
+})();
+// ---------- 🏋️ PERFILES DE GIMNASIO: cada gimnasio recuerda qué ejercicios cambias ahí ----------
+(function(){if(typeof drawRut!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const K=RUT.key+'Gyms';
+  const get=()=>{try{const g=JSON.parse(localStorage.getItem(K)||'null');if(g&&g.list)return g}catch(e){}return{cur:L('Mi gimnasio','My gym'),list:{[L('Mi gimnasio','My gym')]:{}}}};
+  const put=g=>{try{localStorage.setItem(K,JSON.stringify(g))}catch(e){}};
+  const rG=()=>rutGet(),rS=r=>{try{localStorage.setItem(RUT.key,JSON.stringify(r))}catch(e){}};
+  function apply(map,rev){const r=rG();if(!r||!r.days)return;r.days.forEach(d=>{d.ex=d.ex.map(n=>{for(const[f,t]of Object.entries(map)){if(!rev&&n===f)return t;if(rev&&n===t)return f}return n})});rS(r)}
+  // registrar los cambios «Desde ahora» en el gimnasio activo
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-sw="fijo"]');if(!b)return;const open=rutCur,nmIn=(document.getElementById('swName')||{}).value||'';setTimeout(()=>{const nw=rutCur;if(!nw||nw===open)return;const g=get(),m=g.list[g.cur]||(g.list[g.cur]={});
+    const orig=Object.keys(m).find(f=>m[f]===open)||open;m[orig]=nw;put(g);draw2()},50)},true);
+  function draw2(){const rc=document.getElementById('rutCard');if(!rc)return;let box=document.getElementById('gymBox');const g=get(),names=Object.keys(g.list);
+    const html=`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0"><span style="font-weight:700">🏋️ ${L('Gimnasio:','Gym:')}</span>${names.map(n=>`<button type="button" class="chipb" data-gym="${esc(n)}" aria-pressed="${n===g.cur}">${esc(n)}</button>`).join('')}<button type="button" class="chipb" id="gymAdd">＋ ${L('Otro gimnasio','Another gym')}</button></div><span class="hint" id="gymMsg">${L('Cada gimnasio recuerda los ejercicios que cambias ahí con 🔁 «Desde ahora».','Each gym remembers the exercises you swap there with 🔁 “From now on”.')}</span>`;
+    if(!box){box=document.createElement('div');box.id='gymBox';const days=document.getElementById('rutDays');(days||rc.firstElementChild).insertAdjacentElement(days?'beforebegin':'afterend',box)}
+    if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html;
+      box.querySelectorAll('[data-gym]').forEach(b=>b.addEventListener('click',()=>{const g2=get(),to=b.dataset.gym;if(to===g2.cur)return;apply(g2.list[g2.cur]||{},true);apply(g2.list[to]||{},false);g2.cur=to;put(g2);rutCur='';drawRut();draw2();const m=document.getElementById('gymMsg');if(m)m.textContent='✅ '+L(`Rutina de «${to}» cargada. Tus cargas de cada ejercicio se mantienen.`,`“${to}” routine loaded. Your loads for each exercise are kept.`)}));
+      const a=document.getElementById('gymAdd');a&&a.addEventListener('click',()=>{const g2=get();let n=L('Gimnasio ','Gym ')+(Object.keys(g2.list).length+1);const ex=document.getElementById('gymNew');if(ex)return;
+        box.insertAdjacentHTML('beforeend',`<div id="gymNew" style="display:flex;gap:6px;margin-top:6px"><input id="gymNm" type="text" value="${esc(n)}" style="flex:1"><button type="button" class="btn" id="gymOk">${L('Crear','Create')}</button></div>`);
+        document.getElementById('gymOk').addEventListener('click',()=>{const v=(document.getElementById('gymNm').value||'').trim().slice(0,24);if(!v)return;const g3=get();if(!g3.list[v])g3.list[v]={};apply(g3.list[g3.cur]||{},true);g3.cur=v;put(g3);rutCur='';drawRut();draw2();const m=document.getElementById('gymMsg');if(m)m.textContent='✅ '+L(`Estás en «${v}». Cambia aquí con 🔁 «Desde ahora» los ejercicios que no tenga este gimnasio.`,`You're in “${v}”. Swap here with 🔁 “From now on” the exercises this gym doesn't have.`)})})}}
+  const _dr=drawRut;drawRut=function(){const r=_dr.apply(this,arguments);try{draw2()}catch(e){}return r};
+  // al pegar una rutina nueva, se aplican los cambios del gimnasio en el que estás
+  setTimeout(()=>{const _rd=window.rutDo;if(typeof _rd==='function')window.rutDo=rutDo=function(){const r=_rd.apply(this,arguments);try{const g=get();apply(g.list[g.cur]||{},false);rutCur='';drawRut()}catch(e){}return r}},0);
+  // siempre visible (para poder crear el segundo gimnasio)
+  setTimeout(()=>{try{const g=get();if(!localStorage.getItem(K))put(g);draw2()}catch(e){}},900);
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

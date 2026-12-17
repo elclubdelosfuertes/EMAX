@@ -26,11 +26,13 @@ def serve():
 
 CAP = """([n,t,s])=>{let c=document.getElementById('vgCap');if(!c){c=document.createElement('div');c.id='vgCap';document.body.appendChild(c)}
 c.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:2147483647;background:rgba(0,0,0,.88);border:2px solid #d4a72c;border-radius:16px;padding:12px 14px;color:#fff;font:600 17px/1.3 system-ui;box-shadow:0 6px 24px rgba(0,0,0,.6)';
-c.innerHTML='<div style="color:#d4a72c;font-size:12px;letter-spacing:1px;margin-bottom:4px">PASO '+n+' DE '+t+'</div>'+s}"""
+c.innerHTML='<div style="color:#d4a72c;font-size:12px;letter-spacing:1px;margin-bottom:4px">'+(document.documentElement.lang==='en'||window.EMAX_EN?'STEP '+n+' OF '+t:'PASO '+n+' DE '+t)+'</div>'+s}"""
 CLEAN = "document.querySelectorAll('#tourBox,#emaxLock,#cnsBox,#bkRem,#dsWarn,.hqB,[id^=gd_],#rutNewPh,#instBox').forEach(e=>e.remove())"
 HILITE = """(sel)=>{document.querySelectorAll('.vgHi').forEach(e=>{e.classList.remove('vgHi');e.style.outline=''});const e=document.querySelector(sel);if(!e)return false;
 e.scrollIntoView({block:e.offsetHeight>420?'start':'center'});if(e.offsetHeight>420)window.scrollBy(0,-70);e.classList.add('vgHi');e.style.outline='4px solid #d4a72c';e.style.outlineOffset='3px';return true}"""
 
+EN=['Open the link your coach sends you in Safari (iPhone) or Chrome (Android) and add it to your home screen. Always open it from that icon.', "Tap “Paste routine” and paste your coach's whole message. The app sorts the days for you.", 'Every day, “Today” tells you what to train. Tap “▶ Start session” when you get to the gym.', 'Tap an exercise and enter your working load once: the app remembers it and works out the plates.', 'Machine not available? “🔁 Swap exercise” for today only or from now on. Your load is remembered.', 'In the gym: tap “Start”. Lift at your own pace; the app times the lowering with “tick-tick-DOWN!”. Reached the top early? Tap the screen.', "When the set ends tap again and mark “✔ Set done”: the app starts your rest and tells you what's next.", 'Every morning, the check-in: sleep, energy and stress in 20 seconds.', 'When you finish training, log your sets and tap “💾 Save whole session”.', 'Every Sunday: “📤 Send my week to my coach”. And now and then, “💾 Back up”.', "Questions? Tap any “?” and the app explains that button. Let's go! 💪"]
+LANG='es'
 def steps_for(app):
     nav = lambda v: f"document.querySelector('.nav [data-go={v}]').click()"
     first_ex = "document.querySelector('#rutCard .rutH').click()"
@@ -47,6 +49,7 @@ def steps_for(app):
         ('Cada domingo: «📤 Mandar mi semana a mi entrenador». Y de vez en cuando, «💾 Hacer copia».', [nav('hist')], '#semGo'),
         ('¿Dudas? Toca cualquier «?» y la app te explica ese botón. ¡A por ello! 💪', [nav('hist')], '#hqCard'),
     ]
+    if LANG=='en':S=[(EN[i],a,b) for i,(t,a,b) in enumerate(S)]
     return S
 
 def record(app, port, work):
@@ -60,6 +63,7 @@ def record(app, port, work):
         url = f'http://127.0.0.1:{port}/{app}/index.html'
         pg.goto(url); pg.wait_for_timeout(1500)
         pg.evaluate("localStorage.clear()")
+        if LANG=='en': pg.evaluate("localStorage.setItem('emaxLang','en');localStorage.setItem('base:emaxLang','en')")
         pg.evaluate("for(const k of ['emaxConsent1','emaxGuideSeen','emaxApHelp','emaxUpLibre1']){localStorage.setItem(k,k==='emaxGuideSeen'?'{\"sala\":1,\"reg\":1,\"hist\":1}':'1');localStorage.setItem('base:'+k,k==='emaxGuideSeen'?'{\"sala\":1,\"reg\":1,\"hist\":1}':'1')}")
         pg.reload(); pg.wait_for_timeout(2500); pg.evaluate(CLEAN)
         pg.evaluate("t=>window.rutDo(t)", rut); pg.wait_for_timeout(1200); pg.evaluate(CLEAN)
@@ -110,13 +114,16 @@ def encode(frames, out):
 def main():
     os.makedirs(OUT, exist_ok=True)
     srv, port = serve()
+    global LANG
     try:
+      for LANG in ('es','en'):
         for app in ('app', 'base'):
             work = tempfile.mkdtemp(prefix=f'vg_{app}_', dir=os.path.expanduser('~'))
+            name = f'{app}.mp4' if LANG == 'es' else f'{app}_en.mp4'
             try:
                 fr = record(app, port, work)
-                encode(fr, os.path.join(OUT, f'{app}.mp4'))
-                print(f'{app}: {len(fr)} pasos → {OUT}/{app}.mp4')
+                encode(fr, os.path.join(OUT, name))
+                print(f'{name}: {len(fr)} pasos')
             finally:
                 shutil.rmtree(work, ignore_errors=True)
         open(os.path.join(OUT, 'version.txt'), 'w').write(datetime.date.today().isoformat() + '\n')

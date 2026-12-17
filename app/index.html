@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217172501">
+<meta name="emax-build" content="20261217173534">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217172501';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261217173534';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2690,6 +2690,22 @@ window._FZ={state,dmReady,best,patOf,STD};
     tg.addEventListener('click',()=>{try{localStorage.setItem('emaxHelpOff',off()?'0':'1')}catch(e){}dr();add()});
     document.getElementById('hqAgain').addEventListener('click',()=>{try{localStorage.removeItem('emaxGuideSeen');localStorage.removeItem('emaxApHelp')}catch(e){}const n=document.querySelector('.nav [data-go="sala"]');n&&n.click()});
     try{document.getElementById('hqCard').hidden=bk.hidden}catch(e){}},900);
+})();
+// ---------- 🔒 PRIVACIDAD Y CONSENTIMIENTO (una vez) ----------
+(function(){const L=(a,b)=>{try{return T(a,b)}catch(e){return a}};const K='emaxConsent1';
+  const txt=()=>`<b style="font-size:18px">🔒 ${L('Tus datos','Your data')}</b>
+   <ul style="margin:8px 0 8px 18px;padding:0;line-height:1.45;font-size:14.5px">
+   <li>${L('Esta app guarda tu entreno y datos de salud (peso, sueño, energía, dolor…) <b>solo en este móvil</b>. No se envían a ningún servidor.','This app stores your training and health data (weight, sleep, energy, pain…) <b>only on this phone</b>. Nothing is sent to any server.')}</li>
+   <li>${L('Tu entrenador solo ve lo que <b>tú</b> le mandas por WhatsApp (tu semana, tu mes o tu copia).','Your coach only sees what <b>you</b> send on WhatsApp (your week, month or backup).')}</li>
+   <li>${L('Se usan solo para ajustar tu entrenamiento y tu dieta. Puedes borrarlos cuando quieras borrando los datos de esta web en tu navegador, y pedir a tu entrenador que borre lo que le hayas enviado.','They are used only to adjust your training and diet. You can delete them any time by clearing this site\'s data in your browser, and ask your coach to delete anything you sent.')}</li>
+   <li>${L('Responsable: El Club de los Fuertes (César Joel Ramírez Bonilla).','Controller: El Club de los Fuertes (César Joel Ramírez Bonilla).')}</li></ul>`;
+  function show(force){if(!force){try{if(localStorage.getItem(K))return}catch(e){return}}if(document.getElementById('cnsBox'))return;
+    const o=document.createElement('div');o.id='cnsBox';o.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px';
+    o.innerHTML=`<div style="background:var(--card,#161616);border:1px solid var(--gold,#d4a72c);border-radius:16px;padding:16px;max-width:520px;width:100%;max-height:85vh;overflow:auto">${txt()}<button type="button" class="btn" id="cnsOk" style="width:100%;margin-top:6px">${force?L('Cerrar','Close'):L('Acepto y empiezo','I agree, let\'s go')}</button></div>`;
+    document.body.appendChild(o);document.getElementById('cnsOk').addEventListener('click',()=>{if(!force){try{localStorage.setItem(K,new Date().toISOString().slice(0,10))}catch(e){}}o.remove()})}
+  const iv=setInterval(()=>{try{if(localStorage.getItem(K)){clearInterval(iv);return}}catch(e){clearInterval(iv);return}
+    const busy=[document.getElementById('emaxLock'),document.getElementById('tourBox')].some(e=>e&&e.isConnected&&getComputedStyle(e).display!=='none'&&!e.hidden);if(!busy)show(false)},1500);
+  setTimeout(()=>{const c=document.getElementById('hqCard');if(c&&!document.getElementById('cnsAgain')){c.querySelector('.row2').insertAdjacentHTML('afterend',`<button type="button" class="chipb" id="cnsAgain" style="margin-top:8px">🔒 ${L('Privacidad: qué se guarda','Privacy: what is stored')}</button>`);document.getElementById('cnsAgain').addEventListener('click',()=>show(true))}},2500);
 })();
 // ---------- 🧠 COPILOTO QUE TE ACOMPAÑA EN CADA PARTE + ⏱️ PLANCHA CON CRONÓMETRO ----------
 (function(){

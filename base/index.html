@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218052731">
+<meta name="emax-build" content="20261218053708">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218052731';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218053708';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2686,18 +2686,24 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const effIdx=()=>{const q=window._seq||[],i=typeof AR!=='undefined'?AR.i:0;let n=0;for(let j=0;j<i&&j<q.length;j++)if(q[j]&&q[j].e)n++;return n};
   const defK=tg=>Math.max(1,tg-2);function startRep(tg){const sk=gk()[window.EMAX_kx(nm())];const k=sk?sk+(effIdx()>=1?1:0):defK(tg);return Math.max(1,Math.min(tg-2,tg-k))}
   // ⏳ pausa arriba progresiva (César): efectivas 1.ª 1–1,5 s · 2.ª 1,5–2 · 3.ª 2–2,5 · 4.ª 2,5–3 · 5.ª 3–4 · 6.ª y más 4–4,5; aproximaciones lo que haga falta (aprendido). Aprende de cada serie.
-  const RG=[[1,1.5],[1.5,2],[2,2.5],[2.5,3],[3,4],[4,4.5]],TK='emaxBrT',gt=()=>{try{return JSON.parse(localStorage.getItem(TK)||'{}')}catch(e){return{}}};
+  // Rango de César + estudios (0, 3 s y pausa libre <5 s no quitan repeticiones; cada persona es muy distinta) → 6.ª y más hasta 5 s.
+  const RG=[[1,1.5],[1.5,2],[2,2.5],[2.5,3],[3,4],[4,5]],TK='emaxBrT',gt=()=>{try{return JSON.parse(localStorage.getItem(TK)||'{}')}catch(e){return{}}};
   const isEff=()=>{const c=cur();return !c||!!c.e};const off=()=>{try{return +(JSON.parse(localStorage.getItem('emaxBrOff')||'{}')[window.EMAX_kx(nm())]||0)}catch(e){return 0}};
   const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),r2=x=>Math.round(x*20)/20;
-  function capFor(rep){const k=window.EMAX_kx(nm()),T=gt()[k]||{},o=off()*0.25;if(isEff()){const ix=Math.min(rep-1,5),[lo,hi]=RG[ix];return cl(((T.e||[])[ix]||lo)+o,lo,hi)}return cl((T.a||1)+o,0.5,4.5)}
+  // rango propio del cliente: si 3 series seguidas apura el borde, se abre 0,5 s más (nunca por debajo de 0,75 s ni por encima de 5 s)
+  const rng=(T,ix)=>{let[lo,hi]=RG[ix];const p=(T.p||[])[ix]||0;if(p<=-3)lo=Math.max(0.75,lo-0.5);if(p>=3)hi=Math.min(5,hi+0.5);return[lo,hi]};
+  function capFor(rep){const all=gt(),k=window.EMAX_kx(nm()),T=all[k]||{},G=all._all||{},o=off()*0.25;if(isEff()){const ix=Math.min(rep-1,5),[lo,hi]=rng(T,ix),base=(T.e||[])[ix]!=null?T.e[ix]:((G.e||[])[ix]!=null?G.e[ix]:RG[ix][0]);return cl(base+o,lo,hi)}return cl((T.a!=null?T.a:(G.a!=null?G.a:1))+o,0.5,4.5)}
   window.EMAX_brCapFor=capFor;window.EMAX_brRG=RG;
   function learn(){const n=window.EMAX_kx(nm());if(!n||!H.used)return;if(window.EMAX_metLocked&&window.EMAX_metLocked(nm()))return;const d=H.dur||{},au=H.auto||{},ks=Object.keys(d).map(Number);if(!ks.length)return;
-    const S=window._UPST,u=(S&&S.upd)||[],b0=(u[0]!=null&&u[1]!=null)?(u[0]+u[1])/2:null,o=gt(),T=o[n]=o[n]||{},eff=isEff();
-    if(eff){const E=T.e=T.e||[];ks.forEach(r=>{const ix=Math.min(r-1,5),[lo,hi]=RG[ix],c=E[ix]||lo;let v=c;
-        if(!au[r])v=(c+d[r])/2;else if(b0&&u[r]!=null){const q=u[r]/b0;if(q>=1.45)v=c+0.25;else if(q<1.15&&r>=2)v=c-0.25}
-        E[ix]=r2(cl(v,lo,hi))});for(let x=0;x<6;x++)if(E[x]==null)E[x]=null}
-    else{const ds=ks.map(r=>au[r]?(T.a||1)+0.25:d[r]);T.a=r2(cl(((T.a||1)+ds.reduce((a,b)=>a+b,0)/ds.length)/2,0.5,4.5))}
-    try{localStorage.setItem(TK,JSON.stringify(o))}catch(e){}}
+    const S=window._UPST,u=(S&&S.upd)||[],b0=(u[0]!=null&&u[1]!=null)?(u[0]+u[1])/2:null,o=gt(),T=o[n]=o[n]||{},G=o._all=o._all||{},eff=isEff();
+    if(eff){const E=T.e=T.e||[],P=T.p=T.p||[],GE=G.e=G.e||[];ks.forEach(r=>{const ix=Math.min(r-1,5),c=E[ix]!=null?E[ix]:(GE[ix]!=null?GE[ix]:RG[ix][0]);let v=c,dir=0;
+        if(!au[r]){v=(c+d[r])/2;dir=d[r]<RG[ix][0]-0.1?-1:0}
+        else if(b0&&u[r]!=null){const q=u[r]/b0;if(q>=1.45){v=c+0.25;dir=1}else if(q<1.15&&r>=2){v=c-0.25;dir=-1}}
+        const[lo,hi]=rng(T,ix);v=cl(v,lo,hi);const edge=dir>0?(v>=RG[ix][1]-0.01):dir<0?(v<=RG[ix][0]+0.01||d[r]<RG[ix][0]):false;
+        P[ix]=edge?((P[ix]||0)*dir>0?P[ix]+dir:dir):0;E[ix]=r2(v);
+        GE[ix]=r2(GE[ix]!=null?GE[ix]*0.8+E[ix]*0.2:E[ix])});for(let x=0;x<6;x++){if(E[x]===undefined)E[x]=null;if(P[x]===undefined)P[x]=0}}
+    else{const ds=ks.map(r=>au[r]?(T.a!=null?T.a:1)+0.25:d[r]),m=ds.reduce((a,b)=>a+b,0)/ds.length;T.a=r2(cl(((T.a!=null?T.a:(G.a!=null?G.a:1))+m)/2,0.5,4.5));G.a=r2(G.a!=null?G.a*0.8+T.a*0.2:T.a)}
+    T.n=(T.n||0)+1;try{localStorage.setItem(TK,JSON.stringify(o))}catch(e){}}
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&mRun){try{learn()}catch(x){}}},true);
   window._mSetId=window._mSetId||0;
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;H.on=false;H.rel={};H.dur={};H.auto={};H.used=false;H.start=-1;H.set=window._mSetId}},true);
@@ -2722,8 +2728,8 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('🫁 '+L('Arriba','At the top')))el.insertAdjacentHTML('beforeend','<br>'+line)})},80)},true);
   // botón por ejercicio: Auto / Siempre / Nunca
   const TXT={auto:L('Auto','Auto'),on:L('Siempre','Always'),off:L('Nunca','Never')};
-  function draw(){const b=$('brBtn');if(!b)return;const m=mode(),n=nm();b.textContent=`🫁 ${L('Respirar arriba','Breathe at the top')}: ${TXT[m]}${m==='auto'&&n?((DM&&heavy(n))?(cur()&&!cur().e)?L(' · aproximaciones: lo que necesites',' · warm-ups: as long as you need'):L(' · pausa 1 → 4,5 s',' · pause 1 → 4.5 s'):L(' · no en este',' · not here')):''}`}
-  function ui(){const g=$('mGo');if(!g||$('brBtn'))return;const hs=(g.parentElement&&g.parentElement.id!=='metBox'&&!g.parentElement.classList.contains('dial'))?g.parentElement:g;hs.insertAdjacentHTML('afterend',`<div id="brRow" style="margin-top:8px"><button type="button" class="btn alt" id="brBtn" style="width:100%;font-size:14px;min-height:40px"></button><span class="hint" style="display:block;margin-top:4px">${L('Arriba el metrónomo te espera para coger aire y luego te manda bajar solo. En las efectivas la pausa crece repe a repe: 1–1,5 s, 1,5–2, 2–2,5, 2,5–3, 3–4 y 4–4,5 s en la 6.ª. En las aproximaciones, lo que necesites. Aprende de cada serie lo que te cuesta. Si alguien te toca la pantalla (o puedes tú), bajas antes y queda apuntado.','At the top the metronome waits for you to breathe, then tells you to lower by itself. In effective sets the pause grows rep by rep: 1–1.5 s, 1.5–2, 2–2.5, 2.5–3, 3–4 and 4–4.5 s on rep 6. In warm-ups, as long as you need. It learns from every set how hard it was. If someone taps the screen for you (or you can), you lower sooner and it is logged.')}</span></div>`);
+  function draw(){const b=$('brBtn');if(!b)return;const m=mode(),n=nm();b.textContent=`🫁 ${L('Respirar arriba','Breathe at the top')}: ${TXT[m]}${m==='auto'&&n?((DM&&heavy(n))?(cur()&&!cur().e)?L(' · aproximaciones: lo que necesites',' · warm-ups: as long as you need'):L(' · pausa 1 → 5 s, a tu medida',' · pause 1 → 5 s, tailored to you'):L(' · no en este',' · not here')):''}`}
+  function ui(){const g=$('mGo');if(!g||$('brBtn'))return;const hs=(g.parentElement&&g.parentElement.id!=='metBox'&&!g.parentElement.classList.contains('dial'))?g.parentElement:g;hs.insertAdjacentHTML('afterend',`<div id="brRow" style="margin-top:8px"><button type="button" class="btn alt" id="brBtn" style="width:100%;font-size:14px;min-height:40px"></button><span class="hint" style="display:block;margin-top:4px">${L('Arriba el metrónomo te espera para coger aire y luego te manda bajar solo. En las efectivas la pausa crece repe a repe: 1–1,5 s, 1,5–2, 2–2,5, 2,5–3, 3–4 y 4–5 s de la 6.ª en adelante. En las aproximaciones, lo que necesites. Aprende de cada serie y de todos tus ejercicios lo que te cuesta. Si alguien te toca la pantalla (o puedes tú), bajas antes y queda apuntado.','At the top the metronome waits for you to breathe, then tells you to lower by itself. In effective sets the pause grows rep by rep: 1–1.5 s, 1.5–2, 2–2.5, 2.5–3, 3–4 and 4–5 s from rep 6 on. In warm-ups, as long as you need. It learns from every set and all your exercises how hard it is for you. If someone taps the screen for you (or you can), you lower sooner and it is logged.')}</span></div>`);
     $('brBtn').onclick=()=>{const n=nm().toLowerCase();if(!n){const b=$('brBtn');b.textContent=L('Elige primero el ejercicio','Choose the exercise first');setTimeout(draw,1800);return}const o=gm(),m=o[n]||'auto',nx=m==='auto'?'on':m==='on'?'off':'auto';if(nx==='auto')delete o[n];else o[n]=nx;try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}draw()};draw()}
   setTimeout(ui,300);setInterval(()=>{if(!$('brBtn'))ui();else draw()},1500);
   // ⏱️ velocidad de subida (cuando tocas arriba): cuánto se frena de las primeras repes a la última

@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218020920">
+<meta name="emax-build" content="20261218022554">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218020920';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218022554';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2602,6 +2602,7 @@ window._FZ={state,dmReady,best,patOf,STD};
   function where(){const neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
     const u=t-acc,up=upDur(rep),pos=mPos();if(pos)return{rep,u,ph:u<up?'up':u<up+top?'top':'other',upStart:0};
     const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
+  window._UPMARK=()=>{try{return mark()}catch(e){return false}};
   function mark(){if(!mRun||!lib()||mCtl)return false;const w=where();if(!w||w.ph!=='up')return false;const el=w.u-w.upStart;if(el<0.25)return false;
     ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}');o[n]=+ST.learn.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
     try{buzz(30)}catch(e){}return true}
@@ -2647,6 +2648,7 @@ window._FZ={state,dmReady,best,patOf,STD};
     const r=_ml.apply(this,arguments);
     if(H.on&&mRun&&!mCtl){try{$('mPh').textContent=L('ARRIBA · RESPIRA · toca para bajar','TOP · BREATHE · tap to lower');$('mNum').textContent='🫁';setArc('mArc',1)}catch(e){}}
     return r};
+  window._BRON=()=>H.on&&mRun;window._BRREL=()=>{if(!H.on)return false;H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{buzz(30)}catch(e){}return true};
   document.addEventListener('pointerdown',e=>{if(!H.on||!mRun)return;if(e.target.closest('button,select,input,a,label,summary'))return;if(!e.target.closest('#metBox,.dial,#fsBox'))return;
     H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
   document.addEventListener('click',e=>{if(H.sw&&performance.now()-H.sw<700){H.sw=0;e.stopPropagation();e.preventDefault()}},true);
@@ -2711,6 +2713,89 @@ window._FZ={state,dmReady,best,patOf,STD};
     • <b>${L('Gemelo y abdomen','Calves and abs')}</b>: ${L('respira sin parar.','keep breathing.')}<br>
     ${L('Nunca aguantes el aire varias repeticiones seguidas: si notas mareo, dolor de cabeza o ves puntitos, para y activa «Sin apnea» en el metrónomo. Si tienes tensión alta, problemas de corazón o de ojos, o estás embarazada, usa siempre «Sin apnea».','Never hold your breath for several reps in a row: if you feel dizzy, get a headache or see spots, stop and turn on «No breath-holding» on the metronome. If you have high blood pressure, heart or eye problems, or are pregnant, always use «No breath-holding».')}</div></details>`)}
   setInterval(()=>{try{ensure();ui();help();fillTec()}catch(e){}},1500);setTimeout(()=>{try{ensure();ui();help()}catch(e){}},400);
+})();
+// ---------- 📱 SENSOR DEL MÓVIL: mide la negativa real, el recorrido y la subida; se sincroniza con el metrónomo sin cambiarlo ----------
+(function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;
+  const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+  const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};
+  const on=()=>g('emaxSens','0')==='1';
+  const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
+  // dónde llevar el móvil en cada ejercicio
+  function where(n){const s=String(n||'').split('·').pop();
+    if(/gemelo|calf|crunch|abdominal|plancha/i.test(s))return{k:'no',t:L('En este ejercicio el sensor no es fiable: usa el toque','The sensor isn\'t reliable for this exercise: use the tap')};
+    if(/extensi[oó]n de cu[aá]driceps|leg extension|curl femoral|leg curl/i.test(s))return{k:'tob',t:L('Sujeto al tobillo o la espinilla con una funda','Strapped to your ankle or shin')};
+    if(/sentadilla|squat|hack|jaca|prensa|leg press|p[eé]ndulo|zancada|b[uú]lgara|lunge|hip thrust|belt|step|peso muerto|rumano|deadlift|buenos d|abductor|aductor|glute/i.test(s))return{k:'bol',t:L('En el bolsillo del pantalón, en la pierna que trabaja','In your trouser pocket, on the working leg')};
+    if(/curl|tr[ií]ceps|franc[eé]s|patada|kickback/i.test(s))return{k:'mun',t:L('Sujeto a la muñeca o el antebrazo con una funda','Strapped to your wrist or forearm')};
+    return{k:'bra',t:L('Sujeto al brazo, encima del codo, con una funda de correr','Strapped to your upper arm, above the elbow, with a running armband')}}
+  window.EMAX_sensWhere=where;
+  // ---- lectura del sensor ----
+  const S={g:null,last:0,n:0,g0:null,st:'start',R:0,thr:4,peak:0,tAway:0,tPeak:0,reps:[],log:[],ev:[],fast:false,armStop:0,run:false,pos:false,neg:4,still:0,prev:0,lt:0};
+  window._SENS=S;
+  const ang=(a,b)=>{const d=a[0]*b[0]+a[1]*b[1]+a[2]*b[2],na=Math.hypot(...a),nb=Math.hypot(...b);if(!na||!nb)return 0;return Math.acos(Math.max(-1,Math.min(1,d/(na*nb))))*180/Math.PI};
+  function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const v=[+a.x,+a.y,+a.z];S.n++;S.last=performance.now();
+    const now=performance.now(),dt=Math.min(0.2,Math.max(0.005,(now-(S.tl||now))/1000||0.016));S.tl=now;if(!S.g)S.g=v;else{const k=1-Math.exp(-dt/0.08);S.g=S.g.map((x,i)=>x+(v[i]-x)*k)}
+    if(S.run)step(S.last/1000)}
+  let lis=false;function listen(){if(lis)return;lis=true;window.addEventListener('devicemotion',onMotion)}
+  async function perm(){try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted')return false}}catch(e){return false}listen();return true}
+  if(on())listen();
+  function beepFast(){try{beep(1600,0.09,1,'square');setTimeout(()=>beep(1600,0.09,1,'square'),120);setTimeout(()=>beep(1600,0.09,1,'square'),240);buzz([60,40,60,40,60])}catch(e){}}
+  function msg(t,ms){const put=x=>{['snLive','snDial','fsSn'].forEach(id=>{const c=$(id);if(c)c.textContent=x})};if(!$('snDial')){const a=$('brCue')||($('mPh')&&$('mPh').closest('.dial'));if(a)a.insertAdjacentHTML('afterend','<div id="snDial" role="status" style="text-align:center;font-size:15px;font-weight:800;margin:4px 8px 0;min-height:19px;color:#fff"></div>')}if(!$('fsSn')&&$('fsPh'))($('fsBr')||$('fsPh')).insertAdjacentHTML('afterend','<div id="fsSn" style="font:800 22px Inter,system-ui,sans-serif"></div>');put(t);clearTimeout(S.mt);if(ms)S.mt=setTimeout(()=>put(S.run?L('📱 Sensor midiendo','📱 Sensor measuring'):''),ms)}
+  // ---- detección de repeticiones sobre el ángulo respecto a la posición de salida ----
+  function step(t){if(!S.g)return;const tm=(performance.now()-mT0)/1000;
+    if(tm<0){S.g0=S.g.slice();return}            // durante la cuenta atrás: posición de salida
+    if(!S.g0)S.g0=S.g.slice();
+    const th=ang(S.g,S.g0);if(S.st!=='start'){(S.buf=S.buf||[]).push([t,th]);if(S.buf.length>3000)S.buf.shift()}if(S.log.length<6000&&t-S.lt>=0.05){S.lt=t;S.log.push([+tm.toFixed(2),+th.toFixed(1)])}
+    const R=S.R||0,thrL=Math.max(3,R*0.12),thrR=Math.max(3,(R||12)*0.1);
+    // quieto en la salida: recoloca la referencia poco a poco (el móvil se mueve en el bolsillo)
+    if(S.st==='start'){if(Math.abs(th-S.prev)<0.15&&th<thrL)S.g0=S.g0.map((x,i)=>x+(S.g[i]-x)*0.03);
+      if(th>thrL){S.st='away';S.tAway=t;S.peak=th;S.fast=false;S.buf=[[t,th]];
+        if(!S.pos){try{if(window._BRON&&window._BRON())window._BRREL()}catch(e){}}}}
+    else if(S.st==='away'){if(th>S.peak){S.peak=th;S.tPeak=t}
+      if(!S.pos&&R&&!S.fast){const e=t-S.tAway;if(th/R>0.55&&th/R>e/S.neg+0.38){S.fast=true;beepFast();msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
+      if(th<S.peak-thrR&&S.peak>Math.max(6,R*0.5)){S.st='back';S.tBack0=t;
+        if(S.pos){try{window._UPMARK&&window._UPMARK()}catch(e){}try{if(window._BRON&&window._BRON())window._BRREL()}catch(e){}}}}
+    else if(S.st==='back'){
+      if(S.pos&&R&&!S.fast){const e=t-S.tPeak,pp=(S.peak-th)/S.peak;if(pp>0.55&&pp>e/S.neg+0.38){S.fast=true;beepFast();msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
+      if(th>S.peak){S.st='away';S.peak=th;S.tPeak=t}
+      else if(th<thrL){const B=S.buf||[],P=S.peak,ip=B.findIndex(x=>x[0]>=S.tPeak);const cr=(arr,lv,up)=>{for(let i=1;i<arr.length;i++){const a=arr[i-1],b=arr[i];if(up?(a[1]<lv&&b[1]>=lv):(a[1]>lv&&b[1]<=lv)){const f=(lv-a[1])/((b[1]-a[1])||1);return a[0]+f*(b[0]-a[0])}}return null};const A1=B.slice(0,ip+1),B1=B.slice(Math.max(0,ip));const u15=cr(A1,P*0.2,true),u85=cr(A1,P*0.8,true),d85=cr(B1,P*0.8,false),d15=cr(B1,P*0.2,false)??t;const awayD=(u15!=null&&u85!=null)?(u85-u15)/0.6+0.3:S.tPeak-S.tAway,backD=(d85!=null)?(d15-d85)/0.6+0.3:t-S.tPeak;const ecc=S.pos?backD:awayD,con=S.pos?awayD:backD;
+        S.reps.push({ecc:+ecc.toFixed(2),con:+con.toFixed(2),rom:+S.peak.toFixed(1),fast:S.fast});
+        S.R=S.R?(S.R*2+S.peak)/3:S.peak;S.st='start';S.ev.push([+tm.toFixed(2),'rep']);
+        if(!S.pos){try{window._UPMARK&&window._UPMARK()}catch(e){}}
+        const r=S.reps[S.reps.length-1];msg(`📱 ${L('Rep','Rep')} ${S.reps.length} · ${L('negativa','eccentric')} ${fm(r.ecc)} s${r.ecc<Math.max(2.5,S.neg-1)?' ⚠️':' ✅'}`,0)}}
+    S.prev=th}
+  // ---- empezar / parar con el metrónomo ----
+  document.addEventListener('click',e=>{const go=e.target.closest&&e.target.closest('#mGo');if(!go)return;
+    if(!mRun){if(!on()||where(nm()).k==='no')return;S.run=true;S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
+      msg(L('📱 Sensor midiendo','📱 Sensor measuring'),0);setTimeout(()=>{if(S.run&&S.n===S.n0)msg(L('📱 No llega señal del sensor: el metrónomo sigue normal','📱 No sensor signal: the metronome works as usual'),0)},2500)}
+    else if(S.run){S.run=false;fin()}},true);
+  // anti-bolsillo: con el sensor midiendo hay que tocar dos veces para parar
+  window.addEventListener('click',e=>{if(!e.isTrusted||!mRun||!S.run)return;const t=e.target;if(!(t.closest('#mGo')||(t.closest('#fsBox')&&!t.closest('#fsX'))))return;const now=performance.now();
+    if(now-S.armStop<1500){S.armStop=0;return}S.armStop=now;e.stopImmediatePropagation();e.preventDefault();msg(L('Toca otra vez para parar','Tap again to stop'),1500)},true);
+  function fin(){const r=S.reps,n=nm().toLowerCase();if(r.length){const R=gj('emaxSensR');R[n]=+(S.R||0).toFixed(1);sv('emaxSensR',JSON.stringify(R))}
+    sv('emaxSensLast',JSON.stringify({ex:nm(),d:new Date().toISOString(),pos:S.pos,neg:S.neg,reps:r,ev:S.ev,log:S.log.slice(0,3000)}));
+    if(!r.length){msg('',0);return}
+    const mx=Math.max(...r.map(x=>x.rom)),bad=r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,avg=r.reduce((a,x)=>a+x.ecc,0)/r.length,roms=r.map(x=>Math.round(x.rom/mx*100)),short=roms.filter(x=>x<85).length;
+    const line=`📱 ${L('Sensor','Sensor')}: ${r.length} ${L('repes','reps')} · ${L('negativas','eccentrics')} ${r.map(x=>fm(x.ecc)).join(' · ')} s (${L('objetivo','target')} ${fm(S.neg)} s)`+
+      (bad?` · ⚠️ ${bad} ${L(bad===1?'demasiado rápida':'demasiado rápidas',bad===1?'too fast':'too fast')}`:` · ✅ ${L('todas controladas','all controlled')}`)+
+      (short?` · ${L('recorrido','range')} ${roms.join('/')} % (${short} ${L('corta'+(short>1?'s':''),'short')})`:` · ${L('recorrido completo','full range')}`)+
+      (r.length>=3?` · ${L('subidas','lifts')} ${fm(r[0].con)} → ${fm(r[r.length-1].con)} s`:'');
+    try{const h=gj('emaxSensHist');(h[n]=h[n]||[]).push({d:new Date().toISOString().slice(0,10),n:r.length,ecc:+avg.toFixed(2),bad,neg:S.neg,short});h[n]=h[n].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
+    msg('',0);setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('📱 '+L('Sensor','Sensor')))el.insertAdjacentHTML('beforeend','<br>'+line)})},90)}
+  // ---- interfaz ----
+  function ui(){const row=$('brRow');if(!row)return;if(!$('snRow')){row.insertAdjacentHTML('beforeend',`<div id="snRow" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,175,55,.25)">
+    <button type="button" class="btn alt" id="snBtn" style="width:100%;font-size:14px;min-height:40px"></button>
+    <span class="hint" id="snWhere" style="display:block;margin-top:4px"></span>
+    <span id="snLive" role="status" style="display:block;margin-top:4px;font-weight:700;color:var(--gold,#d4af37);min-height:18px"></span>
+    <details style="margin-top:4px"><summary class="hint" style="cursor:pointer">${L('¿Cómo funciona el sensor? (prueba)','How does the sensor work? (beta)')}</summary><div class="note" style="margin-top:6px;line-height:1.5">${L('El móvil mide el ángulo de tu pierna o tu brazo. Con eso sabe cuándo bajas, cuánto tarda cada negativa y si haces el recorrido completo. El metrónomo sigue igual; el sensor añade: detecta cuándo llegas arriba (no hace falta tocar), arranca la negativa cuando empiezas a bajar en la pausa de respirar y te avisa «¡FRENA!» si bajas demasiado rápido. Lleva la pantalla encendida. Con el sensor puesto, para parar toca dos veces. Está en prueba: si algo no cuadra, manda el registro a tu entrenador.','Your phone measures the angle of your leg or arm, so it knows when you lower, how long each eccentric lasts and whether you use the full range. The metronome stays the same; the sensor adds: it detects when you reach the top (no tap needed), starts the eccentric when you begin lowering during the breathing pause and warns «SLOW DOWN!» if you lower too fast. Keep the screen on. With the sensor on, tap twice to stop. It\'s in beta: if something looks off, send the log to your coach.')}</div></details>
+    <button type="button" class="btn alt" id="snLog" style="width:100%;font-size:13px;min-height:36px;margin-top:6px">📤 ${L('Mandar registro de la última serie a mi entrenador','Send last set log to my coach')}</button></div>`);
+    $('snBtn').onclick=async()=>{if(on()){sv('emaxSens','0');draw();return}const ok=await perm();if(!ok){$('snWhere').textContent=L('Tu móvil no ha dado permiso al sensor. Vuelve a intentarlo y pulsa «Permitir».','Your phone didn\'t allow the sensor. Try again and tap «Allow».');return}sv('emaxSens','1');draw()};
+    $('snLog').onclick=async()=>{const t=g('emaxSensLast','');if(!t){$('snLog').textContent=L('Aún no hay registro: haz una serie con el sensor','No log yet: do a set with the sensor');return}
+      const txt='EMAXSENSOR1:'+t;try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}
+      try{await navigator.clipboard.writeText(txt);$('snLog').textContent=L('✅ Copiado: pégalo en el WhatsApp de tu entrenador','✅ Copied: paste it in your coach\'s WhatsApp')}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(txt.slice(0,6000))}}}
+    draw()}
+  function draw(){const b=$('snBtn');if(!b)return;b.textContent=`📱 ${L('Sensor del móvil (prueba)','Phone sensor (beta)')}: ${on()?L('Encendido','On'):L('Apagado','Off')}`;const w=$('snWhere');if(w){const n=nm();w.textContent=on()?(n?'📍 '+where(n).t:L('Elige un ejercicio y te digo dónde llevar el móvil','Choose an exercise and I\'ll tell you where to carry your phone')):L('Mide de verdad cada negativa y el recorrido. El metrónomo sigue igual.','Measures every real eccentric and your range. The metronome stays the same.')}}
+  setInterval(()=>{try{if(!$('snRow'))ui();else if(!S.run)draw()}catch(e){}},1500);setTimeout(()=>{try{ui()}catch(e){}},500);
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

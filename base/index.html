@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218032628">
+<meta name="emax-build" content="20261218033628">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218032628';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218033628';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2999,7 +2999,7 @@ window._FZ={state,dmReady,best,patOf,STD};
   const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
   const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
-  const DM=typeof PH==='undefined';const vOn=()=>g('emaxCoachV','0')==='1';
+  const DM=typeof PH==='undefined';const vOn=()=>g('emaxCoachV','1')==='1';
   // ---- voz del entrenador (voz del móvil) ----
   let vv=null;function pick(){try{const v=speechSynthesis.getVoices(),lg=window.EMAX_EN?/^en/i:/^es(-|_)ES/i;vv=v.find(x=>lg.test(x.lang))||v.find(x=>(window.EMAX_EN?/^en/i:/^es/i).test(x.lang))||null}catch(e){}}
   try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
@@ -3010,7 +3010,7 @@ window._FZ={state,dmReady,best,patOf,STD};
   window.addEventListener('emax:hold',()=>{const b=kind()==='blk',sh=b?[L('Respira y bloquea.','Breathe and brace.'),L('Coge aire.','Take a breath.'),L('Aire, y bloquea.','Air, and brace.')]:[L('Respira.','Breathe.'),L('Coge aire.','Take a breath.')];talk(hN++===0?(b?L('Arriba. Respira y bloquea. Cuando quieras, baja.','Top. Breathe and brace. Lower when ready.'):L('Arriba. Respira. Cuando quieras, baja.','Top. Breathe. Lower when ready.')):sh[(hN-2)%sh.length],true)});
   window.addEventListener('emax:release',()=>{const o=[L('Baja, controla.','Lower, control.'),L('Baja lento.','Lower slowly.'),L('Controla la bajada.','Control the descent.')];talk(o[rN++%o.length],true)});
   window.addEventListener('emax:fast',()=>talk(L('¡Frena!','Slow down!'),true));
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun&&vOn()){const k=kind();setTimeout(()=>talk(k==='blk'?L('Vamos. Coge aire y bloquea.','Let\'s go. Breathe in and brace.'):L('Vamos.','Let\'s go.')),400)}},true);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun&&vOn()){try{if(!window._vzUnl){window._vzUnl=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(x){}const k=kind();setTimeout(()=>talk(k==='blk'?L('Vamos. Coge aire y bloquea.','Let\'s go. Breathe in and brace.'):L('Vamos.','Let\'s go.')),400)}},true);
   // ---- copiloto de la serie ----
   function tip(){const S=window._SENS||{},H=window._BRH||{},U=(window._UPST&&window._UPST.upd)||[];const cur=(window._seq||[])[typeof AR!=='undefined'?AR.i:0]||{};
     const tg=(typeof mTarget==='function'?mTarget():0)||0,lo=+((String(cur.r||'').match(/\d+/)||[0])[0])||0,done=mReps,early=!mCtl&&tg&&done<tg,neg=+($('mNeg')||{}).value||4;
@@ -3063,8 +3063,50 @@ window._FZ={state,dmReady,best,patOf,STD};
   function ui2(){const c=$('cvOn');if(!c||$('cvLvl'))return;c.closest('label').insertAdjacentHTML('afterend',`<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-left:28px">${L('Cuánto habla','How much it talks')}<select id="cvLvl" style="flex:1"><option value="min">${L('Poco (respira, frena, últimos segundos)','Little (breathe, slow down, last seconds)')}</option><option value="normal">${L('Normal','Normal')}</option><option value="full">${L('Mucho (te acompaña en todo)','A lot (with you all the way)')}</option></select></label>
       <span class="hint" style="margin-left:28px">${L('Funciona con tu música: en la mayoría de móviles baja el volumen un momento mientras habla y vuelve. Pon tu nombre en «Historial» para que te llame por tu nombre.','Works with your music: on most phones it lowers the volume briefly while it talks and then restores it. Add your name in «History» so it calls you by name.')}</span>`);
     $('cvLvl').value=lvl();$('cvLvl').onchange=e=>sv('emaxCoachLvl',e.target.value)}
-  setInterval(()=>{try{ui2()}catch(e){}},1000);
+  function vBtn(){const r=$('brRow');if(!r)return;let b=$('cvBtn');if(!b){r.insertAdjacentHTML('afterbegin',`<button type="button" class="btn alt" id="cvBtn" style="width:100%;font-size:14px;min-height:40px;margin-bottom:8px"></button>`);b=$('cvBtn');b.onclick=()=>{const n=vOn()?'0':'1';sv('emaxCoachV',n);try{$('cvOn').checked=n==='1'}catch(e){}vBtn();if(n==='1'){pick();talk(L('Aquí estoy. Te acompaño en cada serie.','I\'m here. With you on every set.'),true)}else{try{speechSynthesis.cancel()}catch(e){}}}}b.textContent=`🎧 ${L('Voz del copiloto','Copilot voice')}: ${vOn()?L('Sí','On'):L('No','Off')}`}
+  setInterval(()=>{try{ui2();vBtn()}catch(e){}},1000);
   setInterval(()=>{try{ui()}catch(e){}},1000);
+})();
+// ---------- 🏅 INCENTIVOS: racha de subidas, logros del metrónomo y comida libre ganada ----------
+(function(){const L=(a,b)=>window.EMAX_EN?b:a;const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};const TD=()=>(typeof today==='function'?today():new Date().toISOString().slice(0,10));
+  // ---- logros nuevos ----
+  function rutEx(){try{const r=rutGet();if(!r||!r.days)return[];const s=new Set();r.days.forEach(d=>(d.ex||[]).forEach(n=>s.add(n)));return[...s].filter(n=>!window.EMAX_sensWhere||window.EMAX_sensWhere(n).k!=='no')}catch(e){return[]}}
+  try{const _al=achList;achList=function(){const A=_al.apply(this,arguments);try{const c2=gj('emaxCalib2'),calOk=Object.values(c2).filter(x=>x&&x.d).length,rx=rutEx(),rc=rx.filter(n=>c2[n.toLowerCase()]&&c2[n.toLowerCase()].d).length;
+      const h=gj('emaxSensHist');let clean=0;Object.values(h).forEach(a=>(a||[]).forEach(x=>{if(!x.bad&&!x.short)clean++}));const up=+g('emaxUpCount','0');
+      const add=(id,ic,t,d,v,G)=>A.push({id,ic,t,d,v:Math.min(v,G),g:G,ok:v>=G});
+      add('cal1','🎯',L('Metrónomo a tu medida','Metronome made for you'),L('Calibra tu primer ejercicio grabando tus 2 efectivas','Calibrate your first exercise by recording your 2 effective sets'),calOk,1);
+      if(rx.length)add('calAll','🎬',L('Rutina calibrada','Program calibrated'),L('Graba las efectivas de todos los ejercicios de tu rutina','Record the effective sets of every exercise in your program'),rc,rx.length);
+      add('clean10','✨',L('10 series de libro','10 textbook sets'),L('10 series medidas con todas las negativas controladas y el recorrido completo','10 measured sets with every eccentric controlled and full range'),clean,10);
+      add('up5','🔥',L('En racha','On a roll'),L('Sube la carga 5 veces con la técnica limpia','Add load 5 times with clean technique'),up,5);
+      add('free1','🍕',L('Comida libre ganada','Free meal earned'),L('Completa una semana entera de sesiones intensas','Complete a full week of intense sessions'),+g('emaxFreeMealN','0'),1)}catch(e){}return A}}catch(e){}
+  // ---- ánimo y racha en el veredicto ----
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun)return;setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id),v=el&&el.querySelector('.cpVer');if(!v||v.dataset.mo)return;v.dataset.mo=1;const t=v.textContent;let x='';
+      if(/⬆️/.test(t)){if(id==='mSum'){const n=+g('emaxUpCount','0')+1;sv('emaxUpCount',String(n));v.dataset.n=n}const n=+(v.dataset.n||g('emaxUpCount','1'));x=n>=2?L(`🔥 ¡Estás en racha! Ya llevas ${n} subidas de carga con la técnica limpia.`,`🔥 You're on a roll! ${n} load increases with clean technique.`):L('🔥 ¡Primera subida de carga! Así se progresa.','🔥 First load increase! That\'s how you progress.')}
+      else if(/⬇️/.test(t))x=L('💛 Ánimo: vuelve a intentarlo. Lo importante es mantener la calidad del entrenamiento; la subida de carga llegará con más sesiones.','💛 Keep going: try again. What matters is keeping the quality of your training; the load increase will come with more sessions.');
+      else if(/⏸️/.test(t))x=L('💪 Mantener también es progresar: cada sesión limpia te acerca a la siguiente subida.','💪 Holding is progress too: every clean session gets you closer to the next increase.');
+      if(x){v.insertAdjacentHTML('beforeend',`<br><span style="font-weight:600">${x}</span>`);if(id==='mSum')setTimeout(()=>{try{window.EMAX_talk&&window.EMAX_talk(x.replace(/^[^\wÁÉÍÓÚáéíóú¡]+/,''),true)}catch(e){}},5200)}})},700)},true);
+  // ---- comida libre: semana completa de sesiones intensas + gasto estimado ----
+  function week(){const t=TD(),f=new Date(new Date(t+'T12:00:00')-6*864e5),fi=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');
+    let l=[];try{l=logs().filter(e=>e.date>=fi&&e.date<=t)}catch(e){}const days=[...new Set(l.map(e=>e.date))];
+    let need=4;try{const r=rutGet();if(r&&r.days&&r.days.length){const tr=r.days.filter(d=>!d.rest&&d.ex&&d.ex.length).length;need=Math.max(3,Math.min(6,Math.round(tr*7/r.days.length)))}}catch(e){}
+    let kg=75;try{const w=wTrend();if(w&&w.now>30)kg=w.now}catch(e){}
+    const byDay={};l.forEach(e=>{byDay[e.date]=(byDay[e.date]||0)+1});const kcal=Object.values(byDay).reduce((a,n)=>a+6*kg*Math.min(1.75,Math.max(0.5,n*7/60)),0);
+    let hard=0;l.forEach(e=>{if(IS_DM?(e.rir1==='0'||e.rir2==='0'):(+(e.rpe||0)>=8||(e.rpes||[]).some(x=>+x>=8)))hard++});
+    return{days:days.length,need,kcal:Math.round(kcal/50)*50,hard,n:l.length}}
+  window.EMAX_week=week;
+  function freeCheck(){const w=week(),last=g('emaxFreeMealAt','');if(w.days<w.need||w.hard<Math.max(3,Math.floor(w.n*0.5)))return;if(last){const age=(new Date(TD()+'T12:00:00')-new Date(last+'T12:00:00'))/864e5;if(age<7)return}
+    sv('emaxFreeMealAt',TD());sv('emaxFreeMealN',String(+g('emaxFreeMealN','0')+1));
+    let o=$('fmSheet');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="fmSheet" style="position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:18px"><div style="background:#151515;color:#f0ece4;border:2px solid var(--gold,#d4af37);border-radius:18px;padding:22px;max-width:420px;text-align:center;line-height:1.5">
+      <div style="font-size:54px">🍕</div><h2 style="margin:6px 0 8px;color:var(--gold,#d4af37)">${L('¡Te has ganado una comida libre!','You\'ve earned a free meal!')}</h2>
+      <p>${L(`Esta semana has completado tus <b>${w.days} sesiones</b> a tope y has gastado unas <b>${w.kcal.toLocaleString('es-ES')} kcal</b> entrenando.`,`This week you completed your <b>${w.days} sessions</b> at full intensity and burned about <b>${w.kcal.toLocaleString('en-GB')} kcal</b> training.`)}</p>
+      <p class="hint">${L('Disfrútala: una comida, no un día entero. Al día siguiente vuelves a tu plan y sigues sumando. 💪','Enjoy it: one meal, not a whole day. The next day you\'re back on your plan. 💪')}</p>
+      <button type="button" class="btn" id="fmOk" style="width:100%;min-height:50px;margin-top:8px">${L('¡A disfrutarla!','Enjoy it!')}</button></div></div>`);$('fmOk').onclick=()=>$('fmSheet').remove();
+    try{window.EMAX_talk&&window.EMAX_talk(L('Enhorabuena. Te has ganado una comida libre.','Congratulations. You\'ve earned a free meal.'),true)}catch(e){}try{buzz([80,60,80,60,200])}catch(e){}}
+  window._freeCheck=freeCheck;
+  setTimeout(()=>{try{freeCheck()}catch(e){}},4000);setInterval(()=>{try{freeCheck()}catch(e){}},60000);
+  // progreso en Historial (logros)
+  try{const _ad=achDraw;achDraw=function(){const r=_ad.apply(this,arguments);try{const b=$('achBody');if(b&&!b.querySelector('.fmProg')){const w=week();b.insertAdjacentHTML('afterbegin',`<div class="fmProg note" style="padding:8px 10px;border-radius:10px;border:1px dashed var(--gold,#d4af37);margin-bottom:8px">🍕 ${L('Comida libre','Free meal')}: ${Math.min(w.days,w.need)} / ${w.need} ${L('sesiones intensas esta semana','intense sessions this week')}${w.kcal?` · ≈ ${w.kcal.toLocaleString(window.EMAX_EN?'en-GB':'es-ES')} kcal ${L('gastadas','burned')}`:''}</div>`)}}catch(e){}return r}}catch(e){}
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

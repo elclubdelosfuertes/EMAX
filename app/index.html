@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218125118">
+<meta name="emax-build" content="20261218125704">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218125118';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218125704';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -3186,6 +3186,15 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     try{const d=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}]});out.textContent=L('Conectando…','Connecting…');const sv_=await d.gatt.connect(),s=await sv_.getPrimaryService('heart_rate'),c=await s.getCharacteristic('heart_rate_measurement');
       await c.startNotifications();c.addEventListener('characteristicvaluechanged',onHR);HR.dev=d;d.addEventListener('gattserverdisconnected',()=>{const b=$('hrBadge');if(b)b.hidden=true;out.textContent=L('Pulsómetro desconectado.','Monitor disconnected.')});
       out.innerHTML=`✅ ${L('Conectado','Connected')}: <b>${d.name||L('pulsómetro','monitor')}</b> · <span id="kcHRL">❤️ --</span>`}catch(e){out.textContent=e&&e.name==='NotFoundError'?'':L('No se pudo conectar. Pon tu banda o reloj en modo «emitir pulso» y vuelve a probar.','Couldn\'t connect. Set your strap or watch to «broadcast heart rate» and try again.')}}
+  // ---- ❤️ pulso también dentro de la hoja «🫀 Cardio» (César: «¿dónde medimos el pulso?») ----
+  function zoneTxt(bpm){const a=+g('emaxAge','0');if(!(a>10))return'';const lo=hrMax(a)*0.64,hi=hrMax(a)*0.76;return ' · '+(bpm<lo?L('por debajo de tu zona: sube un poco el ritmo','below your zone: pick up the pace a little'):bpm>hi?L('por encima: baja un poco el ritmo','above it: ease off a little'):L('justo en tu zona 👌','right in your zone 👌'))}
+  function cdPulseUI(){const box=$('cdBox'),rx=$('cdRx');if(!box||!rx||$('cdpRow'))return;
+    rx.insertAdjacentHTML('afterend',`<div id="cdpRow" style="border:1px solid #ff5c5c55;border-radius:12px;padding:10px 12px;display:grid;gap:8px"><b style="font-size:15px">❤️ ${L('Tu pulso','Your pulse')}</b>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="chipb" id="cdpCam" style="min-height:48px;font-size:14px">☝️ ${L('Medir con el dedo','Measure with finger')}</button><button type="button" class="chipb" id="cdpBle" style="min-height:48px;font-size:14px">⌚ ${L('Pulsómetro o reloj','Strap or watch')}</button></div>
+      <div id="cdpOut" class="hint" style="margin:0;font-size:14px;line-height:1.4">${L('Mídelo a mitad del cardio: dedo sobre la cámara 30 s, o conecta tu pulsómetro y lo verás todo el rato arriba a la derecha.','Check it halfway through: finger over the camera for 30 s, or connect your strap and you\'ll see it the whole time at the top right.')}</div></div>`);
+    $('cdpCam').onclick=()=>measure($('cdpOut'),bpm=>{try{$('cdpOut').insertAdjacentHTML('beforeend',zoneTxt(bpm));localStorage.setItem('emaxCdPulse',JSON.stringify({d:new Date().toISOString().slice(0,10),bpm}))}catch(e){}});
+    $('cdpBle').onclick=()=>hrConnect($('cdpOut'))}
+  setInterval(()=>{try{cdPulseUI()}catch(e){}},1000);
   // ---- tarjeta de cardio ----
   function card(){if($('kcCard'))return;const a=$('logCard');if(!a)return;const age=+g('emaxAge','0')||'';
     a.insertAdjacentHTML('beforebegin',`<div class="card" id="kcCard" data-view="reg"><h2>🏃 ${L('Cardio','Cardio')}</h2>

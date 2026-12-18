@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218015914">
+<meta name="emax-build" content="20261218020920">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218015914';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218020920';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2664,6 +2664,53 @@ window._FZ={state,dmReady,best,patOf,STD};
     const line=`⏱️ ${L('Subida','Lift')}: ${fm(f)} s → ${fm(l)} s (${p>=0?'+':''}${p} %) · ${msg}`;
     try{const n=nm().toLowerCase();if(n){const k='emaxUpHist',o=JSON.parse(localStorage.getItem(k)||'{}');(o[n]=o[n]||[]).push({d:new Date().toISOString().slice(0,10),f:+f.toFixed(2),l:+l.toFixed(2),p});o[n]=o[n].slice(-30);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
     setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('⏱️'))el.insertAdjacentHTML('beforeend','<br>'+line)})},60)},true);
+})();
+// ---------- 🫁 RESPIRACIÓN GUIADA: cada ejercicio con su forma de respirar, avisada en el metrónomo fase a fase ----------
+(function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;
+  const HV=/hack|jaca|sentadilla|squat|prensa|p[eé]ndulo|press|dominad|fondos|dips|remo con barra|remo en t|peso muerto|rumano|hip thrust|zancada|b[uú]lgara|belt|buenos d|leg press|pull-?up|deadlift/i;
+  const ISO=/curl|extensi[oó]n|extension|elevaci|raise|apertura|fly|contractor|cruce|abductor|aductor|patada|face pull|pullover/i;
+  const CONT=/gemelo|calf|crunch|abdominal|plancha|rueda|elevaci[oó]n de piernas|core/i;
+  const PULL=/jal[oó]n|pulldown|remo (sentado|en polea|bajo|en m[aá]quina|gironda|unilateral|a una mano|hammer|matrix|life|alto|high|low)|remo .*polea|face pull|pullover/i;
+  const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};
+  const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const noAp=()=>g('emaxNoApnea','0')==='1',cueOn=()=>g('emaxBrCue','1')==='1';
+  function kind(n){const s=String(n||'').split('·').pop();if(!s.trim())return'';if(CONT.test(s))return'cont';if(PULL.test(s)&&!/barra|en t\b/i.test(s))return'exh';if(HV.test(s)&&!ISO.test(s))return noAp()?'exh':'blk';return'exh'}
+  window.EMAX_brKind=kind;
+  const C={
+    blk:{top:L('Coge aire con la tripa y bloquea','Breathe into your belly and brace'),neg:L('Aguanta el aire · abdomen duro','Hold your breath · tight core'),pau:L('Aguanta el aire','Hold it'),up:L('Pasa lo duro y suelta el aire: sss','Get past the hard part, then breathe out: sss'),top2:L('Suelta el aire y coge otro','Breathe out and take another'),hold:L('1–2 respiraciones y vuelve a bloquear','1–2 breaths, then brace again')},
+    exh:{top:L('Respira y prepárate','Breathe and get ready'),neg:L('Inspira en la negativa','Breathe in on the eccentric'),pau:L('Lleno de aire','Lungs full'),up:L('Suelta el aire con el esfuerzo','Breathe out with the effort'),top2:L('Termina de soltar el aire','Finish breathing out'),hold:L('Respira tranquilo','Breathe calmly')},
+    cont:{top:L('No aguantes el aire','Don\'t hold your breath'),neg:L('Inspira','Breathe in'),pau:L('Inspira','Breathe in'),up:L('Suelta el aire al contraer','Breathe out as you squeeze'),top2:L('Suelta el aire','Breathe out'),hold:L('Respira','Breathe')}};
+  function cueFor(ph,k){const c=C[k];if(!c)return'';ph=String(ph);
+    if(/RESPIRA|BREATHE/.test(ph))return c.hold;if(/CONTROLA|CONTROL/.test(ph))return L('Respira: no sueltes el peso de golpe','Breathe: don\'t drop the weight');
+    if(/FIN|Parado|Listo|Stopped|Ready/i.test(ph))return'';if(/^(BAJA|DOWN|LOWER)/.test(ph))return c.neg;if(/^(PAUSA|PAUSE)/.test(ph))return c.pau;if(/^(SUBE|UP|LIFT)/.test(ph))return c.up;
+    if(/aprieta|squeeze/i.test(ph))return c.top2;if(/Arriba|top|Prep|ready/i.test(ph))return c.top;return''}
+  function ensure(){const p=$('mPh'),dl=p&&p.closest('.dial');if(p&&!$('brCue'))(dl||p).insertAdjacentHTML('afterend','<div id="brCue" role="status" style="text-align:center;font-size:16px;line-height:1.3;color:var(--gold,#d4af37);margin:6px 8px 0;font-weight:700;min-height:21px"></div>');
+    const f=$('fsPh');if(f&&!$('fsBr'))f.insertAdjacentHTML('afterend','<div id="fsBr" style="font:700 20px Inter,system-ui,sans-serif;opacity:.95;max-width:90vw"></div>')}
+  let lastC='';
+  const _ml=mLoop;mLoop=function(){const r=_ml.apply(this,arguments);try{ensure();let t='';if(mRun&&cueOn()){t=cueFor($('mPh').textContent,kind(nm()));if(t)t='🫁 '+t}
+    if(t!==lastC){lastC=t;const a=$('brCue'),b=$('fsBr');if(a)a.textContent=t;if(b)b.textContent=t}}catch(e){}return r};
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&mRun)setTimeout(()=>{lastC='';const a=$('brCue'),b=$('fsBr');if(a)a.textContent='';if(b)b.textContent=''},50)});
+  // ajustes junto al botón de respirar arriba
+  function ui(){const row=$('brRow');if(!row||$('brOpt'))return;row.insertAdjacentHTML('beforeend',`<div id="brOpt" style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="brCueOn" style="width:20px;height:20px;flex:none">${L('Avisos de respiración en el metrónomo','Breathing cues on the metronome')}</label>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="brNoAp" style="width:20px;height:20px;flex:none">${L('Sin apnea (tensión alta, corazón, ojos, embarazo o si te mareas)','No breath-holding (high blood pressure, heart or eye problems, pregnancy, or if you get dizzy)')}</label></div>`);
+    $('brCueOn').checked=cueOn();$('brNoAp').checked=noAp();
+    $('brCueOn').onchange=e=>sv('emaxBrCue',e.target.checked?'1':'0');$('brNoAp').onchange=e=>{sv('emaxNoApnea',e.target.checked?'1':'0');try{fillTec()}catch(x){}}}
+  // «Cómo se hace»: cómo respirar en este ejercicio
+  const TX={blk:L('<b>🫁 Respiración (bloqueo):</b> arriba coge aire con la tripa, sin subir los hombros, y aprieta el abdomen como si te fueran a dar un golpe. Aguanta el aire en toda la negativa y en la parte dura de la subida; al pasarla suéltalo poco a poco (sss) y vuelve a coger antes de la siguiente. En las últimas repes haz 1–2 respiraciones arriba. No aguantes el aire varias repes seguidas.','<b>🫁 Breathing (brace):</b> at the top breathe into your belly without lifting your shoulders and tighten your core as if bracing for a punch. Hold it through the whole eccentric and the hard part of the lift; once past it, let it out slowly (sss) and breathe again before the next rep. On the last reps take 1–2 breaths at the top. Never hold it for several reps in a row.'),
+    exh:L('<b>🫁 Respiración:</b> inspira mientras bajas o estiras (negativa) y suelta el aire soplando mientras empujas o tiras. No aguantes el aire entre repeticiones.','<b>🫁 Breathing:</b> breathe in as you lower or stretch (eccentric) and breathe out as you push or pull. Don\'t hold your breath between reps.'),
+    cont:L('<b>🫁 Respiración:</b> respira sin parar; suelta el aire al contraer.','<b>🫁 Breathing:</b> keep breathing; breathe out as you squeeze.')};
+  window.EMAX_brHtml=n=>{const k=kind(n);return k?`<p class="note brTec" style="margin:8px 0">${TX[k]}${k==='blk'?'':noAp()&&HV.test(String(n).split('·').pop())&&!ISO.test(String(n).split('·').pop())?L(' <i>(Tienes activado «Sin apnea».)</i>',' <i>(«No breath-holding» is on.)</i>'):''}</p>`:''};
+  try{if(typeof POS_html==='function'){const _p=POS_html;window.POS_html=POS_html=function(n){return _p.apply(this,arguments)+window.EMAX_brHtml(n)}}}catch(e){}
+  function fillTec(){const b=$('tecBody');if(!b||!nm())return;const old=b.querySelector('.brTec');const h=window.EMAX_brHtml(nm());if(old){if(old.outerHTML!==h)old.outerHTML=h}else if(!/brTec/.test(b.innerHTML))b.insertAdjacentHTML('afterbegin',h)}
+  // guía en Ayuda
+  function help(){const c=$('hqCard');if(!c||$('brHelp'))return;c.insertAdjacentHTML('beforeend',`<details id="brHelp" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">🫁 ${L('Cómo respirar al entrenar','How to breathe when training')}</summary><div class="note" style="margin-top:8px;line-height:1.5">
+    ${L('Respirar mal te quita fuerza y repeticiones. La app te dice en cada fase qué hacer:','Bad breathing costs you strength and reps. The app tells you what to do in each phase:')}<br>
+    • <b>${L('Ejercicios pesados de pierna, empujes y remos con barra','Heavy leg, pressing and barbell row exercises')}</b>: ${L('aire arriba, abdomen duro, aguantas en la bajada y en lo duro de la subida, sueltas al pasarlo (sss).','air at the top, tight core, hold on the way down and through the hard part of the lift, breathe out once past it (sss).')}<br>
+    • <b>${L('Máquinas, poleas, jalones y aislamiento','Machines, cables, pulldowns and isolation')}</b>: ${L('inspira al bajar o estirar, sopla con el esfuerzo.','breathe in as you lower or stretch, breathe out with the effort.')}<br>
+    • <b>${L('Gemelo y abdomen','Calves and abs')}</b>: ${L('respira sin parar.','keep breathing.')}<br>
+    ${L('Nunca aguantes el aire varias repeticiones seguidas: si notas mareo, dolor de cabeza o ves puntitos, para y activa «Sin apnea» en el metrónomo. Si tienes tensión alta, problemas de corazón o de ojos, o estás embarazada, usa siempre «Sin apnea».','Never hold your breath for several reps in a row: if you feel dizzy, get a headache or see spots, stop and turn on «No breath-holding» on the metronome. If you have high blood pressure, heart or eye problems, or are pregnant, always use «No breath-holding».')}</div></details>`)}
+  setInterval(()=>{try{ensure();ui();help();fillTec()}catch(e){}},1500);setTimeout(()=>{try{ensure();ui();help()}catch(e){}},400);
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

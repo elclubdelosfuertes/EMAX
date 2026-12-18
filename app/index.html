@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218060829">
+<meta name="emax-build" content="20261218061826">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218060829';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218061826';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2232,7 +2232,7 @@ const TG=['auto',3,4,5,6,7,8,9,10,12,15,0];
 let qLastN=null;
 function qDraw(){const b=$('qBar');if(!b)return;try{ajDraw()}catch(e){}const n=exN(),s=curS(),sq=seq();
   if(n!==qLastN){qLastN=n;try{arSync()}catch(e){}}
-  {const sl=$('salaLoad'),cp=$('cpSala');if(sl&&$('mGoRow')){if(n&&!sq.length){if(b.nextElementSibling!==sl)b.insertAdjacentElement('afterend',sl)}else if(sl.previousElementSibling===b&&cp)cp.insertAdjacentElement('afterend',sl)}}
+  /* salaLoad: lo coloca arriba el módulo «consejos arriba» */
   {const rs=$('rSum'),sb=$('seqBox');if(rs&&sb&&rs.nextElementSibling!==sb)sb.insertAdjacentElement('beforebegin',rs)}
   if(!n||!sq.length){b.hidden=true;return}b.hidden=false;
   // peso
@@ -3338,6 +3338,9 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   function posMode(s){try{if(!s||s.mode==='sin')return;const r=rutGet(),d=r&&r.days&&r.days[rutD];if(!d||!d.ex)return;const i=d.ex.indexOf(s.name);if(i<0)return;if(i===0)mode='principal';else if(mode==='principal')mode='accesorio'}catch(e){}}
   const _ld=load;load=function(s){const r=_ld.apply(this,arguments);posMode(s);try{document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===mode)))}catch(e){}try{calc()}catch(e){}return r};
   window.EMAX_apFirst=true})();
+// ---------- 📌 CONSEJOS ARRIBA (César): copiloto y peso/aproximaciones justo debajo de «calibrar», bien visibles ----------
+(function(){function fix(){const mb=$('metBox'),cp=$('cpSala'),sl=$('salaLoad');if(!mb||!cp)return;if(mb.firstElementChild!==cp)mb.insertAdjacentElement('afterbegin',cp);if(sl&&cp.nextElementSibling!==sl)cp.insertAdjacentElement('afterend',sl);cp.style.margin='0 0 8px';if(sl)sl.style.margin='0 0 10px'}
+  setTimeout(fix,400);setTimeout(fix,1500);setInterval(fix,1000)})();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';
   const today_=()=>{try{return today()}catch(e){return new Date().toISOString().slice(0,10)}};

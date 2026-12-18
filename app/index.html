@@ -2,14 +2,14 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218154519">
+<meta name="emax-build" content="20261218161026">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218154519';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218161026';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
-</head><body>
+<style id="tapFix">/* dedos con guantes: zonas de toque más grandes sin cambiar el aspecto */.hq,.cpgB{position:relative}.hq::before,.cpgB::before{content:'';position:absolute;inset:-11px -8px}.cpgB{min-height:34px}#tourAgain{display:inline-block;padding:10px 0}</style></head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
 <head><meta name="theme-color" content="#111111">
@@ -718,7 +718,10 @@ $('gym').addEventListener('change',()=>{try{localStorage.setItem('emaxGym',$('gy
 const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dmy=s=>{const [y,m,d]=String(s).split('-');return d&&m?`${d}/${m}`:s};
 function logs(){try{return JSON.parse(localStorage.getItem('emaxLog')||'[]')}catch(e){return[]}}
-function saveLogs(l){try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){return false}}
+function saveLogs(l){try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){}
+  // memoria del navegador llena: libero lo que no es imprescindible (registros del sensor antiguos, pausas, pulso) y lo vuelvo a intentar
+  try{['emaxBrLog','emaxCdPulse','emaxCamWarm'].forEach(k=>localStorage.removeItem(k));const h=JSON.parse(localStorage.getItem('emaxSensHist')||'{}');Object.keys(h).forEach(k=>h[k]=(h[k]||[]).slice(-8));localStorage.setItem('emaxSensHist',JSON.stringify(h))}catch(e){}
+  try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){return false}}
 function syncLogDefaults(){if(!$('lDate').value)$('lDate').value=today();if(window._effTxt&&!$('lLoad').dataset.touched)$('lLoad').value=window._effTxt}
 $('lLoad').addEventListener('input',()=>{$('lLoad').dataset.touched='1'});
 
@@ -743,7 +746,7 @@ $('logSave').addEventListener('click',()=>{
   const e={id:Date.now().toString(36),date:$('lDate').value||today(),ex:$('name').value.trim()||'Ejercicio',load:$('lLoad').value.trim(),r1,r2,
     rir1:$('lRir1').value,rir2:$('lRir2').value,rpe:+$('lRpe').value,rpes:[...document.querySelectorAll('#lRpes select')].map(x=>+x.value),pain:+$('lPain').value,zone:$('lZone').value.trim(),neg:$('lNeg').value,test:$('lTest').value,notes:$('lNotes').value.trim()};
   const l=logs();l.push(e);
-  if(!saveLogs(l)){$('logMsg').textContent='No se pudo guardar en este navegador.';return}
+  if(!saveLogs(l)){$('logMsg').textContent='⚠️ No se pudo guardar: la memoria del navegador está llena. Haz tu copia (💾 en Historial) y borra datos de navegación de otras webs; tus entrenos no se tocan.';return}
   const cabN=(+e.rir1>=1)+(+e.rir2>=1);
   $('r1').value=r1;$('r2').value=r2;$('cab7').value=String(Math.min(2,cabN));window._upTM=null;calc();
   ['lR1','lR2','lNotes','lZone','lRir1','lRir2','lNeg','lTest','lLoad'].forEach(k=>$(k).value='');$('lLoad').dataset.touched='';document.querySelectorAll('#lRpes select').forEach(x=>x.value='');$('lPain').value=0;$('lPainV').textContent='0';$('lZoneL').hidden=true;
@@ -756,7 +759,7 @@ $('logSave').addEventListener('click',()=>{
 function inRange(e){const days=+$('range').value;const t=new Date(e.date+'T12:00:00');return (Date.now()-t)/864e5<=days}
 function line(e){
   const rir=(e.rir1!==''||e.rir2!=='')?` · RIR ${e.rir1||'–'}/${e.rir2||'–'}`:'';
-  return `${dmy(e.date)} · ${e.ex}${e.load?' · '+e.load:''} · ${e.r1}+${e.r2}${rir} · esfuerzo ${e.rpes?e.rpes.join(' / ').replace(/\./g,','):e.rpe}/10 · dolor ${e.pain}/10${e.zone?' ('+e.zone+')':''} · negativa ${e.neg==='si'?'✓':'✗'} · ${e.test==='subi'?'subió al TM':'se quedó en aprox. 4'}${e.notes?' · '+e.notes:''}`;
+  return `${dmy(e.date)} · ${e.ex}${e.load?' · '+e.load:''} ${e.r1!=null&&e.r1!==''?' · '+e.r1+'+'+(e.r2??''):''}${rir}${(e.rpes&&e.rpes.length)||e.rpe!=null?' · esfuerzo '+(e.rpes&&e.rpes.length?e.rpes.join(' / ').replace(/\./g,','):e.rpe)+'/10':''}${e.pain>0?' · dolor '+e.pain+'/10':''}${e.zone?' ('+e.zone+')':''} · negativa ${e.neg==='si'?'✓':'✗'} · ${e.test==='subi'?'subió al TM':'se quedó en aprox. 4'}${e.notes?' · '+e.notes:''}`;
 }
 function drawHist(){
   const l=logs().filter(inRange).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1));
@@ -765,7 +768,7 @@ function drawHist(){
     const up=e.r1>=6&&e.r2>=6,pain=e.pain>=5;
     const flags=[up?'6 + 6':'',pain?`Dolor ${e.pain}/10${e.zone?' en '+esc(e.zone):''}`:'',e.neg==='no'?'Negativa por debajo de 3 s':''].filter(Boolean).join(' · ');
     return `<div class="h${pain?' pain':up?' up':''}"><span class="t">${esc(dmy(e.date))} · ${esc(e.ex)}</span><button type="button" class="x" data-id="${esc(e.id)}" aria-label="Borrar sesión">×</button>
-    <span class="d">${esc(e.load||'')}${e.load?' · ':''}${e.r1} + ${e.r2} reps · RIR ${esc(e.rir1||'–')}/${esc(e.rir2||'–')} · esfuerzo ${e.rpes?e.rpes.join(' / ').replace(/\./g,','):e.rpe}/10 · dolor ${e.pain}/10${e.notes?' · '+esc(e.notes):''}</span>${flags?`<span class="flag">${flags}</span>`:''}</div>`}).join('');
+    <span class="d">${esc(e.load||'')}${e.load?' · ':''}${e.r1!=null&&e.r1!==''?e.r1+' + '+(e.r2??'')+' reps':''}${e.rir1||e.rir2?' · RIR '+esc(e.rir1||'–')+'/'+esc(e.rir2||'–'):''}${(e.rpes&&e.rpes.length)||e.rpe!=null?' · esfuerzo '+(e.rpes&&e.rpes.length?e.rpes.join(' / ').replace(/\./g,','):e.rpe)+'/10':''}${e.pain>0?' · dolor '+e.pain+'/10':''}${e.notes?' · '+esc(e.notes):''}</span>${flags?`<span class="flag">${flags}</span>`:''}</div>`}).join('');
 }
 $('hist').addEventListener('click',ev=>{const b=ev.target.closest('.x');if(!b)return;saveLogs(logs().filter(e=>e.id!==b.dataset.id));drawHist()});
 $('range').addEventListener('change',drawHist);
@@ -782,8 +785,8 @@ $('share').addEventListener('click',async()=>{
     const by={};l.forEach(e=>{(by[e.ex]=by[e.ex]||[]).push(e)});
     body=`${(n=>n+(n===1?' sesión':' sesiones'))(new Set(l.map(e=>e.date)).size)} · ${Object.keys(by).length} ejercicios · ${l.length} registros\n\n`+Object.entries(by).map(([ex,a])=>{
       const f=a[0],z=a[a.length-1],six=a.filter(e=>e.r1>=6&&e.r2>=6).length,neg=a.filter(e=>e.neg==='no').length;
-      const pmax=Math.max(...a.map(e=>e.pain)),zones=[...new Set(a.filter(e=>e.pain>0&&e.zone).map(e=>e.zone))];
-      const rpe=(a.reduce((t,e)=>t+e.rpe,0)/a.length).toFixed(1).replace('.',',');
+      const pmax=Math.max(0,...a.map(e=>+e.pain||0)),zones=[...new Set(a.filter(e=>e.pain>0&&e.zone).map(e=>e.zone))];
+      const ar=a.filter(e=>+e.rpe>0),rpe=ar.length?(ar.reduce((t,e)=>t+(+e.rpe),0)/ar.length).toFixed(1).replace('.',','):'–';
       return `• ${ex} (${a.length} ses.): ${f.load||'–'} ${f.r1}+${f.r2} → ${z.load||'–'} ${z.r1}+${z.r2} · 6+6: ${six} veces · esfuerzo medio ${rpe}/10 · dolor máx. ${pmax}/10${zones.length?' ('+zones.join(', ')+')':''}${neg?' · negativa fallida '+neg+' veces':''}`}).join('\n');
   }else body='\n'+l.map(e=>'• '+line(e)).join('\n');
   const txt=head+body+ckSummary(days)+(alerts.length||ups.length?'\n\n'+[...ups,...alerts].join('\n'):'');setWa(txt);
@@ -821,7 +824,7 @@ function semText(){
     const dd=new Date(d+'T12:00:00');txt+=`\n\n*${DSEM[dd.getDay()]} ${dmy(d)}*`;
     l.filter(e=>e.date===d).forEach(e=>{
       const rp=e.rpes&&e.rpes.length?e.rpes.join('/'):e.rpe;
-      txt+=`\n• ${e.ex}${e.load?' · '+e.load:''} · ${semReps(e)} · esf. ${String(rp).replace(/\./g,',')} → ${semVer(e)}`+
+      txt+=`\n• ${e.ex}${e.load?' · '+e.load:''} · ${semReps(e)}${rp!=null&&rp!==''?' · esf. '+String(rp).replace(/\./g,','):''} → ${semVer(e)}`+
         (e.pain>=3?` · dolor ${e.pain}/10${e.zone?' ('+e.zone+')':''}`:'')+(e.neg==='no'?' · negativa ✗':'')+(e.notes?' · '+e.notes:'');
     });
   });
@@ -1610,7 +1613,7 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxLearn')||'[]'
   const L=(a,b)=>window.EMAX_EN?b:a;
   function icsMake(days,hh){const r=rutGet();if(!r||!r.days||!r.days.length)return null;const D=r.days;let i=dayToday();if(i==null)i=0;const p2=n=>String(n).padStart(2,'0'),now=new Date(),st=now.getUTCFullYear()+p2(now.getUTCMonth()+1)+p2(now.getUTCDate())+'T'+p2(now.getUTCHours())+p2(now.getUTCMinutes())+'00Z';
     const [H,M]=(hh||'18:00').split(':').map(Number),esc2=t=>String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');let out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//El Club de los Fuertes//EMAX//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
-    const done=doneToday(),dd=D[i]&&D[i].ex.every(n=>done.has(n));let start=new Date(today()+'T12:00:00');if(dd){start.setDate(start.getDate()+1);i=(i+1)%D.length}
+    const done=doneToday(),dd=D[i]&&D[i].ex.every(n=>done.has(n));let start=new Date(today()+'T12:00:00');const at=new Date(start);at.setHours(H,M,0,0);if(dd||Date.now()>at.getTime()+3600e3){start.setDate(start.getDate()+1);i=(i+1)%D.length}
     for(let k=0;k<days;k++){const d=new Date(start);d.setDate(d.getDate()+k);const day=D[(i+k)%D.length],ymd=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
       const rest=!!day.rest||!day.ex||!day.ex.length,title=rest?'😴 '+L('Descanso','Rest')+' · Dosis Máxima':'🏋️ '+(day.n||L('Entreno','Workout'))+' · Dosis Máxima',desc=rest?L('Hoy toca descansar. Come bien y duerme.','Rest day. Eat well and sleep.'):day.ex.map(n=>'• '+n.split('·').pop().trim()).join('\n');
       out.push('BEGIN:VEVENT','UID:emax-'+ymd+'-'+k+'@elclubdelosfuertes','DTSTAMP:'+st,'DTSTART:'+ymd+'T'+p2(H)+p2(M)+'00','DTEND:'+ymd+'T'+p2((H+1)%24)+p2(M)+'00','SUMMARY:'+esc2(title),'DESCRIPTION:'+esc2(desc));

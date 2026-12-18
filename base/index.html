@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218050828">
+<meta name="emax-build" content="20261218052731">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218050828';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218052731';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2680,39 +2680,50 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const mode=()=>gm()[nm().toLowerCase()]||'auto';
   const heavy=n=>{const s=String(n).split('·').pop();return HV.test(s)&&!ISO.test(s)};
   const cur=()=>(window._seq||[])[typeof AR!=='undefined'?AR.i:0]||null;
-  function active(){const m=mode();if(m==='off')return false;if(m==='on')return true;if(!DM||!heavy(nm()))return false;const c=cur();return !c||!!c.e}
-  const H={on:false,rep:-1,rel:{},dur:{},used:false,start:-1,last:0,since:0,bp:0,set:-1};
+  function active(){const m=mode();if(m==='off')return false;if(m==='on')return true;if(!DM||!heavy(nm()))return false;return true}
+  const CAP=4;window.EMAX_brCap=CAP;const H={auto:{},on:false,rep:-1,rel:{},dur:{},used:false,start:-1,last:0,since:0,bp:0,set:-1};
   const KK='emaxBreathK',gk=()=>{try{return JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){return{}}};
   const effIdx=()=>{const q=window._seq||[],i=typeof AR!=='undefined'?AR.i:0;let n=0;for(let j=0;j<i&&j<q.length;j++)if(q[j]&&q[j].e)n++;return n};
-  function startRep(tg){const k=(gk()[window.EMAX_kx(nm())]||3)+(effIdx()>=1?1:0);return Math.max(1,Math.min(tg-2,tg-k))}
-  function learn(){const n=window.EMAX_kx(nm());if(!n||!H.used)return;if(window.EMAX_metLocked&&window.EMAX_metLocked(nm()))return;const o=gk();let k=o[n]||3;const st=H.start,d=H.dur||{};
-    const S=window._UPST,u=(S&&S.upd)||[];let ch=0;
-    if(d[st]!=null&&d[st]<1)ch=-1;
-    else if(Object.values(d).some(x=>x>=4))ch=1;
-    else if(st>=3&&u[0]!=null&&u[1]!=null&&u[st-1]!=null&&u[st-1]/((u[0]+u[1])/2)>=1.45)ch=1;
-    if(!ch)return;k=Math.max(1,Math.min(6,k+ch));try{const B=JSON.parse(localStorage.getItem('emaxMetBase')||'{}')[n];if(B&&B.br)k=Math.max(B.br-1,Math.min(B.br+1,k))}catch(e){}if(k===3)delete o[n];else o[n]=k;try{localStorage.setItem(KK,JSON.stringify(o))}catch(e){}}
+  const defK=tg=>Math.max(1,tg-2);function startRep(tg){const sk=gk()[window.EMAX_kx(nm())];const k=sk?sk+(effIdx()>=1?1:0):defK(tg);return Math.max(1,Math.min(tg-2,tg-k))}
+  // ⏳ pausa arriba progresiva (César): efectivas 1.ª 1–1,5 s · 2.ª 1,5–2 · 3.ª 2–2,5 · 4.ª 2,5–3 · 5.ª 3–4 · 6.ª y más 4–4,5; aproximaciones lo que haga falta (aprendido). Aprende de cada serie.
+  const RG=[[1,1.5],[1.5,2],[2,2.5],[2.5,3],[3,4],[4,4.5]],TK='emaxBrT',gt=()=>{try{return JSON.parse(localStorage.getItem(TK)||'{}')}catch(e){return{}}};
+  const isEff=()=>{const c=cur();return !c||!!c.e};const off=()=>{try{return +(JSON.parse(localStorage.getItem('emaxBrOff')||'{}')[window.EMAX_kx(nm())]||0)}catch(e){return 0}};
+  const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),r2=x=>Math.round(x*20)/20;
+  function capFor(rep){const k=window.EMAX_kx(nm()),T=gt()[k]||{},o=off()*0.25;if(isEff()){const ix=Math.min(rep-1,5),[lo,hi]=RG[ix];return cl(((T.e||[])[ix]||lo)+o,lo,hi)}return cl((T.a||1)+o,0.5,4.5)}
+  window.EMAX_brCapFor=capFor;window.EMAX_brRG=RG;
+  function learn(){const n=window.EMAX_kx(nm());if(!n||!H.used)return;if(window.EMAX_metLocked&&window.EMAX_metLocked(nm()))return;const d=H.dur||{},au=H.auto||{},ks=Object.keys(d).map(Number);if(!ks.length)return;
+    const S=window._UPST,u=(S&&S.upd)||[],b0=(u[0]!=null&&u[1]!=null)?(u[0]+u[1])/2:null,o=gt(),T=o[n]=o[n]||{},eff=isEff();
+    if(eff){const E=T.e=T.e||[];ks.forEach(r=>{const ix=Math.min(r-1,5),[lo,hi]=RG[ix],c=E[ix]||lo;let v=c;
+        if(!au[r])v=(c+d[r])/2;else if(b0&&u[r]!=null){const q=u[r]/b0;if(q>=1.45)v=c+0.25;else if(q<1.15&&r>=2)v=c-0.25}
+        E[ix]=r2(cl(v,lo,hi))});for(let x=0;x<6;x++)if(E[x]==null)E[x]=null}
+    else{const ds=ks.map(r=>au[r]?(T.a||1)+0.25:d[r]);T.a=r2(cl(((T.a||1)+ds.reduce((a,b)=>a+b,0)/ds.length)/2,0.5,4.5))}
+    try{localStorage.setItem(TK,JSON.stringify(o))}catch(e){}}
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&mRun){try{learn()}catch(x){}}},true);
   window._mSetId=window._mSetId||0;
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;H.on=false;H.rel={};H.dur={};H.used=false;H.start=-1;H.set=window._mSetId}},true);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;H.on=false;H.rel={};H.dur={};H.auto={};H.used=false;H.start=-1;H.set=window._mSetId}},true);
   
   function where(){const neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
     const u=t-acc,up=upDur(rep),pos=mPos(),hAt=pos?up+top-0.9:top-0.9;return{rep,u,hAt,inTop:pos?(u>=hAt&&u<up+top):(u>=hAt&&u<top)}}
   const _ml=mLoop;mLoop=function(){
     if(mRun&&!mCtl){try{const tg=(typeof mTarget==='function'?mTarget():0)||8,w=where(),now=performance.now();
-      if(H.on){mT0+=now-H.last;H.last=now;if(now-H.bp>8000){H.bp=now;beep(560,0.08,0.5)}}
-      else if(w&&w.inTop&&w.rep>=1&&!H.rel[w.rep]&&active()&&w.rep>=(H.start>=0?H.start:(H.start=startRep(tg)))){H.used=true;H.on=true;try{window.dispatchEvent(new Event('emax:hold'))}catch(e){}H.rep=w.rep;H.last=now;H.since=now;H.bp=now;try{buzz([40,60,40])}catch(e){}}
+      if(H.on){mT0+=now-H.last;H.last=now;const el=(now-H.since)/1000,CP=H.cap||CAP;if(el>=CP){H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=CP;(H.auto=H.auto||{})[H.rep]=true;H.on=false;try{window.dispatchEvent(new Event('emax:release'))}catch(x){}try{buzz([120,60,120])}catch(x){}try{beep(880,0.12,0.7)}catch(x){}}else if(CP>=2&&el>=CP-0.7&&!H.pre){H.pre=1;try{beep(660,0.06,0.5)}catch(x){}}}
+      else if(w&&w.inTop&&w.rep>=1&&!H.rel[w.rep]&&active()){H.used=true;H.on=true;H.pre=0;H.cap=capFor(w.rep);try{window.dispatchEvent(new Event('emax:hold'))}catch(e){}H.rep=w.rep;H.last=now;H.since=now;H.bp=now;try{buzz([40,60,40])}catch(e){}}
     }catch(e){}}
     const r=_ml.apply(this,arguments);
-    if(H.on&&mRun&&!mCtl){try{$('mPh').textContent=L('ARRIBA · RESPIRA · toca para bajar','TOP · BREATHE · tap to lower');$('mNum').textContent='🫁';setArc('mArc',1)}catch(e){}}
+    if(H.on&&mRun&&!mCtl){try{const CP=H.cap||CAP,el2=(performance.now()-H.since)/1000,lf=Math.max(0,CP-el2);$('mPh').textContent=L('ARRIBA · RESPIRA · baja cuando quieras','TOP · BREATHE · lower when ready');$('mNum').textContent=(Math.ceil(lf*2)/2).toString().replace('.',window.EMAX_EN?'.':',');setArc('mArc',Math.max(0,1-el2/CP))}catch(e){}}
     return r};
   window._BRH=H;window._BRON=()=>H.on&&mRun;window._BRREL=()=>{if(!H.on)return false;try{window.dispatchEvent(new Event('emax:release'))}catch(e){}H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{buzz(30)}catch(e){}return true};
   document.addEventListener('pointerdown',e=>{if(!H.on||!mRun)return;if(e.target.closest('button,select,input,a,label,summary'))return;if(!e.target.closest('#metBox,.dial,#fsBox'))return;
     H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{window.dispatchEvent(new Event('emax:release'))}catch(x){}H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
   document.addEventListener('click',e=>{if(H.sw&&performance.now()-H.sw<700){H.sw=0;e.stopPropagation();e.preventDefault()}},true);
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun||!H.used)return;const d=H.dur||{},au=H.auto||{},ks=Object.keys(d);if(!ks.length)return;const tp=ks.filter(k=>!au[k]),na=ks.length-tp.length,av=tp.length?tp.reduce((s,k)=>s+d[k],0)/tp.length:0,fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
+    try{const n=nm().toLowerCase();if(n){const k='emaxBrLog',o=JSON.parse(localStorage.getItem(k)||'{}');(o[n]=o[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),t:tp.length,a:na,s:+av.toFixed(1),r:ks.map(Number)});o[n]=o[n].slice(-40);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
+    const line='🫁 '+L('Arriba','At the top')+': '+[tp.length?L(`${tp.length} tocada${tp.length>1?'s':''} (${fm(av)} s de media)`,`${tp.length} tap${tp.length>1?'s':''} (${fm(av)} s avg)`):'',na?L(`${na} automática${na>1?'s':''}`,`${na} automatic`):''].filter(Boolean).join(' · ');
+    setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('🫁 '+L('Arriba','At the top')))el.insertAdjacentHTML('beforeend','<br>'+line)})},80)},true);
   // botón por ejercicio: Auto / Siempre / Nunca
   const TXT={auto:L('Auto','Auto'),on:L('Siempre','Always'),off:L('Nunca','Never')};
-  function draw(){const b=$('brBtn');if(!b)return;const m=mode(),n=nm();b.textContent=`🫁 ${L('Respirar arriba','Breathe at the top')}: ${TXT[m]}${m==='auto'&&n?((DM&&heavy(n))?(cur()&&!cur().e)?L(' · en tus efectivas',' · in your effective sets'):L(` · desde la ${startRep((typeof mTarget==='function'?mTarget():0)||8)+1}.ª`,` · from rep ${startRep((typeof mTarget==='function'?mTarget():0)||8)+1}`):L(' · no en este',' · not here')):''}`}
-  function ui(){const g=$('mGo');if(!g||$('brBtn'))return;const hs=(g.parentElement&&g.parentElement.id!=='metBox'&&!g.parentElement.classList.contains('dial'))?g.parentElement:g;hs.insertAdjacentHTML('afterend',`<div id="brRow" style="margin-top:8px"><button type="button" class="btn alt" id="brBtn" style="width:100%;font-size:14px;min-height:40px"></button><span class="hint" style="display:block;margin-top:4px">${L('En las últimas repes pesadas el metrónomo te espera arriba para coger aire: toca la pantalla y empieza la negativa. Auto = multiarticulares en tus efectivas.','On the last heavy reps the metronome waits at the top so you can breathe: tap the screen and the eccentric starts. Auto = compound lifts in your effective sets.')}</span></div>`);
+  function draw(){const b=$('brBtn');if(!b)return;const m=mode(),n=nm();b.textContent=`🫁 ${L('Respirar arriba','Breathe at the top')}: ${TXT[m]}${m==='auto'&&n?((DM&&heavy(n))?(cur()&&!cur().e)?L(' · aproximaciones: lo que necesites',' · warm-ups: as long as you need'):L(' · pausa 1 → 4,5 s',' · pause 1 → 4.5 s'):L(' · no en este',' · not here')):''}`}
+  function ui(){const g=$('mGo');if(!g||$('brBtn'))return;const hs=(g.parentElement&&g.parentElement.id!=='metBox'&&!g.parentElement.classList.contains('dial'))?g.parentElement:g;hs.insertAdjacentHTML('afterend',`<div id="brRow" style="margin-top:8px"><button type="button" class="btn alt" id="brBtn" style="width:100%;font-size:14px;min-height:40px"></button><span class="hint" style="display:block;margin-top:4px">${L('Arriba el metrónomo te espera para coger aire y luego te manda bajar solo. En las efectivas la pausa crece repe a repe: 1–1,5 s, 1,5–2, 2–2,5, 2,5–3, 3–4 y 4–4,5 s en la 6.ª. En las aproximaciones, lo que necesites. Aprende de cada serie lo que te cuesta. Si alguien te toca la pantalla (o puedes tú), bajas antes y queda apuntado.','At the top the metronome waits for you to breathe, then tells you to lower by itself. In effective sets the pause grows rep by rep: 1–1.5 s, 1.5–2, 2–2.5, 2.5–3, 3–4 and 4–4.5 s on rep 6. In warm-ups, as long as you need. It learns from every set how hard it was. If someone taps the screen for you (or you can), you lower sooner and it is logged.')}</span></div>`);
     $('brBtn').onclick=()=>{const n=nm().toLowerCase();if(!n){const b=$('brBtn');b.textContent=L('Elige primero el ejercicio','Choose the exercise first');setTimeout(draw,1800);return}const o=gm(),m=o[n]||'auto',nx=m==='auto'?'on':m==='on'?'off':'auto';if(nx==='auto')delete o[n];else o[n]=nx;try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}draw()};draw()}
   setTimeout(ui,300);setInterval(()=>{if(!$('brBtn'))ui();else draw()},1500);
   // ⏱️ velocidad de subida (cuando tocas arriba): cuánto se frena de las primeras repes a la última
@@ -3258,11 +3269,11 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 (function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const KX=n=>window.EMAX_kx?window.EMAX_kx(n):String(n||'').toLowerCase();
   const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
-  const vals=k=>({up:+(gj('emaxUpLearnX')[k]||0)||null,br:+(gj('emaxBreathK')[k]||0)||3});
-  const setVals=(k,v)=>{const u=gj('emaxUpLearnX');if(v.up)u[k]=+(+v.up).toFixed(2);else delete u[k];sv('emaxUpLearnX',JSON.stringify(u));const b=gj('emaxBreathK');if(v.br&&v.br!==3)b[k]=v.br;else delete b[k];sv('emaxBreathK',JSON.stringify(b))};
-  const setBase=(k,v)=>{const o=gj('emaxMetBase');o[k]={up:v.up||null,br:v.br||3,d:D4()};sv('emaxMetBase',JSON.stringify(o))};const locked=k=>!!gj('emaxMetLock')[k];const setLock=(k,on)=>{const o=gj('emaxMetLock');if(on)o[k]=1;else delete o[k];sv('emaxMetLock',JSON.stringify(o))};
+  const vals=k=>({up:+(gj('emaxUpLearnX')[k]||0)||null,br:+(gj('emaxBrOff')[k]||0)||null});
+  const setVals=(k,v)=>{const u=gj('emaxUpLearnX');if(v.up)u[k]=+(+v.up).toFixed(2);else delete u[k];sv('emaxUpLearnX',JSON.stringify(u));const b=gj('emaxBrOff');if(v.br)b[k]=v.br;else delete b[k];sv('emaxBrOff',JSON.stringify(b))};
+  const setBase=(k,v)=>{const o=gj('emaxMetBase');o[k]={up:v.up||null,br:v.br||null,d:D4()};sv('emaxMetBase',JSON.stringify(o))};const locked=k=>!!gj('emaxMetLock')[k];const setLock=(k,on)=>{const o=gj('emaxMetLock');if(on)o[k]=1;else delete o[k];sv('emaxMetLock',JSON.stringify(o))};
   window.EMAX_metLocked=n=>locked(KX(n));
-  const tg=()=>(typeof mTarget==='function'?mTarget():0)||8;const brTxt=b=>{const t=tg(),r=Math.max(1,Math.min(t-2,t-(b||3)))+1;return L(`desde la ${r}.ª`,`from rep ${r}`)};
+  const tg=()=>(typeof mTarget==='function'?mTarget():0)||8;const brTxt=b=>{b=Math.abs(+b||0)<=2?(+b||0):0;return b?(b>0?'+':'−')+fm(Math.abs(b)*0.25)+' s':L('normal','normal')};
   // ---- foto de antes al empezar una calibración ----
   document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||mRun)return;const n=nm();if(!n)return;const k=KX(n),st=window.EMAX_calState?window.EMAX_calState(n).st:'none';
     if(st==='ok')return;const p=gj('emaxMetPrev');if(!p[k]||p[k].d!==D4()){p[k]={d:D4(),v:vals(k)};sv('emaxMetPrev',JSON.stringify(p))}},true);
@@ -3273,7 +3284,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     const row=(t,a,b)=>`<tr><td style="padding:4px 8px 4px 0">${t}</td><td style="opacity:.7;padding:4px 8px">${a}</td><td style="padding:4px 0"><b>${b}</b></td></tr>`;
     const s=sheet(`<h3 style="margin:0 0 6px;color:var(--gold,#d4af37)">🎯 ${L('Tu calibración está lista','Your calibration is ready')}</h3><p class="hint" style="margin:0 0 8px">${esc(n.split('·').pop().trim())} · ${why}</p>
       <table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th></th><th style="text-align:left;opacity:.7">${L('Antes','Before')}</th><th style="text-align:left">${L('Ahora','Now')}</th></tr>
-      ${row(L('Tu subida','Your lift'),prev.up?fm(prev.up)+' s':L('de fábrica','default'),now.up?fm(now.up)+' s':L('de fábrica','default'))}${row(L('Respirar arriba','Breathe at the top'),brTxt(prev.br||3),brTxt(now.br||3))}
+      ${row(L('Tu subida','Your lift'),prev.up?fm(prev.up)+' s':L('de fábrica','default'),now.up?fm(now.up)+' s':L('de fábrica','default'))}${row(L('Respirar arriba','Breathe at the top'),brTxt(prev.br),brTxt(now.br))}
       <tr><td style="padding:4px 8px 4px 0">${L('Negativa','Eccentric')}</td><td colspan="2" class="hint">${L('la de tu fase (no se toca)','your phase\'s (unchanged)')}</td></tr></table>
       <p class="hint">${L('Tú decides. Si lo aceptas, esta es tu base: el metrónomo sigue aprendiendo de ti serie a serie, pero solo afina poco a poco (±15 %). Si cambias mucho, te propondré otra calibración y volverás a decidir. Puedes ajustarlo a mano cuando quieras.','You decide. If you accept, this is your base: the metronome keeps learning from you set by set, but only fine-tunes a little (±15 %). If you change a lot, I\'ll propose a new calibration and you decide again. You can adjust it by hand any time.')}</p>
       <div style="display:grid;gap:8px"><button type="button" class="btn" data-mm="ok" style="min-height:48px">✅ ${L('Aceptar mi calibración','Accept my calibration')}</button><button type="button" class="btn alt" data-mm="edit" style="min-height:44px">✏️ ${L('Ajustarlo a mano','Adjust it by hand')}</button><button type="button" class="btn alt" data-mm="keep" style="min-height:44px">↩️ ${L('Mantener lo de antes','Keep what I had')}</button></div>`);
@@ -3291,12 +3302,12 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     const draw=()=>{const s=sheet(`<h3 style="margin:0 0 6px;color:var(--gold,#d4af37)">🎛️ ${L('Mi metrónomo','My metronome')}</h3><p class="hint" style="margin:0 0 10px">${esc(n.split('·').pop().trim())}${window.EMAX_kx&&KX(n).includes(' @')?' · '+esc(KX(n).split(' @')[1]):''}</p>
       <div style="display:grid;gap:12px">
         <div><b>${L('Tu subida','Your lift')}</b> <span class="hint">(${L('subida libre: el tiempo que te da para subir','free lift: time it gives you to lift')})</span><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button type="button" class="btn alt" data-e="u-" style="min-width:56px">−</button><b style="flex:1;text-align:center;font-size:20px">${v.up?fm(v.up)+' s':L('Automática','Automatic')}</b><button type="button" class="btn alt" data-e="u+" style="min-width:56px">+</button></div></div>
-        <div><b>${L('Respirar arriba','Breathe at the top')}</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button type="button" class="btn alt" data-e="b-" style="min-width:56px">−</button><b style="flex:1;text-align:center;font-size:18px">${brTxt(v.br)}</b><button type="button" class="btn alt" data-e="b+" style="min-width:56px">+</button></div><span class="hint">${L('La negativa y el resto de ajustes (pausa, cuenta atrás…) se cambian como siempre en el metrónomo.','The eccentric and the other settings (pause, countdown…) are changed as usual on the metronome.')}</span></div>
+        <div><b>${L('Pausa arriba para respirar','Breathing pause at the top')}</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button type="button" class="btn alt" data-e="b-" style="min-width:56px">−</button><b style="flex:1;text-align:center;font-size:18px">${brTxt(v.br)}</b><button type="button" class="btn alt" data-e="b+" style="min-width:56px">+</button></div><span class="hint">${L('La negativa y el resto de ajustes (pausa, cuenta atrás…) se cambian como siempre en el metrónomo.','The eccentric and the other settings (pause, countdown…) are changed as usual on the metronome.')}</span></div>
         <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="mmLock" ${lk?'checked':''} style="width:20px;height:20px;flex:none">🔒 ${L('Fijarlo del todo (que no afine nada solo)','Lock it completely (no fine-tuning on its own)')}</label>
         <button type="button" class="btn" data-e="save" style="min-height:48px">${L('Guardar','Save')}</button><button type="button" class="btn alt" data-e="reset">↺ ${L('Volver a lo de fábrica','Back to defaults')}</button><button type="button" class="btn alt" data-e="x">${L('Cerrar','Close')}</button></div>`);
       s.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
         if(a==='u-'||a==='u+'){const base=v.up||1.6;v.up=Math.max(0.6,Math.min(4,+(base+(a==='u+'?0.1:-0.1)).toFixed(1)));draw()}
-        else if(a==='b-'||a==='b+'){v.br=Math.max(1,Math.min(6,(v.br||3)+(a==='b-'?1:-1)));draw()}
+        else if(a==='b-'||a==='b+'){v.br=Math.max(-2,Math.min(2,(v.br||0)+(a==='b-'?-1:1)))||null;draw()}
         else if(a==='save'){setVals(k,v);setBase(k,v);setLock(k,$('mmLock').checked);s.remove();chip()}
         else if(a==='reset'){setVals(k,{up:null,br:3});setLock(k,false);{const o=gj('emaxMetBase');delete o[k];sv('emaxMetBase',JSON.stringify(o))}s.remove();chip()}
         else s.remove()})};draw()}

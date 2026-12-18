@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218043013">
+<meta name="emax-build" content="20261218044555">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218043013';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218044555';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2619,7 +2619,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
   window._UPMARK=()=>{try{return mark()}catch(e){return false}};
   function mark(){if(!mRun||!lib()||mCtl)return false;const w=where();if(!w||w.ph!=='up')return false;const el=w.u-w.upStart;if(el<0.25)return false;
-    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3&&!(window.EMAX_metLocked&&window.EMAX_metLocked($('name').value))){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}');o[n]=+ST.learn.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
+    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3&&!(window.EMAX_metLocked&&window.EMAX_metLocked($('name').value))){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}');let vv=+ST.learn.toFixed(2);try{const B=JSON.parse(localStorage.getItem('emaxMetBase')||'{}')[n];if(B&&B.up>0)vv=Math.min(B.up*1.15,Math.max(B.up*0.85,vv))}catch(e){}o[n]=+vv.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
     try{buzz(30)}catch(e){}return true}
   // tocar en cualquier parte del metrónomo (o pantalla completa) = «ya estoy arriba»
   document.addEventListener('pointerdown',e=>{if(!mRun||!lib())return;if(e.target.closest('button,select,input,a,label,summary'))return;const box=e.target.closest('#metBox,.dial,#fsBox');if(!box)return;if(mark()){ST.sw=performance.now();e.preventDefault()}},true);
@@ -2648,7 +2648,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     if(d[st]!=null&&d[st]<1)ch=-1;
     else if(Object.values(d).some(x=>x>=4))ch=1;
     else if(st>=3&&u[0]!=null&&u[1]!=null&&u[st-1]!=null&&u[st-1]/((u[0]+u[1])/2)>=1.45)ch=1;
-    if(!ch)return;k=Math.max(1,Math.min(6,k+ch));if(k===3)delete o[n];else o[n]=k;try{localStorage.setItem(KK,JSON.stringify(o))}catch(e){}}
+    if(!ch)return;k=Math.max(1,Math.min(6,k+ch));try{const B=JSON.parse(localStorage.getItem('emaxMetBase')||'{}')[n];if(B&&B.br)k=Math.max(B.br-1,Math.min(B.br+1,k))}catch(e){}if(k===3)delete o[n];else o[n]=k;try{localStorage.setItem(KK,JSON.stringify(o))}catch(e){}}
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&mRun){try{learn()}catch(x){}}},true);
   window._mSetId=window._mSetId||0;
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;H.on=false;H.rel={};H.dur={};H.used=false;H.start=-1;H.set=window._mSetId}},true);
@@ -3218,7 +3218,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
   const vals=k=>({up:+(gj('emaxUpLearnX')[k]||0)||null,br:+(gj('emaxBreathK')[k]||0)||3});
   const setVals=(k,v)=>{const u=gj('emaxUpLearnX');if(v.up)u[k]=+(+v.up).toFixed(2);else delete u[k];sv('emaxUpLearnX',JSON.stringify(u));const b=gj('emaxBreathK');if(v.br&&v.br!==3)b[k]=v.br;else delete b[k];sv('emaxBreathK',JSON.stringify(b))};
-  const locked=k=>!!gj('emaxMetLock')[k];const setLock=(k,on)=>{const o=gj('emaxMetLock');if(on)o[k]=1;else delete o[k];sv('emaxMetLock',JSON.stringify(o))};
+  const setBase=(k,v)=>{const o=gj('emaxMetBase');o[k]={up:v.up||null,br:v.br||3,d:D4()};sv('emaxMetBase',JSON.stringify(o))};const locked=k=>!!gj('emaxMetLock')[k];const setLock=(k,on)=>{const o=gj('emaxMetLock');if(on)o[k]=1;else delete o[k];sv('emaxMetLock',JSON.stringify(o))};
   window.EMAX_metLocked=n=>locked(KX(n));
   const tg=()=>(typeof mTarget==='function'?mTarget():0)||8;const brTxt=b=>{const t=tg(),r=Math.max(1,Math.min(t-2,t-(b||3)))+1;return L(`desde la ${r}.ª`,`from rep ${r}`)};
   // ---- foto de antes al empezar una calibración ----
@@ -3233,11 +3233,11 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
       <table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th></th><th style="text-align:left;opacity:.7">${L('Antes','Before')}</th><th style="text-align:left">${L('Ahora','Now')}</th></tr>
       ${row(L('Tu subida','Your lift'),prev.up?fm(prev.up)+' s':L('de fábrica','default'),now.up?fm(now.up)+' s':L('de fábrica','default'))}${row(L('Respirar arriba','Breathe at the top'),brTxt(prev.br||3),brTxt(now.br||3))}
       <tr><td style="padding:4px 8px 4px 0">${L('Negativa','Eccentric')}</td><td colspan="2" class="hint">${L('la de tu fase (no se toca)','your phase\'s (unchanged)')}</td></tr></table>
-      <p class="hint">${L('Tú decides: si lo aceptas, tu metrónomo queda fijado así hasta la próxima revisión. Puedes ajustarlo a mano cuando quieras.','You decide: if you accept, your metronome stays like this until the next check. You can adjust it by hand any time.')}</p>
+      <p class="hint">${L('Tú decides. Si lo aceptas, esta es tu base: el metrónomo sigue aprendiendo de ti serie a serie, pero solo afina poco a poco (±15 %). Si cambias mucho, te propondré otra calibración y volverás a decidir. Puedes ajustarlo a mano cuando quieras.','You decide. If you accept, this is your base: the metronome keeps learning from you set by set, but only fine-tunes a little (±15 %). If you change a lot, I\'ll propose a new calibration and you decide again. You can adjust it by hand any time.')}</p>
       <div style="display:grid;gap:8px"><button type="button" class="btn" data-mm="ok" style="min-height:48px">✅ ${L('Aceptar mi calibración','Accept my calibration')}</button><button type="button" class="btn alt" data-mm="edit" style="min-height:44px">✏️ ${L('Ajustarlo a mano','Adjust it by hand')}</button><button type="button" class="btn alt" data-mm="keep" style="min-height:44px">↩️ ${L('Mantener lo de antes','Keep what I had')}</button></div>`);
     s.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;const a=b.dataset.mm;
-      if(a==='ok'){setLock(k,true);s.remove();say(L('Calibración aceptada. Tu metrónomo ya está hecho a ti.','Calibration accepted. Your metronome is now made for you.'))}
-      else if(a==='keep'){setVals(k,prev);setLock(k,true);s.remove();say(L('Perfecto, mantengo tu metrónomo como estaba.','Fine, I\'ll keep your metronome as it was.'))}
+      if(a==='ok'){setBase(k,now);s.remove();say(L('Calibración aceptada. Tu metrónomo ya está hecho a ti.','Calibration accepted. Your metronome is now made for you.'))}
+      else if(a==='keep'){setVals(k,prev);setBase(k,prev);s.remove();say(L('Perfecto, mantengo tu metrónomo como estaba.','Fine, I\'ll keep your metronome as it was.'))}
       else{s.remove();editor(n)}})}
   const say=t=>{try{window.EMAX_talk&&window.EMAX_talk(t,true)}catch(e){}};
   setInterval(()=>{try{const now=gj('emaxCalib2'),n=nm();if(!n){lastSeen=now;return}const k=KX(n),a=lastSeen[k]||{},b=now[k]||{};
@@ -3250,19 +3250,45 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
       <div style="display:grid;gap:12px">
         <div><b>${L('Tu subida','Your lift')}</b> <span class="hint">(${L('subida libre: el tiempo que te da para subir','free lift: time it gives you to lift')})</span><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button type="button" class="btn alt" data-e="u-" style="min-width:56px">−</button><b style="flex:1;text-align:center;font-size:20px">${v.up?fm(v.up)+' s':L('Automática','Automatic')}</b><button type="button" class="btn alt" data-e="u+" style="min-width:56px">+</button></div></div>
         <div><b>${L('Respirar arriba','Breathe at the top')}</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button type="button" class="btn alt" data-e="b-" style="min-width:56px">−</button><b style="flex:1;text-align:center;font-size:18px">${brTxt(v.br)}</b><button type="button" class="btn alt" data-e="b+" style="min-width:56px">+</button></div><span class="hint">${L('La negativa y el resto de ajustes (pausa, cuenta atrás…) se cambian como siempre en el metrónomo.','The eccentric and the other settings (pause, countdown…) are changed as usual on the metronome.')}</span></div>
-        <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="mmLock" ${lk?'checked':''} style="width:20px;height:20px;flex:none">🔒 ${L('Fijarlo así (que no siga aprendiendo solo)','Fix it like this (stop learning on its own)')}</label>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="mmLock" ${lk?'checked':''} style="width:20px;height:20px;flex:none">🔒 ${L('Fijarlo del todo (que no afine nada solo)','Lock it completely (no fine-tuning on its own)')}</label>
         <button type="button" class="btn" data-e="save" style="min-height:48px">${L('Guardar','Save')}</button><button type="button" class="btn alt" data-e="reset">↺ ${L('Volver a lo de fábrica','Back to defaults')}</button><button type="button" class="btn alt" data-e="x">${L('Cerrar','Close')}</button></div>`);
       s.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
         if(a==='u-'||a==='u+'){const base=v.up||1.6;v.up=Math.max(0.6,Math.min(4,+(base+(a==='u+'?0.1:-0.1)).toFixed(1)));draw()}
         else if(a==='b-'||a==='b+'){v.br=Math.max(1,Math.min(6,(v.br||3)+(a==='b-'?1:-1)));draw()}
-        else if(a==='save'){setVals(k,v);setLock(k,$('mmLock').checked);s.remove();chip()}
-        else if(a==='reset'){setVals(k,{up:null,br:3});setLock(k,false);s.remove();chip()}
+        else if(a==='save'){setVals(k,v);setBase(k,v);setLock(k,$('mmLock').checked);s.remove();chip()}
+        else if(a==='reset'){setVals(k,{up:null,br:3});setLock(k,false);{const o=gj('emaxMetBase');delete o[k];sv('emaxMetBase',JSON.stringify(o))}s.remove();chip()}
         else s.remove()})};draw()}
   window.EMAX_metEditor=editor;
   // ---- botón siempre visible ----
   function chip(){const r=$('brRow');if(!r)return;let b=$('mmBtn');if(!b){r.insertAdjacentHTML('afterbegin',`<button type="button" class="btn alt" id="mmBtn" style="width:100%;font-size:14px;min-height:40px;margin-bottom:8px"></button>`);b=$('mmBtn');b.onclick=()=>editor()}
     const n=nm();if(!n){b.textContent='🎛️ '+L('Mi metrónomo','My metronome');return}const k=KX(n),v=vals(k);const t=`🎛️ ${L('Mi metrónomo','My metronome')}: ${L('subida','lift')} ${v.up?fm(v.up)+' s':L('auto','auto')} · ${L('respirar','breathe')} ${brTxt(v.br)}${locked(k)?' · 🔒':''}`;if(b.textContent!==t)b.textContent=t}
   setInterval(()=>{try{chip()}catch(e){}},1200);
+})();
+// ---------- ↕️ CAMBIAR EL ORDEN DE HOY (gimnasio lleno o poco tiempo): el que pasa a primero lleva las 4 aproximaciones ----------
+(function(){if(typeof drawRut!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const RK=RUT.key+'OrdRev';
+  const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
+  const grp=n=>(String(n).split('·')[0]||'').trim().toLowerCase(),noAp=g=>/abdom|core|cardio/.test(g);
+  function modes(order,l){const out={},seen=new Set();order.forEach((n,i)=>{const s=l.find(y=>y.name===n);if(!s)return;const g=grp(n),first=!seen.has(g);seen.add(g);let m=s.mode==='primero'?'principal':s.mode==='siguiente'?'accesorio':s.mode;
+      if(m==='sin'){out[n]=m;return}if(i===0)m='principal';else if(first&&m==='accesorio'&&!noAp(g))m='principal';else if(!first&&m==='principal')m='accesorio';out[n]=RUT.mode?RUT.mode(m):m});return out}
+  function apply(order,today){const r=rutGet();if(!r||!r.days||!r.days[rutD])return;const d=r.days[rutD],l=rutEj();
+    if(today){const rev={d:D4(),day:rutD,ex:d.ex.slice(),m:{}};d.ex.forEach(n=>{const s=l.find(y=>y.name===n);if(s)rev.m[n]=s.mode});try{localStorage.setItem(RK,JSON.stringify(rev))}catch(e){}}else{try{localStorage.removeItem(RK)}catch(e){}}
+    const M=modes(order,l);l.forEach(s=>{if(M[s.name])s.mode=M[s.name]});rutEjSet(l);d.ex=order;try{localStorage.setItem(RUT.key,JSON.stringify(r))}catch(e){}
+    rutCur='';drawRut();try{const n=$('name').value,s=l.find(y=>y.name===n);if(s){load(s);calc()}}catch(e){}}
+  // al día siguiente vuelve el orden de siempre
+  function revert(){let rev=null;try{rev=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}if(!rev||rev.d===D4())return;const r=rutGet();if(r&&r.days&&r.days[rev.day]){const l=rutEj();l.forEach(s=>{if(rev.m[s.name])s.mode=rev.m[s.name]});rutEjSet(l);r.days[rev.day].ex=rev.ex;try{localStorage.setItem(RUT.key,JSON.stringify(r))}catch(e){}}try{localStorage.removeItem(RK)}catch(e){}try{drawRut()}catch(e){}}
+  setTimeout(revert,800);setInterval(revert,60000);
+  function sheet(){const r=rutGet();if(!r||!r.days||!r.days[rutD])return;let order=r.days[rutD].ex.slice();const l=rutEj();
+    const draw=()=>{const M=modes(order,l);let o=$('ordSheet');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="ordSheet" style="position:fixed;inset:0;z-index:86;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center"><div style="background:#151515;color:#f0ece4;border:1px solid var(--gold,#d4af37);border-radius:16px 16px 0 0;padding:16px;width:100%;max-width:520px;max-height:88vh;overflow:auto">
+      <h3 style="margin:0 0 4px;color:var(--gold,#d4af37)">↕️ ${L('Cambiar el orden de hoy','Change today\'s order')}</h3><p class="hint" style="margin:0 0 10px">${L('Si la máquina está ocupada o vas con poco tiempo. El que pongas primero lleva las 4 aproximaciones; el primero de cada músculo, también; el resto, 2.','If the machine is busy or you\'re short on time. The one you put first gets 4 warm-up sets; so does the first of each muscle; the rest get 2.')}</p>
+      ${order.map((n,i)=>`<div style="display:flex;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid #333"><b style="width:22px">${i+1}</b><span style="flex:1">${esc(rutShort?rutShort(n):n)}<br><span class="hint">${(M[n]==='principal'||M[n]==='primero')?(RUT.key==='emaxBaseRut'?L('con serie de calentamiento','with a warm-up set'):L('4 aproximaciones','4 warm-up sets')):M[n]==='sin'?L('sin aproximaciones','no warm-up sets'):(RUT.key==='emaxBaseRut'?L('sin calentamiento (ya caliente)','no warm-up (already warm)'):L('2 aproximaciones','2 warm-up sets'))}</span></span><button type="button" class="btn alt" data-o="u${i}" style="min-width:44px;min-height:40px" ${i===0?'disabled':''}>▲</button><button type="button" class="btn alt" data-o="d${i}" style="min-width:44px;min-height:40px" ${i===order.length-1?'disabled':''}>▼</button></div>`).join('')}
+      <div style="display:grid;gap:8px;margin-top:12px"><button type="button" class="btn" data-o="today" style="min-height:48px">✅ ${L('Solo hoy','Just today')}</button><button type="button" class="btn alt" data-o="always">📌 ${L('Dejarlo así siempre','Keep it like this')}</button><button type="button" class="btn alt" data-o="x">${L('Cancelar','Cancel')}</button></div></div></div>`);
+      $('ordSheet').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const a=b.dataset.o;
+        if(a[0]==='u'||a[0]==='d'){const i=+a.slice(1),j=a[0]==='u'?i-1:i+1;[order[i],order[j]]=[order[j],order[i]];draw()}
+        else if(a==='today'||a==='always'){$('ordSheet').remove();apply(order,a==='today');try{window.EMAX_talk&&window.EMAX_talk(L('Orden cambiado. El primero lleva cuatro aproximaciones.','Order changed. The first one gets four warm-up sets.'),true)}catch(e){}}
+        else $('ordSheet').remove()})};draw()}
+  window.EMAX_ordSheet=sheet;
+  const _dr=drawRut;drawRut=function(){const res=_dr.apply(this,arguments);try{const r=rutGet(),d=r&&r.days&&r.days[rutD],list=$('rutList');if(d&&d.ex.length>1&&list){let b=$('ordBtn');if(!b){list.insertAdjacentHTML('afterend',`<button type="button" class="btn alt" id="ordBtn" style="width:100%;margin-top:8px;min-height:42px"></button>`);b=$('ordBtn');b.onclick=sheet}
+      let rev=null;try{rev=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}b.textContent='↕️ '+L('Cambiar el orden de hoy','Change today\'s order')+(rev&&rev.day===rutD?' · '+L('cambiado solo hoy','changed for today'):'')}else{const b=$('ordBtn');if(b)b.remove()}}catch(e){}return res};
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

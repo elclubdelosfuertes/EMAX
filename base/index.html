@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218070354">
+<meta name="emax-build" content="20261218123353">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218070354';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218123353';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2932,7 +2932,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   function feed(t,a){if(!S.run||S.mode!=='cam')return;const tm=(performance.now()-mT0)/1000;if(tm<0||CM.a0==null){CM.a0=a;if(tm<0)return}
     const th=Math.abs(a-CM.a0);if(S.st==='start'&&Math.abs(th-S.prev)<0.25&&th<Math.max(3,(S.R||0)*0.12))CM.a0+=(a-CM.a0)*0.03;step(t,th)}
   window._CAMFEED=(t,a)=>{CM.a=a;feed(t,a)};
-  // ---- no arranca hasta que te veo bien (máx. 25 s); con menos de 3 s de cuenta atrás, añade 3 ----
+  // ---- con cámara: al menos 15 s para colocarte; y no arranca hasta que te veo bien (máx. 25 s más) ----
   const _mlF=mLoop;mLoop=function(){try{if(mRun&&S.run&&S.mode==='cam'&&!CM.failed){const tm=(performance.now()-mT0)/1000,now=performance.now();
       if(tm<0&&tm>-0.25&&!CM.ok&&CM.frz<25000){const d=now-(CM.fl||now);CM.frz+=d;mT0+=d;CM.fl=now;const r=_mlF.apply(this,arguments);try{$('mPh').textContent='📷 '+(CM.why||L('Colócate…','Get in position…'));$('mNum').textContent='⏸'}catch(e){}return r}
       CM.fl=now}}catch(e){}return _mlF.apply(this,arguments)};
@@ -3017,7 +3017,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   setInterval(()=>{try{calUI()}catch(e){}},1500);
   // ---- empezar / parar con el metrónomo ----
   document.addEventListener('click',e=>{const go=e.target.closest&&e.target.closest('#mGo');if(!go)return;
-    if(!mRun){if(!on()||where(nm()).k==='no')return;if(g('emaxSensAlways','0')!=='1'&&calState(nm()).st==='ok'){msg(L('🎯 Calibrado: esta vez no hace falta grabar','🎯 Calibrated: no need to record this time'),2500);return}S.mode=where(nm()).m;S.run=true;S.lastSet=window._mSetId||0;if(S.mode==='cam'){CM.a0=null;camStart();setTimeout(()=>{try{if(mRun&&(performance.now()-mT0)>-2500){mT0=performance.now()+3000;mPrepS=3}}catch(e){}},0)}else listen();S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
+    if(!mRun){if(!on()||where(nm()).k==='no')return;if(g('emaxSensAlways','0')!=='1'&&calState(nm()).st==='ok'){msg(L('🎯 Calibrado: esta vez no hace falta grabar','🎯 Calibrated: no need to record this time'),2500);return}S.mode=where(nm()).m;S.run=true;S.lastSet=window._mSetId||0;if(S.mode==='cam'){CM.a0=null;camStart();setTimeout(()=>{try{if(mRun&&(performance.now()-mT0)>-15000){mT0=performance.now()+15000;mPrepS=15}msg(L('⏱️ Tienes 15 s para colocarte delante de la cámara. Si aún no te veo, te espero.','⏱️ You have 15 s to get in front of the camera. If I can\'t see you yet, I\'ll wait.'),3500);try{window.EMAX_talk&&window.EMAX_talk(L('Tienes quince segundos para colocarte.','You have fifteen seconds to get in position.'))}catch(e){}}catch(e){}},0)}else listen();S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
       msg(L('📱 Sensor midiendo','📱 Sensor measuring'),0);setTimeout(()=>{if(S.run&&S.mode==='imu'&&S.n===S.n0)msg(L('📱 No llega señal del sensor: el metrónomo sigue normal','📱 No sensor signal: the metronome works as usual'),0)},2500)}
     else if(S.run){S.run=false;fin();if(S.mode==='cam')setTimeout(camStop,400)}},true);
   // anti-bolsillo: con el sensor midiendo hay que tocar dos veces para parar

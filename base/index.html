@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261217210229">
+<meta name="emax-build" content="20261218015321">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261217210229';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218015321';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2636,16 +2636,16 @@ window._FZ={state,dmReady,best,patOf,STD};
   try{sel.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
   const ST={upd:[],learn:null,t0:-1};
   const lib=()=>sel.value==='libre';
-  const gl=()=>{if(ST.learn!=null)return ST.learn;try{const v=+localStorage.getItem('emaxUpLearn');if(v>0.4&&v<4)return v}catch(e){}return 1.2};
+  const UN=()=>{try{return $('name').value.trim().toLowerCase()}catch(e){return''}};const gl=()=>{if(ST.learn!=null)return ST.learn;try{const x=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}')[UN()];if(x>0.4&&x<4)return x;const v=+localStorage.getItem('emaxUpLearn');if(v>0.4&&v<4)return v}catch(e){}return 1.2};window._UPST=ST;
   // tiempo de subida previsto: lo que tardas tú (aprendido), y más en las últimas repes, que cuestan más
   function auto(rep){const base=gl(),tg=(typeof mTarget==='function'?mTarget():0)||8,left=tg-rep;let x=base+0.5;if(left<=3)x+=0.6*(4-Math.max(1,left));return Math.min(4.5,Math.max(0.8,x))}
-  const _ud=upDur;upDur=function(rep){if(!lib())return _ud.apply(this,arguments);if(ST.t0!==mT0){ST.t0=mT0;ST.upd=[]}return ST.upd[rep]!=null?ST.upd[rep]:auto(rep)};
+  const _ud=upDur;upDur=function(rep){if(!lib())return _ud.apply(this,arguments);if(ST.t0!==(window._mSetId||0)){ST.t0=(window._mSetId||0);ST.upd=[];ST.learn=null}return ST.upd[rep]!=null?ST.upd[rep]:auto(rep)};
   // fase actual (misma cuenta que mLoop)
   function where(){const neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
     const u=t-acc,up=upDur(rep),pos=mPos();if(pos)return{rep,u,ph:u<up?'up':u<up+top?'top':'other',upStart:0};
     const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
   function mark(){if(!mRun||!lib()||mCtl)return false;const w=where();if(!w||w.ph!=='up')return false;const el=w.u-w.upStart;if(el<0.25)return false;
-    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)))}catch(e){}}
+    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}');o[n]=+ST.learn.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
     try{buzz(30)}catch(e){}return true}
   // tocar en cualquier parte del metrónomo (o pantalla completa) = «ya estoy arriba»
   document.addEventListener('pointerdown',e=>{if(!mRun||!lib())return;if(e.target.closest('button,select,input,a,label,summary'))return;const box=e.target.closest('#metBox,.dial,#fsBox');if(!box)return;if(mark()){ST.sw=performance.now();e.preventDefault()}},true);
@@ -2654,6 +2654,47 @@ window._FZ={state,dmReady,best,patOf,STD};
   const _ml=mLoop;mLoop=function(){const r=_ml.apply(this,arguments);try{if(mRun&&lib()&&!mCtl){const p=$('mPh');if(p&&(p.textContent==='SUBE'||p.textContent==='UP'||p.textContent==='LIFT'))p.textContent=L('SUBE · toca al llegar arriba','UP · tap when at the top')}}catch(e){}return r};
   // ayuda en Ajustes
   try{const lab=sel.closest('label');if(lab&&!lab.querySelector('.upHelp'))lab.insertAdjacentHTML('beforeend',`<span class="hint upHelp" style="display:block;font-weight:400">${L('Libre: subes a tu ritmo (con cargas máximas cada repe cuesta distinto). La app solo marca la negativa, avisa «tic-tic-BAJA» y alarga sola la subida en las últimas repes. Si quieres, toca la pantalla al llegar arriba y aprende tu ritmo.','Free: lift at your own pace. The app only times the eccentric, warns “tick-tick-DOWN” and gives more time on the last reps. Tap the screen at the top if you want; it learns your pace.')}</span>`)}catch(e){}
+})();
+// ---------- 🫁 RESPIRAR ARRIBA + ⏱️ VELOCIDAD DE SUBIDA: en las últimas repes pesadas el metrónomo espera a que cojas aire; la negativa sigue marcada ----------
+(function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const DM=typeof PH==='undefined';
+  const HV=/hack|jaca|sentadilla|squat|prensa|p[eé]ndulo|press|dominad|fondos|dips|remo con barra|remo en t|peso muerto|rumano|hip thrust|zancada|b[uú]lgara|belt|buenos d|leg press|pull-?up|deadlift/i;
+  const ISO=/curl|extensi[oó]n|extension|elevaci|raise|apertura|fly|contractor|cruce|abductor|aductor|gemelo|calf|patada|face pull|pullover|crunch/i;
+  const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};
+  const MK='emaxBreath',gm=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')}catch(e){return{}}};
+  const mode=()=>gm()[nm().toLowerCase()]||'auto';
+  const heavy=n=>{const s=String(n).split('·').pop();return HV.test(s)&&!ISO.test(s)};
+  const cur=()=>(window._seq||[])[typeof AR!=='undefined'?AR.i:0]||null;
+  function active(){const m=mode();if(m==='off')return false;if(m==='on')return true;if(!DM||!heavy(nm()))return false;const c=cur();return !c||!!c.e}
+  window._mSetId=window._mSetId||0;
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;H.on=false;H.rel={};H.set=window._mSetId}},true);
+  const H={on:false,rep:-1,rel:{},last:0,since:0,bp:0,set:-1};
+  function where(){const neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
+    const u=t-acc,up=upDur(rep),pos=mPos(),hAt=pos?up+top-0.9:top-0.9;return{rep,u,hAt,inTop:pos?(u>=hAt&&u<up+top):(u>=hAt&&u<top)}}
+  const _ml=mLoop;mLoop=function(){
+    if(mRun&&!mCtl){try{const tg=(typeof mTarget==='function'?mTarget():0)||8,w=where(),now=performance.now();
+      if(H.on){mT0+=now-H.last;H.last=now;if(now-H.bp>8000){H.bp=now;beep(560,0.08,0.5)}}
+      else if(w&&w.inTop&&w.rep>=1&&w.rep>=tg-3&&!H.rel[w.rep]&&active()){H.on=true;H.rep=w.rep;H.last=now;H.since=now;H.bp=now;try{buzz([40,60,40])}catch(e){}}
+    }catch(e){}}
+    const r=_ml.apply(this,arguments);
+    if(H.on&&mRun&&!mCtl){try{$('mPh').textContent=L('ARRIBA · RESPIRA · toca para bajar','TOP · BREATHE · tap to lower');$('mNum').textContent='🫁';setArc('mArc',1)}catch(e){}}
+    return r};
+  document.addEventListener('pointerdown',e=>{if(!H.on||!mRun)return;if(e.target.closest('button,select,input,a,label,summary'))return;if(!e.target.closest('#metBox,.dial,#fsBox'))return;
+    H.rel[H.rep]=true;H.on=false;H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
+  document.addEventListener('click',e=>{if(H.sw&&performance.now()-H.sw<700){H.sw=0;e.stopPropagation();e.preventDefault()}},true);
+  // botón por ejercicio: Auto / Siempre / Nunca
+  const TXT={auto:L('Auto','Auto'),on:L('Siempre','Always'),off:L('Nunca','Never')};
+  function draw(){const b=$('brBtn');if(!b)return;const m=mode(),n=nm();b.textContent=`🫁 ${L('Respirar arriba','Breathe at the top')}: ${TXT[m]}${m==='auto'&&n?((DM&&heavy(n))?L(' · activo aquí',' · on here'):L(' · no en este',' · not here')):''}`}
+  function ui(){const g=$('mGo');if(!g||$('brBtn'))return;const hs=(g.parentElement&&g.parentElement.id!=='metBox'&&!g.parentElement.classList.contains('dial'))?g.parentElement:g;hs.insertAdjacentHTML('afterend',`<div id="brRow" style="margin-top:8px"><button type="button" class="btn alt" id="brBtn" style="width:100%;font-size:14px;min-height:40px"></button><span class="hint" style="display:block;margin-top:4px">${L('En las últimas repes pesadas el metrónomo te espera arriba para coger aire: toca la pantalla y empieza la negativa. Auto = multiarticulares en tus efectivas.','On the last heavy reps the metronome waits at the top so you can breathe: tap the screen and the eccentric starts. Auto = compound lifts in your effective sets.')}</span></div>`);
+    $('brBtn').onclick=()=>{const n=nm().toLowerCase();if(!n){const b=$('brBtn');b.textContent=L('Elige primero el ejercicio','Choose the exercise first');setTimeout(draw,1800);return}const o=gm(),m=o[n]||'auto',nx=m==='auto'?'on':m==='on'?'off':'auto';if(nx==='auto')delete o[n];else o[n]=nx;try{localStorage.setItem(MK,JSON.stringify(o))}catch(e){}draw()};draw()}
+  setTimeout(ui,300);setInterval(()=>{if(!$('brBtn'))ui();else draw()},1500);
+  // ⏱️ velocidad de subida (cuando tocas arriba): cuánto se frena de las primeras repes a la última
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun)return;const S=window._UPST;if(!S)return;const u=(S.upd||[]).map((x,i)=>[i,x]).filter(p=>p[1]!=null);
+    if(u.length<3)return;const f=(u[0][1]+u[1][1])/2,l=u[u.length-1][1],p=Math.round((l/f-1)*100),fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
+    let msg;if(DM)msg=p>=100?L('muy cerca del fallo: así sí 💪','very close to failure: that\'s it 💪'):p>=45?L('cerca del fallo (quizá te quedaba 1)','close to failure (maybe 1 left)'):L('te quedaba margen: la próxima apura más','you had some left: push more next time');
+    else msg=p>=100?L('ojo: muy cerca del fallo, en esta fase deja alguna en recámara','careful: very close to failure, leave some in reserve in this phase'):p>=45?L('buen esfuerzo para tu fase','good effort for your phase'):L('te sobraba bastante: puedes apretar un poco más','you had plenty left: you can push a bit more');
+    const line=`⏱️ ${L('Subida','Lift')}: ${fm(f)} s → ${fm(l)} s (${p>=0?'+':''}${p} %) · ${msg}`;
+    try{const n=nm().toLowerCase();if(n){const k='emaxUpHist',o=JSON.parse(localStorage.getItem(k)||'{}');(o[n]=o[n]||[]).push({d:new Date().toISOString().slice(0,10),f:+f.toFixed(2),l:+l.toFixed(2),p});o[n]=o[n].slice(-30);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
+    setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('⏱️'))el.insertAdjacentHTML('beforeend','<br>'+line)})},60)},true);
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

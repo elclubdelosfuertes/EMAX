@@ -7,13 +7,13 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218041914">
+<meta name="emax-build" content="20261218043013">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218041914';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218043013';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
-<meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
+<meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 </head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
@@ -2226,7 +2226,7 @@ function cpDraw(){const c=$('cpSala');if(!c)return;const h=cpTxt();if(c.innerHTM
     $('salaTm').value='';open=false;recalc()};
   $('slChg').addEventListener('click',()=>{open=!open;draw();if(open)setTimeout(()=>$('salaTm').focus(),50)});
   $('salaTmGo').addEventListener('click',save);$('salaTm').addEventListener('keydown',e=>{if(e.key==='Enter')save()});
-  const setAp=on=>{const n=exN();if(!n)return;const m=NA();if(on)delete m[n];else m[n]=1;try{localStorage.setItem('emaxNoAp',JSON.stringify(m))}catch(e){}draw();recalc()};
+  const setAp=on=>{const n=exN();if(!n)return;const m=NA();if(on)delete m[n];else m[n]=1;try{localStorage.setItem('emaxNoAp',JSON.stringify(m))}catch(e){}draw();recalc();try{let x=$('slApMsg');if(!x){$('slApN').insertAdjacentHTML('afterend','<span id="slApMsg" role="status" style="margin-left:8px;font-weight:700;color:var(--gold)"></span>');x=$('slApMsg')}x.textContent=on?T('✅ Con aproximaciones','✅ With warm-up sets'):T('✅ Sin aproximaciones','✅ No warm-up sets');clearTimeout(x._t);x._t=setTimeout(()=>{x.textContent=''},3500)}catch(e){}};
   $('slApY').addEventListener('click',()=>setAp(true));$('slApN').addEventListener('click',()=>setAp(false));
   setInterval(draw,600);draw()})();
 
@@ -2661,7 +2661,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
   window._UPMARK=()=>{try{return mark()}catch(e){return false}};
   function mark(){if(!mRun||!lib()||mCtl)return false;const w=where();if(!w||w.ph!=='up')return false;const el=w.u-w.upStart;if(el<0.25)return false;
-    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}');o[n]=+ST.learn.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
+    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3&&!(window.EMAX_metLocked&&window.EMAX_metLocked($('name').value))){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}');o[n]=+ST.learn.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
     try{buzz(30)}catch(e){}return true}
   // tocar en cualquier parte del metrónomo (o pantalla completa) = «ya estoy arriba»
   document.addEventListener('pointerdown',e=>{if(!mRun||!lib())return;if(e.target.closest('button,select,input,a,label,summary'))return;const box=e.target.closest('#metBox,.dial,#fsBox');if(!box)return;if(mark()){ST.sw=performance.now();e.preventDefault()}},true);
@@ -2685,7 +2685,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const KK='emaxBreathK',gk=()=>{try{return JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){return{}}};
   const effIdx=()=>{const q=window._seq||[],i=typeof AR!=='undefined'?AR.i:0;let n=0;for(let j=0;j<i&&j<q.length;j++)if(q[j]&&q[j].e)n++;return n};
   function startRep(tg){const k=(gk()[window.EMAX_kx(nm())]||3)+(effIdx()>=1?1:0);return Math.max(1,Math.min(tg-2,tg-k))}
-  function learn(){const n=window.EMAX_kx(nm());if(!n||!H.used)return;const o=gk();let k=o[n]||3;const st=H.start,d=H.dur||{};
+  function learn(){const n=window.EMAX_kx(nm());if(!n||!H.used)return;if(window.EMAX_metLocked&&window.EMAX_metLocked(nm()))return;const o=gk();let k=o[n]||3;const st=H.start,d=H.dur||{};
     const S=window._UPST,u=(S&&S.upd)||[];let ch=0;
     if(d[st]!=null&&d[st]<1)ch=-1;
     else if(Object.values(d).some(x=>x>=4))ch=1;
@@ -3253,6 +3253,58 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     if(window.EMAX_IOS&&!$('iosMute'))o.insertAdjacentHTML('beforeend',`<span class="hint" id="iosMute">🍎 ${L('En iPhone: si no oyes los pitidos, quita el modo silencio (botón lateral) y sube el volumen. Con la música de otra app activa «que los pitidos no la paren» en Mi música.','On iPhone: if you can\'t hear the beeps, turn off silent mode (side switch) and turn up the volume. With music from another app, turn on «don\'t stop my music» in My music.')}</span>`);
     $('vbOn').checked=g('emaxVib','1')==='1';$('fsOn').checked=firstOn();$('vbOn').onchange=e=>{sv('emaxVib',e.target.checked?'1':'0');if(e.target.checked)vib([70,60,70])};$('fsOn').onchange=e=>sv('emaxFirstSec',e.target.checked?'1':'0')}
   setInterval(()=>{try{ui()}catch(e){}},1500);
+})();
+// ---------- 🎛️ MI METRÓNOMO: siempre ajustable a mano; las calibraciones se proponen y el cliente decide ----------
+(function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const KX=n=>window.EMAX_kx?window.EMAX_kx(n):String(n||'').toLowerCase();
+  const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
+  const vals=k=>({up:+(gj('emaxUpLearnX')[k]||0)||null,br:+(gj('emaxBreathK')[k]||0)||3});
+  const setVals=(k,v)=>{const u=gj('emaxUpLearnX');if(v.up)u[k]=+(+v.up).toFixed(2);else delete u[k];sv('emaxUpLearnX',JSON.stringify(u));const b=gj('emaxBreathK');if(v.br&&v.br!==3)b[k]=v.br;else delete b[k];sv('emaxBreathK',JSON.stringify(b))};
+  const locked=k=>!!gj('emaxMetLock')[k];const setLock=(k,on)=>{const o=gj('emaxMetLock');if(on)o[k]=1;else delete o[k];sv('emaxMetLock',JSON.stringify(o))};
+  window.EMAX_metLocked=n=>locked(KX(n));
+  const tg=()=>(typeof mTarget==='function'?mTarget():0)||8;const brTxt=b=>{const t=tg(),r=Math.max(1,Math.min(t-2,t-(b||3)))+1;return L(`desde la ${r}.ª`,`from rep ${r}`)};
+  // ---- foto de antes al empezar una calibración ----
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||mRun)return;const n=nm();if(!n)return;const k=KX(n),st=window.EMAX_calState?window.EMAX_calState(n).st:'none';
+    if(st==='ok')return;const p=gj('emaxMetPrev');if(!p[k]||p[k].d!==D4()){p[k]={d:D4(),v:vals(k)};sv('emaxMetPrev',JSON.stringify(p))}},true);
+  // ---- propuesta al completar la calibración (2 efectivas) ----
+  let lastSeen=gj('emaxCalib2');
+  function sheet(h){let o=$('mmSheet');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="mmSheet" style="position:fixed;inset:0;z-index:86;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center"><div style="background:#151515;color:#f0ece4;border:1px solid var(--gold,#d4af37);border-radius:16px 16px 0 0;padding:18px;width:100%;max-width:520px;max-height:88vh;overflow:auto;line-height:1.5">${h}</div></div>`);return $('mmSheet')}
+  function propose(n,k,why){const now=vals(k),prev=(gj('emaxMetPrev')[k]||{}).v||{up:null,br:3};
+    const row=(t,a,b)=>`<tr><td style="padding:4px 8px 4px 0">${t}</td><td style="opacity:.7;padding:4px 8px">${a}</td><td style="padding:4px 0"><b>${b}</b></td></tr>`;
+    const s=sheet(`<h3 style="margin:0 0 6px;color:var(--gold,#d4af37)">🎯 ${L('Tu calibración está lista','Your calibration is ready')}</h3><p class="hint" style="margin:0 0 8px">${esc(n.split('·').pop().trim())} · ${why}</p>
+      <table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th></th><th style="text-align:left;opacity:.7">${L('Antes','Before')}</th><th style="text-align:left">${L('Ahora','Now')}</th></tr>
+      ${row(L('Tu subida','Your lift'),prev.up?fm(prev.up)+' s':L('de fábrica','default'),now.up?fm(now.up)+' s':L('de fábrica','default'))}${row(L('Respirar arriba','Breathe at the top'),brTxt(prev.br||3),brTxt(now.br||3))}
+      <tr><td style="padding:4px 8px 4px 0">${L('Negativa','Eccentric')}</td><td colspan="2" class="hint">${L('la de tu fase (no se toca)','your phase\'s (unchanged)')}</td></tr></table>
+      <p class="hint">${L('Tú decides: si lo aceptas, tu metrónomo queda fijado así hasta la próxima revisión. Puedes ajustarlo a mano cuando quieras.','You decide: if you accept, your metronome stays like this until the next check. You can adjust it by hand any time.')}</p>
+      <div style="display:grid;gap:8px"><button type="button" class="btn" data-mm="ok" style="min-height:48px">✅ ${L('Aceptar mi calibración','Accept my calibration')}</button><button type="button" class="btn alt" data-mm="edit" style="min-height:44px">✏️ ${L('Ajustarlo a mano','Adjust it by hand')}</button><button type="button" class="btn alt" data-mm="keep" style="min-height:44px">↩️ ${L('Mantener lo de antes','Keep what I had')}</button></div>`);
+    s.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(!b)return;const a=b.dataset.mm;
+      if(a==='ok'){setLock(k,true);s.remove();say(L('Calibración aceptada. Tu metrónomo ya está hecho a ti.','Calibration accepted. Your metronome is now made for you.'))}
+      else if(a==='keep'){setVals(k,prev);setLock(k,true);s.remove();say(L('Perfecto, mantengo tu metrónomo como estaba.','Fine, I\'ll keep your metronome as it was.'))}
+      else{s.remove();editor(n)}})}
+  const say=t=>{try{window.EMAX_talk&&window.EMAX_talk(t,true)}catch(e){}};
+  setInterval(()=>{try{const now=gj('emaxCalib2'),n=nm();if(!n){lastSeen=now;return}const k=KX(n),a=lastSeen[k]||{},b=now[k]||{};
+      if(b.d&&b.d!==a.d&&!mRun){lastSeen=now;setTimeout(()=>{if(!$('mmSheet'))propose(n,k,L('he medido tus 2 efectivas','I measured your 2 effective sets'))},4500);return}lastSeen=now}catch(e){}},1500);
+  // la calibración desde un vídeo también se propone (envuelve el botón «Usar mi ritmo»)
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#vaUse')))return;const n=nm();if(!n)return;const k=KX(n),p=gj('emaxMetPrev');p[k]={d:D4(),v:vals(k)};sv('emaxMetPrev',JSON.stringify(p));setTimeout(()=>{try{$('vaSheet')&&$('vaSheet').remove()}catch(x){}propose(n,k,L('con tu vídeo','from your video'))},300)},true);
+  // ---- editor a mano ----
+  function editor(n){n=n||nm();if(!n)return;const k=KX(n);let v=vals(k);const lk=locked(k);
+    const draw=()=>{const s=sheet(`<h3 style="margin:0 0 6px;color:var(--gold,#d4af37)">🎛️ ${L('Mi metrónomo','My metronome')}</h3><p class="hint" style="margin:0 0 10px">${esc(n.split('·').pop().trim())}${window.EMAX_kx&&KX(n).includes(' @')?' · '+esc(KX(n).split(' @')[1]):''}</p>
+      <div style="display:grid;gap:12px">
+        <div><b>${L('Tu subida','Your lift')}</b> <span class="hint">(${L('subida libre: el tiempo que te da para subir','free lift: time it gives you to lift')})</span><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button type="button" class="btn alt" data-e="u-" style="min-width:56px">−</button><b style="flex:1;text-align:center;font-size:20px">${v.up?fm(v.up)+' s':L('Automática','Automatic')}</b><button type="button" class="btn alt" data-e="u+" style="min-width:56px">+</button></div></div>
+        <div><b>${L('Respirar arriba','Breathe at the top')}</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button type="button" class="btn alt" data-e="b-" style="min-width:56px">−</button><b style="flex:1;text-align:center;font-size:18px">${brTxt(v.br)}</b><button type="button" class="btn alt" data-e="b+" style="min-width:56px">+</button></div><span class="hint">${L('La negativa y el resto de ajustes (pausa, cuenta atrás…) se cambian como siempre en el metrónomo.','The eccentric and the other settings (pause, countdown…) are changed as usual on the metronome.')}</span></div>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="mmLock" ${lk?'checked':''} style="width:20px;height:20px;flex:none">🔒 ${L('Fijarlo así (que no siga aprendiendo solo)','Fix it like this (stop learning on its own)')}</label>
+        <button type="button" class="btn" data-e="save" style="min-height:48px">${L('Guardar','Save')}</button><button type="button" class="btn alt" data-e="reset">↺ ${L('Volver a lo de fábrica','Back to defaults')}</button><button type="button" class="btn alt" data-e="x">${L('Cerrar','Close')}</button></div>`);
+      s.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;const a=b.dataset.e;
+        if(a==='u-'||a==='u+'){const base=v.up||1.6;v.up=Math.max(0.6,Math.min(4,+(base+(a==='u+'?0.1:-0.1)).toFixed(1)));draw()}
+        else if(a==='b-'||a==='b+'){v.br=Math.max(1,Math.min(6,(v.br||3)+(a==='b-'?1:-1)));draw()}
+        else if(a==='save'){setVals(k,v);setLock(k,$('mmLock').checked);s.remove();chip()}
+        else if(a==='reset'){setVals(k,{up:null,br:3});setLock(k,false);s.remove();chip()}
+        else s.remove()})};draw()}
+  window.EMAX_metEditor=editor;
+  // ---- botón siempre visible ----
+  function chip(){const r=$('brRow');if(!r)return;let b=$('mmBtn');if(!b){r.insertAdjacentHTML('afterbegin',`<button type="button" class="btn alt" id="mmBtn" style="width:100%;font-size:14px;min-height:40px;margin-bottom:8px"></button>`);b=$('mmBtn');b.onclick=()=>editor()}
+    const n=nm();if(!n){b.textContent='🎛️ '+L('Mi metrónomo','My metronome');return}const k=KX(n),v=vals(k);const t=`🎛️ ${L('Mi metrónomo','My metronome')}: ${L('subida','lift')} ${v.up?fm(v.up)+' s':L('auto','auto')} · ${L('respirar','breathe')} ${brTxt(v.br)}${locked(k)?' · 🔒':''}`;if(b.textContent!==t)b.textContent=t}
+  setInterval(()=>{try{chip()}catch(e){}},1200);
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

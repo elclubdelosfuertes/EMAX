@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218044555">
+<meta name="emax-build" content="20261218045703">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218044555';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218045703';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -3331,6 +3331,31 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   window.EMAX_ordSheet=sheet;
   const _dr=drawRut;drawRut=function(){const res=_dr.apply(this,arguments);try{const r=rutGet(),d=r&&r.days&&r.days[rutD],list=$('rutList');if(d&&d.ex.length>1&&list){let b=$('ordBtn');if(!b){list.insertAdjacentHTML('afterend',`<button type="button" class="btn alt" id="ordBtn" style="width:100%;margin-top:8px;min-height:42px"></button>`);b=$('ordBtn');b.onclick=sheet}
       let rev=null;try{rev=JSON.parse(localStorage.getItem(RK)||'null')}catch(e){}b.textContent='↕️ '+L('Cambiar el orden de hoy','Change today\'s order')+(rev&&rev.day===rutD?' · '+L('cambiado solo hoy','changed for today'):'')}else{const b=$('ordBtn');if(b)b.remove()}}catch(e){}return res};
+})();
+// ---------- 🏋️ CAMBIO RÁPIDO DE GIMNASIO (también puntual, solo hoy) + 👋 saludo del copiloto al empezar el día ----------
+(function(){if(typeof drawRut!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const K=RUT.key+'Gyms',PK=RUT.key+'GymPunt',PUN=L('Puntual (hoy)','One-off (today)');
+  const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
+  const get=()=>{try{const g=JSON.parse(localStorage.getItem(K)||'null');if(g&&g.list)return g}catch(e){}return{cur:L('Mi gimnasio','My gym'),list:{[L('Mi gimnasio','My gym')]:{}}}};
+  const put=g=>{try{localStorage.setItem(K,JSON.stringify(g))}catch(e){}};
+  function go(name){try{drawRut()}catch(e){}const b=[...document.querySelectorAll('#gymBox [data-gym]')].find(x=>x.dataset.gym===name);if(b){b.click();return true}return false}
+  function toGym(name){const g=get();if(!g.list[name]){g.list[name]={};put(g);try{drawRut()}catch(e){}}if(name===PUN){const p={d:D4(),prev:g.cur!==PUN?g.cur:(JSON.parse(localStorage.getItem(PK)||'{}').prev||Object.keys(g.list)[0])};localStorage.setItem(PK,JSON.stringify(p))}
+    setTimeout(()=>{go(name);setTimeout(()=>{bar();info(name)},200)},50)}
+  function info(name){try{const r=rutGet(),d=r&&r.days&&r.days[rutD];if(!d)return;const miss=d.ex.filter(n=>window.EMAX_calState&&window.EMAX_sensWhere&&window.EMAX_sensWhere(n).k!=='no'&&window.EMAX_calState(n).st!=='ok').length;
+      const m=$('gqMsg');if(m)m.textContent=`✅ ${L('Estás en','You\'re at')} «${name}».`+(miss?' '+L(`Hoy te faltan por calibrar ${miss} ejercicio${miss>1?'s':''} aquí: graba sus 2 efectivas y tu metrónomo queda hecho a este gimnasio.`,`${miss} exercise${miss>1?'s':''} still to calibrate here: record their 2 effective sets.`):' '+L('Todo calibrado aquí. ¡A entrenar!','All calibrated here. Let\'s train!'))}catch(e){}}
+  // el gimnasio puntual se quita solo al día siguiente
+  function back(){let p=null;try{p=JSON.parse(localStorage.getItem(PK)||'null')}catch(e){}if(!p||p.d===D4())return;const g=get();localStorage.removeItem(PK);if(g.cur===PUN&&p.prev&&g.list[p.prev])setTimeout(()=>go(p.prev),300)}
+  setTimeout(back,1200);setInterval(back,60000);
+  function bar(){const host=$('calBox')||$('metBox');if(!host)return;const g=get(),names=Object.keys(g.list);let b=$('gymQ');
+    const h=`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span style="font-weight:700">🏋️</span>${names.map(n=>`<button type="button" class="chipb" data-gq="${esc(n)}" aria-pressed="${n===g.cur}" style="min-height:36px${n===g.cur?';background:var(--gold);color:#151515;border-color:var(--gold)':''}">${esc(n)}</button>`).join('')}${names.includes(PUN)?'':`<button type="button" class="chipb" data-gq="${esc(PUN)}" style="min-height:36px">＋ ${L('Puntual','One-off')}</button>`}${names.length<3?`<button type="button" class="chipb" data-gq="+" style="min-height:36px">＋ ${L('Otro','Another')}</button>`:''}</div><span class="hint" id="gqMsg" role="status"></span>`;
+    if(!b){host.insertAdjacentHTML('beforebegin',`<div id="gymQ" style="margin:0 0 8px"></div>`);b=$('gymQ');b.addEventListener('click',e=>{const x=e.target.closest('[data-gq]');if(!x)return;const n=x.dataset.gq;
+        if(n==='+'){if($('gqNew'))return;b.insertAdjacentHTML('beforeend',`<div id="gqNew" style="display:flex;gap:6px;margin-top:6px"><input id="gqNm" type="text" value="${L('Gimnasio ','Gym ')+(Object.keys(get().list).length+1)}" style="flex:1"><button type="button" class="btn" id="gqOk">${L('Crear','Create')}</button></div>`);$('gqOk').onclick=()=>{const nm=($('gqNm').value||'').trim().slice(0,24);$('gqNew').remove();if(nm)toGym(nm)};return}if(n!==get().cur)toGym(n)})}
+    if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
+  setInterval(()=>{try{bar()}catch(e){}},1500);
+  // 👋 saludo del copiloto en la primera serie del día
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||mRun)return;const t=D4();if(localStorage.getItem('emaxHelloD')===t)return;localStorage.setItem('emaxHelloD',t);
+    let n=0,w='';try{const f=new Date(Date.now()-144e5-6*864e5),fi=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');n=new Set(logs().filter(x=>x.date>=fi).map(x=>x.date)).size}catch(x){}try{w=(($('who')||{}).value||'').trim().split(/\s+/)[0]}catch(x){}
+    const g=get().cur;const msg=(w?L(`Hola, ${w}. `,`Hi, ${w}. `):L('Hola. ','Hi. '))+(n?L(`Esta semana llevas ${n} sesi${n>1?'ones':'ón'}: vas fenomenal.`,`${n} session${n>1?'s':''} this week: great job.`):L('Primera sesión de la semana: a por ella.','First session of the week: let\'s go.'))+(Object.keys(get().list).length>1?L(` Hoy en ${g}.`,` Today at ${g}.`):'');
+    setTimeout(()=>{try{window.EMAX_talk&&window.EMAX_talk(msg,true)}catch(x){}const el=$('snDial')||$('brCue');if(el){el.textContent='👋 '+msg;setTimeout(()=>{if(el.textContent==='👋 '+msg)el.textContent=''},6000)}},150)},true);
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

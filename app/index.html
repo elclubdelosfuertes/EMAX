@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218023750">
+<meta name="emax-build" content="20261218024936">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218023750';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218024936';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2725,7 +2725,7 @@ window._FZ={state,dmReady,best,patOf,STD};
   function where(n){const s=String(n||'').split('·').pop();const ov=(gj('emaxSensOv')[String(n||'').toLowerCase()]||'');
     if(/gemelo|calf|crunch|abdominal|plancha|abductor|aductor/i.test(s))return{k:'no',m:'',t:L('En este ejercicio el sensor no es fiable: usa el toque','The sensor isn\'t reliable for this exercise: use the tap')};
     const leg=/sentadilla|squat|hack|jaca|prensa|leg press|p[eé]ndulo|zancada|b[uú]lgara|lunge|hip thrust|belt|step|peso muerto|rumano|deadlift|buenos d|glute/i.test(s);
-    const m=leg?(ov||'imu'):'cam';
+    const m=g('emaxTripod','0')==='1'?'cam':leg?(ov||'imu'):'cam';
     return m==='imu'?{k:'bol',m,leg,t:L('📱 Móvil en el bolsillo del pantalón, en la pierna que trabaja','📱 Phone in your trouser pocket, on the working leg')}:{k:'cam',m,leg,t:L('📷 Apoya el móvil de pie a 2–3 m, de lado a ti, que se te vea entero. La cámara solo mira tu cuerpo: no se graba ni se envía nada.','📷 Stand the phone up 2–3 m away, side-on, with your whole body in view. The camera only tracks your body: nothing is recorded or sent.')}}
   window.EMAX_sensWhere=where;
   // ---- lectura del sensor ----
@@ -2764,10 +2764,10 @@ window._FZ={state,dmReady,best,patOf,STD};
         const r=S.reps[S.reps.length-1];msg(`📱 ${L('Rep','Rep')} ${S.reps.length} · ${L('negativa','eccentric')} ${fm(r.ecc)} s${r.ecc<Math.max(2.5,S.neg-1)?' ⚠️':' ✅'}`,0)}}
     S.prev=th}
 
-  // ================= 📷 CÁMARA: sigue tu cuerpo (MediaPipe, todo en el móvil, no se graba nada) =================
+  // ================= 📷 CÁMARA: sigue tu cuerpo (MediaPipe, todo en el móvil). Modo trípode, encuadre y grabación opcional =================
   const MPV='0.10.14',MPB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV,MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
-  const CM={lm:null,loading:null,stream:null,vid:null,raf:0,lt:0,a:null,a0:null,miss:0,side:null,joint:'elbow',face:g('emaxCamFace','user')};
-  window._CAM=CM;
+  const CM={lm:null,loading:null,failed:false,stream:null,vid:null,raf:0,lt:0,a:null,a0:null,miss:0,side:null,joint:'elbow',face:g('emaxCamFace','user'),ok:false,why:'',p:null,rec:null,chunks:[],lastVid:null,cv2:null,frz:0};
+  window._CAM=CM;const tripod=()=>g('emaxTripod','0')==='1',recOn=()=>g('emaxCamRec','0')==='1';
   const J={elbow:[[11,13,15],[12,14,16]],shoulder:[[23,11,13],[24,12,14]],knee:[[23,25,27],[24,26,28]],hip:[[11,23,25],[12,24,26]]};
   function jointFor(n){const s=String(n||'').split('·').pop();
     if(/sentadilla|squat|hack|jaca|prensa|leg press|p[eé]ndulo|zancada|b[uú]lgara|lunge|extensi[oó]n de cu[aá]driceps|leg extension|curl femoral|leg curl|step/i.test(s))return'knee';
@@ -2782,29 +2782,58 @@ window._FZ={state,dmReady,best,patOf,STD};
     try{return await CM.loading}catch(e){CM.loading=null;throw e}}
   function camBox(){let b=$('camBox');if(b)return b;document.body.insertAdjacentHTML('beforeend',`<div id="camBox" hidden style="position:fixed;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;width:120px;height:160px;border-radius:12px;overflow:hidden;border:2px solid var(--gold,#d4af37);background:#000;box-shadow:0 6px 20px rgba(0,0,0,.5)">
       <video id="camVid" playsinline muted autoplay style="width:100%;height:100%;object-fit:cover"></video><canvas id="camCv" width="120" height="160" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+      <div id="camRec" hidden style="position:absolute;top:4px;left:4px;background:#c00;color:#fff;font:800 10px Inter,system-ui,sans-serif;border-radius:6px;padding:1px 5px">● REC</div>
       <div id="camTx" style="position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font:700 11px Inter,system-ui,sans-serif;text-align:center;padding:2px"></div></div>`);return $('camBox')}
-  async function camStart(){const b=camBox();b.hidden=false;$('camTx').textContent=L('Cargando cámara…','Loading camera…');
+  async function camStart(){const b=camBox();b.hidden=false;$('camTx').textContent=L('Cargando cámara…','Loading camera…');CM.ok=false;CM.why='';CM.failed=false;CM.frz=0;
     try{if(!CM.stream){CM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:CM.face,width:{ideal:480},height:{ideal:640}},audio:false})}
       const v=$('camVid');v.srcObject=CM.stream;v.style.transform=CM.face==='user'?'scaleX(-1)':'';$('camCv').style.transform=v.style.transform;try{await v.play()}catch(e){}CM.vid=v}
-    catch(e){$('camTx').textContent=L('Sin permiso de cámara','No camera permission');msg(L('📷 Sin permiso para la cámara: el metrónomo sigue normal','📷 No camera permission: the metronome works as usual'),0);return}
-    try{await loadLM()}catch(e){$('camTx').textContent=L('No carga','Won\'t load');msg(L('📷 No se pudo cargar el detector (¿sin internet?). El metrónomo sigue normal','📷 Couldn\'t load the detector (no internet?). The metronome works as usual'),0);return}
-    CM.joint=jointFor(nm());CM.a=null;CM.a0=null;CM.side=null;CM.miss=0;$('camTx').textContent=L('Te veo ✓','I can see you ✓');cancelAnimationFrame(CM.raf);loop()}
-  function camStop(){cancelAnimationFrame(CM.raf);CM.raf=0;try{if(CM.stream)CM.stream.getTracks().forEach(t=>t.stop())}catch(e){}CM.stream=null;const b=$('camBox');if(b)b.hidden=true}
+    catch(e){CM.failed=true;$('camTx').textContent=L('Sin permiso de cámara','No camera permission');msg(L('📷 Sin permiso para la cámara: el metrónomo sigue normal','📷 No camera permission: the metronome works as usual'),0);return}
+    CM.joint=jointFor(nm());CM.a=null;CM.a0=null;CM.side=null;CM.miss=0;cancelAnimationFrame(CM.raf);loop();if(recOn())recStart();
+    try{await loadLM();$('camTx').textContent=L('Buscándote…','Looking for you…')}catch(e){CM.failed=true;$('camTx').textContent=L('Sin detector','No detector');msg(L('📷 No se pudo cargar el detector (¿sin internet?). El metrónomo sigue normal','📷 Couldn\'t load the detector (no internet?). The metronome works as usual'),0)}}
+  function camStop(){recStop();cancelAnimationFrame(CM.raf);CM.raf=0;try{if(CM.stream)CM.stream.getTracks().forEach(t=>t.stop())}catch(e){}CM.stream=null;const b=$('camBox');if(b)b.hidden=true}
   window._camStop=camStop;
-  function loop(){CM.raf=requestAnimationFrame(loop);const v=CM.vid;if(!v||v.readyState<2||!CM.lm)return;const now=performance.now();if(now-CM.lt<45)return;CM.lt=now;
-    let r;try{r=CM.lm.detectForVideo(v,now)}catch(e){return}const p=r&&r.landmarks&&r.landmarks[0];const cv=$('camCv'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);
-    if(!p){if(++CM.miss>30)msg(L('📷 No te veo: ponte de lado y que se te vea entero','📷 Can\'t see you: turn sideways, whole body in view'),1500);return}
-    const tri=J[CM.joint],vis=k=>tri[k].reduce((a,i)=>a+(p[i].visibility||0),0);if(!CM.side)CM.side=vis(0)>=vis(1)?0:1;else if(vis(1-CM.side)>vis(CM.side)+0.6)CM.side=1-CM.side;
-    const [i,j,k]=tri[CM.side];if(vis(CM.side)<1.5){if(++CM.miss>30)msg(L('📷 No veo bien la articulación: ponte de lado','📷 Can\'t see the joint well: turn sideways'),1500);return}CM.miss=0;
+  // ---- encuadre: ¿te veo entero, de lado y la articulación que toca? ----
+  function frame(p){const V=i=>(p[i]&&p[i].visibility)||0,inV=i=>p[i]&&p[i].x>0.02&&p[i].x<0.98&&p[i].y>0.01&&p[i].y<0.99;
+    const tri=J[CM.joint][CM.side||0];if(tri.some(i=>V(i)<0.5||!inV(i))){const nmJ={elbow:L('el codo y la muñeca','your elbow and wrist'),shoulder:L('el hombro y el codo','your shoulder and elbow'),knee:L('la rodilla y el tobillo','your knee and ankle'),hip:L('la cadera y la rodilla','your hip and knee')}[CM.joint];
+      const out=tri.some(i=>p[i]&&(p[i].y>0.97||p[i].y<0.03||p[i].x<0.03||p[i].x>0.97));return out?L('Un paso atrás: no te veo entero','Step back: I can\'t see all of you'):L('No veo ','I can\'t see ')+nmJ}
+    const sw=Math.abs(p[11].x-p[12].x),th=Math.abs(((p[11].y+p[12].y)/2)-((p[23].y+p[24].y)/2))||0.3;if(V(11)>0.5&&V(12)>0.5&&sw>th*0.75)return L('Ponte de lado al móvil','Turn sideways to the phone');return''}
+  // ---- grabación con las marcas encima ----
+  function recStart(){try{if(CM.rec||typeof MediaRecorder==='undefined')return;const v=CM.vid,w=v.videoWidth||480,h=v.videoHeight||640;const c=document.createElement('canvas');c.width=w;c.height=h;CM.cv2=c;
+      const st=c.captureStream(24);const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(x=>{try{return MediaRecorder.isTypeSupported(x)}catch(e){return false}})||'';
+      CM.chunks=[];CM.rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:1500000}:undefined);CM.rec.ondataavailable=e=>{if(e.data&&e.data.size)CM.chunks.push(e.data)};
+      CM.rec.onstop=()=>{const ty=(CM.rec&&CM.rec.mimeType)||mt||'video/webm';CM.lastVid=new Blob(CM.chunks,{type:ty});CM.lastName=`EMAX ${nm().split('·').pop().trim()} ${new Date().toISOString().slice(0,16).replace('T',' ').replace(':','h')}.${/mp4/.test(ty)?'mp4':'webm'}`;CM.rec=null;offerVid()};
+      CM.rec.start(1000);$('camRec').hidden=false}catch(e){CM.rec=null}}
+  function recStop(){try{if(CM.rec&&CM.rec.state!=='inactive')CM.rec.stop()}catch(e){}const r=$('camRec');if(r)r.hidden=true}
+  function drawRec(){const c=CM.cv2,v=CM.vid;if(!c||!v)return;const x=c.getContext('2d'),w=c.width,h=c.height;x.save();if(CM.face==='user'){x.translate(w,0);x.scale(-1,1)}x.drawImage(v,0,0,w,h);
+    const p=CM.p;if(p){const tri=J[CM.joint][CM.side||0];x.strokeStyle='#d4af37';x.lineWidth=Math.max(4,w/90);x.beginPath();tri.forEach((q,n)=>{const X=p[q].x*w,Y=p[q].y*h;n?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();tri.forEach(q=>{x.fillStyle='#fff';x.beginPath();x.arc(p[q].x*w,p[q].y*h,Math.max(5,w/70),0,7);x.fill()})}
+    x.restore();const fs=Math.round(w/16);x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,w,fs*2.2);x.fillStyle='#d4af37';x.font=`800 ${fs}px Inter,system-ui,sans-serif`;
+    x.fillText(`${L('Rep','Rep')} ${S.reps.length+(S.st==='start'?0:1)}  ·  ${(($('mPh')||{}).textContent||'').split(' · ')[0].replace('📷 ','')}`.slice(0,34),fs*0.5,fs*1.4);
+    const r=S.reps;if(r.length){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,h-fs*2.2,w,fs*2.2);let X=fs*0.5;x.font=`800 ${Math.round(fs*0.9)}px Inter,system-ui,sans-serif`;r.slice(-7).forEach(q=>{const ok=q.ecc>=Math.max(2.5,S.neg-1);x.fillStyle=ok?'#3ddc84':'#ff5c5c';const t=fm(q.ecc)+'s';x.fillText(t,X,h-fs*0.75);X+=x.measureText(t+'  ').width})}
+    x.fillStyle='rgba(212,175,55,.9)';x.font=`700 ${Math.round(fs*0.55)}px Inter,system-ui,sans-serif`;x.fillText('EMAX · @elclubdelosfuertes',w-x.measureText('EMAX · @elclubdelosfuertes').width-fs*0.4,fs*1.9+fs*0.6)}
+  function offerVid(){const b=CM.lastVid;if(!b||!b.size)return;const put=()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.querySelector('.vidGo'))el.insertAdjacentHTML('beforeend',`<br><button type="button" class="btn alt vidGo" style="margin-top:8px;width:100%;min-height:44px">🎥 ${L('Ver / mandar el vídeo de la serie','Watch / send the set video')}</button>`)})};put();setTimeout(put,400)}
+  document.addEventListener('click',async e=>{if(!(e.target.closest&&e.target.closest('.vidGo')))return;const b=CM.lastVid;if(!b)return;const f=new File([b],CM.lastName||'EMAX.mp4',{type:b.type});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:L('Mi serie en EMAX','My set in EMAX')});return}}catch(x){if(x&&x.name==='AbortError')return}
+    const u=URL.createObjectURL(b);let o=$('vidSheet');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="vidSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px"><video src="${u}" controls playsinline style="max-width:100%;max-height:70vh;border-radius:12px"></video><a class="btn" href="${u}" download="${CM.lastName}" style="width:100%;max-width:360px;text-align:center">⬇️ ${L('Guardar en el móvil','Save to phone')}</a><button type="button" class="btn alt" id="vidX" style="width:100%;max-width:360px">${L('Cerrar','Close')}</button></div>`);$('vidX').onclick=()=>{$('vidSheet').remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}});
+  // ---- bucle: detección ~20 fps; grabación a cada fotograma ----
+  function loop(){CM.raf=requestAnimationFrame(loop);const v=CM.vid;if(!v||v.readyState<2)return;if(CM.rec)drawRec();if(!CM.lm)return;const now=performance.now();if(now-CM.lt<45)return;CM.lt=now;
+    let r;try{r=CM.lm.detectForVideo(v,now)}catch(e){return}const p=r&&r.landmarks&&r.landmarks[0];const cv=$('camCv'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);CM.p=p||null;
+    if(!p){CM.ok=false;CM.why=L('No te veo: colócate delante del móvil','I can\'t see you: stand in front of the phone');if(++CM.miss>30)msg('📷 '+CM.why,1500);return}
+    const tri=J[CM.joint],vis=k=>tri[k].reduce((a,i)=>a+(p[i].visibility||0),0);if(CM.side==null)CM.side=vis(0)>=vis(1)?0:1;else if(vis(1-CM.side)>vis(CM.side)+0.6)CM.side=1-CM.side;
+    const fw=frame(p);CM.ok=!fw;CM.why=fw;
+    const [i,j,k]=tri[CM.side];cx.strokeStyle=fw?'#ff5c5c':'#d4af37';cx.lineWidth=3;cx.beginPath();[i,j,k].forEach((q,n)=>{const X=p[q].x*cv.width,Y=p[q].y*cv.height;n?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.stroke();
+    if(vis(CM.side)<1.5){if(++CM.miss>30)msg('📷 '+(fw||L('No veo bien la articulación: ponte de lado','Can\'t see the joint well: turn sideways')),1500);$('camTx').textContent=fw||'…';return}CM.miss=0;
     const a=ang3(p[i],p[j],p[k]);if(a==null)return;const dt=CM.pt?Math.min(0.2,(now-CM.pt)/1000):0.05;CM.pt=now;CM.a=CM.a==null?a:CM.a+(a-CM.a)*(1-Math.exp(-dt/0.09));
-    cx.strokeStyle='#d4af37';cx.lineWidth=3;cx.beginPath();[i,j,k].forEach((q,n)=>{const X=p[q].x*cv.width,Y=p[q].y*cv.height;n?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.stroke();
-    $('camTx').textContent=Math.round(CM.a)+'°';feed(now/1000,CM.a)}
+    $('camTx').textContent=fw?fw:Math.round(CM.a)+'° ✓';feed(now/1000,CM.a)}
   function feed(t,a){if(!S.run||S.mode!=='cam')return;const tm=(performance.now()-mT0)/1000;if(tm<0||CM.a0==null){CM.a0=a;if(tm<0)return}
     const th=Math.abs(a-CM.a0);if(S.st==='start'&&Math.abs(th-S.prev)<0.25&&th<Math.max(3,(S.R||0)*0.12))CM.a0+=(a-CM.a0)*0.03;step(t,th)}
   window._CAMFEED=(t,a)=>{CM.a=a;feed(t,a)};
+  // ---- no arranca hasta que te veo bien (máx. 25 s); con menos de 3 s de cuenta atrás, añade 3 ----
+  const _mlF=mLoop;mLoop=function(){try{if(mRun&&S.run&&S.mode==='cam'&&!CM.failed){const tm=(performance.now()-mT0)/1000,now=performance.now();
+      if(tm<0&&tm>-0.25&&!CM.ok&&CM.frz<25000){const d=now-(CM.fl||now);CM.frz+=d;mT0+=d;CM.fl=now;const r=_mlF.apply(this,arguments);try{$('mPh').textContent='📷 '+(CM.why||L('Colócate…','Get in position…'));$('mNum').textContent='⏸'}catch(e){}return r}
+      CM.fl=now}}catch(e){}return _mlF.apply(this,arguments)};
   // ---- empezar / parar con el metrónomo ----
   document.addEventListener('click',e=>{const go=e.target.closest&&e.target.closest('#mGo');if(!go)return;
-    if(!mRun){if(!on()||where(nm()).k==='no')return;S.mode=where(nm()).m;S.run=true;if(S.mode==='cam'){CM.a0=null;camStart()}else listen();S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
+    if(!mRun){if(!on()||where(nm()).k==='no')return;S.mode=where(nm()).m;S.run=true;if(S.mode==='cam'){CM.a0=null;camStart();setTimeout(()=>{try{if(mRun&&(performance.now()-mT0)>-2500){mT0=performance.now()+3000;mPrepS=3}}catch(e){}},0)}else listen();S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
       msg(L('📱 Sensor midiendo','📱 Sensor measuring'),0);setTimeout(()=>{if(S.run&&S.mode==='imu'&&S.n===S.n0)msg(L('📱 No llega señal del sensor: el metrónomo sigue normal','📱 No sensor signal: the metronome works as usual'),0)},2500)}
     else if(S.run){S.run=false;fin();if(S.mode==='cam')setTimeout(camStop,400)}},true);
   // anti-bolsillo: con el sensor midiendo hay que tocar dos veces para parar
@@ -2814,10 +2843,11 @@ window._FZ={state,dmReady,best,patOf,STD};
     sv('emaxSensLast',JSON.stringify({ex:nm(),d:new Date().toISOString(),pos:S.pos,neg:S.neg,reps:r,ev:S.ev,log:S.log.slice(0,3000)}));
     if(!r.length){msg('',0);return}
     const mx=Math.max(...r.map(x=>x.rom)),bad=r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,avg=r.reduce((a,x)=>a+x.ecc,0)/r.length,roms=r.map(x=>Math.round(x.rom/mx*100)),short=roms.filter(x=>x<85).length;
+    let cmp='';try{const h0=(gj('emaxSensHist')[n]||[]).filter(x=>x.d!==new Date().toISOString().slice(0,10));const pv=h0[h0.length-1];if(pv)cmp=` · ${L('vs. el','vs.')} ${pv.d.slice(8,10)}/${pv.d.slice(5,7)}: ${L('negativa media','avg eccentric')} ${fm(pv.ecc)} → ${fm(avg)} s${pv.ecc<avg-0.15?' 📈':pv.ecc>avg+0.15?' 📉':''}`}catch(e){}
     const line=`📱 ${L('Sensor','Sensor')}: ${r.length} ${L('repes','reps')} · ${L('negativas','eccentrics')} ${r.map(x=>fm(x.ecc)).join(' · ')} s (${L('objetivo','target')} ${fm(S.neg)} s)`+
       (bad?` · ⚠️ ${bad} ${L(bad===1?'demasiado rápida':'demasiado rápidas',bad===1?'too fast':'too fast')}`:` · ✅ ${L('todas controladas','all controlled')}`)+
       (short?` · ${L('recorrido','range')} ${roms.join('/')} % (${short} ${L('corta'+(short>1?'s':''),'short')})`:` · ${L('recorrido completo','full range')}`)+
-      (r.length>=3?` · ${L('subidas','lifts')} ${fm(r[0].con)} → ${fm(r[r.length-1].con)} s`:'');
+      (r.length>=3?` · ${L('subidas','lifts')} ${fm(r[0].con)} → ${fm(r[r.length-1].con)} s`:'')+cmp;
     try{const h=gj('emaxSensHist');(h[n]=h[n]||[]).push({d:new Date().toISOString().slice(0,10),n:r.length,ecc:+avg.toFixed(2),bad,neg:S.neg,short});h[n]=h[n].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
     msg('',0);setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('📱 '+L('Sensor','Sensor')))el.insertAdjacentHTML('beforeend','<br>'+line)})},90)}
   // ---- interfaz ----
@@ -2825,16 +2855,20 @@ window._FZ={state,dmReady,best,patOf,STD};
     <button type="button" class="btn alt" id="snBtn" style="width:100%;font-size:14px;min-height:40px"></button>
     <span class="hint" id="snWhere" style="display:block;margin-top:4px"></span>
     <button type="button" class="btn alt" id="snMode" style="width:100%;font-size:13px;min-height:36px;margin-top:6px"></button>
+    <div id="snOpts" style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="snTri" style="width:20px;height:20px;flex:none">🎯 ${L('Llevo trípode: cámara en todos los ejercicios','I have a tripod: camera for every exercise')}</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="snRec" style="width:20px;height:20px;flex:none">🎥 ${L('Grabar la serie con las marcas (se guarda en tu móvil)','Record the set with the marks (saved on your phone)')}</label></div>
     <span id="snLive" role="status" style="display:block;margin-top:4px;font-weight:700;color:var(--gold,#d4af37);min-height:18px"></span>
     <details style="margin-top:4px"><summary class="hint" style="cursor:pointer">${L('¿Cómo funciona el sensor? (prueba)','How does the sensor work? (beta)')}</summary><div class="note" style="margin-top:6px;line-height:1.5">${L('En pierna, el móvil en el bolsillo mide el ángulo del muslo; en el resto, la cámara sigue tu cuerpo (codo, hombro, rodilla o cadera, según el ejercicio). Todo se procesa en tu móvil: no se graba ni se envía nada. Con eso sabe cuándo bajas, cuánto tarda cada negativa y si haces el recorrido completo. El metrónomo sigue igual; el sensor añade: detecta cuándo llegas arriba (no hace falta tocar), arranca la negativa cuando empiezas a bajar en la pausa de respirar y te avisa «¡FRENA!» si bajas demasiado rápido. Lleva la pantalla encendida. Con el sensor puesto, para parar toca dos veces. Está en prueba: si algo no cuadra, manda el registro a tu entrenador.','For legs, the phone in your pocket measures your thigh angle; for the rest, the camera tracks your body (elbow, shoulder, knee or hip, depending on the exercise). Everything is processed on your phone: nothing is recorded or sent. So it knows when you lower, how long each eccentric lasts and whether you use the full range. The metronome stays the same; the sensor adds: it detects when you reach the top (no tap needed), starts the eccentric when you begin lowering during the breathing pause and warns «SLOW DOWN!» if you lower too fast. Keep the screen on. With the sensor on, tap twice to stop. It\'s in beta: if something looks off, send the log to your coach.')}</div></details>
     <button type="button" class="btn alt" id="snLog" style="width:100%;font-size:13px;min-height:36px;margin-top:6px">📤 ${L('Mandar registro de la última serie a mi entrenador','Send last set log to my coach')}</button></div>`);
     $('snBtn').onclick=async()=>{if(on()){sv('emaxSens','0');draw();return}const ok=await perm();if(!ok){$('snWhere').textContent=L('Tu móvil no ha dado permiso al sensor. Vuelve a intentarlo y pulsa «Permitir».','Your phone didn\'t allow the sensor. Try again and tap «Allow».');return}sv('emaxSens','1');draw()};
+    $('snTri').checked=g('emaxTripod','0')==='1';$('snRec').checked=g('emaxCamRec','0')==='1';$('snTri').onchange=e=>{sv('emaxTripod',e.target.checked?'1':'0');draw()};$('snRec').onchange=e=>sv('emaxCamRec',e.target.checked?'1':'0');
     $('snMode').onclick=()=>{const n=nm().toLowerCase();if(!n)return;const o=gj('emaxSensOv'),cur=where(nm()).m;o[n]=cur==='cam'?'imu':'cam';sv('emaxSensOv',JSON.stringify(o));draw()};
     $('snLog').onclick=async()=>{const t=g('emaxSensLast','');if(!t){$('snLog').textContent=L('Aún no hay registro: haz una serie con el sensor','No log yet: do a set with the sensor');return}
       const txt='EMAXSENSOR1:'+t;try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}
       try{await navigator.clipboard.writeText(txt);$('snLog').textContent=L('✅ Copiado: pégalo en el WhatsApp de tu entrenador','✅ Copied: paste it in your coach\'s WhatsApp')}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(txt.slice(0,6000))}}}
     draw()}
-  function draw(){const b=$('snBtn');if(!b)return;b.textContent=`📱 ${L('Sensor del móvil (prueba)','Phone sensor (beta)')}: ${on()?L('Encendido','On'):L('Apagado','Off')}`;const w=$('snWhere');if(w){const n=nm();const md=$('snMode');if(md){const wh=n?where(n):null;md.hidden=!on()||!wh||wh.k==='no'||!wh.leg;if(wh)md.textContent=wh.m==='cam'?L('Usar el bolsillo en este ejercicio','Use the pocket for this exercise'):L('Usar la cámara en este ejercicio','Use the camera for this exercise')}w.textContent=on()?(n?where(n).t:L('Elige un ejercicio y te digo dónde llevar el móvil','Choose an exercise and I\'ll tell you where to carry your phone')):L('Mide de verdad cada negativa y el recorrido. El metrónomo sigue igual.','Measures every real eccentric and your range. The metronome stays the same.')}}
+  function draw(){const b=$('snBtn');if(!b)return;b.textContent=`📱 ${L('Sensor del móvil (prueba)','Phone sensor (beta)')}: ${on()?L('Encendido','On'):L('Apagado','Off')}`;const w=$('snWhere');if(w){const n=nm();const so=$('snOpts');if(so)so.hidden=!on();const md=$('snMode');if(md){const wh=n?where(n):null;md.hidden=!on()||!wh||wh.k==='no'||!wh.leg||g('emaxTripod','0')==='1';if(wh)md.textContent=wh.m==='cam'?L('Usar el bolsillo en este ejercicio','Use the pocket for this exercise'):L('Usar la cámara en este ejercicio','Use the camera for this exercise')}w.textContent=on()?(n?where(n).t:L('Elige un ejercicio y te digo dónde llevar el móvil','Choose an exercise and I\'ll tell you where to carry your phone')):L('Mide de verdad cada negativa y el recorrido. El metrónomo sigue igual.','Measures every real eccentric and your range. The metronome stays the same.')}}
   setInterval(()=>{try{if(!$('snRow'))ui();else if(!S.run)draw()}catch(e){}},1500);setTimeout(()=>{try{ui()}catch(e){}},500);
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------

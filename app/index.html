@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218063514">
+<meta name="emax-build" content="20261218070354">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218063514';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218070354';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -2799,7 +2799,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   // ================= 📷 CÁMARA: sigue tu cuerpo (MediaPipe, todo en el móvil). Modo trípode, encuadre y grabación opcional =================
   const MPV='0.10.14',MPB='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV,MODEL='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
   const CM={lm:null,loading:null,failed:false,stream:null,vid:null,raf:0,lt:0,a:null,a0:null,miss:0,side:null,joint:'elbow',face:g('emaxCamFace','user'),ok:false,why:'',p:null,rec:null,chunks:[],lastVid:null,cv2:null,frz:0};
-  window._CAM=CM;const tripod=()=>g('emaxTripod','0')==='1',recOn=()=>g('emaxCamRec','0')==='1';
+  window._CAM=CM;const tripod=()=>g('emaxTripod','0')==='1',recOn=()=>g('emaxCamRec','0')==='1'&&!!g('emaxRecOK',null);
   const J={elbow:[[11,13,15],[12,14,16]],shoulder:[[23,11,13],[24,12,14]],knee:[[23,25,27],[24,26,28]],hip:[[11,23,25],[12,24,26]]};
   function jointFor(n){const s=String(n||'').split('·').pop();
     if(/sentadilla|squat|hack|jaca|prensa|leg press|p[eé]ndulo|zancada|b[uú]lgara|lunge|extensi[oó]n de cu[aá]driceps|leg extension|curl femoral|leg curl|step/i.test(s))return'knee';
@@ -2809,7 +2809,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const ang3=(a,b,c)=>{const v1=[a.x-b.x,a.y-b.y],v2=[c.x-b.x,c.y-b.y],d=v1[0]*v2[0]+v1[1]*v2[1],n1=Math.hypot(...v1),n2=Math.hypot(...v2);if(!n1||!n2)return null;return Math.acos(Math.max(-1,Math.min(1,d/(n1*n2))))*180/Math.PI};
   async function loadLM(){if(CM.lm)return CM.lm;if(CM.loading)return CM.loading;
     CM.loading=(async()=>{const V=await import(MPB+'/vision_bundle.mjs');const fs=await V.FilesetResolver.forVisionTasks(MPB+'/wasm');
-      let lm;try{lm=await V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'GPU'},runningMode:'VIDEO',numPoses:1})}catch(e){lm=await V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numPoses:1})}
+      let lm;try{lm=await V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'GPU'},runningMode:'VIDEO',numPoses:3})}catch(e){lm=await V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numPoses:3})}
       CM.lm=lm;return lm})();
     try{return await CM.loading}catch(e){CM.loading=null;throw e}}
   function camBox(){let b=$('camBox');if(b)return b;document.body.insertAdjacentHTML('beforeend',`<div id="camBox" hidden style="position:fixed;right:10px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:72;width:120px;height:160px;border-radius:12px;overflow:hidden;border:2px solid var(--gold,#d4af37);background:#000;box-shadow:0 6px 20px rgba(0,0,0,.5)">
@@ -2820,7 +2820,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     try{if(!CM.stream){CM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:CM.face,width:{ideal:480},height:{ideal:640}},audio:false})}
       const v=$('camVid');v.srcObject=CM.stream;v.style.transform=CM.face==='user'?'scaleX(-1)':'';$('camCv').style.transform=v.style.transform;try{await v.play()}catch(e){}CM.vid=v}
     catch(e){CM.failed=true;$('camTx').textContent=L('Sin permiso de cámara','No camera permission');msg(L('📷 Sin permiso para la cámara: el metrónomo sigue normal','📷 No camera permission: the metronome works as usual'),0);return}
-    CM.joint=jointFor(nm());CM.a=null;CM.a0=null;CM.side=null;CM.miss=0;cancelAnimationFrame(CM.raf);loop();if(recOn())recStart();
+    CM.joint=jointFor(nm());CM.a=null;CM.a0=null;CM.side=null;CM.miss=0;CM.lk={};CM.blkT=0;CM.blkN=0;CM.wb=false;CM.pa=null;CM.pn=0;cancelAnimationFrame(CM.raf);loop();if(recOn())recStart();try{msg(recOn()?L('🎥 Cámara delantera encendida: grabando esta serie. Se guarda solo en tu móvil.','🎥 Front camera on: recording this set. It stays on your phone only.'):L('📷 Cámara delantera encendida: solo mide tu movimiento, no graba.','📷 Front camera on: it only measures your movement, no recording.'),3000)}catch(e){}
     try{await loadLM();$('camTx').textContent=L('Buscándote…','Looking for you…')}catch(e){CM.failed=true;$('camTx').textContent=L('Sin detector','No detector');msg(L('📷 No se pudo cargar el detector (¿sin internet?). El metrónomo sigue normal','📷 Couldn\'t load the detector (no internet?). The metronome works as usual'),0)}}
   function camStop(){recStop();cancelAnimationFrame(CM.raf);CM.raf=0;try{if(CM.stream)CM.stream.getTracks().forEach(t=>t.stop())}catch(e){}CM.stream=null;const b=$('camBox');if(b)b.hidden=true}
   window._camStop=camStop;
@@ -2846,12 +2846,43 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   document.addEventListener('click',async e=>{if(!(e.target.closest&&e.target.closest('.vidGo')))return;const b=CM.lastVid;if(!b)return;const f=new File([b],CM.lastName||'EMAX.mp4',{type:b.type});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:L('Mi serie en EMAX','My set in EMAX')});return}}catch(x){if(x&&x.name==='AbortError')return}
     const u=URL.createObjectURL(b);let o=$('vidSheet');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="vidSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px"><video src="${u}" controls playsinline style="max-width:100%;max-height:70vh;border-radius:12px"></video><a class="btn" href="${u}" download="${CM.lastName}" style="width:100%;max-width:360px;text-align:center">⬇️ ${L('Guardar en el móvil','Save to phone')}</a><button type="button" class="btn alt" id="vidX" style="width:100%;max-width:360px">${L('Cerrar','Close')}</button></div>`);$('vidX').onclick=()=>{$('vidSheet').remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}});
+  // ---- 👤 solo tú: al empezar se queda con tu sitio y tu tamaño; a quien pase por al lado no lo mide ----
+  function torso(p){const sx=(p[11].x+p[12].x)/2,sy=(p[11].y+p[12].y)/2,hx=(p[23].x+p[24].x)/2,hy=(p[23].y+p[24].y)/2;return{cx:(sx+hx)/2,cy:(sy+hy)/2,t:Math.hypot(sx-hx,sy-hy)||0.01}}
+  // 🧍 tus proporciones (brazo, antebrazo, muslo, pierna, hombros, cadera respecto al tronco, en 3D): con la foto de registro y aprendidas en cada serie. Solo números, nunca la foto.
+  const BK='emaxBody',body=()=>{try{return JSON.parse(localStorage.getItem(BK)||'null')}catch(e){return null}};
+  const D3=(a,b)=>a&&b?Math.hypot(a.x-b.x,a.y-b.y,(a.z||0)-(b.z||0)):0;
+  function ratios(w){if(!w||w.length<29)return null;const av=(a,b)=>(a+b)/2,t=av(D3(w[11],w[23]),D3(w[12],w[24]));if(!(t>0.05))return null;
+    return[av(D3(w[11],w[13]),D3(w[12],w[14])),av(D3(w[13],w[15]),D3(w[14],w[16])),av(D3(w[23],w[25]),D3(w[24],w[26])),av(D3(w[25],w[27]),D3(w[26],w[28])),D3(w[11],w[12]),D3(w[23],w[24])].map(x=>x/t)}
+  function pdist(a,b){if(!a||!b)return null;let s=0,n=0;a.forEach((x,i)=>{if(x>0&&b[i]>0){s+=Math.abs(Math.log(x/b[i]));n++}});return n?s/n:null}
+  window.EMAX_body=body;
+  function pickP(r,st){const Ls=(r&&r.landmarks)||[];if(!Ls.length)return null;const W=(r&&r.worldLandmarks)||[],B=body();
+    const c=Ls.map((p,i)=>{const rr=ratios(W[i]);return{p,s:torso(p),rr,m:B?pdist(rr,B.r):null}});st.last=null;
+    if(!st.sig){let b;const ok=B&&c.filter(o=>o.m!=null&&o.m<0.22);if(ok&&ok.length){ok.sort((a,b)=>a.m-b.m);b=ok[0]}else{c.sort((a,b)=>b.s.t-a.s.t);b=c[0]}if(st.auto)st.sig={...b.s};st.last=b.rr;return b.p}
+    let best=null,bd=9;c.forEach(o=>{const dx=Math.abs(o.s.cx-st.sig.cx),rt=o.s.t/st.sig.t,pm=o.m==null?0:o.m;if(dx<0.22&&rt>0.7&&rt<1.43&&!(o.m!=null&&o.m>(c.length>1?0.2:0.28))){const d=dx+Math.abs(Math.log(rt))+2*pm;if(d<bd){bd=d;best=o}}});
+    if(!best)return 'X';st.sig.cx+=(best.s.cx-st.sig.cx)*0.1;st.sig.t+=(best.s.t-st.sig.t)*0.1;st.last=best.rr;return best.p}
+  function bodyLearn(){const n=CM.pn||0;if(n<20)return;const avg=CM.pa.map(x=>x/n),B=body();let o;if(!B)o={r:avg.map(x=>+x.toFixed(3)),n:1,src:'series'};else{if(pdist(avg,B.r)>0.3)return;o={...B,r:B.r.map((x,i)=>+(Math.exp(Math.log(x)*0.85+Math.log(avg[i])*0.15)).toFixed(3)),n:(B.n||0)+1}}try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}}
+  function bodyAcc(rr){if(!rr)return;CM.pa=CM.pa||[0,0,0,0,0,0];CM.pn=(CM.pn||0)+1;rr.forEach((x,i)=>CM.pa[i]+=x)}
+  // 📸 foto de registro: cuerpo entero, de frente; se mide y se olvida
+  async function bodyPhoto(file){const m=$('bodyMsg');const say=t=>{if(m)m.textContent=t};say(L('Midiendo tus proporciones…','Measuring your proportions…'));
+    const u=URL.createObjectURL(file),img=new Image();img.src=u;try{await img.decode()}catch(e){say(L('No puedo leer la foto.','I can\'t read the photo.'));URL.revokeObjectURL(u);return}
+    let r;try{await loadLM();r=CM.lm.detectForVideo(img,mono(performance.now()))}catch(e){say(L('No he podido cargar el detector. Prueba con conexión.','Couldn\'t load the detector. Try with a connection.'));URL.revokeObjectURL(u);return}
+    URL.revokeObjectURL(u);img.src='';const Ls=(r&&r.landmarks)||[];if(!Ls.length){say(L('No te veo. Foto de cuerpo entero, de frente, a 2–3 m.','I can\'t see you. Full-body photo, facing the camera, 2–3 m away.'));return}
+    let bi=0;Ls.forEach((p,i)=>{if(torso(p).t>torso(Ls[bi]).t)bi=i});const p=Ls[bi],vis=[11,12,13,14,15,16,23,24,25,26,27,28].every(k=>(p[k].visibility||0)>0.5&&p[k].y<0.995);
+    const rr=ratios((r.worldLandmarks||[])[bi]);if(!vis||!rr){say(L('Necesito verte entero (de la cabeza a los pies) y de frente. Repite la foto.','I need to see all of you (head to feet), facing me. Retake the photo.'));return}
+    const B=body(),o=B?{...B,r:B.r.map((x,i)=>+(Math.sqrt(x*rr[i])).toFixed(3)),photo:1}:{r:rr.map(x=>+x.toFixed(3)),n:0,photo:1};try{localStorage.setItem(BK,JSON.stringify(o))}catch(e){}
+    say('✅ '+L('Ya te conozco: la cámara te sigue a ti aunque pase gente. Solo he guardado tus proporciones (no la foto).','Got it: the camera follows you even when people walk by. I only kept your proportions (not the photo).'));bodyDraw()}
+  function bodyDraw(){const b=$('bodyBtn');if(!b)return;const B=body();b.textContent=B&&B.photo?'📸 '+L('Repetir foto de registro','Retake registration photo')+' ✓':'📸 '+L('Foto de registro: que la cámara te reconozca','Registration photo: so the camera knows you')}
+  function bodyUI(){const tri=$('snTri'),lb=tri&&tri.closest('label');if(!lb||$('bodyRow'))return;lb.insertAdjacentHTML('afterend',`<div id="bodyRow" style="display:grid;gap:4px;margin:2px 0 6px"><button type="button" class="btn alt" id="bodyBtn" style="min-height:42px;font-size:14px"></button><input type="file" id="bodyFile" accept="image/*" capture="user" hidden><span class="hint" id="bodyMsg" style="margin:0">${L('Una foto de cuerpo entero, de frente. La app mide tus proporciones y en las grabaciones se fija solo en ti y en la articulación del ejercicio, aunque haya gente alrededor. La foto no se guarda.','A full-body photo, facing the camera. The app measures your proportions and in recordings it only follows you and the joint of the exercise, even with people around. The photo is not saved.')}</span></div>`);
+    $('bodyBtn').onclick=()=>$('bodyFile').click();$('bodyFile').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)bodyPhoto(f)};bodyDraw()}
+  setInterval(()=>{try{bodyUI()}catch(e){}},1500);window._bodyPhoto=bodyPhoto;
+  window._camPick=pickP;
+  function blk(now,on){const tm=(performance.now()-mT0)/1000;if(!(S.run&&mRun&&tm>=0)){CM.wb=false;return}if(on){if(!CM.wb)CM.blkN=(CM.blkN||0)+1;CM.blkT=(CM.blkT||0)+Math.min(0.2,(now-(CM.bt||now))/1000)}CM.wb=on;CM.bt=now}
   // ---- bucle: detección ~20 fps; grabación a cada fotograma ----
   function loop(){CM.raf=requestAnimationFrame(loop);const v=CM.vid;if(!v||v.readyState<2)return;if(CM.rec)drawRec();if(!CM.lm)return;const now=performance.now();if(now-CM.lt<45)return;CM.lt=now;
-    let r;try{r=CM.lm.detectForVideo(v,mono(now))}catch(e){return}const p=r&&r.landmarks&&r.landmarks[0];const cv=$('camCv'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);CM.p=p||null;
+    let r;try{r=CM.lm.detectForVideo(v,mono(now))}catch(e){return}CM.lk=CM.lk||{};let p=pickP(r,CM.lk);const cv=$('camCv'),cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);if(p==='X'){blk(now,true);CM.p=null;CM.why=L('Alguien se ha cruzado: sigo midiendo cuando te vuelva a ver','Someone crossed in front: I\'ll keep measuring when I see you again');$('camTx').textContent='👤 '+CM.why;if(++CM.miss>8)msg('👤 '+CM.why,1500);return}if(!p)blk(now,true);else blk(now,false);CM.p=p||null;
     if(!p){CM.ok=false;CM.why=L('No te veo: colócate delante del móvil','I can\'t see you: stand in front of the phone');if(++CM.miss>30)msg('📷 '+CM.why,1500);return}
     const tri=J[CM.joint],vis=k=>tri[k].reduce((a,i)=>a+(p[i].visibility||0),0);if(CM.side==null)CM.side=vis(0)>=vis(1)?0:1;else if(vis(1-CM.side)>vis(CM.side)+0.6)CM.side=1-CM.side;
-    const fw=frame(p);CM.ok=!fw;CM.why=fw;
+    const fw=frame(p);CM.ok=!fw;CM.why=fw;if(!fw&&!CM.lk.sig)CM.lk.sig={...torso(p)};if(!fw&&CM.lk.sig&&S.run&&mRun)bodyAcc(CM.lk.last);
     const [i,j,k]=tri[CM.side];cx.strokeStyle=fw?'#ff5c5c':'#d4af37';cx.lineWidth=3;cx.beginPath();[i,j,k].forEach((q,n)=>{const X=p[q].x*cv.width,Y=p[q].y*cv.height;n?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.stroke();
     if(vis(CM.side)<1.5){if(++CM.miss>30)msg('📷 '+(fw||L('No veo bien la articulación: ponte de lado','Can\'t see the joint well: turn sideways')),1500);$('camTx').textContent=fw||'…';return}CM.miss=0;
     const a=ang3(p[i],p[j],p[k]);if(a==null)return;const dt=CM.pt?Math.min(0.2,(now-CM.pt)/1000):0.05;CM.pt=now;CM.a=CM.a==null?a:CM.a+(a-CM.a)*(1-Math.exp(-dt/0.09));
@@ -2906,7 +2937,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     const D=v.duration;if(!(D>0)){$('vaP').textContent=L('No puedo leer este vídeo.','I can\'t read this video.');URL.revokeObjectURL(u);return}
     const joint=jointFor(n),pos=(()=>{try{return mPosAuto(n)}catch(e){return!!mPos()}})(),step=1/15,ser=[];let side=null,base=mono(performance.now());
     for(let t=0;t<=D;t+=step){await new Promise(ok=>{const done=()=>{v.removeEventListener('seeked',done);ok()};v.addEventListener('seeked',done);v.currentTime=Math.min(t,D-0.01);setTimeout(done,1500)});
-      let r;try{r=CM.lm.detectForVideo(v,mono(base+t*1000))}catch(e){continue}const p=r&&r.landmarks&&r.landmarks[0];if(!p)continue;
+      let r;try{r=CM.lm.detectForVideo(v,mono(base+t*1000))}catch(e){continue}if(!CM.vk||CM.vkb!==base){CM.vkb=base;CM.vk={auto:1}}const p=pickP(r,CM.vk);if(!p||p==='X')continue;
       const tri=J[joint],vis=k=>tri[k].reduce((a,i)=>a+((p[i]&&p[i].visibility)||0),0);if(side==null)side=vis(0)>=vis(1)?0:1;if(vis(side)<1.2)continue;
       const [i,j,k]=tri[side],a=ang3(p[i],p[j],p[k]);if(a!=null)ser.push([t,a]);
       if(ser.length%5===0){$('vaB').style.width=Math.round(t/D*100)+'%';$('vaP').textContent=L('Analizando… ','Analysing… ')+Math.round(t/D*100)+' %'}}
@@ -2955,11 +2986,13 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     if(!r.length){msg('',0);return}
     const mx=Math.max(...r.map(x=>x.rom)),bad=r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,avg=r.reduce((a,x)=>a+x.ecc,0)/r.length,roms=r.map(x=>Math.round(x.rom/mx*100)),short=roms.filter(x=>x<85).length;
     let cmp='';try{const h0=(gj('emaxSensHist')[n]||[]).filter(x=>x.d!==((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))));const pv=h0[h0.length-1];if(pv)cmp=` · ${L('vs. el','vs.')} ${pv.d.slice(8,10)}/${pv.d.slice(5,7)}: ${L('negativa media','avg eccentric')} ${fm(pv.ecc)} → ${fm(avg)} s${pv.ecc<avg-0.15?' 📈':pv.ecc>avg+0.15?' 📉':''}`}catch(e){}
-    const line=`📱 ${L('Sensor','Sensor')}: ${r.length} ${L('repes','reps')} · ${L('negativas','eccentrics')} ${r.map(x=>fm(x.ecc)).join(' · ')} s (${L('objetivo','target')} ${fm(S.neg)} s)`+
+    let line=`📱 ${L('Sensor','Sensor')}: ${r.length} ${L('repes','reps')} · ${L('negativas','eccentrics')} ${r.map(x=>fm(x.ecc)).join(' · ')} s (${L('objetivo','target')} ${fm(S.neg)} s)`+
       (bad?` · ⚠️ ${bad} ${L(bad===1?'demasiado rápida':'demasiado rápidas',bad===1?'too fast':'too fast')}`:` · ✅ ${L('todas controladas','all controlled')}`)+
       (short?` · ${L('recorrido','range')} ${roms.join('/')} % (${short} ${L('corta'+(short>1?'s':''),'short')})`:` · ${L('recorrido completo','full range')}`)+
       (r.length>=3?` · ${L('subidas','lifts')} ${fm(r[0].con)} → ${fm(r[r.length-1].con)} s`:'')+cmp;
-    if(r.length>=3)try{calAdd(n,1);const cu=(window._seq||[])[typeof AR!=='undefined'?AR.i:0];if(!cu||cu.e)cal2Add(nm())}catch(e){}
+    const bT=CM.blkT||0,bN=CM.blkN||0;if(bN&&bT>=0.3)line+=` · 👤 ${bN} ${L(bN>1?'veces':'vez','×')} ${L('alguien se cruzó','someone crossed')} (${fm(bT)} s ${L('sin verte','unseen')})`+(bT>1?L(': esta serie no cuenta para calibrar',': this set won\'t count for calibration'):'');
+    if(!(bT>1))try{bodyLearn()}catch(e){}
+    if(r.length>=3&&!(bT>1))try{calAdd(n,1);const cu=(window._seq||[])[typeof AR!=='undefined'?AR.i:0];if(!cu||cu.e)cal2Add(nm())}catch(e){}
     try{const h=gj('emaxSensHist');(h[n]=h[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),n:r.length,ecc:+avg.toFixed(2),bad,neg:S.neg,short});h[n]=h[n].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
     msg('',0);setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('📱 '+L('Sensor','Sensor')))el.insertAdjacentHTML('beforeend','<br>'+line)})},90)}
   // ---- interfaz ----
@@ -3346,6 +3379,19 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   function mus(){const m=$('musCard'),sec=m&&m.parentElement;if(!m||!sec)return;if(sec.lastElementChild!==m)sec.appendChild(m);m.style.margin='14px 0 8px'}
   const fx0=fix;fix=function(){fx0();try{mus()}catch(e){}try{cal()}catch(e){}};
   setTimeout(fix,400);setTimeout(fix,1500);setInterval(fix,1000)})();
+// ---------- 🔒 CONSENTIMIENTO DE GRABACIÓN (César): la cámara delantera; grabar solo si el cliente acepta; solo para él y su entrenador; él decide enviarlo ----------
+(function(){const L=(a,b)=>window.EMAX_EN?b:a;const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const TXT=()=>L(`<b>🎥 Grabarte durante la serie</b><br><br>Al empezar la serie se enciende la <b>cámara delantera</b> del móvil (la de la pantalla) y graba tu serie con las marcas del metrónomo.<br><br>• El vídeo se guarda <b>solo en tu móvil</b>. No se sube a ningún sitio.<br>• Es <b>única y exclusivamente para ti y para tu entrenador</b>, para mejorar tu técnica y la calidad de cada ejercicio.<br>• <b>Tú decides</b> si se lo envías, cuándo y cuál. Sin tu permiso no le llega nada.<br>• Puedes quitarlo cuando quieras desmarcando «Grabar la serie».<br><br>¿Aceptas que la app te grabe para mejorar tu técnica?`,
+    `<b>🎥 Recording you during the set</b><br><br>When the set starts, the phone's <b>front camera</b> (the screen side) turns on and records your set with the metronome marks.<br><br>• The video is saved <b>only on your phone</b>. It is not uploaded anywhere.<br>• It is <b>solely and exclusively for you and your coach</b>, to improve your technique and the quality of every exercise.<br>• <b>You decide</b> whether to send it, when and which one. Nothing reaches your coach without your permission.<br>• You can turn it off any time by unticking «Record the set».<br><br>Do you agree to be recorded to improve your technique?`);
+  let open=false;
+  function ask(){if(open||$('recOK'))return;open=true;document.body.insertAdjacentHTML('beforeend',`<div id="recOK" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center"><div style="background:#151515;color:#eee;border:1px solid var(--gold,#c9a24a);border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-width:560px;width:100%;font-size:15px;line-height:1.45;max-height:88vh;overflow:auto">${TXT()}<div style="display:grid;gap:8px;margin-top:14px"><button type="button" class="btn" id="recYes" style="min-height:48px">✅ ${L('Acepto que me grabe','I agree to be recorded')}</button><button type="button" class="btn alt" id="recNo" style="min-height:44px">${L('Ahora no (solo medir, sin grabar)','Not now (measure only, no recording)')}</button></div></div></div>`);
+    $('recYes').onclick=()=>{sv('emaxRecOK',((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date())));$('recOK').remove();open=false;line()};
+    $('recNo').onclick=()=>{sv('emaxCamRec','0');try{$('snRec').checked=false}catch(e){}$('recOK').remove();open=false;line()}}
+  function line(){const r=$('snRec'),lb=r&&r.closest('label');if(!lb)return;let h=$('recLine');if(!h){lb.insertAdjacentHTML('afterend','<span class="hint" id="recLine" style="margin:0 0 6px 28px;display:block"></span>');h=$('recLine')}
+    const t=g('emaxRecOK')?L('🔒 Solo en tu móvil, solo para ti y tu entrenador. Tú decides si se lo envías. Aceptado el ','🔒 Only on your phone, only for you and your coach. You decide whether to send it. Accepted on ')+g('emaxRecOK').split('-').reverse().join('/')+'.':L('🔒 Se graba con la cámara delantera al empezar la serie, solo si lo aceptas. Solo para ti y tu entrenador.','🔒 Recorded with the front camera when the set starts, only if you agree. Only for you and your coach.');if(h.textContent!==t)h.textContent=t}
+  document.addEventListener('change',e=>{if(e.target&&e.target.id==='snRec'&&e.target.checked&&!g('emaxRecOK'))setTimeout(ask,50)},true);
+  setInterval(()=>{try{line();if(g('emaxCamRec')==='1'&&!g('emaxRecOK'))ask()}catch(e){}},1200);
+})();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';
   const today_=()=>{try{return today()}catch(e){return new Date().toISOString().slice(0,10)}};

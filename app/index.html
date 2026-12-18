@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261218030227">
+<meta name="emax-build" content="20261218031339">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261218030227';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261218031339';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -832,6 +832,7 @@ function semText(){
   pains.forEach(e=>{txt+=`\n⚠️ Dolor ${e.pain}/10 en ${e.ex}${e.zone?' ('+e.zone+')':''} el ${dmy(e.date)}`});
   try{const w=wTrend();if(w)txt+=`\n⚖️ Peso medio: ${(Math.round(w.now*10)/10).toString().replace('.',',')} kg${w.dif!==null?' ('+(w.dif>=0?'+':'')+(Math.round(w.dif*10)/10).toString().replace('.',',')+' kg vs semana anterior)':''}`}catch(e){}
   try{const s2=new Set(sentWeeks()),n=streak()+(s2.has(wkKey())?0:1);txt+=`\n🔥 Racha: ${n} semana${n>1?'s':''} seguida${n>1?'s':''} mandando mi semana`}catch(e){}
+  try{txt+=window.EMAX_sensWeek?window.EMAX_sensWeek(f,t):''}catch(e){}
   try{txt+=ckSummary(7)}catch(e){}
   return txt;
 }
@@ -2643,14 +2644,14 @@ window._FZ={state,dmReady,best,patOf,STD};
   const _ml=mLoop;mLoop=function(){
     if(mRun&&!mCtl){try{const tg=(typeof mTarget==='function'?mTarget():0)||8,w=where(),now=performance.now();
       if(H.on){mT0+=now-H.last;H.last=now;if(now-H.bp>8000){H.bp=now;beep(560,0.08,0.5)}}
-      else if(w&&w.inTop&&w.rep>=1&&!H.rel[w.rep]&&active()&&w.rep>=(H.start>=0?H.start:(H.start=startRep(tg)))){H.used=true;H.on=true;H.rep=w.rep;H.last=now;H.since=now;H.bp=now;try{buzz([40,60,40])}catch(e){}}
+      else if(w&&w.inTop&&w.rep>=1&&!H.rel[w.rep]&&active()&&w.rep>=(H.start>=0?H.start:(H.start=startRep(tg)))){H.used=true;H.on=true;try{window.dispatchEvent(new Event('emax:hold'))}catch(e){}H.rep=w.rep;H.last=now;H.since=now;H.bp=now;try{buzz([40,60,40])}catch(e){}}
     }catch(e){}}
     const r=_ml.apply(this,arguments);
     if(H.on&&mRun&&!mCtl){try{$('mPh').textContent=L('ARRIBA · RESPIRA · toca para bajar','TOP · BREATHE · tap to lower');$('mNum').textContent='🫁';setArc('mArc',1)}catch(e){}}
     return r};
-  window._BRON=()=>H.on&&mRun;window._BRREL=()=>{if(!H.on)return false;H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{buzz(30)}catch(e){}return true};
+  window._BRH=H;window._BRON=()=>H.on&&mRun;window._BRREL=()=>{if(!H.on)return false;try{window.dispatchEvent(new Event('emax:release'))}catch(e){}H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{buzz(30)}catch(e){}return true};
   document.addEventListener('pointerdown',e=>{if(!H.on||!mRun)return;if(e.target.closest('button,select,input,a,label,summary'))return;if(!e.target.closest('#metBox,.dial,#fsBox'))return;
-    H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
+    H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{window.dispatchEvent(new Event('emax:release'))}catch(x){}H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
   document.addEventListener('click',e=>{if(H.sw&&performance.now()-H.sw<700){H.sw=0;e.stopPropagation();e.preventDefault()}},true);
   // botón por ejercicio: Auto / Siempre / Nunca
   const TXT={auto:L('Auto','Auto'),on:L('Siempre','Always'),off:L('Nunca','Never')};
@@ -2664,7 +2665,7 @@ window._FZ={state,dmReady,best,patOf,STD};
     let msg;if(DM)msg=p>=100?L('muy cerca del fallo: así sí 💪','very close to failure: that\'s it 💪'):p>=45?L('cerca del fallo (quizá te quedaba 1)','close to failure (maybe 1 left)'):L('te quedaba margen: la próxima apura más','you had some left: push more next time');
     else msg=p>=100?L('ojo: muy cerca del fallo, en esta fase deja alguna en recámara','careful: very close to failure, leave some in reserve in this phase'):p>=45?L('buen esfuerzo para tu fase','good effort for your phase'):L('te sobraba bastante: puedes apretar un poco más','you had plenty left: you can push a bit more');
     const line=`⏱️ ${L('Subida','Lift')}: ${fm(f)} s → ${fm(l)} s (${p>=0?'+':''}${p} %) · ${msg}`;
-    try{const n=nm().toLowerCase();if(n){const k='emaxUpHist',o=JSON.parse(localStorage.getItem(k)||'{}');(o[n]=o[n]||[]).push({d:new Date().toISOString().slice(0,10),f:+f.toFixed(2),l:+l.toFixed(2),p});o[n]=o[n].slice(-30);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
+    try{const n=nm().toLowerCase();if(n){const k='emaxUpHist',o=JSON.parse(localStorage.getItem(k)||'{}');(o[n]=o[n]||[]).push({d:(typeof today==='function'?today():new Date().toISOString().slice(0,10)),f:+f.toFixed(2),l:+l.toFixed(2),p});o[n]=o[n].slice(-30);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
     setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('⏱️'))el.insertAdjacentHTML('beforeend','<br>'+line)})},60)},true);
 })();
 // ---------- 🫁 RESPIRACIÓN GUIADA: cada ejercicio con su forma de respirar, avisada en el metrónomo fase a fase ----------
@@ -2751,11 +2752,11 @@ window._FZ={state,dmReady,best,patOf,STD};
       if(th>thrL){S.st='away';S.tAway=t;S.peak=th;S.fast=false;S.buf=[[t,th]];
         if(!S.pos){try{if(window._BRON&&window._BRON())window._BRREL()}catch(e){}}}}
     else if(S.st==='away'){if(th>S.peak){S.peak=th;S.tPeak=t}
-      if(!S.pos&&R&&!S.fast){const e=t-S.tAway;if(th/R>0.55&&th/R>e/S.neg+0.38){S.fast=true;beepFast();msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
+      if(!S.pos&&R&&!S.fast){const e=t-S.tAway;if(th/R>0.55&&th/R>e/S.neg+0.38){S.fast=true;beepFast();try{window.dispatchEvent(new Event('emax:fast'))}catch(e){}msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
       if(th<S.peak-thrR&&S.peak>Math.max(6,R*0.5)){S.st='back';S.tBack0=t;
         if(S.pos){try{window._UPMARK&&window._UPMARK()}catch(e){}try{if(window._BRON&&window._BRON())window._BRREL()}catch(e){}}}}
     else if(S.st==='back'){
-      if(S.pos&&R&&!S.fast){const e=t-(S.tBack0||S.tPeak),pp=(S.peak-th)/S.peak;if(pp>0.55&&pp>e/S.neg+0.38){S.fast=true;beepFast();msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
+      if(S.pos&&R&&!S.fast){const e=t-(S.tBack0||S.tPeak),pp=(S.peak-th)/S.peak;if(pp>0.55&&pp>e/S.neg+0.38){S.fast=true;beepFast();try{window.dispatchEvent(new Event('emax:fast'))}catch(e){}msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
       if(th>S.peak){S.st='away';S.peak=th;S.tPeak=t}
       else if(th<thrL){const B=S.buf||[],P=S.peak,ip=B.findIndex(x=>x[0]>=S.tPeak);const cr=(arr,lv,up)=>{for(let i=1;i<arr.length;i++){const a=arr[i-1],b=arr[i];if(up?(a[1]<lv&&b[1]>=lv):(a[1]>lv&&b[1]<=lv)){const f=(lv-a[1])/((b[1]-a[1])||1);return a[0]+f*(b[0]-a[0])}}return null};const A1=B.slice(0,ip+1),B1=B.slice(Math.max(0,ip));const u15=cr(A1,P*0.2,true),u85=cr(A1,P*0.8,true),d85=cr(B1,P*0.8,false),d15=cr(B1,P*0.2,false)??t;const awayD=(u15!=null&&u85!=null)?(u85-u15)/0.6+0.3:S.tPeak-S.tAway,backD=(d85!=null)?(d15-d85)/0.6+0.3:t-S.tPeak;const ecc=S.pos?backD:awayD,con=S.pos?awayD:backD;
         S.reps.push({ecc:+ecc.toFixed(2),con:+con.toFixed(2),rom:+S.peak.toFixed(1),fast:S.fast});
@@ -2858,7 +2859,7 @@ window._FZ={state,dmReady,best,patOf,STD};
     // desde qué repe necesita respirar arriba (pausas de 1,5 s o más)
     const tp=res.tops||[];const i=tp.findIndex(x=>x>=1.5);if(i>=0){const k=Math.max(1,Math.min(6,r.length-(i+1)));const o=gj('emaxBreathK');if(k===3)delete o[key];else o[key]=k;sv('emaxBreathK',JSON.stringify(o));out.push(L('respirar arriba desde la ','breathe at the top from rep ')+(r.length-k+1)+(window.EMAX_EN?'':'.ª'))}
     const R=gj('emaxSensR');R[key]=+Math.max(...r.map(x=>x.rom)).toFixed(1);sv('emaxSensR',JSON.stringify(R));
-    try{const h=gj('emaxSensHist'),avg=r.reduce((a,x)=>a+x.ecc,0)/r.length;(h[key]=h[key]||[]).push({d:new Date().toISOString().slice(0,10),n:r.length,ecc:+avg.toFixed(2),bad:r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,neg:S.neg,short:0,src:'video'});h[key]=h[key].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
+    try{const h=gj('emaxSensHist'),avg=r.reduce((a,x)=>a+x.ecc,0)/r.length;(h[key]=h[key]||[]).push({d:(typeof today==='function'?today():new Date().toISOString().slice(0,10)),n:r.length,ecc:+avg.toFixed(2),bad:r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,neg:S.neg,short:0,src:'video'});h[key]=h[key].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
     calAdd(n,1);return out.join(' · ')}
   // ---- analizar un vídeo de la galería ----
   async function vidAnalyze(file){const n=nm();if(!n){alertS(L('Elige primero el ejercicio','Choose the exercise first'));return}
@@ -2902,7 +2903,7 @@ window._FZ={state,dmReady,best,patOf,STD};
   setInterval(()=>{try{calUI()}catch(e){}},1500);
   // ---- empezar / parar con el metrónomo ----
   document.addEventListener('click',e=>{const go=e.target.closest&&e.target.closest('#mGo');if(!go)return;
-    if(!mRun){if(!on()||where(nm()).k==='no')return;S.mode=where(nm()).m;S.run=true;if(S.mode==='cam'){CM.a0=null;camStart();setTimeout(()=>{try{if(mRun&&(performance.now()-mT0)>-2500){mT0=performance.now()+3000;mPrepS=3}}catch(e){}},0)}else listen();S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
+    if(!mRun){if(!on()||where(nm()).k==='no')return;S.mode=where(nm()).m;S.run=true;S.lastSet=window._mSetId||0;if(S.mode==='cam'){CM.a0=null;camStart();setTimeout(()=>{try{if(mRun&&(performance.now()-mT0)>-2500){mT0=performance.now()+3000;mPrepS=3}}catch(e){}},0)}else listen();S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
       msg(L('📱 Sensor midiendo','📱 Sensor measuring'),0);setTimeout(()=>{if(S.run&&S.mode==='imu'&&S.n===S.n0)msg(L('📱 No llega señal del sensor: el metrónomo sigue normal','📱 No sensor signal: the metronome works as usual'),0)},2500)}
     else if(S.run){S.run=false;fin();if(S.mode==='cam')setTimeout(camStop,400)}},true);
   // anti-bolsillo: con el sensor midiendo hay que tocar dos veces para parar
@@ -2912,13 +2913,13 @@ window._FZ={state,dmReady,best,patOf,STD};
     sv('emaxSensLast',JSON.stringify({ex:nm(),d:new Date().toISOString(),pos:S.pos,neg:S.neg,reps:r,ev:S.ev,log:S.log.slice(0,3000)}));
     if(!r.length){msg('',0);return}
     const mx=Math.max(...r.map(x=>x.rom)),bad=r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,avg=r.reduce((a,x)=>a+x.ecc,0)/r.length,roms=r.map(x=>Math.round(x.rom/mx*100)),short=roms.filter(x=>x<85).length;
-    let cmp='';try{const h0=(gj('emaxSensHist')[n]||[]).filter(x=>x.d!==new Date().toISOString().slice(0,10));const pv=h0[h0.length-1];if(pv)cmp=` · ${L('vs. el','vs.')} ${pv.d.slice(8,10)}/${pv.d.slice(5,7)}: ${L('negativa media','avg eccentric')} ${fm(pv.ecc)} → ${fm(avg)} s${pv.ecc<avg-0.15?' 📈':pv.ecc>avg+0.15?' 📉':''}`}catch(e){}
+    let cmp='';try{const h0=(gj('emaxSensHist')[n]||[]).filter(x=>x.d!==(typeof today==='function'?today():new Date().toISOString().slice(0,10)));const pv=h0[h0.length-1];if(pv)cmp=` · ${L('vs. el','vs.')} ${pv.d.slice(8,10)}/${pv.d.slice(5,7)}: ${L('negativa media','avg eccentric')} ${fm(pv.ecc)} → ${fm(avg)} s${pv.ecc<avg-0.15?' 📈':pv.ecc>avg+0.15?' 📉':''}`}catch(e){}
     const line=`📱 ${L('Sensor','Sensor')}: ${r.length} ${L('repes','reps')} · ${L('negativas','eccentrics')} ${r.map(x=>fm(x.ecc)).join(' · ')} s (${L('objetivo','target')} ${fm(S.neg)} s)`+
       (bad?` · ⚠️ ${bad} ${L(bad===1?'demasiado rápida':'demasiado rápidas',bad===1?'too fast':'too fast')}`:` · ✅ ${L('todas controladas','all controlled')}`)+
       (short?` · ${L('recorrido','range')} ${roms.join('/')} % (${short} ${L('corta'+(short>1?'s':''),'short')})`:` · ${L('recorrido completo','full range')}`)+
       (r.length>=3?` · ${L('subidas','lifts')} ${fm(r[0].con)} → ${fm(r[r.length-1].con)} s`:'')+cmp;
     if(r.length>=3)try{calAdd(n,1)}catch(e){}
-    try{const h=gj('emaxSensHist');(h[n]=h[n]||[]).push({d:new Date().toISOString().slice(0,10),n:r.length,ecc:+avg.toFixed(2),bad,neg:S.neg,short});h[n]=h[n].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
+    try{const h=gj('emaxSensHist');(h[n]=h[n]||[]).push({d:(typeof today==='function'?today():new Date().toISOString().slice(0,10)),n:r.length,ecc:+avg.toFixed(2),bad,neg:S.neg,short});h[n]=h[n].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
     msg('',0);setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('📱 '+L('Sensor','Sensor')))el.insertAdjacentHTML('beforeend','<br>'+line)})},90)}
   // ---- interfaz ----
   function ui(){const row=$('brRow');if(!row)return;if(!$('snRow')){row.insertAdjacentHTML('beforeend',`<div id="snRow" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,175,55,.25)">
@@ -2940,6 +2941,49 @@ window._FZ={state,dmReady,best,patOf,STD};
     draw()}
   function draw(){const b=$('snBtn');if(!b)return;b.textContent=`📱 ${L('Sensor del móvil (prueba)','Phone sensor (beta)')}: ${on()?L('Encendido','On'):L('Apagado','Off')}`;const w=$('snWhere');if(w){const n=nm();const so=$('snOpts');if(so)so.hidden=!on();const md=$('snMode');if(md){const wh=n?where(n):null;md.hidden=!on()||!wh||wh.k==='no'||!wh.leg||g('emaxTripod','0')==='1';if(wh)md.textContent=wh.m==='cam'?L('Usar el bolsillo en este ejercicio','Use the pocket for this exercise'):L('Usar la cámara en este ejercicio','Use the camera for this exercise')}w.textContent=on()?(n?where(n).t:L('Elige un ejercicio y te digo dónde llevar el móvil','Choose an exercise and I\'ll tell you where to carry your phone')):L('Mide de verdad cada negativa y el recorrido. El metrónomo sigue igual.','Measures every real eccentric and your range. The metronome stays the same.')}}
   setInterval(()=>{try{if(!$('snRow'))ui();else if(!S.run)draw()}catch(e){}},1500);setTimeout(()=>{try{ui()}catch(e){}},500);
+})();
+// ---------- 🧠 EL METRÓNOMO APRENDE DE TI: entrenador por voz y copiloto que comenta cada serie con lo que ha visto ----------
+(function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;
+  const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+  const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
+  const DM=typeof PH==='undefined';const vOn=()=>g('emaxCoachV','0')==='1';
+  // ---- voz del entrenador (voz del móvil) ----
+  let vv=null;function pick(){try{const v=speechSynthesis.getVoices(),lg=window.EMAX_EN?/^en/i:/^es(-|_)ES/i;vv=v.find(x=>lg.test(x.lang))||v.find(x=>(window.EMAX_EN?/^en/i:/^es/i).test(x.lang))||null}catch(e){}}
+  try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+  let lastT=0;function talk(t,force){if(!vOn()||!t)return;const now=Date.now();if(!force&&now-lastT<1200)return;lastT=now;try{const u=new SpeechSynthesisUtterance(t);u.lang=window.EMAX_EN?'en-GB':'es-ES';if(vv)u.voice=vv;u.rate=1.1;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+  window.EMAX_talk=talk;
+  const kind=()=>{try{return window.EMAX_brKind?window.EMAX_brKind(nm()):''}catch(e){return''}};
+  window.addEventListener('emax:hold',()=>talk(kind()==='blk'?L('Arriba. Respira y bloquea. Cuando quieras, baja.','Top. Breathe and brace. Lower when ready.'):L('Arriba. Respira. Cuando quieras, baja.','Top. Breathe. Lower when ready.'),true));
+  window.addEventListener('emax:release',()=>talk(L('Baja, controla','Lower, control'),true));
+  window.addEventListener('emax:fast',()=>talk(L('¡Frena!','Slow down!'),true));
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun&&vOn()){const k=kind();setTimeout(()=>talk(k==='blk'?L('Vamos. Coge aire y bloquea.','Let\'s go. Breathe in and brace.'):L('Vamos.','Let\'s go.')),400)}},true);
+  // ---- copiloto de la serie ----
+  function tip(){const S=window._SENS||{},H=window._BRH||{},U=(window._UPST&&window._UPST.upd)||[];const cur=(window._seq||[])[typeof AR!=='undefined'?AR.i:0]||{};
+    const tg=(typeof mTarget==='function'?mTarget():0)||0,lo=+((String(cur.r||'').match(/\d+/)||[0])[0])||0,done=mReps,early=!mCtl&&tg&&done<tg,neg=+($('mNeg')||{}).value||4;
+    const reps=(S.run!==undefined&&S.reps&&S.reps.length&&S.lastSet===window._mSetId)?S.reps:[];const t=[];
+    if(early&&lo&&done<lo)t.push(L(`Paraste en la ${done} (tocaban ${cur.r}). Si fue por la técnica, bien hecho; si fue por cansancio, la próxima baja un 5 % y llega al rango.`,`You stopped at ${done} (target ${cur.r}). If technique broke, well done; if it was fatigue, drop 5 % next time and hit the range.`));
+    if(reps.length){const bad=reps.map((r,i)=>[i,r.ecc<Math.max(2.5,neg-1)]).filter(x=>x[1]).map(x=>x[0]);
+      if(bad.length>=2&&bad.every(i=>i>=reps.length-3))t.push(L('Las últimas negativas se te aceleran: es la fatiga. Respira arriba y aguanta los dos primeros segundos de la bajada.','Your last eccentrics speed up: that\'s fatigue. Breathe at the top and hold the first two seconds of the descent.'));
+      else if(bad.length===1)t.push(L(`Una negativa se te escapó (la ${bad[0]+1}.ª). Mantén los ${neg} segundos aunque cueste: ahí está el estímulo.`,`One eccentric got away (rep ${bad[0]+1}). Keep the ${neg} seconds even when it's hard: that's where the stimulus is.`));
+      else if(bad.length>=2)t.push(L(`Se te escaparon ${bad.length} negativas. Cuenta los ${neg} segundos en la cabeza; si pasa otra vez, baja la carga un 5 %.`,`${bad.length} eccentrics got away. Count the ${neg} seconds in your head; if it happens again, drop the load 5 %.`));
+      const mx=Math.max(...reps.map(r=>r.rom)),sh=reps.filter(r=>r.rom<mx*0.85).length;if(sh)t.push(L('Alguna repe se quedó corta de recorrido: si no llegas al recorrido completo, la serie acaba ahí.','Some reps were short in range: if you can\'t reach full range, the set ends there.'))}
+    const hd=Object.values(H.dur||{});if(hd.length&&Math.max(...hd)>=6)t.push(DM?L('Necesitaste bastante aire arriba: estás al límite, que es justo lo que buscamos.','You needed plenty of air at the top: you\'re at the limit, exactly what we want.'):L('Necesitaste mucho aire arriba: quizá la carga está alta para esta fase.','You needed a lot of air at the top: the load may be high for this phase.'));
+    const u=U.map((x,i)=>[i,x]).filter(p=>p[1]!=null);if(u.length>=3&&!early&&tg&&done>=tg){const f=(u[0][1]+u[1][1])/2,l=u[u.length-1][1],p=(l/f-1)*100;if(DM&&p<35)t.push(L('La subida apenas se frenó: te sobraba. La próxima apura más o sube la carga.','Your lift barely slowed: you had more. Push harder or add load next time.'))}
+    if(!t.length&&(reps.length||u.length>=3)&&!early)t.push(L('Serie de libro: negativas controladas y recorrido completo. 💪','Textbook set: controlled eccentrics and full range. 💪'));
+    return t.slice(0,2)}
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun)return;let t;try{t=tip()}catch(x){t=[]}if(!t.length)return;
+    try{const n=nm().toLowerCase(),o=gj('emaxCoachLog');(o[n]=o[n]||[]).push({d:(typeof today==='function'?today():new Date().toISOString().slice(0,10)),t:t[0]});o[n]=o[n].slice(-20);sv('emaxCoachLog',JSON.stringify(o))}catch(x){}
+    setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.querySelector('.cpTip'))el.insertAdjacentHTML('beforeend',`<div class="cpTip" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.1);border-left:3px solid var(--gold,#d4af37)">🧠 <b>${L('Tu copiloto','Your copilot')}:</b> ${t.join(' ')}</div>`)});talk(t[0],true)},150)},true);
+  // ---- resumen para el informe semanal al entrenador ----
+  window.EMAX_sensWeek=(f,t)=>{const h=gj('emaxSensHist'),out=[];Object.entries(h).forEach(([n,a])=>{const w=(a||[]).filter(x=>x.d>=f&&x.d<=t);if(!w.length)return;const avg=w.reduce((s,x)=>s+x.ecc,0)/w.length,bad=w.reduce((s,x)=>s+(x.bad||0),0),sh=w.reduce((s,x)=>s+(x.short||0),0);
+      out.push(`• ${n.split('·').pop().trim()}: ${L('negativa media','avg eccentric')} ${fm(avg)} s${bad?` · ${bad} ${L('rápida'+(bad>1?'s':''),'fast')}`:''}${sh?` · ${sh} ${L('corta'+(sh>1?'s':''),'short')}`:''} (${w.length} ${L(w.length>1?'series':'serie',w.length>1?'sets':'set')})`)});
+    return out.length?`\n\n📱 ${L('Medido con el sensor','Measured with the sensor')}:\n`+out.join('\n'):''};
+  // ---- tarjeta «el metrónomo aprende de ti» + voz ----
+  function ui(){const row=$('snOpts');if(row&&!$('cvOn')){row.insertAdjacentHTML('beforeend',`<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="cvOn" style="width:20px;height:20px;flex:none">🎧 ${L('Entrenador por voz (mejor con cascos)','Voice coach (best with headphones)')}</label>`);$('cvOn').checked=vOn();$('cvOn').onchange=e=>{sv('emaxCoachV',e.target.checked?'1':'0');if(e.target.checked){pick();talk(L('Hola. Estoy contigo en cada serie.','Hi. I\'m with you on every set.'),true)}}}
+    const c=$('calBox');if(c&&c.querySelector('[data-cal="on"]')&&!c.querySelector('.learnT')){const b=c.querySelector('b');if(b)b.outerHTML=`<b class="learnT">🧠 ${L('El metrónomo aprende de ti','The metronome learns from you')}</b>`;const s=c.querySelector('.hint');if(s)s.innerHTML=L('Graba <b>una sola efectiva</b> de cada ejercicio (mejor con trípode, de lado). Aprende tu subida y cuándo necesitas respirar, te dice cuándo pausar y cuándo volver a bajar, y tu copiloto te comenta cada serie. 🎧 Recomendado: cascos y entrenador por voz, como tener a tu entrenador al lado.','Record <b>just one effective set</b> of each exercise (best on a tripod, side-on). It learns your lift and when you need to breathe, tells you when to pause and when to lower again, and your copilot comments on every set. 🎧 Recommended: headphones and voice coach, like having your coach beside you.');
+      const on=c.querySelector('[data-cal="on"]');if(on&&!on.dataset.v){on.dataset.v=1;on.addEventListener('click',()=>{sv('emaxCoachV','1');try{$('cvOn').checked=true}catch(x){}pick()})}}}
+  setInterval(()=>{try{ui()}catch(e){}},1000);
 })();
 // ---------- 🔁 CAMBIAR EJERCICIO (otro gimnasio u otra máquina) sin pegar otra rutina; recuerda la carga de cada uno ----------
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';

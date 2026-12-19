@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261219165921">
+<meta name="emax-build" content="20261219231249">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261219165921';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261219231249';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -467,7 +467,7 @@ function calc(){
   window._seq=[...rows.map(r=>({n:r.t?'Test':r.n,how:r.c.how,v:r.c.v,r:r.r,d:r.d})),...Array.from({length:(window._effN||2)},(_,k)=>({n:'Efectiva '+(k+1),how:eff.how,v:eff.v,r:effRow.r,d:effRow.d,e:1}))];try{arSync()}catch(e){}
   const shownV=r=>eq==='corp'?r.c.lastre:r.c.v;
   const lbl=r=>eq==='corp'?(r.c.lastre>0?'+'+f2(r.c.lastre):r.c.lastre<0?f2(-r.c.lastre)+' ay.':'0'):f2(r.c.v);
-  $('big').innerHTML=`${lbl(effRow)} <small>${eq==='corp'?(eff.lastre<0?'kg ayuda':'kg lastre'):u} × 5–6</small>`;
+  $('big').innerHTML=`${eq==='corp'&&effRow.c.lastre<0?f2(-effRow.c.lastre):lbl(effRow)} <small>${eq==='corp'?(eff.lastre<0?'kg ayuda':'kg lastre'):u} × 5–6</small>`;
   $('sub').textContent=`${window._effN||2} efectivas · negativa 3–5 s · hasta FTT · descanso ${effRow.d}`;
   const mx=Math.max(...all.map(r=>r.c.v),1);
   $('stairs').innerHTML=all.map(r=>`<div class="step${r.e?' eff':''}${r.t?' test':''}"><div class="bar" style="height:${Math.max(30,r.c.v/mx*100)}%"><b>${lbl(r)}</b><span>${r.pct}%</span></div><div class="cap"><b>× ${r.r}</b>${r.e?'Efectivas':r.t?'Test':esc(r.n)}</div></div>`).join('');
@@ -478,6 +478,7 @@ function calc(){
     return`<div class="it${r.e?' eff':''}"><span class="t">${esc(r.n)}${r.t?' · test del día':''}</span><span class="k">${lbl(r)}${eq==='corp'?'':' '+u}</span><span class="how">${esc(r.c.how)}</span><span class="meta">${r.pct}% del TM · ${r.r} reps · descanso ${r.d} · negativa 3–5 s</span>${w}${w2}</div>`}).join('');
   window._txt=`${$('name').value.trim()||'Ejercicio'}\n`+all.map(r=>`• ${r.n}${r.t?' (test)':''}: ${r.c.how} × ${r.r} · descanso ${r.d}`).join('\n')+`\nNegativa 3–5 s · 2 efectivas hasta FTT`;
   window._effTxt=lbl(effRow)+(eq==='corp'?' kg':' '+u);syncLogDefaults&&syncLogDefaults();
+  try{const _nm=($('name').value||'');if(/dominad/i.test(_nm)&&(/asistid/i.test(_nm)||(eq==='corp'&&eff.lastre<0)))$('sub').textContent+=((a,b)=>window.EMAX_EN?b:a)(' · 🤝 Con asistencia hasta que saques 5 repeticiones con tu peso; entonces pasas a dominadas sin ayuda',' · 🤝 Keep the assistance until you can do 5 reps with your bodyweight; then switch to unassisted pull-ups')}catch(e){}
   verdict({o,eff,T,u});
   store();
 }
@@ -2188,17 +2189,17 @@ function cpDraw(){const c=$('cpSala');if(!c)return;const h=cpTxt();if(c.innerHTM
   const cur=()=>String(($('tm')||{}).value||'').trim();
   const draw=()=>{const b=$('salaLoad'),n=exN();if(!b)return;if(!n){b.hidden=true;return}b.hidden=false;if(n!==lastN){lastN=n;open=false}
     const v=cur(),corp=(($('eq')||{}).value)==='corp',nv=parseFloat(String(v).replace(',','.')),bwOk=+(($('bw')||{}).value||0)>0,seqOk=(window._seq||[]).length>0,has=corp?(v!==''&&isFinite(nv)&&(bwOk||seqOk)):nv>0;const ed=open||!has;
-    const t1=has?(corp?(nv>0?T('⚖️ Efectivas con lastre de ','⚖️ Working sets with ')+String(v).replace('.',',')+T(' kg',' kg added'):nv<0?T('⚖️ Efectivas con ayuda de ','⚖️ Working sets with assistance of ')+String(-nv).replace('.',',')+' kg':T('⚖️ Efectivas sin lastre','⚖️ Working sets, bodyweight only')):T('⚖️ Efectivas: ','⚖️ Working sets: ')+String(v).replace('.',',')+(/pila/i.test((($('eq')||{}).value)||'')?T(' (pila)',' (stack)'):' kg')):(corp?T('⚖️ Pon el lastre de tus efectivas (0 si es sin lastre)','⚖️ Enter the added weight for your working sets (0 if none)'):T('⚖️ Pon el peso de tus efectivas','⚖️ Enter the weight for your working sets'));
+    const t1=has?(corp?(nv>0?T('⚖️ Efectivas con lastre de ','⚖️ Working sets with ')+String(v).replace('.',',')+T(' kg',' kg added'):nv<0?T('⚖️ Efectivas con ayuda de ','⚖️ Working sets with assistance of ')+String(-nv).replace('.',',')+' kg':T('⚖️ Efectivas sin lastre','⚖️ Working sets, bodyweight only')):T('⚖️ Efectivas: ','⚖️ Working sets: ')+String(v).replace('.',',')+(/pila/i.test((($('eq')||{}).value)||'')?T(' (pila)',' (stack)'):' kg')):(corp?(/asistid/i.test((($('name')||{}).value)||'')?T('⚖️ Pon la ayuda de la máquina en tus efectivas (kg)','⚖️ Enter the machine assistance for your working sets (kg)'):T('⚖️ Pon el lastre de tus efectivas (0 si es sin lastre)','⚖️ Enter the added weight for your working sets (0 if none)')):T('⚖️ Pon el peso de tus efectivas','⚖️ Enter the weight for your working sets'));
     $('slBwR').hidden=!(corp&&!bwOk);if(corp&&!bwOk&&!open&&!seqOk)open=true;$('slBwL').textContent=T('Tu peso corporal (kg):','Your body weight (kg):');
     if($('slTxt').textContent!==t1)$('slTxt').textContent=t1;
     $('slChg').hidden=!has;$('slChg').textContent=ed?T('✅ Me quedo en este peso','✅ Keep this weight'):T('⬆️ Subí / cambié el peso','⬆️ I changed the weight');
-    if($('slEdit').hidden===ed)$('slEdit').hidden=!ed;$('salaTmGo').textContent=T('Guardar','Save');$('salaTm').placeholder=corp?T('Lastre en kg (0 = sin lastre)','Added kg (0 = none)'):T('Nuevo peso (kg o nº de pila)','New weight (kg or stack number)');
+    if($('slEdit').hidden===ed)$('slEdit').hidden=!ed;$('salaTmGo').textContent=T('Guardar','Save');$('salaTm').placeholder=corp?(/asistid/i.test(n||'')?T('Ayuda de la máquina en kg','Machine assistance in kg'):T('Lastre en kg (0 = sin lastre)','Added kg (0 = none)')):T('Nuevo peso (kg o nº de pila)','New weight (kg or stack number)');
     const na=noAp(n);$('slApL').textContent=T('Aproximaciones:','Warm-up sets:');$('slApY').textContent=T('Con','With');$('slApN').textContent=T('Sin','Without');
     $('slApY').setAttribute('aria-pressed',String(!na));$('slApN').setAttribute('aria-pressed',String(na));
     $('slHint').textContent=T('Cambia el peso cuando subas o bajes y quita las aproximaciones donde no tocan (por ejemplo, dominadas neutras). Se guarda para la próxima vez.','Change the weight when you go up or down, and remove warm-up sets where they don\'t apply (e.g. neutral-grip pull-ups). Saved for next time.')};
   const recalc=()=>{const t=$('tm');if(t){t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))}setTimeout(()=>{try{arSync()}catch(e){}try{cpDraw()}catch(e){}draw()},120)};
   const save=()=>{const corp=(($('eq')||{}).value)==='corp';const bwv=String(($('slBw')||{}).value||'').replace(',','.').trim();if(corp&&+bwv>0){const bw=$('bw');if(bw){bw.value=bwv;bw.dispatchEvent(new Event('input',{bubbles:true}));bw.dispatchEvent(new Event('change',{bubbles:true}))}$('slBw').value=''}
-    let v=String($('salaTm').value||'').replace(',','.').trim();if(corp&&v===''&&cur()!=='')v=cur();if(corp?!(v!==''&&isFinite(+v)):!(+v>0)){$('salaTm').focus();return}const nm=exN();
+    let v=String($('salaTm').value||'').replace(',','.').trim();if(corp&&v===''&&cur()!=='')v=cur();if(corp&&/asistid/i.test(exN()||'')&&+v>0)v=String(-v);if(corp?!(v!==''&&isFinite(+v)):!(+v>0)){$('salaTm').focus();return}const nm=exN();
     try{if(typeof rutEj==='function'){const l=rutEj(),i=l.findIndex(y=>y.name===nm);if(i>=0){l[i].tm=v;rutEjSet(l)}}}catch(e){}
     const t=$('tm');if(t){t.value=v;t.dispatchEvent(new Event('change',{bubbles:true}))}try{if(typeof rutDraw==='function')rutDraw()}catch(e){}
     $('salaTm').value='';open=false;recalc()};
@@ -2824,9 +2825,9 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   function jointFor(n){const s=String(n||'').split('·').pop();
     if(/gemelo|calf|pantorrilla|tal[oó]n|s[oó]leo/i.test(s))return'ankle';
     if(/abdominal|crunch|elevaci[oó]n de piernas|leg raise|encogimiento|sit.?up|rueda abdominal/i.test(s))return'hip';
-    if(/sentadilla|squat|hack|jaca|prensa|leg press|p[eé]ndulo|zancada|b[uú]lgara|lunge|extensi[oó]n de cu[aá]driceps|leg extension|curl femoral|leg curl|step/i.test(s))return'knee';
-    if(/hip thrust|rumano|peso muerto|deadlift|buenos d|puente|glute bridge|pull through/i.test(s))return'hip';
-    if(/elevaci|lateral|raise|apertura|fly|contractor|posterior|pullover|rear delt/i.test(s))return'shoulder';
+    if(/sentadilla|squat|hack|jaca|prensa|leg press|p[eé]ndulo|zancada|b[uú]lgara|lunge|extensi[oó]n de cu[aá]driceps|leg extension|curl femoral|curl n[oó]rdico|nordic|leg curl|step/i.test(s))return'knee';
+    if(/hip thrust|rumano|peso muerto|deadlift|buenos d|puente|glute bridge|pull through|hiperextensi|lumbar|back extension|patada de gl[uú]teo|kickback de gl|glute kickback/i.test(s))return'hip';
+    if(/elevaci|\blateral|raise|apertura|fly|contractor|posterior|pullover|rear delt|cruce de poleas|crossover|p[aá]jaros/i.test(s))return'shoulder';
     return'elbow'}
   const ang3=(a,b,c)=>{const v1=[a.x-b.x,a.y-b.y],v2=[c.x-b.x,c.y-b.y],d=v1[0]*v2[0]+v1[1]*v2[1],n1=Math.hypot(...v1),n2=Math.hypot(...v2);if(!n1||!n2)return null;return Math.acos(Math.max(-1,Math.min(1,d/(n1*n2))))*180/Math.PI};
   async function loadLM(){if(CM.lm)return CM.lm;if(CM.loading)return CM.loading;
@@ -3086,7 +3087,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     URL.revokeObjectURL(u);$('vaB').style.width='100%';
     // suavizado ligero
     const sm=[];let e=null;ser.forEach(x=>{e=e==null?x[1]:e+(x[1]-e)*0.45;sm.push([x[0],e])});
-    const res=analyze(sm,pos,S.neg||4);S.neg=+($('mNeg')||{}).value||4;
+    const res=analyze(sm,pos,S.neg||4);S.neg=+($('mNeg')||{}).value||4;try{window._vaLast={res,n:sm.length,D}}catch(e){}
     if(!res||res.reps.length<2){$('vaP').innerHTML=L('No he encontrado repeticiones claras. Graba de lado, con el cuerpo entero dentro y el móvil quieto (mejor con trípode).','I couldn\'t find clear reps. Film side-on, whole body in view and the phone still (a tripod helps).');return}
     const r=res.reps,mx=Math.max(...r.map(x=>x.rom)),bad=r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length;
     $('vaP').innerHTML=`<b>${r.length} ${L('repeticiones','reps')}</b><br>${L('Negativas','Eccentrics')}: ${r.map(x=>`<span style="color:${x.ecc>=Math.max(2.5,S.neg-1)?'#3ddc84':'#ff5c5c'}">${fm(x.ecc)} s</span>`).join(' · ')} (${L('objetivo','target')} ${fm(S.neg)} s)<br>${L('Subidas','Lifts')}: ${r.map(x=>fm(x.con)).join(' · ')} s<br>${L('Recorrido','Range')}: ${r.map(x=>Math.round(x.rom/mx*100)).join(' / ')} %`+(bad?`<br>⚠️ ${bad} ${L('negativa'+(bad>1?'s':'')+' demasiado rápida'+(bad>1?'s':''),'too-fast eccentric'+(bad>1?'s':''))}`:'')+
@@ -3531,7 +3532,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
   const grp=n=>(String(n).split('·')[0]||'').trim().toLowerCase(),noAp=g=>/abdom|core|cardio/.test(g);
   function modes(order,l){const out={},seen=new Set();order.forEach((n,i)=>{const s=l.find(y=>y.name===n);if(!s)return;const g=grp(n),first=!seen.has(g);seen.add(g);let m=s.mode==='primero'?'principal':s.mode==='siguiente'?'accesorio':s.mode;
-      if(m==='sin'){out[n]=m;return}if(window.EMAX_apFirst){m=i===0?'principal':(m==='principal'||m==='sin'?'accesorio':m)}else{if(i===0)m='principal';else if(first&&m==='accesorio'&&!noAp(g))m='principal';else if(!first&&m==='principal')m='accesorio'}out[n]=RUT.mode?RUT.mode(m):m});return out}
+      if(m==='sin'&&!(window.EMAX_apFirst&&!/plancha|cardio|abdominal|crunch|rueda/i.test(n))){out[n]=m;return}if(window.EMAX_apFirst){m=i===0?'principal':(m==='principal'||m==='sin'?'accesorio':m)}else{if(i===0)m='principal';else if(first&&m==='accesorio'&&!noAp(g))m='principal';else if(!first&&m==='principal')m='accesorio'}out[n]=RUT.mode?RUT.mode(m):m});return out}
   function apply(order,today){const r=rutGet();if(!r||!r.days||!r.days[rutD])return;const d=r.days[rutD],l=rutEj();
     if(today){const rev={d:D4(),day:rutD,ex:d.ex.slice(),m:{}};d.ex.forEach(n=>{const s=l.find(y=>y.name===n);if(s)rev.m[n]=s.mode});try{localStorage.setItem(RK,JSON.stringify(rev))}catch(e){}}else{try{localStorage.removeItem(RK)}catch(e){}}
     const M=modes(order,l);l.forEach(s=>{if(M[s.name])s.mode=M[s.name]});rutEjSet(l);d.ex=order;try{localStorage.setItem(RUT.key,JSON.stringify(r))}catch(e){}
@@ -3579,7 +3580,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 })();
 // ---------- 🔢 DOSIS MÁXIMA: solo el PRIMER ejercicio del día lleva 4 aproximaciones; el resto, 2 ----------
 (function(){if(typeof PH!=='undefined'||typeof load!=='function')return;
-  function posMode(s){try{if(!s||s.mode==='sin')return;const r=rutGet(),d=r&&r.days&&r.days[rutD];if(!d||!d.ex)return;const i=d.ex.indexOf(s.name);if(i<0)return;if(i===0)mode='principal';else if(mode==='principal')mode='accesorio'}catch(e){}}
+  function posMode(s){try{if(!s||(s.mode==='sin'&&/plancha|cardio|abdominal|crunch|rueda/i.test(s.name||'')))return;const r=rutGet(),d=r&&r.days&&r.days[rutD];if(!d||!d.ex)return;const i=d.ex.indexOf(s.name);if(i<0)return;if(i===0)mode='principal';else if(mode==='principal'||mode==='sin')mode='accesorio'}catch(e){}}
   const _ld=load;load=function(s){const r=_ld.apply(this,arguments);posMode(s);try{document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===mode)))}catch(e){}try{calc()}catch(e){}return r};
   window.EMAX_apFirst=true})();
 // ---------- 📌 CONSEJOS ARRIBA (César): copiloto y peso/aproximaciones justo debajo de «calibrar», bien visibles ----------
@@ -4867,6 +4868,9 @@ new MutationObserver(M=>{for(const m of M){if(m.type==='characterData')node(m.ta
 // texto pegado desde WhatsApp: quita marcas invisibles, espacios duros y negritas
 (function(){const N=t=>String(t||'').replace(/[​-‏‪-‮⁠﻿]/g,'').replace(/ /g,' ').split(/\r?\n/).map(l=>l.trim().replace(/^[*_~]+(?=\s*\S)/,'').replace(/(?<=\S)\s*[*_~]+$/,'')).join('\n');
   const _a=window.rutDo;if(typeof _a==='function'){const f=function(t){return _a.call(this,N(t))};window.rutDo=f;try{rutDo=f}catch(e){}}})();
+
+// 🤝 dominadas/fondos ASISTIDOS: el número que pone el cliente es la ayuda de la máquina (se guarda en negativo)
+(function(){const t=document.getElementById('tm');if(!t)return;t.addEventListener('input',()=>{try{const e=document.getElementById('eq'),n=(document.getElementById('name')||{}).value||'';if(e&&e.value==='corp'&&/asistid/i.test(n)){const v=String(t.value).replace(',','.').trim();if(v&&+v>0)t.value=String(-v)}}catch(x){}},true)})();
 </script>
 
 <script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */

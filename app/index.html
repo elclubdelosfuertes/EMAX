@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261221115754">
+<meta name="emax-build" content="20261221144102">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261221115754';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261221144102';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -522,9 +522,9 @@ function parseLine(line){
   if(e.startsWith('barra')){s.eq='barra';const bw=isFinite(w)?w:20;if(['20','15','10','7.5'].includes(String(bw))){s.barW=String(bw)}else{s.barW='custom';s.barWc=String(bw)}s.tm=String(side?bw+2*n:n)}
   else if(e.startsWith('smith')||e.startsWith('multi')){s.eq='smith';const bw=isFinite(w)?w:0;s.smithW=String(bw);s.tm=String(side?bw+2*n:n)}
   else if(e.startsWith('maq')||e.startsWith('máq')){s.eq='discos';const sides=/un brazo|un poste|unilateral/.test(e)?1:2;const base=isFinite(w)?(e.includes('por lado')||sides===1?w*sides:w):0;s.machW=String(Math.round(base*100)/100);s.sides=String(sides);s.tm=String(Math.round((side?base+n*sides:n)*100)/100)}
-  else if(e.startsWith('pila')||e.startsWith('polea')){s.eq='pila';const st=/salto/.test(e)&&isFinite(w)?w:1;s.stepS=String(st);s.firstS=String(st);const mm=e.match(/\+\s*(\d+(?:[.,]\d+)?)/);s.microS=mm?String(parseFloat(mm[1].replace(',','.'))):'0';s.unitS=e.includes('lb')?'lb':'kg';s.tm=String(n)}
+  else if(e.startsWith('pila')||e.startsWith('polea')){s.eq='pila';const st=/salto/.test(e)&&isFinite(w)?w:1;s.stepS=String(st);const fp=e.match(/primera\s*(\d+(?:[.,]\d+)?)/);s.firstS=fp?String(parseFloat(fp[1].replace(',','.'))):String(st);const mm=e.match(/\+\s*(\d+(?:[.,]\d+)?)/);s.microS=mm?String(parseFloat(mm[1].replace(',','.'))):'0';s.unitS=e.includes('lb')?'lb':'kg';s.tm=String(n)}
   else if(e.startsWith('manc')){s.eq='manc';s.dbSet=['1','2','2.5'].includes(String(w))?String(w):'2';s.tm=String(n)}
-  else if(e.startsWith('corp')){s.eq='corp';s.bw=String(isFinite(w)?w:0);s.corpInc='2.5';s.tm=String(c.includes('ayuda')?-Math.abs(n||0):(n||0))}
+  else if(e.startsWith('corp')){s.eq='corp';s.bw=String(isFinite(w)?w:0);s.corpInc='2.5';if(/lastre|sin peso|solo (tu|su) peso|peso corporal/.test(c))s.bw0=true;s.tm=String(c.includes('ayuda')?-Math.abs(n||0):(n||0))}
   else return null;
   p.slice(3).forEach(x=>{const m=x.match(/^img:\s*(\S+)/i);if(m)s.img=m[1];const q=x.match(/^pos:\s*(.+)/i);if(q)POS_set(name,q[1])});
   if(!isFinite(parseFloat(s.tm)))return null;
@@ -536,7 +536,7 @@ function toLine(s){
   if(s.eq==='barra'){const bw=s.barW==='custom'?s.barWc:s.barW;return `${s.name} | barra ${bw} | ${s.tm} | ${t}${k}`}
   if(s.eq==='smith')return `${s.name} | smith ${s.smithW||0} | ${s.tm} | ${t}${k}`;
   if(s.eq==='discos')return `${s.name} | maquina ${s.machW||0}${s.sides==='1'?' un brazo':''} | ${s.tm} | ${t}${k}`;
-  if(s.eq==='pila')return `${s.name} | pila salto ${s.stepS||1}${+s.microS?' +'+s.microS:''}${s.unitS==='lb'?' lb':''} | ${s.tm} | ${t}${k}`;
+  if(s.eq==='pila')return `${s.name} | pila salto ${s.stepS||1}${s.firstS&&+s.firstS!==+(s.stepS||1)?' primera '+s.firstS:''}${+s.microS?' +'+s.microS:''}${s.unitS==='lb'?' lb':''} | ${s.tm} | ${t}${k}`;
   if(s.eq==='manc')return `${s.name} | mancuernas de ${s.dbSet==='list'?2:s.dbSet} | ${s.tm} | ${t}${k}`;
   if(s.eq==='corp')return `${s.name} | corporal ${s.bw} | ${+s.tm<0?'ayuda '+(-s.tm):'lastre '+s.tm} | ${t}${k}`;
   return '';
@@ -589,9 +589,9 @@ function rutParse(line){
   if(e.startsWith('barra')){s.eq='barra';const bw=isFinite(w)?w:20;if(['20','15','10','7.5'].includes(String(bw))){s.barW=String(bw)}else{s.barW='custom';s.barWc=String(bw)}s.tm=String(side?bw+2*n:n)}
   else if(e.startsWith('smith')||e.startsWith('multi')){s.eq='smith';const bw=isFinite(w)?w:0;s.smithW=String(bw);s.tm=String(side?bw+2*n:n)}
   else if(e.startsWith('maq')||e.startsWith('máq')){s.eq='discos';const sides=/un brazo|un poste|unilateral/.test(e)?1:2;const base=isFinite(w)?(e.includes('por lado')||sides===1?w*sides:w):0;s.machW=String(Math.round(base*100)/100);s.sides=String(sides);s.tm=String(Math.round((side?base+n*sides:n)*100)/100)}
-  else if(e.startsWith('pila')||e.startsWith('polea')){s.eq='pila';const st=/salto/.test(e)&&isFinite(w)?w:1;s.stepS=String(st);s.firstS=String(st);const mm=e.match(/\+\s*(\d+(?:[.,]\d+)?)/);s.microS=mm?String(parseFloat(mm[1].replace(',','.'))):'0';s.unitS=e.includes('lb')?'lb':'kg';s.tm=String(n)}
+  else if(e.startsWith('pila')||e.startsWith('polea')){s.eq='pila';const st=/salto/.test(e)&&isFinite(w)?w:1;s.stepS=String(st);const fp=e.match(/primera\s*(\d+(?:[.,]\d+)?)/);s.firstS=fp?String(parseFloat(fp[1].replace(',','.'))):String(st);const mm=e.match(/\+\s*(\d+(?:[.,]\d+)?)/);s.microS=mm?String(parseFloat(mm[1].replace(',','.'))):'0';s.unitS=e.includes('lb')?'lb':'kg';s.tm=String(n)}
   else if(e.startsWith('manc')){s.eq='manc';s.dbSet=['1','2','2.5'].includes(String(w))?String(w):'2';s.tm=String(n)}
-  else if(e.startsWith('corp')||e.startsWith('peso corp')){s.eq='corp';s.bw=String(isFinite(w)?w:0);s.corpInc='2.5';s.tm=String(c.includes('ayuda')?-Math.abs(n||0):(n||0))}
+  else if(e.startsWith('corp')||e.startsWith('peso corp')){s.eq='corp';s.bw=String(isFinite(w)?w:0);s.corpInc='2.5';if(/lastre|sin peso|solo (tu|su) peso|peso corporal/.test(c))s.bw0=true;s.tm=String(c.includes('ayuda')?-Math.abs(n||0):(n||0))}
   else{s.eq='manc';s.dbSet='2';s.tm=String(isFinite(n)?n:0)}
   p.slice(3).forEach(x=>{const m=x.match(/^img:\s*(\S+)/i);if(m)s.img=m[1];const q=x.match(/^pos:\s*(.+)/i);if(q)POS_set(name,q[1])});
   if(!isFinite(parseFloat(s.tm)))s.tm='0';
@@ -619,7 +619,7 @@ function rutImport(txt){
      // primer ejercicio de cada grupo muscular del día: lleva las 4 aproximaciones
      if(first&&s.mode==='accesorio'&&!/abdom|core|cardio/.test(g))s.mode='principal'}
     s.mode=RUT.mode(s.mode);if(RUT.ph){const p=RUT.ph(fase);if(p)s.ph=p}
-    if(!(+s.tm>0)&&!(s.eq==='corp'&&+s.tm<0))s.tm='';
+    if(!(+s.tm>0)&&!(s.eq==='corp'&&(+s.tm<0||s.bw0)))s.tm='';delete s.bw0;
     const i=l.findIndex(y=>y.name===s.name);
     if(i>=0){const o=l[i];o.mode=s.mode;if(s.img)o.img=s.img;o.cat=s.cat;if(s.ph)o.ph=s.ph;if(s.tm!==''&&!rutHasTM(o))o.tm=s.tm}else l.push(s);
     if(!cur){cur={n:'Mi rutina',ex:[],gs:lastG0};days.push(cur)}

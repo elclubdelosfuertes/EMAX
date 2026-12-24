@@ -43,6 +43,8 @@ const X=['cdn.jsdelivr.net','storage.googleapis.com','fonts.googleapis.com','fon
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
   if(u.origin!==location.origin){if(X.includes(u.hostname))e.respondWith(caches.open('cdn-emax').then(c=>c.match(r,{ignoreVary:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone()).catch(()=>{});return res}))));return}
   if(u.searchParams.has('chk'))return;
+  /* los vídeos van directos a internet (el móvil pide trozos y no se guardan en caché) */
+  if(u.pathname.endsWith('.mp4'))return;
   const page=r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html');
   if(page){e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put('./',cp));return res}).catch(()=>caches.match('./',{ignoreSearch:true})));return}
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})))});

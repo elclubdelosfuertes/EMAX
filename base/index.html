@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261221144102">
+<meta name="emax-build" content="20261224022508">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261221144102';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261224022508';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
@@ -682,7 +682,7 @@ $('gym').addEventListener('change',()=>{try{localStorage.setItem('emaxGym',$('gy
 const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dmy=s=>{const [y,m,d]=String(s).split('-');return d&&m?`${d}/${m}`:s};
 const LK='emaxBaseLog';
-function logs(){try{return JSON.parse(localStorage.getItem(LK)||'[]')}catch(e){return[]}}
+function logs(){try{const l=JSON.parse(localStorage.getItem(LK)||'[]');return Array.isArray(l)?l.filter(e=>e&&typeof e==='object').map(e=>Array.isArray(e.reps)||e.r1==null?e:Object.assign({},e,{reps:[+e.r1||0,+e.r2||0].concat(e.r3!=null&&e.r3!==''?[+e.r3||0]:[])})):[]}catch(e){return[]}}
 function saveLogs(l){try{localStorage.setItem(LK,JSON.stringify(l));return true}catch(e){}
   try{['emaxBrLog','emaxCdPulse','emaxCamWarm'].forEach(k=>localStorage.removeItem(k));const h=JSON.parse(localStorage.getItem('emaxSensHist')||'{}');Object.keys(h).forEach(k=>h[k]=(h[k]||[]).slice(-8));localStorage.setItem('emaxSensHist',JSON.stringify(h))}catch(e){}
   try{localStorage.setItem(LK,JSON.stringify(l));return true}catch(e){return false}}
@@ -718,7 +718,7 @@ $('logSave').addEventListener('click',()=>{
     if(/dominad/i.test(e.ex)&&$('eq').value==='corp'&&!_ay&&Math.max(...e.reps)>=5&&/asistid/i.test(e.ex)){$('logMsg').textContent=window.EMAX_EN?'💪 5 or more reps with your bodyweight! You can move to unassisted pull-ups: tell César.':'💪 ¡Has sacado 5 o más con tu peso! Ya puedes pasar a dominadas sin asistencia: díselo a César.';setTimeout(()=>$('logMsg').textContent='',6000)}
     else{$('logMsg').textContent='Sesión guardada';setTimeout(()=>$('logMsg').textContent='',2000)}}drawHist();setTimeout(()=>go('hist',true),600);
 });
-const topped=e=>e.reps.every(x=>x>=e.hi);
+const topped=e=>Array.isArray(e.reps)?e.reps.every(x=>x>=e.hi):(+e.r1>=6&&+e.r2>=6);
 function inRange(e){const days=+$('range').value;const t=new Date(e.date+'T12:00:00');return (Date.now()-t)/864e5<=days}
 function line(e){
   return `${dmy(e.date)} · ${e.ex}${e.load?' · '+e.load:''} · ${e.reps.join('+')} (rango ${e.lo}–${e.hi})${e.rir!==''?' · RIR '+e.rir:''} · esfuerzo ${e.rpes?e.rpes.join(' / ').replace(/\./g,','):e.rpe}/10 · dolor ${e.pain}/10${e.zone?' ('+e.zone+')':''} · negativa ${e.neg==='si'?'✓':'✗'}${e.tec==='no'?' · técnica: le costó':''}${e.notes?' · '+e.notes:''}`;
@@ -871,7 +871,7 @@ function bkShow(o){const m=$('bkMsg');if(!o){m.textContent='Eso no parece una co
 
 
 // ---------- progreso por ejercicio + aviso de estancamiento ----------
-const pLoad=e=>{const m=String(e.load||'').replace(',','.').match(/-?\d+(?:\.\d+)?/);return m?+m[0]:NaN};
+const pLoad=e=>{const t=String(e.load||''),m=t.replace(',','.').match(/-?\d+(?:\.\d+)?/);if(!m)return NaN;const v=+m[0];return /ay\.|ayuda|assist/i.test(t)?-Math.abs(v):v},pTxt=(v,e)=>{const g=x=>String(Math.round(x*100)/100).replace('.',',');return v<0?g(-v)+(window.EMAX_EN?' kg assist':' kg de ayuda'):g(v)+(e&&/lb/i.test(e.load||'')?' lb':' kg')};
 const pTop=e=>e.reps?e.reps.every((x,i)=>x>=(i>=2?(e.lo||0):(e.hi||99))):(e.r1>=6&&e.r2>=6);
 function pByEx(){const by={};logs().forEach(e=>{if(isFinite(pLoad(e)))(by[e.ex]=by[e.ex]||[]).push(e)});Object.values(by).forEach(a=>a.sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:0));return by}
 function stuckList(){
@@ -892,17 +892,17 @@ function progDraw(){
   const W=320,H=170,L=34,R=12,T=16,B=26,vs=pts.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<5){const m=(hi+lo)/2;lo=m-2.5;hi=m+2.5}
   const t0=new Date(pts[0][0]+'T12:00:00'),t1=new Date(pts[pts.length-1][0]+'T12:00:00'),span=Math.max(1,(t1-t0)/864e5);
   const X=d=>pts.length===1?(L+W-R)/2:L+((new Date(d+'T12:00:00')-t0)/864e5)/span*(W-L-R),Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
-  const f=v=>String(Math.round(v*10)/10).replace('.',',');
+  const f=v=>String(Math.round(v*10)/10).replace('.',','),fy=v=>v<0?f(-v)+' ay.':f(v);
   const path=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
   $('pgChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Carga de ${esc(cur)} a lo largo del tiempo" style="width:100%;height:auto;display:block">
     <line x1="${L}" y1="${Y(hi)}" x2="${W-R}" y2="${Y(hi)}" stroke="currentColor" stroke-opacity=".12"/><line x1="${L}" y1="${Y(lo)}" x2="${W-R}" y2="${Y(lo)}" stroke="currentColor" stroke-opacity=".12"/>
-    <text x="${L-6}" y="${Y(hi)+4}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".6">${f(hi)}</text><text x="${L-6}" y="${Y(lo)+4}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".6">${f(lo)}</text>
+    <text x="${L-6}" y="${Y(hi)+4}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".6">${fy(hi)}</text><text x="${L-6}" y="${Y(lo)+4}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".6">${fy(lo)}</text>
     <path d="${path}" fill="none" stroke="#c9a24a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" fill="#c9a24a"/>`).join('')}
     <text x="${L}" y="${H-6}" font-size="10" fill="currentColor" fill-opacity=".6">${dmy(pts[0][0])}</text><text x="${W-R}" y="${H-6}" text-anchor="end" font-size="10" fill="currentColor" fill-opacity=".6">${dmy(pts[pts.length-1][0])}</text></svg>`;
   const a=pts[0][1],z=pts[pts.length-1][1],wk=Math.max(1,Math.round(span/7)),dif=z-a;
-  $('pgTxt').textContent=pts.length<2?`Primera sesión registrada: ${f(a)} kg. Sigue registrando para ver tu evolución.`:
-    `De ${f(a)} a ${f(z)} kg en ${wk} semana${wk>1?'s':''} (${dif>=0?'+':''}${f(dif)} kg${a>0?', '+(dif>=0?'+':'')+Math.round(dif/a*100)+' %':''}) · ${by[cur].length} sesiones`;
+  const e0=by[cur][by[cur].length-1];$('pgTxt').textContent=pts.length<2?`Primera sesión registrada: ${pTxt(a,e0)}. Sigue registrando para ver tu evolución.`:(a<0||z<0)?`De ${pTxt(a,e0)} a ${pTxt(z,e0)} en ${wk} semana${wk>1?'s':''} (${f(Math.abs(dif))} kg ${dif>=0?'menos':'más'} de ayuda) · ${by[cur].length} sesiones`:
+    `De ${f(a)} a ${pTxt(z,e0)} en ${wk} semana${wk>1?'s':''} (${dif>=0?'+':''}${f(dif)}${/lb/i.test(e0.load||'')?' lb':' kg'}${a>0?', '+(dif>=0?'+':'')+Math.round(dif/a*100)+' %':''}) · ${by[cur].length} sesiones`;
 }
 (function(){const bk=$('bkCard');if(!bk)return;
   bk.insertAdjacentHTML('beforebegin',`<div class="card" data-view="hist" id="pgCard"><h2>Mi progreso</h2>
@@ -928,6 +928,10 @@ function tab(m){$('tabMet').setAttribute('aria-pressed',String(m));$('tabRest').
 $('tabMet').addEventListener('click',()=>tab(true));$('tabRest').addEventListener('click',()=>tab(false));
 
 let mRun=false,mT0=0,mRaf=0,mLast='',mReps=0,mPrepS=0;
+// LEY: el metrónomo es ajustable siempre. Si cambias negativa o pausa en mitad de la serie, se aplica desde la repetición siguiente sin saltos (cada repetición guarda los tiempos con los que empezó)
+function mNPc(){if(window._mNPk!==mT0){window._mNPk=mT0;window._mNP={n:[],p:[],c:[]}}return window._mNP}
+function mNegAt(r){const c=mNPc();if(c.n[r]==null)c.n[r]=+$('mNeg').value||4;return c.n[r]}
+function mPauAt(r){const c=mNPc();if(c.p[r]==null)c.p[r]=+$('mPause').value;return c.p[r]}
 try{const v=localStorage.getItem('emaxPrep');if(v!==null&&$('mPrep').querySelector('option[value="'+v+'"]'))$('mPrep').value=v}catch(e){}
 try{const v=localStorage.getItem('emaxUp');if(v&&$('mUp').querySelector('option[value="'+v+'"]'))$('mUp').value=v}catch(e){}
 $('mUp').addEventListener('change',()=>{try{localStorage.setItem('emaxUp',$('mUp').value)}catch(e){}});
@@ -940,7 +944,7 @@ const mFmt=x=>{x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%
 function mCtlTick(){const x=Math.floor((performance.now()-mCtlT0)/1000);if(x>=3&&mRun){setTimeout(()=>{if(mRun&&mCtl)$('mGo').click()},0)}if(x!==mCtlLast){mCtlLast=x;beep(330,0.18,0.9,'square');try{flash('d')}catch(e){}}
   $('mPh').textContent='CONTROLA HASTA SOLTAR EL PESO';$('mNum').textContent='✋';setArc('mArc',1)}
 // tiempo bajo tensión hasta el final de la última repetición hecha (no cuenta la que no completaste)
-function mTutFor(n){const neg=+$('mNeg').value,pau=+$('mPause').value;let a=0;for(let k=0;k<n;k++)a+=1+neg+pau+upDur(k);return Math.max(0,a-1)}
+function mTutFor(n){let a=0;const D=mNPc();for(let k=0;k<n;k++)a+=D.c[k]!=null?D.c[k]:1+mNegAt(k)+mPauAt(k)+upDur(k);return Math.max(0,a-1)}
 window._tutAdj=function(n,rng){const t=mTutFor(n);[$('mSum'),$('rSum')].forEach(el=>{if(!el||el.hidden)return;const p=el.innerHTML.split('<br>');if(p.length<2)return;
   p[1]=`${n} repeticiones · <b>${mFmt(t)}</b> bajo tensión${n?' · '+(Math.round(t/n*10)/10).toString().replace('.',',')+' s por repetición':''} <span class="hint">(ajustado a tus reps)</span>`;if(rng&&p.length>2){const m=String(rng).match(/\d+/g)||[],lo=+m[0],hi=+m[m.length-1];p[2]=n>=lo?`✅ <b>Válida:</b> ${n} repeticiones (rango ${rng})`:`⚠️ <b>${n} de ${hi}:</b> si no llegabas con buena técnica, hoy la carga te queda grande.`}el.innerHTML=p.join('<br>')})};
 function upDur(rep){const v=$('mUp')?$('mUp').value:'1';if(v!=='prog')return +v||1;return Math.min(3,1.5+Math.max(0,rep-2)*0.5)}
@@ -952,11 +956,12 @@ function mPosAuto(n){if(!n)return false;const m=mStartMap();if(m[n])return m[n]=
 function mPos(){const v=$('mStart')?$('mStart').value:'auto';return v==='sube'?true:v==='baja'?false:mPosAuto($('name').value.trim())}
 function mLoop(){
   if(!mRun)return;
-  const neg=+$('mNeg').value,pau=+$('mPause').value,top=1;
+  if(document.hidden&&window._mHid){mRaf=requestAnimationFrame(mLoop);return}
+  let neg=+$('mNeg').value,pau=+$('mPause').value,top=1;
   const t=(performance.now()-mT0)/1000;
   if(t<0){const n=Math.ceil(-t),k='c'+n;if(k!==mLast){if(n<=3){beep(880,0.12,0.9,'square');buzz(60)}else beep(660,0.07,0.5);mLast=k}
     $('mNum').textContent=String(n);$('mPh').textContent=window._uniPrep||'Prepárate';setArc('mArc',1+t/mPrepS);mRaf=requestAnimationFrame(mLoop);return}
-  let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
+  let acc=0,rep=0;{const D=mNPc();while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+mNegAt(rep)+mPauAt(rep)+upDur(rep);if(t<acc+c)break;if(D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}}neg=mNegAt(rep);pau=mPauAt(rep);
   $('mTutV').textContent=mFmt(t-1);
   {const tg=mTarget();if(!mCtl&&tg>0&&(mPos()?mReps:rep)>=tg){mCtl=true;mCtlT0=performance.now();mCtlLast=-1;$('mGo').textContent='Fin de la serie';buzz([120,80,120])}}
   if(mCtl){mCtlTick();mRaf=requestAnimationFrame(mLoop);return}
@@ -997,6 +1002,8 @@ $('mGo').addEventListener('click',()=>{
   beep(1,0.01,0.001);mRun=true;awake(true);mReps=0;$('mRep').textContent='0';mPrepS=+$('mPrep').value||0;mT0=performance.now()+mPrepS*1000;mLast='';$('mGo').textContent='Parar';mLoop();
 });
 
+// si sales de la app (WhatsApp, bloqueo…) con el metrónomo en marcha, se queda en pausa y al volver sigue justo donde ibas, sin contar repeticiones que no has hecho
+document.addEventListener('visibilitychange',()=>{try{if(!mRun){window._mHid=0;return}if(document.hidden){window._mHid=performance.now()}else if(window._mHid){const d=performance.now()-window._mHid;window._mHid=0;mT0+=d;if(typeof mCtl!=='undefined'&&mCtl)mCtlT0+=d;mLast='';flash('t')}}catch(e){}});
 
 // ---------- sincronización: aviso anticipado, voz opcional y pantalla completa de color ----------
 var mPre='';
@@ -1208,9 +1215,9 @@ function recCheck(e){// ¿esta sesión es récord respecto a todas las anteriore
   const v=pLoad(e);if(!isFinite(v))return null;
   const prev=logs().filter(x=>x.ex===e.ex&&x.id!==e.id&&isFinite(pLoad(x)));if(!prev.length)return null;
   const mx=Math.max(...prev.map(pLoad));
-  if(v>mx)return{k:'carga',txt:`${String(v).replace('.',',')} kg`,old:`antes ${String(mx).replace('.',',')} kg`};
+  if(v>mx)return{k:'carga',txt:pTxt(v,e),old:`antes ${pTxt(mx,e)}`};
   if(v===mx){const rp=Math.max(...prev.filter(x=>pLoad(x)===mx).map(recReps)),r=recReps(e);
-    if(r>rp)return{k:'reps',txt:`${semReps(e)} reps con ${String(v).replace('.',',')} kg`,old:`antes ${rp} reps en total`}}
+    if(r>rp)return{k:'reps',txt:`${semReps(e)} reps con ${pTxt(v,e)}`,old:`antes ${rp} reps en total`}}
   return null}
 function recList(){// mejor marca de cada ejercicio
   const by=pByEx(),out=[];
@@ -1219,7 +1226,7 @@ function recList(){// mejor marca de cada ejercicio
 function recWeek(from){// récords batidos desde una fecha
   const by=pByEx(),out=[];
   Object.entries(by).forEach(([ex,a])=>{let mx=-Infinity,rp=-1;a.forEach((e,i)=>{const v=pLoad(e),r=recReps(e);
-    if(i&&e.date>=from&&(v>mx||(v===mx&&r>rp)))out.push(`${ex} ${String(v).replace('.',',')} kg${v===mx?' ('+semReps(e)+' reps)':''}`);
+    if(i&&e.date>=from&&(v>mx||(v===mx&&r>rp)))out.push(`${ex} ${pTxt(v,e)}${v===mx?' ('+semReps(e)+' reps)':''}`);
     if(v>mx||(v===mx&&r>rp)){if(v>mx)rp=-1;mx=Math.max(mx,v);if(v===mx)rp=Math.max(rp,r)}})});
   return out}
 function recDraw(){const b=$('recBody');if(!b)return;const l=recList();
@@ -1227,7 +1234,7 @@ function recDraw(){const b=$('recBody');if(!b)return;const l=recList();
   const lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10),nm=recWeek(lim).length;
   b.innerHTML=(nm?`<p style="margin:0 0 10px"><b>🏆 ${window.EMAX_EN?`${nm} PR${nm>1?'s':''} in the last 30 days.`:`${nm} récord${nm>1?'s':''} en los últimos 30 días.`}</b></p>`:'')+
     (()=>{const G=[],M={};l.forEach(x=>{const k=String(x.ex).indexOf(' · '),g=k>0?x.ex.slice(0,k):'Otros',n=k>0?x.ex.slice(k+3):x.ex;if(!M[g]){M[g]=[];G.push(g)}M[g].push({x,n})});
-      return G.map(g=>`<div style="margin:16px 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700">${esc(g)}</div>`+M[g].map(({x,n})=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)"><span style="line-height:1.3;font-size:15px">${esc(n)}</span><span style="text-align:right;line-height:1.25"><b style="color:var(--gold);font-size:17px;white-space:nowrap">${String(x.v).replace('.',',')} kg</b><br><span class="hint" style="white-space:nowrap;font-size:12.5px">${esc(semReps(x.e))} · ${dmy(x.date)}</span></span></div>`).join('')).join('')})()}
+      return G.map(g=>`<div style="margin:16px 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:700">${esc(g)}</div>`+M[g].map(({x,n})=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)"><span style="line-height:1.3;font-size:15px">${esc(n)}</span><span style="text-align:right;line-height:1.25"><b style="color:var(--gold);font-size:17px;white-space:nowrap">${pTxt(x.v,x.e)}</b><br><span class="hint" style="white-space:nowrap;font-size:12.5px">${esc(semReps(x.e))} · ${dmy(x.date)}</span></span></div>`).join('')).join('')})()}
 function recShow(r,ex){
   const o=document.createElement('div');o.id='recPop';o.setAttribute('role','alertdialog');o.setAttribute('aria-label','Nuevo récord');
   o.style.cssText='position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.82)';
@@ -2117,7 +2124,7 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
         try{if(typeof VZ!=='undefined'&&VZ.on)say(m);else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(m);u.lang='es-ES';u.rate=1.15;speechSynthesis.speak(u)}}catch(e){}}},400)})();
   // ===== 4 · 🏆 Tu récord dentro de cada ejercicio de «Mi rutina» =====
   if(typeof drawRut==='function'){const d0=drawRut;drawRut=function(){const r=d0.apply(this,arguments);try{const x=document.querySelector('.rutI.on .rutX');if(x&&rutCur&&!x.querySelector('.recLine')){
-      const b=recList().find(y=>y.ex===rutCur);if(b){const ph=x.querySelector('.rutPh');(ph||x.firstChild).insertAdjacentHTML(ph?'afterend':'beforebegin',`<div class="recLine" style="border:1px solid var(--gold);border-radius:10px;padding:6px 10px;font-size:14px">🏆 Tu récord: <b>${f1(b.v)} kg × ${esc(semReps(b.e))}</b> · ${esc(dmy(b.date))}</div>`)}}}catch(e){}return r}}
+      const b=recList().find(y=>y.ex===rutCur);if(b){const ph=x.querySelector('.rutPh');(ph||x.firstChild).insertAdjacentHTML(ph?'afterend':'beforebegin',`<div class="recLine" style="border:1px solid var(--gold);border-radius:10px;padding:6px 10px;font-size:14px">🏆 Tu récord: <b>${pTxt(b.v,b.e)} × ${esc(semReps(b.e))}</b> · ${esc(dmy(b.date))}</div>`)}}}catch(e){}return r}}
 })();
 // ---------- 🦵 unilateral, 🧠 copiloto en sala y 👥 entreno en pareja ----------
 (function(){if(!$('metBox')||!$('restBox')||typeof arDone!=='function')return;
@@ -2690,7 +2697,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   function auto(rep){const base=gl(),tg=(typeof mTarget==='function'?mTarget():0)||8,left=tg-rep;let x=base+0.5;if(left<=3)x+=0.6*(4-Math.max(1,left));return Math.min(4.5,Math.max(0.8,x))}
   const _ud=upDur;upDur=function(rep){if(!lib())return _ud.apply(this,arguments);if(ST.t0!==(window._mSetId||0)){ST.t0=(window._mSetId||0);ST.upd=[];ST.learn=null}return ST.upd[rep]!=null?ST.upd[rep]:auto(rep)};
   // fase actual (misma cuenta que mLoop)
-  function where(){const neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
+  function where(){let neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;{const D=mNPc();while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+mNegAt(rep)+mPauAt(rep)+upDur(rep);if(t<acc+c)break;if(D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}}neg=mNegAt(rep);pau=mPauAt(rep);
     const u=t-acc,up=upDur(rep),pos=mPos();if(pos)return{rep,u,ph:u<up?'up':u<up+top?'top':'other',upStart:0};
     const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
   window._UPMARK=()=>{try{return mark()}catch(e){return false}};
@@ -2742,7 +2749,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   window._mSetId=window._mSetId||0;
   document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;H.on=false;H.rel={};H.dur={};H.auto={};H.used=false;H.start=-1;H.set=window._mSetId}},true);
   
-  function where(){const neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;while(rep<200){const c=top+neg+pau+upDur(rep);if(t<acc+c)break;acc+=c;rep++}
+  function where(){let neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;{const D=mNPc();while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+mNegAt(rep)+mPauAt(rep)+upDur(rep);if(t<acc+c)break;if(D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}}neg=mNegAt(rep);pau=mPauAt(rep);
     const u=t-acc,up=upDur(rep),pos=mPos(),hAt=pos?up+top-0.9:top-0.9;return{rep,u,hAt,inTop:pos?(u>=hAt&&u<up+top):(u>=hAt&&u<top)}}
   const _ml=mLoop;mLoop=function(){
     if(mRun&&!mCtl){try{const tg=(typeof mTarget==='function'?mTarget():0)||8,w=where(),now=performance.now();

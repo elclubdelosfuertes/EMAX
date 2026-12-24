@@ -7,13 +7,14 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261224040808">
+<meta name="emax-build" content="20261224060313">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261224040808';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261224060313';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
-<meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
+<meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
+<script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
 <style id="tapFix">/* dedos con guantes: zonas de toque más grandes sin cambiar el aspecto */.hq,.cpgB{position:relative}.hq::before,.cpgB::before{content:'';position:absolute;inset:-11px -8px}.cpgB{min-height:34px}#tourAgain{display:inline-block;padding:10px 0}</style></head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
@@ -459,12 +460,15 @@ function calc(){
   $('empty').hidden=ok;$('res').hidden=!ok;
   {const em=$('empty');if(em.dataset.t){em.innerHTML=em.dataset.t;delete em.dataset.t}}
   if(!ok){$('big').textContent='—';verdict(null);return}
+  // una carga imposible (p. ej. un cero de más) colgaba el móvil calculando discos
+  if(T>1500){const em=$('empty');em.dataset.t=em.dataset.t||em.innerHTML;em.textContent=(window.EMAX_EN?'Check the load: ':'Revisa la carga: ')+String(Math.round(T)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(window.EMAX_EN?' is too much. Did you add an extra zero?':' es demasiado. ¿Te sobra un cero?');em.hidden=false;$('res').hidden=true;$('big').textContent='—';verdict(null);return}
   const o=options(T*1.25+20);
   if(!o.length){{const em=$('empty');em.dataset.t=em.dataset.t||em.innerHTML;em.textContent='Escribe los pesos de tus mancuernas en «Pesos disponibles» (ej.: 2, 4, 6, 8…).'}$('empty').hidden=false;$('res').hidden=true;$('big').textContent='—';verdict(null);return} // sin pesos disponibles (p. ej. «Lista exacta» vacía)
   const eff=fit(o,T,'near');
   const P=phase();
   const sch=mode==='primero'?P.warm:P.next;
   const rows=sch.map(x=>{let c=fit(o,T*x.p,'near');if(c.v>=eff.v)c=fit(o,eff.v-1e-3,'floor');return{...x,c,pct:Math.round(c.v/T*100),d:'1 min'}});
+  for(let i=rows.length-2;i>=0;i--){if(rows[i].c.v>=rows[i+1].c.v){const lo=fit(o,rows[i+1].c.v-1e-3,'floor');if(lo&&lo.v<rows[i+1].c.v&&lo.v>0)rows[i]={...rows[i],c:lo,pct:Math.round(lo.v/T*100)}}}
   const effRow={n:`Series de trabajo × ${P.sets}`,c:eff,pct:100,r:`${P.lo===P.hi?P.lo:P.lo+'–'+P.hi}`,d:P.d,e:1};
   const all=[...rows,effRow];
   window._seq=[...rows.map(r=>({n:r.t?'Test':r.n,how:r.c.how,v:r.c.v,r:r.r,d:r.d})),...Array.from({length:P.n},(_,k)=>({n:'Efectiva '+(k+1),how:eff.how,v:eff.v,r:effRow.r,d:effRow.d,e:1}))];try{arSync()}catch(e){}
@@ -573,6 +577,8 @@ function rutImport(txt){
     {const g=(s.name.split('·')[0]||'').trim().toLowerCase(),seen=cur?(cur.gs=cur.gs||new Set()):(lastG0=lastG0||new Set()),first=!seen.has(g);seen.add(g);
      // primer ejercicio de cada grupo muscular del día: lleva las 4 aproximaciones
      if(first&&s.mode==='accesorio'&&!/abdom|core|cardio/.test(g))s.mode='principal'}
+    // meses 6–8 (como Dosis Máxima): SOLO el primer ejercicio del día lleva las 4 aproximaciones; el resto, 2 siempre
+    if(RUT.ph&&RUT.ph(fase)==='m68'&&cur&&cur.ex.length&&s.mode==='principal')s.mode='accesorio';
     s.mode=RUT.mode(s.mode);if(RUT.ph){const p=RUT.ph(fase);if(p)s.ph=p}
     if(!(+s.tm>0)&&!(s.eq==='corp'&&(+s.tm<0||s.bw0)))s.tm='';delete s.bw0;
     const i=l.findIndex(y=>y.name===s.name);
@@ -686,7 +692,11 @@ function logs(){try{const l=JSON.parse(localStorage.getItem(LK)||'[]');return Ar
 function saveLogs(l){try{localStorage.setItem(LK,JSON.stringify(l));return true}catch(e){}
   try{['emaxBrLog','emaxCdPulse','emaxCamWarm'].forEach(k=>localStorage.removeItem(k));const h=JSON.parse(localStorage.getItem('emaxSensHist')||'{}');Object.keys(h).forEach(k=>h[k]=(h[k]||[]).slice(-8));localStorage.setItem('emaxSensHist',JSON.stringify(h))}catch(e){}
   try{localStorage.setItem(LK,JSON.stringify(l));return true}catch(e){return false}}
-function syncLogDefaults(){if(!$('lDate').value)$('lDate').value=today();if(window._effTxt&&!$('lLoad').dataset.touched)$('lLoad').value=window._effTxt;$('lR3L').hidden=phase().n<3;drawRpes()}
+// fecha del registro: si la app se queda abierta de un día para otro, al día siguiente pone la fecha de hoy (y si terminas pasada la medianoche, la sesión sigue en su día)
+function lDateAuto(){const el=$('lDate');if(!el)return;const td=today();if(!el.value){el.value=td;el.dataset.auto=td;return}
+  if(el.dataset.auto&&el.value===el.dataset.auto&&el.value!==td){let lt=0;try{logs().forEach(e=>{if(e.date===el.value){const t=parseInt(e.id,36);if(t>lt)lt=t}})}catch(e){}if(Date.now()-lt>4*3600e3){el.value=td;el.dataset.auto=td}}}
+try{document.getElementById('lDate').addEventListener('input',e=>{delete e.target.dataset.auto})}catch(e){}
+function syncLogDefaults(){lDateAuto();if(window._effTxt&&!$('lLoad').dataset.touched)$('lLoad').value=window._effTxt;$('lR3L').hidden=phase().n<3;drawRpes()}
 $('lLoad').addEventListener('input',()=>{$('lLoad').dataset.touched='1'});
 
 // esfuerzo percibido por serie: 7 a 9
@@ -708,7 +718,7 @@ $('logSave').addEventListener('click',()=>{
   {const rp=[...document.querySelectorAll('#lRpes select')].map(x=>x.value);if(rp.some(x=>x==='')){$('logMsg').textContent='Elige el esfuerzo de cada serie.';return}
    const last=+rp[rp.length-1],rr=+$('lRir1').value;if(rr===0&&last<9){$('logMsg').textContent='Última serie: si no te cabía ninguna más, eso es un 9. Revisa tu respuesta.';return}if(rr>=2&&last>=9){$('logMsg').textContent='Última serie: si te cabían 2 o más, no es un 9. Revisa tu respuesta.';return}}
   if($('lNeg').value===''||$('lTest').value===''){$('logMsg').textContent='Responde lo de la negativa y la técnica.';return}
-  const e={id:Date.now().toString(36),date:$('lDate').value||today(),ex:$('name').value.trim()||'Ejercicio',load:$('lLoad').value.trim(),reps,lo:P.lo,hi:P.hi,ph:$('ph').value,
+  lDateAuto();const e={id:Date.now().toString(36),date:$('lDate').value||today(),ex:$('name').value.trim()||'Ejercicio',load:$('lLoad').value.trim(),reps,lo:P.lo,hi:P.hi,ph:$('ph').value,
     rir:$('lRir1').value,rpe:+$('lRpe').value,rpes:[...document.querySelectorAll('#lRpes select')].map(x=>+x.value),pain:+$('lPain').value,zone:$('lZone').value.trim(),neg:$('lNeg').value,tec:$('lTest').value,notes:$('lNotes').value.trim()};
   const l=logs();l.push(e);
   if(!saveLogs(l)){$('logMsg').textContent='⚠️ No se pudo guardar: la memoria del navegador está llena. Haz tu copia (💾 en Historial) y borra datos de navegación de otras webs; tus entrenos no se tocan.';return}
@@ -877,7 +887,7 @@ function pByEx(){const by={};logs().forEach(e=>{if(isFinite(pLoad(e)))(by[e.ex]=
 function stuckList(){
   const lim=new Date(Date.now()-21*864e5),iso=lim.getFullYear()+'-'+String(lim.getMonth()+1).padStart(2,'0')+'-'+String(lim.getDate()).padStart(2,'0');
   return Object.entries(pByEx()).filter(([ex,a])=>{const w=a.filter(e=>e.date>=iso);if(w.length<3)return false;
-    const span=(new Date(w[w.length-1].date+'T12:00:00')-new Date(w[0].date+'T12:00:00'))/864e5;if(span<14)return false;
+    const span=Math.round((new Date(w[w.length-1].date+'T12:00:00')-new Date(w[0].date+'T12:00:00'))/864e5);if(span<14)return false;
     const first=pLoad(w[0]),mx=Math.max(...w.map(pLoad));return mx<=first&&!w.some(pTop)}).map(([ex])=>ex)}
 function progDraw(){
   const by=pByEx(),names=Object.keys(by).sort((a,b)=>by[a][by[a].length-1].date<by[b][by[b].length-1].date?1:-1),sel=$('pgEx');
@@ -922,6 +932,8 @@ function vidOn(){try{if(!WV){WV=document.createElement('video');WV.src='awake.mp
 function awake(on){wantAwake=on;if(on){vidOn();if(WL)return;try{if('wakeLock' in navigator){navigator.wakeLock.request('screen').then(l=>{WL=l;awakeSt(true);l.addEventListener('release',()=>{WL=null});if(!wantAwake){l.release();WL=null}}).catch(()=>awakeSt(false))}else awakeSt(false)}catch(e){awakeSt(false)}}else{try{WL&&WL.release()}catch(e){}WL=null;try{WV&&WV.pause()}catch(e){}}}
 const awakeUpd=()=>awake(document.body.dataset.v==='sala'||mRun||!!rInt);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wantAwake)awake(true)});
+// si la app se queda abierta de un día para otro, al volver recarga para mostrar el día que toca hoy (nunca con el metrónomo o el descanso en marcha)
+window._dayAt=today();document.addEventListener('visibilitychange',()=>{try{if(document.hidden){window._hidAt=Date.now();return}if(today()!==window._dayAt&&!mRun&&!rInt&&Date.now()-(window._hidAt||0)>30*60e3){window._dayAt=today();location.reload()}}catch(e){}});
 const C=540.4,setArc=(id,f)=>{$(id).style.strokeDashoffset=String(C*(1-Math.max(0,Math.min(1,f))))};
 function tab(m){$('tabMet').setAttribute('aria-pressed',String(m));$('tabRest').setAttribute('aria-pressed',String(!m));$('metBox').hidden=!m;$('restBox').hidden=m}
 $('tabMet').addEventListener('click',()=>tab(true));$('tabRest').addEventListener('click',()=>tab(false));
@@ -1251,7 +1263,7 @@ function recShow(r,ex){
 // aviso de descarga: fatiga acumulada en los check-ins y bajones en el rendimiento
 function fatBad(c){let n=0;if(c.sleep<6)n++;if(c.q<=2)n++;if(c.en<=2)n++;if(c.st>=4)n++;if(c.so>=4)n++;return n}
 function fatState(){
-  const age=d=>(new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5;
+  const age=d=>Math.round((new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5);
   const l=checks().filter(c=>age(c.date)<7).sort((a,b)=>a.date<b.date?1:-1).slice(0,5);
   const bad=l.filter(c=>fatBad(c)>=2).length;
   const lg=logs().filter(e=>age(e.date)<10),drop=lg.filter(e=>/^⬇️/.test(semVer(e))).length,pain=lg.filter(e=>e.pain>=5).length;
@@ -1279,7 +1291,7 @@ function fatDraw(){const s=fatState();['fatReg','fatHist'].forEach(id=>{const b=
   const dh=drawHist;drawHist=function(){dh.apply(this,arguments);try{recDraw();fatDraw()}catch(e){}};
   const st=semText;semText=function(){let t=st.apply(this,arguments);
     try{const f=new Date(new Date(today()+'T12:00:00')-6*864e5).toISOString().slice(0,10),r=recWeek(f);if(r.length)t+=`\n🏆 Récords esta semana: ${r.join(' · ')}`}catch(e){}
-    try{const age=d=>(new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5,cl=checks().filter(c=>age(c.date)<7&&age(c.date)>=0),cd=cl.filter(c=>c.cardio>0),tot=cd.reduce((a,c)=>a+c.cardio,0);t=t.replace(/ · cardio \d+ min en \d+ días?/,'');if(cl.some(c=>'cardio' in c))t+=`\n🫀 Cardio: ${tot} min en ${cd.length} día${cd.length===1?'':'s'}`}catch(e){}
+    try{const age=d=>Math.round((new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5),cl=checks().filter(c=>age(c.date)<7&&age(c.date)>=0),cd=cl.filter(c=>c.cardio>0),tot=cd.reduce((a,c)=>a+c.cardio,0);t=t.replace(/ · cardio \d+ min en \d+ días?/,'');if(cl.some(c=>'cardio' in c))t+=`\n🫀 Cardio: ${tot} min en ${cd.length} día${cd.length===1?'':'s'}`}catch(e){}
     try{const s=fatState();if(s.lv)t+=`\n${s.lv===2?'🛑 AVISO DE DESCARGA':'⚠️ Recuperación justa'}: ${s.bad} de ${s.n} check-ins con fatiga alta${s.perf?' · '+s.perf+' señales de bajón':''}`}catch(e){}
     return t};
   recDraw();fatDraw();
@@ -1442,7 +1454,7 @@ function tecFor(n){if(!n)return '';const m=tecMap();if(m[n])return m[n];const s=
       else if(b.id==='efSave'){$('lNeg').value=neg;$('lTest').value=tec;const n0=logs().length;$('logSave').click();
         setTimeout(()=>{if(logs().length>n0){delete EF[k];go('sala',true);c.innerHTML='<b>✅ Ejercicio guardado en tu historial.</b><span class="hint" style="margin:0">Pasa al siguiente ejercicio de tu rutina.</span>';setTimeout(()=>{if(c.isConnected)c.remove()},5000)}
           else{const m=$('logMsg').textContent||'Falta algún dato.';c.querySelector('#efSMsg').innerHTML=esc(m)+' <a href="#" id="efReg">Ir a Registrar</a>';c.querySelector('#efReg').onclick=ev=>{ev.preventDefault();go('reg',true)}}},250)}})}
-  function fill(E,nE){if(!$('lDate').value)$('lDate').value=today();if(!$('lLoad').dataset.touched&&window._effTxt)$('lLoad').value=window._effTxt;
+  function fill(E,nE){lDateAuto();if(!$('lLoad').dataset.touched&&window._effTxt)$('lLoad').value=window._effTxt;
     const sels=document.querySelectorAll('#lRpes select');
     E.sets.forEach((s,i)=>{if(!s||i>2)return;$(['lR1','lR2','lR3'][i]).value=s.r;if(sels[i]){sels[i].value=RP[s.rir]||'8';sels[i].dispatchEvent(new Event('change',{bubbles:true}))}});
     const lastS=E.sets[nE-1];if(lastS)$('lRir1').value=String(Math.min(4,lastS.rir))}
@@ -3403,7 +3415,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     let hard=0;l.forEach(e=>{if(IS_DM?(e.rir1==='0'||e.rir2==='0'):(+(e.rpe||0)>=8||(e.rpes||[]).some(x=>+x>=8)))hard++});
     return{days:days.length,need,kcal:Math.round(kcal/50)*50,hard,n:l.length}}
   window.EMAX_week=week;
-  function freeCheck(){const w=week(),last=g('emaxFreeMealAt','');if(w.days<w.need||w.hard<Math.max(3,Math.floor(w.n*0.5)))return;if(last){const age=(new Date(TD()+'T12:00:00')-new Date(last+'T12:00:00'))/864e5;if(age<7)return}
+  function freeCheck(){const w=week(),last=g('emaxFreeMealAt','');if(w.days<w.need||w.hard<Math.max(3,Math.floor(w.n*0.5)))return;if(last){const age=Math.round((new Date(TD()+'T12:00:00')-new Date(last+'T12:00:00'))/864e5);if(age<7)return}
     sv('emaxFreeMealAt',TD());sv('emaxFreeMealN',String(+g('emaxFreeMealN','0')+1));
     let o=$('fmSheet');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="fmSheet" style="position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:18px"><div style="background:#151515;color:#f0ece4;border:2px solid var(--gold,#d4af37);border-radius:18px;padding:22px;max-width:420px;text-align:center;line-height:1.5">
       <div style="font-size:54px">🍕</div><h2 style="margin:6px 0 8px;color:var(--gold,#d4af37)">${L('¡Te has ganado una comida libre!','You\'ve earned a free meal!')}</h2>
@@ -4619,7 +4631,7 @@ function motOnSave(){const L=logs();if(!L.length)return;const e=L[L.length-1];if
   const prev=L.slice(0,-1).filter(x=>x.ex===e.ex&&x.date<e.date).pop(),ld=x=>parseFloat(String(x.load||'').replace(',','.')),rp=x=>x.reps?x.reps.reduce((a,b)=>a+(+b||0),0):(+x.r1||0)+(+x.r2||0);
   let k='first';if(prev){const a=ld(e),b=ld(prev);if(e.test==='quede')k='down';else if(isFinite(a)&&isFinite(b)&&a>b)k='up';else if(isFinite(a)&&isFinite(b)&&a<b)k='down';else k=rp(e)>rp(prev)?'reps':'same'}
   if(e.test==='subi')k='up';else if(e.test==='mantuve'&&k!=='up'&&k!=='reps')k='tm';
-  const nm=myName(),ws=weekStreak(L),dW=new Set(L.filter(x=>{const d=(new Date(today()+'T12:00:00')-new Date(x.date+'T12:00:00'))/864e5;return d>=0&&d<7}).map(x=>x.date)).size;
+  const nm=myName(),ws=weekStreak(L),dW=new Set(L.filter(x=>{const d=Math.round((new Date(today()+'T12:00:00')-new Date(x.date+'T12:00:00'))/864e5);return d>=0&&d<7}).map(x=>x.date)).size;
   let extra='';if(ws>=2)extra=`<br><span style="color:var(--gold);font-weight:700">🔥 Llevas ${ws} semanas seguidas entrenando: estás en racha.</span>`;else if(dW>=3)extra=`<br><span style="color:var(--gold);font-weight:700">⚡ ${dW} días de entreno esta semana. Constancia de socio del Club.</span>`;
   motBanner(`<b style="font-size:15px">${withName(rnd(MOT[k]))}</b>${extra}`,6500)}
 (function(){const b=$('logSave');if(!b)return;let n0=0;b.addEventListener('click',()=>{n0=logs().length},true);
@@ -4766,7 +4778,7 @@ if(info){const n=left(info.exp);
   if(n<0)lock('Tu acceso terminó el '+dmy(info.exp)+'. Habla con tu entrenador para renovarlo y pon aquí tu código nuevo.');
   else if(n<=5)bar(n===0?'Tu acceso termina hoy. Habla con tu entrenador para renovarlo.':'Tu acceso termina en '+n+' día'+(n===1?'':'s')+' ('+dmy(info.exp)+'). Habla con tu entrenador para renovarlo.',n<=1,'Código nuevo')}
 else if(today()<=GRACE){lock('',true)}
-else{let qo=null;try{const q=new URLSearchParams(location.search).get('c')||((location.hash||'').match(/[#&]c=([^&]+)/)||[])[1];qo=q&&other(decodeURIComponent(q))}catch(e){}lock(qo?otherMsg(qo):code?'Tu código no es válido. Pide uno nuevo a tu entrenador.':'')}
+else{let qo=null,qq='';try{const q=new URLSearchParams(location.search).get('c')||((location.hash||'').match(/[#&]c=([^&]+)/)||[])[1];qq=q?decodeURIComponent(q).trim():'';qo=q&&other(qq)}catch(e){}lock(qo?otherMsg(qo):qq?(window.EMAX_EN?'The code in your link is not valid. Check it or ask your coach for it again.':'El código del enlace no es válido. Revísalo o pídeselo otra vez a tu entrenador.'):code?'Tu código no es válido. Pide uno nuevo a tu entrenador.':'')}
 })();
 </script>
 <script>window.TEC_CFG={key:"emaxBaseEj"};

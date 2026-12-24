@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261224063127">
+<meta name="emax-build" content="20261224150108">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261224063127';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261224150108';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
@@ -378,8 +378,8 @@ body[data-v=calc] [data-view]:not([data-view=calc]),body[data-v=sala] [data-view
 <script>
 /* ---------- 📍 colocación al milímetro (llega con la rutina de César) ---------- */
 function POS_key(n){return String(n||'').split(' · ').pop().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
-function POS_set(n,t){try{const P=JSON.parse(localStorage.getItem('emaxPos')||'{}');P[POS_key(n)]=t;localStorage.setItem('emaxPos',JSON.stringify(P))}catch(e){}}
-function POS_get(n){try{const P=JSON.parse(localStorage.getItem('emaxPos')||'{}');return P[POS_key(n)]||null}catch(e){return null}}
+function POS_set(n,t){try{const P=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxPos')||'{}'));P[POS_key(n)]=t;localStorage.setItem('emaxPos',JSON.stringify(P))}catch(e){}}
+function POS_get(n){try{const P=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxPos')||'{}'));return P[POS_key(n)]||null}catch(e){return null}}
 function POS_html(n){const t=POS_get(n);if(!t)return'';const it=t.split(' ¦ ').map(x=>{const i=x.indexOf(': ');return i>0?'<li><b>'+x.slice(0,i).replace(/</g,'&lt;')+':</b> '+x.slice(i+2).replace(/</g,'&lt;')+'</li>':'<li>'+x.replace(/</g,'&lt;')+'</li>'}).join('');
   return '<div style="margin:10px 0;padding:10px 12px;border-left:3px solid var(--gold,#d4af37);background:rgba(212,175,55,.08);border-radius:10px;font-size:14px;line-height:1.4"><b>📍 Colocación al milímetro</b><ul style="margin:6px 0 0;padding-left:18px">'+it+'</ul></div>'}
 </script>
@@ -514,7 +514,7 @@ const FIELDS=['name','eq','barW','barWc','smithW','machW','sides','stepS','first
 function snap(){const s={mode,plates:[...plateOn],img:$('img').value};FIELDS.forEach(k=>s[k]=$(k).value);return s}
 function load(s){if(!s)return;FIELDS.forEach(k=>{if(s[k]!==undefined)$(k).value=s[k]});$('img').value=s.img||'';mode=s.mode||'principal';if(s.plates)plateOn=new Set(s.plates);if(s.eq!=='manc'||!s.dbList)try{gymApply()}catch(e){}ui()}
 function store(){try{localStorage.setItem('emaxCalc2',JSON.stringify(snap()))}catch(e){}}
-function savedList(){try{return JSON.parse(localStorage.getItem('emaxEj')||'[]')}catch(e){return[]}}
+function savedList(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem('emaxEj')||'[]'))}catch(e){return[]}}
 function drawSaved(){const l=savedList(),g={};l.forEach((x,i)=>{const nm=x.name||'Ejercicio '+(i+1),k=nm.includes(' · ')?nm.split(' · ')[0]:'Otros';(g[k]=g[k]||[]).push([i,nm.includes(' · ')?nm.split(' · ').slice(1).join(' · '):nm])});
   $('savedSel').innerHTML='<option value="">— Elige un ejercicio guardado ('+l.length+') —</option>'+Object.entries(g).map(([k,a])=>`<optgroup label="${esc(k)}">${a.map(([i,n])=>`<option value="${i}">${esc(n)}</option>`).join('')}</optgroup>`).join('')}
 const nmb=t=>{const m=String(t).replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN};
@@ -603,7 +603,7 @@ function rutParse(line){
   const inf=/cuádr|cuadr|femor|glút|glut|pierna/i.test(name),ais=k.startsWith('ais')||mode==='aislamiento';
   s.cat=(ais?'ais_':'mul_')+(inf?'inf':'sup');return s;
 }
-const rutEj=()=>{try{return JSON.parse(localStorage.getItem(RUT.ej)||'[]')}catch(e){return[]}};
+const rutEj=()=>{try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem(RUT.ej)||'[]'))}catch(e){return[]}};
 const rutEjSet=l=>{try{localStorage.setItem(RUT.ej,JSON.stringify(l))}catch(e){}};
 function rutGet(){try{return JSON.parse(localStorage.getItem(RUT.key)||'null')}catch(e){return null}}
 let rutD=0,rutCur='';try{rutD=+localStorage.getItem(RUT.key+'D')||0}catch(e){}
@@ -723,10 +723,10 @@ $('gym').addEventListener('change',()=>{try{localStorage.setItem('emaxGym',$('gy
 // el día de entreno cambia a las 4:00: una sesión que pasa de medianoche cuenta en el día en que empezó
 const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dmy=s=>{const [y,m,d]=String(s).split('-');return d&&m?`${d}/${m}`:s};
-function logs(){try{return JSON.parse(localStorage.getItem('emaxLog')||'[]')}catch(e){return[]}}
+function logs(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem('emaxLog')||'[]'))}catch(e){return[]}}
 function saveLogs(l){try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){}
   // memoria del navegador llena: libero lo que no es imprescindible (registros del sensor antiguos, pausas, pulso) y lo vuelvo a intentar
-  try{['emaxBrLog','emaxCdPulse','emaxCamWarm'].forEach(k=>localStorage.removeItem(k));const h=JSON.parse(localStorage.getItem('emaxSensHist')||'{}');Object.keys(h).forEach(k=>h[k]=(h[k]||[]).slice(-8));localStorage.setItem('emaxSensHist',JSON.stringify(h))}catch(e){}
+  try{['emaxBrLog','emaxCdPulse','emaxCamWarm'].forEach(k=>localStorage.removeItem(k));const h=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxSensHist')||'{}'));Object.keys(h).forEach(k=>h[k]=(h[k]||[]).slice(-8));localStorage.setItem('emaxSensHist',JSON.stringify(h))}catch(e){}
   try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){return false}}
 // fecha del registro: si la app se queda abierta de un día para otro, al día siguiente pone la fecha de hoy (y si terminas pasada la medianoche, la sesión sigue en su día)
 function lDateAuto(){const el=$('lDate');if(!el)return;const td=today();if(!el.value){el.value=td;el.dataset.auto=td;return}
@@ -1001,7 +1001,7 @@ window._tutAdj=function(n,rng){const t=mTutFor(n);[$('mSum'),$('rSum')].forEach(
 function upDur(rep){const v=$('mUp')?$('mUp').value:'1';if(v!=='prog')return +v||1;return Math.min(3,1.5+Math.max(0,rep-2)*0.5)}
 // ¿el ejercicio empieza subiendo (curl, remo, dominada, press en máquina) o bajando (sentadilla, prensa, press con barra, fondos, rumano)?
 const POS_BAJA=/squat|rueda abdominal|sissy|n[oó]rdico|gemelo|buenos d[ií]as|pull through|hip thrust en (m[aá]quina|multipower)|sentadilla|hack|perfect squat|p[eé]ndulo|prensa|fondos|rumano|zancada|b[uú]lgara|lunge|flexiones|multipower|smith|banca|press (plano|inclinado|declinado|superior|de pecho)?\s*con barra/i;
-function mStartMap(){try{return JSON.parse(localStorage.getItem('emaxStartMap')||'{}')}catch(e){return{}}}
+function mStartMap(){try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxStartMap')||'{}'))}catch(e){return{}}}
 const MSTART={"curl predicador en polea":"s","press de banca agarre cerrado en multipower":"b","glute ham raise en máquina":"b","encogimientos con mancuernas":"s","abductor de pie en máquina multi-hip":"s","abductor en máquina":"s","abductor en máquina de pie":"s","aductor en máquina":"s","aperturas con mancuernas":"b","aperturas en máquina":"s","aperturas en máquina (contractor)":"s","aperturas en polea (pecho superior)":"s","belt squat":"b","buenos días en multipower":"b","cruce de poleas altas":"s","cruce de poleas medias":"s","crunch declinado en banco":"s","crunch en máquina":"s","crunch en polea de rodillas":"s","curl araña":"s","curl araña con barra recta":"s","curl bayesian en polea":"s","curl bayesian tumbado en banco inclinado":"s","curl concentrado":"s","curl de bíceps con barra z":"s","curl de bíceps en banco scott":"s","curl de bíceps en máquina sentado":"s","curl de bíceps en polea baja con barra":"s","curl en polea alta (doble bíceps)":"s","curl femoral de pie en máquina":"s","curl femoral de pie en máquina technogym":"s","curl femoral sentado":"s","curl femoral tumbado":"s","curl femoral tumbado a una pierna":"s","curl inclinado con mancuernas":"s","curl martillo con cuerda en polea baja":"s","curl martillo con mancuernas":"s","curl martillo con mancuernas sentado":"s","curl nórdico":"b","curl predicador a una mano en máquina":"s","dominadas agarre neutro":"s","dominadas asistidas agarre neutro":"s","dominadas asistidas en máquina":"s","dominadas lastradas":"s","dominadas pronas":"s","elevaciones frontales":"s","elevaciones frontales en polea":"s","elevaciones laterales con mancuernas":"s","elevaciones laterales en máquina":"s","elevaciones laterales sentado en polea":"s","elevaciones laterales unilaterales (polea o tobillera)":"s","elevaciones laterales unilaterales con tobillera":"s","elevación de piernas en paralelas":"s","elevación frontal unilateral con tobillera":"s","elevación lateral tumbado de lado en banco inclinado":"s","encogimientos en máquina":"s","extensión de cuádriceps":"s","extensión de cuádriceps a una pierna":"s","extensión de tríceps en máquina":"s","extensión de tríceps en polea alta":"s","extensión de tríceps trasnuca en polea":"s","extensión de tríceps trasnuca unilateral con tobillera":"s","extensión de tríceps unilateral":"s","extensión de tríceps unilateral con tobillera":"s","extensión trasnuca con mancuerna sentado":"s","face pull en polea":"s","fondos de tríceps (con lastre)":"b","fondos de tríceps con lastre":"b","fondos de tríceps en máquina":"b","fondos en máquina":"b","fondos en paralelas con lastre":"b","gemelo de pie en máquina":"b","gemelo en prensa":"b","gemelo sentado en máquina":"b","hack inversa (glúteo)":"b","hip thrust":"s","hip thrust en multipower":"b","hip thrust en máquina":"b","hiperextensión inversa":"s","hombro posterior en máquina":"s","jm press en multipower":"b","jalón a una mano de rodillas":"s","jalón agarre neutro estrecho":"s","jalón agarre supino":"s","jalón al pecho":"s","jalón convergente a una mano":"s","leñador en polea":"s","lumbares en banco":"s","lumbares en banco 45°":"s","patada de glúteo en máquina":"s","patada de glúteo en polea":"s","patada de tríceps en polea":"s","peso muerto":"s","peso muerto rumano con barra":"b","peso muerto rumano con mancuernas":"b","peso muerto sumo":"s","posterior en máquina unilateral":"s","prensa a una pierna":"b","prensa horizontal":"b","prensa horizontal sentado":"b","prensa inclinada 40°":"b","prensa inclinada 40–45°":"b","prensa vertical":"b","press arnold sentado":"s","press pallof en polea":"s","press de banca con barra":"b","press de hombro con mancuernas sentado":"s","press de hombro convergente":"s","press declinado en máquina":"s","press francés con barra z":"s","press inclinado con barra":"b","press inclinado con mancuernas":"b","press inclinado convergente":"s","press militar agarre neutro":"s","press militar agarre neutro con mancuernas":"s","press militar agarre neutro en máquina":"s","press militar con barra de pie":"s","press militar en multipower":"b","press militar en máquina":"s","press plano convergente":"s","press plano en multipower":"b","press plano en máquina":"s","press superior en multipower":"b","press superior en máquina":"s","press superior en máquina hammer":"s","pull through en polea":"b","pullover en máquina":"s","pullover en polea":"s","pájaros en polea cruzada":"s","remo meadows (landmine)":"s","remo a una mano con mancuerna":"s","remo agarre ancho en máquina":"s","remo agarre prono en máquina hammer":"s","remo al mentón en polea":"s","remo alto en máquina":"s","remo bajo convergente":"s","remo con barra":"s","remo en t con pecho apoyado":"s","remo en banco inclinado con mancuernas":"s","remo sentado agarre neutro":"s","remo supino con barra z":"s","remo unilateral agarre neutro en máquina hammer":"s","remo unilateral en máquina de discos":"s","rueda abdominal":"b","sentadilla v-squat":"b","sentadilla belt squat":"b","sentadilla búlgara":"b","sentadilla búlgara con mancuernas":"b","sentadilla búlgara en multipower":"b","sentadilla con barra":"b","sentadilla en perfect squat":"b","sentadilla en multipower":"b","sentadilla goblet":"b","sentadilla hack":"b","sentadilla péndulo":"b","sentadilla sumo en step con mancuerna":"b","sissy squat en máquina":"b","step up al cajón con mancuernas":"s","tríceps a una mano con agarre invertido en polea":"s","zancada en multipower":"b","zancadas con mancuernas":"b"};
 function mPosAuto(n){if(!n)return false;const m=mStartMap();if(m[n])return m[n]==='sube';const s=n.split('·').pop();const tb=MSTART[s.trim().toLowerCase()];if(tb)return tb==='s';if(/militar/i.test(s)&&!/multipower|smith/i.test(s))return true;return !POS_BAJA.test(s)}
 function mPos(){const v=$('mStart')?$('mStart').value:'auto';return v==='sube'?true:v==='baja'?false:mPosAuto($('name').value.trim())}
@@ -1123,7 +1123,7 @@ var AR={i:0,sig:''};
 function arSecs(d){const m=String(d).match(/(\d+)(?::(\d+))?(?:\s*–\s*(\d+)(?::(\d+))?)?/);if(!m)return 120;const a=(+m[1])*60+(+m[2]||0),b=m[3]?(+m[3])*60+(+m[4]||0):a;return Math.round((a+b)/2/15)*15}
 
 const AR_COMP=/sentadilla|hack|prensa|peso muerto|rumano|press|militar|remo|dominad|hip ?thrust|zancada|b[uú]lgara|fondos|jal[oó]n|belt|perfect|pendulum|good ?morning|pull|chin|dip/i;
-function arMap(){try{return JSON.parse(localStorage.getItem('emaxRestEx')||'{}')}catch(e){return{}}}
+function arMap(){try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxRestEx')||'{}'))}catch(e){return{}}}
 function arKey(){return ($('name')?$('name').value.trim():'')||'_'}
 function arRange(d){const m=String(d).match(/(\d+)(?::(\d+))?(?:\s*–\s*(\d+)(?::(\d+))?)?/);if(!m)return[120,120];const a=(+m[1])*60+(+m[2]||0);return[a,m[3]?(+m[3])*60+(+m[4]||0):a]}
 function arEffSecs(d){const m=arMap()[arKey()];if(m)return m;const comp=AR_COMP.test(arKey());
@@ -1181,7 +1181,7 @@ $('presetD').addEventListener('change',()=>{const v=$('presetD').value;if(!v)ret
 ['machW','sides'].forEach(k=>$(k).addEventListener('input',()=>{$('presetD').value=''}));
 // ---------- check-in diario y recordatorio quincenal ----------
 const CK='emaxCheck',SENT='emaxSent';
-function checks(){try{return JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){return[]}}
+function checks(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem(CK)||'[]'))}catch(e){return[]}}
 ['ckQ','ckE','ckS','ckA'].forEach(k=>$(k).addEventListener('input',()=>$(k+'v').textContent=$(k).value));
 $('ckSave').addEventListener('click',()=>{
   const d=$('ckDate').value||today(),sl=parseFloat(String($('ckSleep').value).replace(',','.'));
@@ -1239,7 +1239,7 @@ $('toSala').addEventListener('click',()=>go('sala',true));$('toReg').addEventLis
 // ---------- enganche: racha, peso, socio y guía de primer uso ----------
 const IS_DM=typeof PH==='undefined';
 function wkKey(d){const t=new Date((d||today())+'T12:00:00');const day=(t.getDay()+6)%7;t.setDate(t.getDate()-day);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
-function sentWeeks(){try{return JSON.parse(localStorage.getItem('emaxSentW')||'[]')}catch(e){return[]}}
+function sentWeeks(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem('emaxSentW')||'[]'))}catch(e){return[]}}
 function streak(){const s=new Set(sentWeeks());let k=wkKey(),n=0;if(!s.has(k)){const t=new Date(k+'T12:00:00');t.setDate(t.getDate()-7);k=wkKey(t.toISOString().slice(0,10))}
   while(s.has(k)){n++;const t=new Date(k+'T12:00:00');t.setDate(t.getDate()-7);k=wkKey(t.toISOString().slice(0,10))}return n}
 {const ms=markSent;markSent=function(){ms();try{const s=new Set(sentWeeks());s.add(wkKey());localStorage.setItem('emaxSentW',JSON.stringify([...s].sort().slice(-60)))}catch(e){}try{engDraw()}catch(e){}}}
@@ -1576,7 +1576,7 @@ const GUIA_X={
  'Extensión de tríceps':{mus:['Tríceps (cabeza larga, lateral y medial)'],les:['Dolor de codo (epicondilitis, “codo de tenista”).','Inestabilidad de hombro: la cabeza larga del tríceps ayuda a sujetarlo.'],ctrl:'Codos quietos y recorrido completo cargan el tríceps y no la articulación del codo. Con tirones, el codo se resiente.'},
  'Abdomen':{mus:['Recto abdominal','Oblicuos','Transverso del abdomen'],les:['Lumbalgia: un core fuerte protege la columna en todos los ejercicios.','Hernias y molestias por levantar peso sin estabilidad.'],ctrl:'El abdomen se entrena para estabilizar, no para dar tirones. Movimientos lentos sin tirar del cuello lo hacen fuerte sin castigar las cervicales.'}};
 function guiaFor(n){if(!n)return null;const s=n.split('·').pop();const g=GUIA.find(([r])=>r.test(s));return g?Object.assign({},g[1],GUIA_X[g[1].t]||{}):null}
-function learned(){try{return JSON.parse(localStorage.getItem('emaxLearn')||'[]')}catch(e){return[]}}
+function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem('emaxLearn')||'[]'))}catch(e){return[]}}
 (function(){const f=$('f');if(!f)return;
   const anchor=$('tec')||f;
   anchor.insertAdjacentHTML('afterend',`<div class="card" id="guiaCard" data-view="calc"><h2>📚 Aprende a hacerlo bien</h2><div id="guiaBody"></div></div>`);
@@ -1852,7 +1852,7 @@ function learned(){try{return JSON.parse(localStorage.getItem('emaxLearn')||'[]'
 // ---------- «📈 Próxima sesión»: se calcula sola al guardar (sustituye a la calculadora manual de subir) ----------
 (function(){if(!$('r1')||!$('verdict')||!$('logSave'))return;
   const BASE=!!$('lR3'),NK=RUT.key+'Nx',sh=n=>String(n).split('·').pop().trim();
-  const nxGet=()=>{try{return JSON.parse(localStorage.getItem(NK)||'{}')}catch(e){return{}}};
+  const nxGet=()=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(NK)||'{}'))}catch(e){return{}}};
   const nxSet=o=>{try{localStorage.setItem(NK,JSON.stringify(o))}catch(e){}};
   const num=v=>parseFloat(String(v??'').replace(',','.'));
   // tarjeta nueva en lugar de la calculadora (la calculadora sigue funcionando por dentro, oculta)
@@ -1930,7 +1930,7 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
   let gOpen=false;
   function homeAll(){homes.forEach((c,n)=>{if(n.parentNode!==c.parentNode||n.previousSibling!==c){c.parentNode.insertBefore(n,c.nextSibling)}n.classList.remove('layIn')});
     const gd=document.querySelector('.rutX .layGuia');if(gd)gOpen=gd.open}
-  function nxLine(nm){let o={};try{o=JSON.parse(localStorage.getItem(RUT.key+'Nx')||'{}')}catch(e){}const x=o[nm];if(!x)return '';
+  function nxLine(nm){let o={};try{o=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(RUT.key+'Nx')||'{}'))}catch(e){}const x=o[nm];if(!x)return '';
     return x.k==='up'?`⬆️ Próxima: ${String(x.tm).replace('.',',')}${x.u||''}`:x.k==='down'?'⬇️ Próxima: baja un escalón':x.k==='cons'?`🔒 Próxima: repite ${x.load}`:`= Próxima: repite ${x.load}`}
   const dr=drawRut;drawRut=function(){getTE();homeAll();const r=dr.apply(this,arguments);
     try{const on=hasRut();let man=false;try{man=localStorage.getItem(RUT.key+'Man')==='1'}catch(e){}if(!man&&$('name').value.trim()&&!on)man=true;const hide=on||!man;
@@ -2210,7 +2210,7 @@ function cpTxt(){const E=window.EMAX_EN,_e=(a,b)=>E?b:a,s=window._seq||[],n=curS
 function cpDraw(){const c=$('cpSala');if(!c)return;const h=cpTxt();if(c.innerHTML!==h)c.innerHTML=h}
 // --- ⚖️ peso de las efectivas + con/sin aproximaciones, siempre a mano en En sala ---
 (function(){const c=$('cpSala');if(!c||$('salaLoad'))return;
-  const NA=()=>{try{return JSON.parse(localStorage.getItem('emaxNoAp')||'{}')}catch(e){return{}}};
+  const NA=()=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxNoAp')||'{}'))}catch(e){return{}}};
   const noAp=n=>!!NA()[n];
   try{const _as=arSync;arSync=function(){try{const n=exN();if(n&&noAp(n)&&(window._seq||[]).some(x=>x.e))window._seq=window._seq.filter(x=>x.e)}catch(e){}return _as.apply(this,arguments)}}catch(e){}
   c.insertAdjacentHTML('afterend','<div id="salaLoad" hidden style="border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin:8px 0 0;background:var(--goldbg)"><div id="slTop" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b id="slTxt"></b><button type="button" class="chipb" id="slChg"></button></div><div id="slEdit" hidden style="margin-top:8px"><div id="slBwR" hidden style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span id="slBwL" style="font-size:14px;flex:1"></span><input id="slBw" type="number" inputmode="decimal" step="0.1" style="width:110px;min-height:44px;font-size:17px"></div><div style="display:flex;gap:8px"><input id="salaTm" type="number" inputmode="decimal" step="0.5" style="flex:1;min-height:48px;font-size:18px"><button type="button" class="btn" id="salaTmGo" style="min-height:48px"></button></div></div><div style="display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap"><span id="slApL" style="font-size:14px"></span><button type="button" class="chip" id="slApY"></button><button type="button" class="chip" id="slApN"></button></div><span class="hint" id="slHint" style="margin:6px 0 0;display:block"></span></div>');
@@ -2661,7 +2661,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   try{sel.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
   const ST={upd:[],learn:null,t0:-1};
   const lib=()=>sel.value==='libre';
-  const UN=()=>{try{return window.EMAX_kx($('name').value)}catch(e){return''}};const gl=()=>{if(ST.learn!=null)return ST.learn;try{const x=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}')[UN()];if(x>0.4&&x<4)return x;const v=+localStorage.getItem('emaxUpLearn');if(v>0.4&&v<4)return v}catch(e){}return 1.2};window._UPST=ST;
+  const UN=()=>{try{return window.EMAX_kx($('name').value)}catch(e){return''}};const gl=()=>{if(ST.learn!=null)return ST.learn;try{const x=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}'))[UN()];if(x>0.4&&x<4)return x;const v=+localStorage.getItem('emaxUpLearn');if(v>0.4&&v<4)return v}catch(e){}return 1.2};window._UPST=ST;
   // tiempo de subida previsto: lo que tardas tú (aprendido), y más en las últimas repes, que cuestan más
   function auto(rep){const base=gl(),tg=(typeof mTarget==='function'?mTarget():0)||8,left=tg-rep;let x=base+0.5;if(left<=3)x+=0.6*(4-Math.max(1,left));return Math.min(4.5,Math.max(0.8,x))}
   const _ud=upDur;upDur=function(rep){if(!lib())return _ud.apply(this,arguments);if(ST.t0!==(window._mSetId||0)){ST.t0=(window._mSetId||0);ST.upd=[];ST.learn=null}return ST.upd[rep]!=null?ST.upd[rep]:auto(rep)};
@@ -2671,7 +2671,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
   window._UPMARK=()=>{try{return mark()}catch(e){return false}};
   function mark(){if(!mRun||!lib()||mCtl)return false;const w=where();if(!w||w.ph!=='up')return false;const el=w.u-w.upStart;if(el<0.25)return false;
-    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3&&!(window.EMAX_metLocked&&window.EMAX_metLocked($('name').value))){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}');let vv=+ST.learn.toFixed(2);try{const B=JSON.parse(localStorage.getItem('emaxMetBase')||'{}')[n];if(B&&B.up>0)vv=Math.min(B.up*1.15,Math.max(B.up*0.85,vv))}catch(e){}o[n]=+vv.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
+    ST.upd[w.rep]=el;const n=ST.upd.filter(x=>x!=null);if(w.rep<((mTarget&&mTarget())||8)-3&&!(window.EMAX_metLocked&&window.EMAX_metLocked($('name').value))){ST.learn=Math.min(3,Math.max(0.5,(gl()*2+el)/3));try{localStorage.setItem('emaxUpLearn',String(ST.learn.toFixed(2)));const n=UN();if(n){const o=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}'));let vv=+ST.learn.toFixed(2);try{const B=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxMetBase')||'{}'))[n];if(B&&B.up>0)vv=Math.min(B.up*1.15,Math.max(B.up*0.85,vv))}catch(e){}o[n]=+vv.toFixed(2);localStorage.setItem('emaxUpLearnX',JSON.stringify(o))}}catch(e){}}
     try{buzz(30)}catch(e){}return true}
   // tocar en cualquier parte del metrónomo (o pantalla completa) = «ya estoy arriba»
   document.addEventListener('pointerdown',e=>{if(!mRun||!lib())return;if(e.target.closest('button,select,input,a,label,summary'))return;const box=e.target.closest('#metBox,.dial,#fsBox');if(!box)return;if(mark()){ST.sw=performance.now();e.preventDefault()}},true);
@@ -2686,19 +2686,19 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const HV=/hack|jaca|sentadilla|squat|prensa|p[eé]ndulo|press|dominad|fondos|dips|remo con barra|remo en t|peso muerto|rumano|hip thrust|zancada|b[uú]lgara|belt|buenos d|leg press|pull-?up|deadlift/i;
   const ISO=/curl|extensi[oó]n|extension|elevaci|raise|apertura|fly|contractor|cruce|abductor|aductor|gemelo|calf|patada|face pull|pullover|crunch/i;
   const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};
-  const MK='emaxBreath',gm=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')}catch(e){return{}}};
+  const MK='emaxBreath',gm=()=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(MK)||'{}'))}catch(e){return{}}};
   const mode=()=>gm()[nm().toLowerCase()]||'auto';
   const heavy=n=>{const s=String(n).split('·').pop();return HV.test(s)&&!ISO.test(s)};
   const cur=()=>(window._seq||[])[typeof AR!=='undefined'?AR.i:0]||null;
   function active(){const m=mode();if(m==='off')return false;if(m==='on')return true;if(!DM||!heavy(nm()))return false;return true}
   const CAP=4;window.EMAX_brCap=CAP;const H={auto:{},on:false,rep:-1,rel:{},dur:{},used:false,start:-1,last:0,since:0,bp:0,set:-1};
-  const KK='emaxBreathK',gk=()=>{try{return JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){return{}}};
+  const KK='emaxBreathK',gk=()=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(KK)||'{}'))}catch(e){return{}}};
   const effIdx=()=>{const q=window._seq||[],i=typeof AR!=='undefined'?AR.i:0;let n=0;for(let j=0;j<i&&j<q.length;j++)if(q[j]&&q[j].e)n++;return n};
   const defK=tg=>Math.max(1,tg-2);function startRep(tg){const sk=gk()[window.EMAX_kx(nm())];const k=sk?sk+(effIdx()>=1?1:0):defK(tg);return Math.max(1,Math.min(tg-2,tg-k))}
   // ⏳ pausa arriba progresiva (César): efectivas 1.ª 1–1,5 s · 2.ª 1,5–2 · 3.ª 2–2,5 · 4.ª 2,5–3 · 5.ª 3–4 · 6.ª y más 4–4,5; aproximaciones lo que haga falta (aprendido). Aprende de cada serie.
   // Rango de César + estudios (0, 3 s y pausa libre <5 s no quitan repeticiones; cada persona es muy distinta) → 6.ª y más hasta 5 s.
-  const RG=[[1,1.5],[1.5,2],[2,2.5],[2.5,3],[3,4],[4,5]],TK='emaxBrT',gt=()=>{try{return JSON.parse(localStorage.getItem(TK)||'{}')}catch(e){return{}}};
-  const isEff=()=>{const c=cur();return !c||!!c.e};const off=()=>{try{return +(JSON.parse(localStorage.getItem('emaxBrOff')||'{}')[window.EMAX_kx(nm())]||0)}catch(e){return 0}};
+  const RG=[[1,1.5],[1.5,2],[2,2.5],[2.5,3],[3,4],[4,5]],TK='emaxBrT',gt=()=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(TK)||'{}'))}catch(e){return{}}};
+  const isEff=()=>{const c=cur();return !c||!!c.e};const off=()=>{try{return +((x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxBrOff')||'{}'))[window.EMAX_kx(nm())]||0)}catch(e){return 0}};
   const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),r2=x=>Math.round(x*20)/20;
   // rango propio del cliente: si 3 series seguidas apura el borde, se abre 0,5 s más (nunca por debajo de 0,75 s ni por encima de 5 s)
   const rng=(T,ix)=>{let[lo,hi]=RG[ix];const p=(T.p||[])[ix]||0;if(p<=-3)lo=Math.max(0.75,lo-0.5);if(p>=3)hi=Math.min(5,hi+0.5);return[lo,hi]};
@@ -2733,7 +2733,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{window.dispatchEvent(new Event('emax:release'))}catch(x){}H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
   document.addEventListener('click',e=>{if(H.sw&&performance.now()-H.sw<700){H.sw=0;e.stopPropagation();e.preventDefault()}},true);
   document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun||!H.used)return;const d=H.dur||{},au=H.auto||{},ks=Object.keys(d);if(!ks.length)return;const tp=ks.filter(k=>!au[k]),na=ks.length-tp.length,av=tp.length?tp.reduce((s,k)=>s+d[k],0)/tp.length:0,fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
-    try{const n=nm().toLowerCase();if(n){const k='emaxBrLog',o=JSON.parse(localStorage.getItem(k)||'{}');(o[n]=o[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),t:tp.length,a:na,s:+av.toFixed(1),r:ks.map(Number)});o[n]=o[n].slice(-40);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
+    try{const n=nm().toLowerCase();if(n){const k='emaxBrLog',o=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'));(o[n]=o[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),t:tp.length,a:na,s:+av.toFixed(1),r:ks.map(Number)});o[n]=o[n].slice(-40);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
     const line='🫁 '+L('Arriba','At the top')+': '+[tp.length?L(`${tp.length} tocada${tp.length>1?'s':''} (${fm(av)} s de media)`,`${tp.length} tap${tp.length>1?'s':''} (${fm(av)} s avg)`):'',na?L(`${na} automática${na>1?'s':''}`,`${na} automatic`):''].filter(Boolean).join(' · ');
     setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('🫁 '+L('Arriba','At the top')))el.insertAdjacentHTML('beforeend','<br>'+line)})},80)},true);
   // botón por ejercicio: Auto / Siempre / Nunca
@@ -2748,7 +2748,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     let msg;if(DM)msg=p>=100?L('muy cerca del fallo: así sí 💪','very close to failure: that\'s it 💪'):p>=45?L('cerca del fallo (quizá te quedaba 1)','close to failure (maybe 1 left)'):L('te quedaba margen: la próxima apura más','you had some left: push more next time');
     else msg=p>=100?L('ojo: muy cerca del fallo, en esta fase deja alguna en recámara','careful: very close to failure, leave some in reserve in this phase'):p>=45?L('buen esfuerzo para tu fase','good effort for your phase'):L('te sobraba bastante: puedes apretar un poco más','you had plenty left: you can push a bit more');
     const line=`⏱️ ${L('Subida','Lift')}: ${fm(f)} s → ${fm(l)} s (${p>=0?'+':''}${p} %) · ${msg}`;
-    try{const n=nm().toLowerCase();if(n){const k='emaxUpHist',o=JSON.parse(localStorage.getItem(k)||'{}');(o[n]=o[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),f:+f.toFixed(2),l:+l.toFixed(2),p});o[n]=o[n].slice(-30);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
+    try{const n=nm().toLowerCase();if(n){const k='emaxUpHist',o=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'));(o[n]=o[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),f:+f.toFixed(2),l:+l.toFixed(2),p});o[n]=o[n].slice(-30);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}
     setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('⏱️'))el.insertAdjacentHTML('beforeend','<br>'+line)})},60)},true);
 })();
 // ---------- 🫁 RESPIRACIÓN GUIADA: cada ejercicio con su forma de respirar, avisada en el metrónomo fase a fase ----------
@@ -2801,7 +2801,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 // ---------- 📱 SENSOR DEL MÓVIL: mide la negativa real, el recorrido y la subida; se sincroniza con el metrónomo sin cambiarlo ----------
 (function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;
   const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+  const gj=k=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return{}}};
   const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};
   const on=()=>g('emaxSens','0')==='1';
   const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
@@ -2881,7 +2881,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
       <div id="camRec" hidden style="position:absolute;top:4px;left:4px;background:#c00;color:#fff;font:800 10px Inter,system-ui,sans-serif;border-radius:6px;padding:1px 5px">● REC</div>
       <div id="camTx" style="position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font:700 11px Inter,system-ui,sans-serif;text-align:center;padding:2px"></div></div>`);return $('camBox')}
   async function camStart(){const b=camBox();b.hidden=false;$('camTx').textContent=L('Cargando cámara…','Loading camera…');CM.ok=false;CM.why='';CM.failed=false;CM.frz=0;
-    try{if(!CM.stream){CM.stream=await navigator.mediaDevices.getUserMedia({video:recOn()?{facingMode:CM.face,width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30}}:{facingMode:CM.face,width:{ideal:480},height:{ideal:640}},audio:false});CM.hq=recOn()}
+    try{if(CM.stream&&recOn()&&!CM.hq){try{CM.stream.getTracks().forEach(t=>t.stop())}catch(e){}CM.stream=null}if(!CM.stream){CM.stream=await navigator.mediaDevices.getUserMedia({video:recOn()?{facingMode:CM.face,width:{ideal:1080},height:{ideal:1920},frameRate:{ideal:30}}:{facingMode:CM.face,width:{ideal:480},height:{ideal:640}},audio:false});CM.hq=recOn()}
       const v=$('camVid');v.srcObject=CM.stream;v.style.transform=CM.face==='user'?'scaleX(-1)':'';$('camCv').style.transform=v.style.transform;try{await v.play()}catch(e){}CM.vid=v}
     catch(e){CM.failed=true;$('camTx').textContent=L('Sin permiso de cámara','No camera permission');msg(L('📷 Sin permiso para la cámara: el metrónomo sigue normal','📷 No camera permission: the metronome works as usual'),0);return}
     CM.joint=jointFor(nm());CM.a=null;CM.a0=null;CM.okT=0;CM.side=(()=>{try{const m=pget()[window.EMAX_kx?window.EMAX_kx(nm()):String(nm()).toLowerCase()];return m&&m.side!=null?m.side:null}catch(e){return null}})();CM.miss=0;CM.seg=null;CM.det=0;CM.xs=0;CM.lk={};CM.blkT=0;CM.blkN=0;CM.wb=false;CM.pa=null;CM.pn=0;cancelAnimationFrame(CM.raf);loop();CM.wantRec=recNow();CM.recOnce=false;CM.seen=false;CM.anyP=false;try{msg(recOn()&&!recNow()?L('📷 Aproximación: solo mido tu movimiento. Grabo tus efectivas.','📷 Warm-up set: I only measure your movement. I record your working sets.'):recOn()?L('🎥 Cámara delantera encendida: empiezo a grabar en cuanto te vea bien colocado. Se guarda solo en tu móvil.','🎥 Front camera on: I start recording as soon as I see you in position. It stays on your phone only.'):L('📷 Cámara delantera encendida: solo mide tu movimiento, no graba.','📷 Front camera on: it only measures your movement, no recording.'),3000)}catch(e){}
@@ -3073,7 +3073,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     [/tr[ií]ceps|franc|extensi[oó]n|patada|kickback|push.?down/i,'lado',L('a la altura del pecho','at chest height'),'1,5–2 m',L('hombro, codo y muñeca','shoulder, elbow and wrist'),L('el brazo que trabaja, el más cercano al móvil','working arm closest to the phone')]];
   function posFor(n){const ex=String(n||'').split('·').pop();return POS.find(r=>r[0].test(ex))||null}
   window.EMAX_posFor=n=>{const r=posFor(n);return r?{v:r[1],h:r[2],d:r[3],see:r[4],tip:r[5]}:null};
-  const PK='emaxCamPos',pget=()=>{try{return JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){return{}}};
+  const PK='emaxCamPos',pget=()=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){return{}}};
   function howTo(){const ex=String(nm()).split('·').pop().trim(),r=posFor(nm()),jt=jointFor(nm()),fr=r?r[1]==='frente':frontEx();
     const parts={knee:L('cadera, rodilla y tobillo','hip, knee and ankle'),hip:L('hombro, cadera y rodilla','shoulder, hip and knee'),elbow:L('hombro, codo y muñeca','shoulder, elbow and wrist'),shoulder:L('cadera, hombro y codo','hip, shoulder and elbow'),ankle:L('rodilla, tobillo y pie','knee, ankle and foot')}[jt]||'';
     const mem=pget()[window.EMAX_kx?window.EMAX_kx(nm()):ex.toLowerCase()];const side=mem&&mem.n>=1&&!fr?(mem.side===0?L(' Como la última vez: tu lado izquierdo hacia el móvil.',' Like last time: your left side towards the phone.'):L(' Como la última vez: tu lado derecho hacia el móvil.',' Like last time: your right side towards the phone.')):'';
@@ -3273,7 +3273,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 // ---------- 🧠 EL METRÓNOMO APRENDE DE TI: entrenador por voz y copiloto que comenta cada serie con lo que ha visto ----------
 (function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;
   const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};
+  const gj=k=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return{}}};
   const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
   const DM=typeof PH==='undefined';const vOn=()=>g('emaxCoachV','1')==='1';
   // ---- voz del entrenador (voz del móvil) ----
@@ -3345,7 +3345,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 })();
 // ---------- 🏅 INCENTIVOS: racha de subidas, logros del metrónomo y comida libre ganada ----------
 (function(){const L=(a,b)=>window.EMAX_EN?b:a;const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};const TD=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
+  const gj=k=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return{}}};const TD=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
   // ---- logros nuevos ----
   function rutEx(){try{const r=rutGet();if(!r||!r.days)return[];const s=new Set();r.days.forEach(d=>(d.ex||[]).forEach(n=>s.add(n)));return[...s].filter(n=>!window.EMAX_sensWhere||window.EMAX_sensWhere(n).k!=='no')}catch(e){return[]}}
   try{const _al=achList;achList=function(){const A=_al.apply(this,arguments);try{const c2=gj('emaxCalib2'),calOk=Object.values(c2).filter(x=>x&&x.d).length,rx=rutEx(),rc=rx.filter(n=>c2[n.toLowerCase()]&&c2[n.toLowerCase()].d).length;
@@ -3401,7 +3401,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     Object.keys(by).forEach(d=>by[d]+=4*kg*5/60);return by}       // +5 min de calentamiento general
   // ---- cardio ----
   const CT=[['incl',L('Caminar en cinta inclinada','Incline treadmill walk'),6],['bici',L('Bici estática (moderada)','Stationary bike (moderate)'),6.8],['eli',L('Elíptica','Elliptical'),5],['remo',L('Remo','Rowing machine'),7],['corr',L('Correr suave','Easy run'),8.3],['esc',L('Escaleras','Stair climber'),9],['and',L('Caminar rápido','Brisk walk'),4.3]];
-  const cGet=()=>{try{return JSON.parse(localStorage.getItem('emaxCardio')||'[]')}catch(e){return[]}},cPut=a=>sv('emaxCardio',JSON.stringify(a.slice(-200)));
+  const cGet=()=>{try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem('emaxCardio')||'[]'))}catch(e){return[]}},cPut=a=>sv('emaxCardio',JSON.stringify(a.slice(-200)));
   const hrMax=a=>208-0.7*a;
   function cardioKcal(type,min,hr,age,sx,kg){const met=(CT.find(x=>x[0]===type)||CT[0])[2];let k=3.5*kg*5/60;           // 5 min de calentamiento suave
     if(hr>60&&age>10&&(sx==='m'||sx==='f')){const pm=sx==='m'?(-55.0969+0.6309*hr+0.1988*kg+0.2017*age)/4.184:(-20.4022+0.4472*hr-0.1263*kg+0.074*age)/4.184;k+=Math.max(0,pm)*min}
@@ -3504,7 +3504,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 })();
 // ---------- 📳 VIBRACIÓN + 🛑 PRIMER SEGUNDO + 🌡️ CÓMO VIENES HOY + 🔁 RECALIBRAR SOLO ----------
 (function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const KX=n=>window.EMAX_kx?window.EMAX_kx(n):String(n||'').toLowerCase();
+  const gj=k=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return{}}};const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const KX=n=>window.EMAX_kx?window.EMAX_kx(n):String(n||'').toLowerCase();
   const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
   const vibOn=()=>g('emaxVib','1')==='1'&&!!navigator.vibrate,firstOn=()=>g('emaxFirstSec','1')==='1';const vib=p=>{try{if(vibOn())navigator.vibrate(p)}catch(e){}};
   let lastPh='',lastNum='',bajaT=0;
@@ -3537,7 +3537,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 })();
 // ---------- 🎛️ MI METRÓNOMO: siempre ajustable a mano; las calibraciones se proponen y el cliente decide ----------
 (function(){if(typeof mLoop!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const g=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const gj=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}};const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const KX=n=>window.EMAX_kx?window.EMAX_kx(n):String(n||'').toLowerCase();
+  const gj=k=>{try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'))}catch(e){return{}}};const nm=()=>{try{return $('name').value.trim()}catch(e){return''}};const KX=n=>window.EMAX_kx?window.EMAX_kx(n):String(n||'').toLowerCase();
   const fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');const D4=()=>((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5)));
   const vals=k=>({up:+(gj('emaxUpLearnX')[k]||0)||null,br:+(gj('emaxBrOff')[k]||0)||null});
   const setVals=(k,v)=>{const u=gj('emaxUpLearnX');if(v.up)u[k]=+(+v.up).toFixed(2);else delete u[k];sv('emaxUpLearnX',JSON.stringify(u));const b=gj('emaxBrOff');if(v.br)b[k]=v.br;else delete b[k];sv('emaxBrOff',JSON.stringify(b))};
@@ -3619,7 +3619,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const get=()=>{try{const g=JSON.parse(localStorage.getItem(K)||'null');if(g&&g.list)return g}catch(e){}return{cur:L('Mi gimnasio','My gym'),list:{[L('Mi gimnasio','My gym')]:{}}}};
   const put=g=>{try{localStorage.setItem(K,JSON.stringify(g))}catch(e){}};
   function go(name){try{drawRut()}catch(e){}const b=[...document.querySelectorAll('#gymBox [data-gym]')].find(x=>x.dataset.gym===name);if(b){b.click();return true}return false}
-  function toGym(name){const g=get();if(!g.list[name]){g.list[name]={};put(g);try{drawRut()}catch(e){}}if(name===PUN){const p={d:D4(),prev:g.cur!==PUN?g.cur:(JSON.parse(localStorage.getItem(PK)||'{}').prev||Object.keys(g.list)[0])};localStorage.setItem(PK,JSON.stringify(p))}
+  function toGym(name){const g=get();if(!g.list[name]){g.list[name]={};put(g);try{drawRut()}catch(e){}}if(name===PUN){const p={d:D4(),prev:g.cur!==PUN?g.cur:((x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(PK)||'{}')).prev||Object.keys(g.list)[0])};localStorage.setItem(PK,JSON.stringify(p))}
     setTimeout(()=>{go(name);setTimeout(()=>{bar();info(name)},200)},50)}
   function info(name){try{const r=rutGet(),d=r&&r.days&&r.days[rutD];if(!d)return;const miss=d.ex.filter(n=>window.EMAX_calState&&window.EMAX_sensWhere&&window.EMAX_sensWhere(n).k!=='no'&&window.EMAX_calState(n).st!=='ok').length;
       const m=$('gqMsg');if(m)m.textContent=`✅ ${L('Estás en','You\'re at')} «${name}».`+(miss?' '+L(`Hoy te faltan por calibrar ${miss} ejercicio${miss>1?'s':''} aquí: graba sus 2 efectivas y tu metrónomo queda hecho a este gimnasio.`,`${miss} exercise${miss>1?'s':''} still to calibrate here: record their 2 effective sets.`):' '+L('Todo calibrado aquí. ¡A entrenar!','All calibrated here. Let\'s train!'))}catch(e){}}
@@ -3725,7 +3725,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
 (function(){if(typeof drawRut!=='function'||typeof rutEj!=='function')return;const L=(a,b)=>window.EMAX_EN?b:a;const SK=RUT.key+'Swap';
   const today_=()=>{try{return today()}catch(e){return new Date().toISOString().slice(0,10)}};
   const rG=()=>rutGet(),rS=r=>{try{localStorage.setItem(RUT.key,JSON.stringify(r))}catch(e){}};
-  const swaps=()=>{try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return[]}},swapsSet=a=>{try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){}};
+  const swaps=()=>{try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem(SK)||'[]'))}catch(e){return[]}},swapsSet=a=>{try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){}};
   // los cambios «solo hoy» se deshacen solos al día siguiente
   (function revert(){const a=swaps(),t=today_(),keep=[];let ch=false;const r=rG();a.forEach(x=>{if(x.date!==t&&r&&r.days&&r.days[x.d]){const k=r.days[x.d].ex.indexOf(x.to);if(k>=0){r.days[x.d].ex[k]=x.from;ch=true}}else if(x.date===t)keep.push(x)});if(ch)rS(r);if(keep.length!==a.length)swapsSet(keep)})();
   const ROUND=(v,s)=>{const st=s.eq==='pila'?1:s.eq==='manc'?1:2.5;return Math.max(0,Math.round(v/st)*st)};
@@ -3787,7 +3787,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const G={sala:[L('Arriba ves la serie que toca y su peso.','At the top you see the current set and its weight.'),L('Pulsa «Empezar»: la app marca la bajada con pitidos. Tú subes a tu ritmo.','Tap “Start”: the app times the lowering with beeps. You lift at your own pace.'),L('Al acabar la serie pulsa otra vez y la app te pone el descanso.','When the set ends tap again and the app starts your rest.')],
     reg:[L('Primero, el check-in de hoy (20 segundos).','First, today\'s check-in (20 seconds).'),L('Al terminar de entrenar, apunta tus series aquí.','When you finish training, log your sets here.'),L('«Guardar toda la sesión» guarda todos los ejercicios de una vez.','“Save whole session” saves all exercises at once.')],
     hist:[L('Aquí ves tu progreso y tu nivel de fuerza.','Here you see your progress and strength level.'),L('Cada domingo: «📤 Mandar mi semana a mi entrenador».','Every Sunday: “📤 Send my week to my coach”.'),L('Haz una copia de seguridad de vez en cuando.','Make a backup now and then.')]};
-  function guide(v){if(!G[v])return;let seen={};try{seen=JSON.parse(localStorage.getItem('emaxGuideSeen')||'{}')}catch(e){}if(seen[v])return;
+  function guide(v){if(!G[v])return;let seen={};try{seen=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxGuideSeen')||'{}'))}catch(e){}if(seen[v])return;
     const c=document.querySelector('[data-view="'+v+'"]');if(!c||document.getElementById('gd_'+v))return;const d=document.createElement('div');d.id='gd_'+v;d.className='card';d.style.cssText='border:2px solid var(--gold,#d4a72c);margin:8px 0';
     d.innerHTML=`<b>👋 ${L('Así funciona esta pantalla','How this screen works')}</b><ol style="margin:6px 0 8px 18px;padding:0;font-size:14px;line-height:1.4">${G[v].map(x=>`<li>${x}</li>`).join('')}</ol><p class="hint" style="margin:0 0 8px">${L('Toca cualquier «?» para saber qué hace cada botón.','Tap any “?” to see what each button does.')}</p><button type="button" class="chipb">${L('Entendido','Got it')}</button>`;
     c.parentNode.insertBefore(d,c);d.querySelector('button').addEventListener('click',()=>{seen[v]=1;try{localStorage.setItem('emaxGuideSeen',JSON.stringify(seen))}catch(e){}d.remove()})}
@@ -3846,7 +3846,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   window._SHARE=()=>draw();
   // 📈 MI SEMANA en formato historia (1080×1920): entrenos, récords, kilos, negativas bien hechas, racha y logros
   function wdata(){const k=wkKey(),Lg=logs().filter(e=>wkKey(e.date)===k),days=new Set(Lg.map(e=>e.date)).size;let rec=0;try{rec=recWeek(k).length}catch(e){}let ton=0;try{Lg.forEach(e=>{const v=pLoad(e),r=(Array.isArray(e.reps)?e.reps:[e.r1,e.r2,e.r3]).reduce((a,b)=>a+(+b||0),0);if(v>0&&r>0)ton+=v*r})}catch(e){}
-    let nN=0,nOk=0;try{const h=JSON.parse(localStorage.getItem('emaxSensHist')||'{}'),end=(()=>{const t=new Date(k+'T12:00:00');t.setDate(t.getDate()+6);return t.toISOString().slice(0,10)})();Object.values(h).forEach(a=>(a||[]).forEach(x=>{if(x.d>=k&&x.d<=end){nN+=x.n||0;nOk+=(x.n||0)-(x.bad||0)}}))}catch(e){}
+    let nN=0,nOk=0;try{const h=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxSensHist')||'{}')),end=(()=>{const t=new Date(k+'T12:00:00');t.setDate(t.getDate()+6);return t.toISOString().slice(0,10)})();Object.values(h).forEach(a=>(a||[]).forEach(x=>{if(x.d>=k&&x.d<=end){nN+=x.n||0;nOk+=(x.n||0)-(x.bad||0)}}))}catch(e){}
     let st=0;try{st=streak()}catch(e){}let ach=0;try{ach=typeof achList==='function'?achList().filter(a=>a.ok).length:0}catch(e){}
     const ups=[];try{Object.entries(pByEx()).forEach(([ex,a])=>{const w=a.filter(e=>wkKey(e.date)===k),b=a.filter(e=>wkKey(e.date)<k);if(!w.length||!b.length)return;const mw=Math.max(...w.map(pLoad)),mb=Math.max(...b.map(pLoad));if(mw>mb)ups.push([ex.split('·').pop().trim(),mb,mw])})}catch(e){}
     return{k,days,rec,ton,nN,nOk,st,ach,ups:ups.slice(0,3),name:(()=>{try{return localStorage.getItem('emaxNombre')||''}catch(e){return''}})()}}
@@ -4058,7 +4058,7 @@ function mgDraw(){const b=$('mgBody');if(!b)return;const S=mgWeek(7),tot=Object.
 function chkStreak(){const d=new Set(checks().map(c=>c.date));let n=0,t=new Date(today()+'T12:00:00');if(!d.has(today()))t=new Date(t-864e5);
   while(d.has(t.toISOString().slice(0,10))){n++;t=new Date(t-864e5)}return n}
 function achList(){const L=logs(),dates=new Set(L.map(e=>e.date));let recs=0;try{recs=recWeek('0000').length}catch(e){}
-  let lr=0;try{lr=JSON.parse(localStorage.getItem(IS_DM?'emaxLearn':'emaxBaseLearn')||'[]').length}catch(e){}
+  let lr=0;try{lr=(x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem(IS_DM?'emaxLearn':'emaxBaseLearn')||'[]')).length}catch(e){}
   let st=0;try{st=streak()}catch(e){}const S=mgWeek(7),grp=MG.filter(([k])=>S[k]>=1).length,cs=chkStreak();
   let full=0;try{const r=rutGet();if(r&&r.days){const by={};L.forEach(e=>{(by[e.date]=by[e.date]||new Set()).add(e.ex)});Object.values(by).forEach(s=>{if(r.days.some(d=>d.ex.length&&d.ex.every(n=>s.has(n))))full++})}}catch(e){}
   const A=[['first','🏁','Primer entreno','Guarda tu primer ejercicio',L.length,1],['ex10','💪','10 ejercicios','Registra 10 ejercicios',L.length,10],['ex100','🦾','100 ejercicios','Registra 100 ejercicios',L.length,100],
@@ -4541,7 +4541,7 @@ function tipCtxNow(){const C={w:{},why:'',wy:{}},add=(k,v,why)=>{C.w[k]=(C.w[k]|
   if(/cu[aá]driceps|femoral|gl[uú]teo|pierna|espalda/i.test(ex))add('hydr',2,'Hoy toca un grupo grande: hidrátate');
   const h=new Date().getHours();if(h<11)add('morning',2);if(h>=20)add('night',2);
   return C}
-function tipSeen(){try{return JSON.parse(localStorage.getItem('emaxTipSeen')||'[]')}catch(e){return[]}}
+function tipSeen(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem('emaxTipSeen')||'[]'))}catch(e){return[]}}
 function tipScore(t,C){let sc=1;for(const k in C.w)if(tipHas(t,k))sc+=C.w[k];
   if(tipHas(t,'pre'))sc*=.3;if(tipHas(t,'post')&&!C.w.post)sc*=.5;
   if(IS_DM&&t[1]==='Dosis Máxima')sc+=1;if(!IS_DM&&t[1]==='Base')sc+=1;return sc}
@@ -4780,7 +4780,7 @@ function card(){const id=current(),e=id&&BYL[id.toLowerCase()],nm=clean($('name'
   $('tecBody').innerHTML=`<div class="tec2"><figure><img data-f="${esc(e.id)}|0" alt="Posición inicial: ${esc(e.n)}"><figcaption>INICIO</figcaption></figure><figure><img data-f="${esc(e.id)}|1" alt="Posición final: ${esc(e.n)}"><figcaption>FINAL</figcaption></figure></div>
    <p class="note" style="margin:8px 0">${esc(e.n)}${e.m?' · trabaja '+esc(e.m):''}</p>
    ${POS_html($('name').value)}<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn tecbtn" data-tec="pick">Cambiar foto</button><button type="button" class="btn tecbtn alt" data-tec="none">Sin foto</button></div>`;fill($('tecBody'))}
-function setImg(v){$('img').value=v;try{const k=CFG.key;const l=JSON.parse(localStorage.getItem(k)||'[]');const nm=$('name').value.trim();let ch=false;l.forEach(s=>{if((s.name||'').trim()===nm&&nm){s.img=v;ch=true}});if(ch)localStorage.setItem(k,JSON.stringify(l))}catch(e){}card()}
+function setImg(v){$('img').value=v;try{const k=CFG.key;const l=(x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem(k)||'[]'));const nm=$('name').value.trim();let ch=false;l.forEach(s=>{if((s.name||'').trim()===nm&&nm){s.img=v;ch=true}});if(ch)localStorage.setItem(k,JSON.stringify(l))}catch(e){}card()}
 function openPick(){PK={g:'',q:clean($('name').value),lim:60};$('tecQ').value=PK.q;$('tecOv').hidden=false;document.body.style.overflow='hidden';drawPick()}
 function closePick(){$('tecOv').hidden=true;document.body.style.overflow=''}
 function drawPick(){const q=nrm(PK.q).split(' ').filter(w=>w&&!STOP.has(w));const G=['Pecho','Espalda','Hombro','Bíceps','Tríceps','Cuádriceps','Femoral y glúteo','Gemelo','Abdomen','Otros'];

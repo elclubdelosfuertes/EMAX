@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261226003345">
+<meta name="emax-build" content="20261226005730">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261226003345';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261226005730';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
@@ -51,6 +51,26 @@ localStorage.setItem(F,'1')}catch(e){}})();</script>
 window.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||t.dataset.ph||/^data:/.test(t.src||''))return;t.dataset.ph='1';t.dataset.src0=t.getAttribute('src')||'';t.alt='';t.src=PH},true);
 window.addEventListener('online',()=>{document.querySelectorAll('img[data-ph]').forEach(i=>{const s=i.dataset.src0;delete i.dataset.ph;if(s)i.src=s})})})();</script>
 <style>/* foto sin dirección: no enseñar el texto roto */img[src=""],img:not([src]){color:transparent;font-size:0}</style>
+<script>/* botón «atrás» de Android con la app instalada: antes cerraba la app de golpe (a mitad de entreno). Ahora cierra primero la ventana abierta, luego vuelve a la primera pestaña y solo después sale */(function(){try{
+var SA=function(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches}catch(e){return false}};
+if(!SA()||/iPhone|iPad|iPod/.test(navigator.userAgent))return;
+var armed=false,home=null;
+function arm(){if(armed)return;try{history.pushState({emaxBack:1},'');armed=true}catch(e){}}
+var CL=/^(✕|×|✖|x$|cerrar|close|salir|exit|listo|done|ahora no|not now|luego|later|cancelar|cancel|volver|back|saltar|skip|omitir)/i;
+function vis(e){if(!e||e.hidden)return false;var s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||+s.opacity===0)return false;var r=e.getBoundingClientRect();return r.width*r.height>=innerWidth*innerHeight*.5}
+function top(){var best=null,bz=-1;document.querySelectorAll('body *').forEach(function(e){if(e.id==='emaxLock'||e.closest('#emaxLock')||e.dataset.noback!==undefined)return;var s;try{s=getComputedStyle(e)}catch(x){return}if(s.position!=='fixed')return;if(!vis(e))return;var z=parseInt(s.zIndex,10)||0;if(z>=bz){bz=z;best=e}});return best}
+function closeIt(o){var bs=[].slice.call(o.querySelectorAll('button,[role=button],a')).filter(function(b){var r=b.getBoundingClientRect();return r.width>0&&r.height>0});var c=null;
+for(var i=0;i<bs.length&&!c;i++){var t=(bs[i].textContent||'').trim(),a=bs[i].getAttribute('aria-label')||'';if(CL.test(t)||/cerrar|close|salir|exit/i.test(a))c=bs[i]}
+if(c){c.click();return true}
+if(o.getAttribute('role')!=='button'){o.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true}return false}
+addEventListener('popstate',function(){armed=false;var lk=document.getElementById('emaxLock');if(lk&&!lk.hidden&&getComputedStyle(lk).display!=='none')return;
+var o=top();if(o){closeIt(o);arm();return}
+var nav=document.querySelector('.nav [data-go]');var cur=document.body.dataset.v;if(home==null&&nav)home=nav.dataset.go;
+if(home&&cur&&cur!==home){var b=document.querySelector('.nav [data-go="'+home+'"]');if(b){b.click();arm();return}}
+/* en la primera pestaña sin nada abierto: el siguiente «atrás» sale de la app */});
+addEventListener('load',function(){setTimeout(function(){var nav=document.querySelector('.nav [data-go]');home=nav?nav.dataset.go:null;arm()},800)});
+document.addEventListener('click',function(e){if(!armed&&e.isTrusted)arm()},true);
+}catch(e){}})();</script>
 </head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
@@ -4759,7 +4779,7 @@ const TOUR=IS_DM?[
  ['2 · Tu máquina y tu carga','En cada ejercicio elige tu máquina (o escribe los discos por lado) y tu peso de trabajo. La app te calcula los calentamientos y los discos.'],
  ['3 · En sala','Metrónomo para la negativa y descanso automático según tu fase. La pantalla se queda encendida.'],
  ['4 · Registra con sinceridad','Apunta tus series y cuántas repeticiones más te cabían. Así la app sabe cuándo subir. Cada semana, pulsa «Mandar mi semana» para tu entrenador.']];
-function tourShow(){let i=0;const o=document.createElement('div');o.id='tourBox';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+function tourShow(){if(document.getElementById('tourBox'))return;let i=0;const o=document.createElement('div');o.id='tourBox';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   o.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:20px';
   const draw=()=>{const [t,x]=TOUR[i],last=i===TOUR.length-1;
     o.innerHTML=`<div style="max-width:420px;width:100%;background:var(--card,#1b1b1b);border:1px solid var(--gold);border-radius:18px;padding:22px;display:grid;gap:14px">

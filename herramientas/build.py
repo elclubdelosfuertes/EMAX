@@ -46,8 +46,8 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method
   /* los vídeos van directos a internet (el móvil pide trozos y no se guardan en caché) */
   if(u.pathname.endsWith('.mp4'))return;
   const page=r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html');
-  /* página: primero internet; si tarda más de 4 s (poca cobertura en el gimnasio) sale la guardada y la nueva se guarda para la próxima */
-  if(page){const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put('./',cp))}return res});e.waitUntil(net.catch(()=>{}));e.respondWith(new Promise(ok=>{let done=false;const fin=x=>{if(!done&&x){done=true;ok(x)}};const t=setTimeout(()=>caches.match('./',{ignoreSearch:true}).then(fin),4000);net.then(res=>{clearTimeout(t);fin(res)}).catch(()=>{clearTimeout(t);caches.match('./',{ignoreSearch:true}).then(h=>fin(h||Response.error()))})}));return}
+  /* página: primero internet; si tarda más de 4 s (poca cobertura en el gimnasio) o si GitHub falla, sale la guardada; la nueva se guarda para la próxima */
+  if(page){const net=fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put('./',cp))}return res});e.waitUntil(net.catch(()=>{}));e.respondWith(new Promise(ok=>{let done=false;const fin=x=>{if(!done&&x){done=true;ok(x)}};const t=setTimeout(()=>caches.match('./',{ignoreSearch:true}).then(fin),4000);net.then(res=>{clearTimeout(t);if(res.ok)fin(res);else caches.match('./',{ignoreSearch:true}).then(h=>fin(h||res))}).catch(()=>{clearTimeout(t);caches.match('./',{ignoreSearch:true}).then(h=>fin(h||Response.error()))})}));return}
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})))});
 """
 def head(name,short):

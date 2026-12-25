@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261225223715">
+<meta name="emax-build" content="20261225231651">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261225223715';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261225231651';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
@@ -37,6 +37,7 @@ L.forEach(s=>{if(!s||s.eq!=='corp')return;const bw=parseFloat(String(s.bw||'').r
 try{const NK=(/Base/i.test(document.title)?'emaxBaseRut':'emaxRut')+'Nx',O=JSON.parse(localStorage.getItem(NK)||'{}')||{};let ch=0;L.forEach(s=>{if(!s||s.eq!=='corp')return;const bw=parseFloat(String(s.bw||'').replace(',','.')),x=O[s.name];if(x&&x.k==='up'&&bw>30){const t=parseFloat(String(x.tm).replace(',','.'));if(t>=bw*0.8){x.tm=Math.max(0,Math.round((t-bw)*2)/2);ch++}}});if(ch)localStorage.setItem(NK,JSON.stringify(O))}catch(x){}if(n){localStorage.setItem(K,JSON.stringify(L));setTimeout(()=>{try{const m=document.createElement('div');m.setAttribute('role','status');m.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#151515;border:1px solid #c9a24a;border-radius:12px;padding:10px 12px;color:#f0ece4;font:14px Inter,system-ui,sans-serif';m.textContent=(window.EMAX_EN?'✅ Fixed the extra load in '+n+' bodyweight exercise(s): it now shows only the added weight.':'✅ Corregido el lastre de '+n+' ejercicio(s) con tu peso: ahora sale solo el peso que te cuelgas.');document.body.appendChild(m);setTimeout(()=>m.remove(),7000)}catch(x){}},1500)}
 localStorage.setItem(F,'1')}catch(e){}})();</script>
 <script>window.EMAX_rutN=t=>String(t==null?'':t).replace(/^\uFEFF/,'').replace(/[\u00a0\u2007\u202f]/g,' ').split(/\r?\n/).map(l=>l.replace(/^\s*(?:>\s?)+/,'')).join('\n').replace(/ [•∙⋅] /g,' · ');</script>
+<style>/* «?» de ayuda: zona de toque más grande sin mover nada */.hq{position:relative}.hq::after{content:'';position:absolute;inset:-11px}</style>
 </head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
@@ -855,7 +856,7 @@ function semText(){
   const who=$('who').value.trim();
   const days=[...new Set(l.map(e=>e.date))];
   let rd=0;try{const r=rutGet();rd=(()=>{if(!r||!r.days)return 0;const b=x=>{const m=x.n.match(/^d[ií]a\s*(\d+)/i);return m?m[1]:x.n},all=new Set(r.days.map(b)),tr=new Set(r.days.filter(x=>!x.rest&&x.ex&&x.ex.length).map(b));return tr.size<all.size?Math.round(7*tr.size/all.size):tr.size})()}catch(e){}
-  let txt=`📊 Mi semana EMAX${who?' · '+who:''}${socio()?' · Socio Nº '+socio():''}\n${dmy(f)} al ${dmy(t)}\n\nEntrené ${days.length} día${days.length===1?'':'s'}${rd?' de los '+rd+' de mi rutina':''} · ${l.length} ejercicio${l.length===1?'':'s'}`;
+  let txt=`📊 Mi semana EMAX${who?' · '+who:''}${socio()?' · Socio Nº '+socio():''}\n${dmy(f)} al ${dmy(t)}\n\nEntrené ${days.length} día${days.length===1?'':'s'}${rd?(days.length>rd?' · mi rutina pide '+rd:' de los '+rd+' de mi rutina'):''} · ${l.length} ejercicio${l.length===1?'':'s'}`;
   if(!l.length)txt+='\n\nEsta semana no he registrado sesiones.';
   days.forEach(d=>{
     const dd=new Date(d+'T12:00:00');txt+=`\n\n*${DSEM[dd.getDay()]} ${dmy(d)}*`;
@@ -2058,7 +2059,7 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
   window.monthText=function(){const f=daysAgo(27),t=today(),who=($('who')&&$('who').value.trim())||'';
     const l=logs().filter(e=>e.date>=f&&e.date<=t).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),days=[...new Set(l.map(e=>e.date))];
     let rd=0;try{const r=rutGet();rd=(()=>{if(!r||!r.days)return 0;const b=x=>{const m=x.n.match(/^d[ií]a\s*(\d+)/i);return m?m[1]:x.n},all=new Set(r.days.map(b)),tr=new Set(r.days.filter(x=>!x.rest&&x.ex&&x.ex.length).map(b));return tr.size<all.size?Math.round(7*tr.size/all.size):tr.size})()}catch(e){}
-    let tx=`📊 Mi mes EMAX${who?' · '+who:''}${socio()?' · Socio Nº '+socio():''}\n${dmy(f)} al ${dmy(t)}\n\nEntrené ${days.length} día${days.length===1?'':'s'}${rd?' de los '+rd*4+' de mi rutina':''} · ${l.length} ejercicio${l.length===1?'':'s'}`;
+    let tx=`📊 Mi mes EMAX${who?' · '+who:''}${socio()?' · Socio Nº '+socio():''}\n${dmy(f)} al ${dmy(t)}\n\nEntrené ${days.length} día${days.length===1?'':'s'}${rd?(days.length>rd*4?' · mi rutina pide '+rd*4:' de los '+rd*4+' de mi rutina'):''} · ${l.length} ejercicio${l.length===1?'':'s'}`;
     if(!l.length)tx+='\n\nEste mes no he registrado sesiones.';
     const by={};l.forEach(e=>{(by[e.ex]=by[e.ex]||[]).push(e)});const prog=[];
     Object.entries(by).forEach(([ex,a])=>{const v0=pLoad(a[0]),v1=pLoad(a[a.length-1]),sh=ex.split('·').pop().trim();
@@ -5028,6 +5029,14 @@ window.EMAX_ayPre=function(){try{const NK=(/Base/i.test(document.title)?'emaxBas
  if(x.k==='up'&&/de ayuda|assist/i.test(String(x.tm||''))){const m=String(x.tm).replace(',','.').match(/\d+(?:\.\d+)?/);if(m)ld.value='ay. '+m[0].replace('.',',')}
  else if(x.k==='up'&&/sin ayuda|bodyweight/i.test(String(x.tm||'')))ld.value='0';
  else if(/^\s*ay/i.test(String(x.load||''))&&(x.k==='cons'||x.k==='keep'))ld.value=x.load}catch(e){}};</script>
+<script>/* fechas del futuro: el calendario no deja elegirlas y, si se cuelan, no se guarda */
+(function(){const td=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};const ids=['lDate','btDate','ckDate'];
+const setMax=()=>ids.forEach(i=>{const e=document.getElementById(i);if(e)e.max=td()});setMax();document.addEventListener('focusin',e=>{if(ids.includes(e.target.id))setMax()});
+[['logSave','lDate','logMsg'],['btSave','btDate','btMsg'],['ckSave','ckDate','ckMsg']].forEach(([b,d,m])=>{const B=document.getElementById(b);if(!B)return;B.addEventListener('click',ev=>{const D=document.getElementById(d);if(D&&D.value&&D.value>td()){ev.stopImmediatePropagation();ev.preventDefault();const M=document.getElementById(m);const t=window.EMAX_EN?'⚠️ That date is in the future: pick today or an earlier day.':'⚠️ Esa fecha es del futuro: pon hoy o un día anterior.';if(M)M.textContent=t;else alert(t)}},true)})})();</script>
+<script>/* peso del check-in muy distinto del último (¿8,0 en vez de 80?): pide confirmar */
+(function(){const B=document.getElementById('ckSave');if(!B)return;let arm='',at=0;
+B.addEventListener('click',ev=>{try{const w=parseFloat(String((document.getElementById('ckW')||{}).value||'').replace(',','.'));if(!(w>0))return;let C=[];try{C=JSON.parse(localStorage.getItem('emaxCheck')||'[]')}catch(x){}const d=(document.getElementById('ckDate')||{}).value||'';const prev=C.filter(c=>c&&+c.w>0&&c.date!==d).sort((a,b)=>a.date<b.date?1:-1)[0];if(!prev)return;const p=+prev.w;
+ if(Math.abs(w-p)/p<0.12)return;const k=String(w);if(arm===k&&Date.now()-at<8000){arm='';return}ev.stopImmediatePropagation();ev.preventDefault();arm=k;at=Date.now();const M=document.getElementById('ckMsg');const f=x=>String(x).replace('.',',');const t=window.EMAX_EN?`⚠️ You entered ${f(w)} kg and last time it was ${f(p)} kg. Is that right? If so, tap Save again.`:`⚠️ Has puesto ${f(w)} kg y la última vez ${f(p)} kg. ¿Está bien? Si es así, pulsa Guardar otra vez.`;if(M)M.textContent=t}catch(x){}},true)})();</script>
 
 <script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */
 (function(){

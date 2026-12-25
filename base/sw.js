@@ -1,5 +1,5 @@
 /* EMAX: funciona sin conexión. La página se pide primero a internet (para tener siempre la última versión) y si no hay, sale la guardada. Fotos, voces y ejercicios se guardan al verlos. */
-const C='emax-20261225235110';
+const C='emax-20261226002246';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','ex.json']).catch(()=>{})));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('emax-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* sin cobertura: el detector de la cámara (MediaPipe) y las letras se guardan la primera vez que se usan */

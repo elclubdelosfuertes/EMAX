@@ -79,7 +79,7 @@ def build(src,dst,name,short,shim,label):
     j=s.rfind('</body>');s=s[:j]+INST+s[j:]
     os.makedirs(os.path.join(OUT,dst),exist_ok=True)
     open(os.path.join(OUT,dst,'index.html'),'w').write(s)
-    json.dump({"name":name,"short_name":short,"scope":"./","display":"standalone","background_color":"#121212","theme_color":"#121212",
+    json.dump({"name":name,"short_name":short,"id":"./","start_url":"./","scope":"./","display":"standalone","lang":"es","background_color":"#121212","theme_color":"#121212",
       "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
       open(os.path.join(OUT,dst,'manifest.json'),'w'),ensure_ascii=False)
     for sz in (180,192,512):icon(sz,label).save(os.path.join(OUT,dst,f'icon-{sz}.png'))

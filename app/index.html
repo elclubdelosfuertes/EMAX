@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261225174505">
+<meta name="emax-build" content="20261225183535">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261225174505';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261225183535';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
@@ -36,6 +36,7 @@ window.EMAX_dOL=function(D,n,e){const c=[];D.forEach((d,j)=>{if(d&&d.ex&&d.ex.in
 L.forEach(s=>{if(!s||s.eq!=='corp')return;const bw=parseFloat(String(s.bw||'').replace(',','.')),tm=parseFloat(String(s.tm||'').replace(',','.'));if(bw>30&&tm>=bw*0.8){const v=Math.max(0,Math.round((tm-bw)*2)/2);s.tm=String(v);n++}});
 try{const NK=(/Base/i.test(document.title)?'emaxBaseRut':'emaxRut')+'Nx',O=JSON.parse(localStorage.getItem(NK)||'{}')||{};let ch=0;L.forEach(s=>{if(!s||s.eq!=='corp')return;const bw=parseFloat(String(s.bw||'').replace(',','.')),x=O[s.name];if(x&&x.k==='up'&&bw>30){const t=parseFloat(String(x.tm).replace(',','.'));if(t>=bw*0.8){x.tm=Math.max(0,Math.round((t-bw)*2)/2);ch++}}});if(ch)localStorage.setItem(NK,JSON.stringify(O))}catch(x){}if(n){localStorage.setItem(K,JSON.stringify(L));setTimeout(()=>{try{const m=document.createElement('div');m.setAttribute('role','status');m.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#151515;border:1px solid #c9a24a;border-radius:12px;padding:10px 12px;color:#f0ece4;font:14px Inter,system-ui,sans-serif';m.textContent=(window.EMAX_EN?'✅ Fixed the extra load in '+n+' bodyweight exercise(s): it now shows only the added weight.':'✅ Corregido el lastre de '+n+' ejercicio(s) con tu peso: ahora sale solo el peso que te cuelgas.');document.body.appendChild(m);setTimeout(()=>m.remove(),7000)}catch(x){}},1500)}
 localStorage.setItem(F,'1')}catch(e){}})();</script>
+<script>window.EMAX_rutN=t=>String(t==null?'':t).replace(/^\uFEFF/,'').replace(/[\u00a0\u2007\u202f]/g,' ').split(/\r?\n/).map(l=>l.replace(/^\s*(?:>\s?)+/,'')).join('\n').replace(/ [•∙⋅] /g,' · ');</script>
 </head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
@@ -636,7 +637,7 @@ let rutD=0,rutCur='';try{rutD=+localStorage.getItem(RUT.key+'D')||0}catch(e){}
 const rutShort=n=>String(n).includes(' · ')?String(n).split(' · ').slice(1).join(' · '):String(n);
 const rutUnit=s=>s.eq==='pila'?(s.unitS==='lb'?' lb':' (pila)'):s.eq==='manc'?' kg por mancuerna':s.eq==='corp'?' kg de lastre':' kg';
 const rutHasTM=s=>s&&s.tm!==''&&s.tm!=null&&isFinite(+s.tm)&&+s.tm!==0;
-function rutImport(txt){
+function rutImport(txt){txt=window.EMAX_rutN?EMAX_rutN(txt):txt;
   const lines=String(txt).split(/\r?\n/).map(x=>x.trim().replace(/^[*_~]+|[*_~]+$/g,'').trim()).filter(Boolean);
   const days=[],l=rutEj();let cur=null,fase=null,ok=0,bad=0,lastG0=null;
   lines.forEach(x=>{
@@ -699,7 +700,7 @@ function rutPick(nm){const l=rutEj(),i=l.findIndex(y=>y.name===nm);if(i<0)return
 function rutTM(v){const l=rutEj(),i=l.findIndex(y=>y.name===rutCur);if(i<0)return;l[i].tm=v;rutEjSet(l);
   if($('name').value===rutCur){$('tm').value=v;try{calc();store()}catch(e){}}
   const sm=document.querySelector('.rutI.on small');if(sm){const ok=rutHasTM(l[i]);sm.className=ok?'':'warn';sm.textContent=ok?'Efectivas: '+String(v).replace('.',',')+rutUnit(l[i]):'Falta tu carga'}}
-function rutDo(t){const r=rutImport(t);
+function rutDo(t){t=window.EMAX_rutN?EMAX_rutN(t):t;const r=rutImport(t);
   if(!r.ok){$('rutMsg').textContent='No he encontrado ejercicios en lo que has pegado. Pega el mensaje entero de tu entrenador.';return}
   $('rutTxt').value='';$('rutTxt').hidden=true;$('rutMsg').textContent=`Rutina guardada: ${r.days} día${r.days>1?'s':''} y ${r.ok} ejercicios.`+(r.bad?` ${r.bad} líneas no entendidas.`:'');
   try{drawSaved()}catch(e){}drawRut()}
@@ -708,7 +709,7 @@ function myMachDraw(){let d=null;try{d=JSON.parse(localStorage.getItem('emaxMyMa
   ['presetD','presetS'].forEach(id=>{const sel=document.getElementById(id);if(!sel)return;const old=sel.querySelector('optgroup[data-my]');if(old)old.remove();if(!d||!d.M)return;
     const L=d.M.filter(m=>(m.t==='discos')===(id==='presetD'));if(!L.length)return;const og=document.createElement('optgroup');og.dataset.my='1';og.label='⭐ Tu gimnasio'+(d.g?' · '+d.g:'');
     og.innerHTML=L.map(m=>`<option value="${esc(m.v)}">${esc(m.n)}</option>`).join('');sel.insertBefore(og,sel.children[1]||null)})}
-{const _rd=rutDo;rutDo=function(t){try{const M=[];String(t).split(/\r?\n/).forEach(l=>{const m=l.match(/^#\s*m[aá]quina:\s*(.+?)\s*\|\s*(discos|pila)\s*\|\s*([\d.|]+)/i);if(m)M.push({n:m[1],t:m[2].toLowerCase(),v:m[3]})});
+{const _rd=rutDo;rutDo=function(t){t=window.EMAX_rutN?EMAX_rutN(t):t;try{const M=[];String(t).split(/\r?\n/).forEach(l=>{const m=l.match(/^#\s*m[aá]quina:\s*(.+?)\s*\|\s*(discos|pila)\s*\|\s*([\d.|]+)/i);if(m)M.push({n:m[1],t:m[2].toLowerCase(),v:m[3]})});
   const lg=(String(t).match(/^#\s*(?:idioma|language):\s*(en|es)/im)||[])[1];if(lg&&(lg==='en')!==!!window.EMAX_EN){try{localStorage.setItem('emaxLang',lg)}catch(e){}setTimeout(()=>location.reload(),1500)}
   const g=((String(t).match(/^#\s*gimnasio:\s*(.+)$/im)||[])[1]||'').trim();if(M.length||g){localStorage.setItem('emaxMyMach',JSON.stringify({g,M}));myMachDraw()}}catch(e){}return _rd.apply(this,arguments)}}
 setTimeout(myMachDraw,0);
@@ -750,7 +751,7 @@ $('gym').addEventListener('change',()=>{try{localStorage.setItem('emaxGym',$('gy
 const today=()=>{const d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dmy=s=>{const [y,m,d]=String(s).split('-');return d&&m?`${d}/${m}`:s};
 function logs(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage.getItem('emaxLog')||'[]'))}catch(e){return[]}}
-function saveLogs(l){try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){}
+function saveLogs(l){window.__dOLc=null;try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){}
   // memoria del navegador llena: libero lo que no es imprescindible (registros del sensor antiguos, pausas, pulso) y lo vuelvo a intentar
   try{['emaxBrLog','emaxCdPulse','emaxCamWarm'].forEach(k=>localStorage.removeItem(k));const h=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxSensHist')||'{}'));Object.keys(h).forEach(k=>h[k]=(h[k]||[]).slice(-8));localStorage.setItem('emaxSensHist',JSON.stringify(h))}catch(e){}
   try{localStorage.setItem('emaxLog',JSON.stringify(l));return true}catch(e){return false}}
@@ -758,7 +759,7 @@ function saveLogs(l){try{localStorage.setItem('emaxLog',JSON.stringify(l));retur
 function lDateAuto(){const el=$('lDate');if(!el)return;const td=today();if(!el.value){el.value=td;el.dataset.auto=td;return}
   if(el.dataset.auto&&el.value===el.dataset.auto&&el.value!==td){let lt=0;try{logs().forEach(e=>{if(e.date===el.value){const t=parseInt(e.id,36);if(t>lt)lt=t}})}catch(e){}if(Date.now()-lt>4*3600e3){el.value=td;el.dataset.auto=td}}}
 try{document.getElementById('lDate').addEventListener('input',e=>{delete e.target.dataset.auto})}catch(e){}
-function syncLogDefaults(){lDateAuto();if(window._effTxt&&!$('lLoad').dataset.touched)$('lLoad').value=window._effTxt}
+function syncLogDefaults(){try{setTimeout(()=>{window.EMAX_ayPre&&EMAX_ayPre()},0)}catch(e){}lDateAuto();if(window._effTxt&&!$('lLoad').dataset.touched)$('lLoad').value=window._effTxt}
 $('lLoad').addEventListener('input',()=>{$('lLoad').dataset.touched='1'});
 
 // esfuerzo percibido por serie: 7 a 9
@@ -1292,7 +1293,7 @@ function engDraw(){
   engDraw();
 })();
 // número de socio desde la rutina: línea «# socio:12»
-{const rd=window.rutDo;if(typeof rd==='function'){window.rutDo=function(t){try{const m=String(t||'').match(/#\s*socio\s*:\s*(\d{1,5})/i);if(m){localStorage.setItem('emaxSocio',m[1].padStart(3,'0'));engDraw()}}catch(e){}return rd.apply(this,arguments)}}}
+{const rd=window.rutDo;if(typeof rd==='function'){window.rutDo=function(t){t=window.EMAX_rutN?EMAX_rutN(t):t;try{const m=String(t||'').match(/#\s*socio\s*:\s*(\d{1,5})/i);if(m){localStorage.setItem('emaxSocio',m[1].padStart(3,'0'));engDraw()}}catch(e){}return rd.apply(this,arguments)}}}
 // ---------- récords personales y aviso de descarga por fatiga ----------
 function recReps(e){return e.reps?e.reps.reduce((t,x)=>t+(+x||0),0):(+e.r1||0)+(+e.r2||0)}
 function recCheck(e){// ¿esta sesión es récord respecto a todas las anteriores de ese ejercicio?
@@ -2392,7 +2393,7 @@ lay();setInterval(qDraw,700);qDraw();
 window.addEventListener('load',()=>{lay();qDraw()});
 })();
 // la rutina trae el cardio de cada día de entreno («# cardio: …» tras sus ejercicios)
-{const _ri3=rutImport;rutImport=function(txt){const H=[];let last=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();let m=x.match(/^==\s*(.+)$/);if(m){last={n:m[1].trim(),rest:/descanso/i.test(m[1]),has:0,c:''};H.push(last);return}
+{const _ri3=rutImport;rutImport=function(txt){txt=window.EMAX_rutN?EMAX_rutN(txt):txt;const H=[];let last=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();let m=x.match(/^==\s*(.+)$/);if(m){last={n:m[1].trim(),rest:/descanso/i.test(m[1]),has:0,c:''};H.push(last);return}
     m=x.match(/^#\s*cardio:\s*(.+)$/i);if(m&&last)last.c=m[1].trim();{const q=x.match(/^#\s*sexo:\s*([mf])/i);if(q)try{localStorage.setItem('emaxSexo',JSON.stringify(q[1].toLowerCase()))}catch(e){}const p=x.match(/^#\s*peso:\s*([\d.,]+)/i);if(p)try{localStorage.setItem('emaxPesoRef',JSON.stringify(parseFloat(p[1].replace(',','.'))))}catch(e){}}if(last&&!x.startsWith('#')&&x.includes('|'))last.has=1});
   const r=_ri3(txt);try{if(r&&r.ok&&H.some(h=>h.c)){const R0=JSON.parse(localStorage.getItem(RUT.key)||'null');if(R0&&R0.days){const used=new Set();
     H.forEach(h=>{if(!h.has||!h.c)return;const i=R0.days.findIndex((d,j)=>!used.has(j)&&!d.rest&&String(d.n).trim()===h.n);if(i<0)return;used.add(i);R0.days[i].cardio=h.c});
@@ -4010,11 +4011,11 @@ function isoTick(){cancelAnimationFrame(ISO.raf);const el=$('isoT');if(!ISO.run|
   else{const h=Math.floor(t-ISO.prep);if(el.dataset.h!==String(h)){el.dataset.h=h;el.textContent=Math.floor(h/60)+':'+String(h%60).padStart(2,'0');if(h===0)try{beep(990,.25);buzz(200)}catch(e){}if(h===a)try{beep(880,.15);buzz([80,60,80])}catch(e){}if(h===z){try{beep(1200,.4);buzz([200,100,200])}catch(e){}}if(h>=z+120){isoStop();return}}}
   ISO.raf=requestAnimationFrame(isoTick)}
 function isoStop(){const t=(performance.now()-ISO.t0)/1000-ISO.prep;ISO.run=0;cancelAnimationFrame(ISO.raf);if(t>=3){ISO.sets.push(Math.round(t));try{if(typeof rStart==='function')rStart(60)}catch(e){}}isoDraw()}
-{const _ri=rutImport;rutImport=function(txt){const R={},T={},N={},PL={};let DK=-1,HK=-1,KEEP=[];{let cur=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();const m=x.match(/^==\s*(.+)$/);if(m){cur={r:/descanso/i.test(m[1]),h:0};KEEP.push(cur);return}if(cur&&!x.startsWith('#')&&x.includes('|'))cur.h=1})}const t2=String(txt||'').split(/\r?\n/).map(l=>{if(/^\s*==/.test(l)){HK++;const k=KEEP[HK];DK=k&&(k.h||k.r)?KEEP.slice(0,HK+1).filter(q=>q.h||q.r).length-1:-1}if(!l.includes('|'))return l;const nm=l.split('|')[0].trim().replace(/^[*_~]+|[*_~]+$/g,'').trim();
+{const _ri=rutImport;rutImport=function(txt){txt=window.EMAX_rutN?EMAX_rutN(txt):txt;const R={},T={},N={},PL={};let DK=-1,HK=-1,KEEP=[];{let cur=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();const m=x.match(/^==\s*(.+)$/);if(m){cur={r:/descanso/i.test(m[1]),h:0};KEEP.push(cur);return}if(cur&&!x.startsWith('#')&&x.includes('|'))cur.h=1})}const t2=String(txt||'').split(/\r?\n/).map(l=>{if(/^\s*==/.test(l)){HK++;const k=KEEP[HK];DK=k&&(k.h||k.r)?KEEP.slice(0,HK+1).filter(q=>q.h||q.r).length-1:-1}if(!l.includes('|'))return l;const nm=l.split('|')[0].trim().replace(/^[*_~]+|[*_~]+$/g,'').trim();
     l=l.replace(/\|\s*desc:(\d+)\s*/i,(m0,v)=>{R[nm]=+v;if(DK>=0)R[nm+'@'+DK]=+v;return''}).replace(/\|\s*plan:([^|]+?)\s*(?=\||$)/i,(m0,v)=>{PL[nm]=v.trim();if(DK>=0)PL[nm+'@'+DK]=v.trim();return''}).replace(/\|\s*seg:(\d+)-(\d+)(?:x(\d+))?\s*/i,(m0,a,b,c)=>{T[nm]=[+a,+b];if(c)N[nm]=+c;return''});return l}).join('\n');
   const r=_ri(t2);try{if(r&&r.ok){if(Object.keys(R).length){const m=arMap();Object.keys(m).forEach(k=>{if(k.includes('@'))delete m[k]});Object.assign(m,R);localStorage.setItem('emaxRestEx',JSON.stringify(m))}if(Object.keys(PL).length){const m=isoLS('emaxPlanEx',{});Object.keys(m).forEach(k=>{if(k.includes('@'))delete m[k]});Object.assign(m,PL);isoSV('emaxPlanEx',m)}if(Object.keys(T).length){const m=isoLS('emaxIsoT',{});Object.assign(m,T);isoSV('emaxIsoT',m);const q=isoLS('emaxIsoN',{});Object.assign(q,N);isoSV('emaxIsoN',q)}}}catch(e){}return r}}
 // días de descanso del plan: se guardan en su sitio dentro de la rutina
-{const _ri2=rutImport;rutImport=function(txt){const H=[];let last=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();let m=x.match(/^==\s*(.+)$/);if(m){last={n:m[1].trim(),rest:/descanso/i.test(m[1])};H.push(last);return}
+{const _ri2=rutImport;rutImport=function(txt){txt=window.EMAX_rutN?EMAX_rutN(txt):txt;const H=[];let last=null;String(txt||'').split(/\r?\n/).forEach(x=>{x=x.trim();let m=x.match(/^==\s*(.+)$/);if(m){last={n:m[1].trim(),rest:/descanso/i.test(m[1])};H.push(last);return}
     m=x.match(/^#\s*nota:\s*(.+)$/i);if(m&&last)last.note=m[1].trim();if(last&&!x.startsWith('#')&&x.includes('|'))last.has=1});
   const r=_ri2(txt);try{if(r&&r.ok&&H.some(h=>h.rest&&!h.has)){const R0=JSON.parse(localStorage.getItem(RUT.key)||'null');if(R0&&R0.days){const out=[];let k=0;
     H.forEach(h=>{if(h.rest&&!h.has)out.push({n:h.n,ex:[],rest:1,note:h.note||''});else if(h.has&&R0.days[k])out.push(R0.days[k++])});while(k<R0.days.length)out.push(R0.days[k++]);
@@ -4130,7 +4131,7 @@ function bkRemind(){let b=$('bkRem');const L=logs().length;let at='',snz='';try{
   sel.addEventListener('change',()=>{try{localStorage.setItem('emaxStartSel',sel.value)}catch(e){}draw()});
   $('name').addEventListener('input',draw);const ad=arDraw;arDraw=function(){ad.apply(this,arguments);try{draw()}catch(e){}};
   // en la rutina: «| inicio: sube» o «| inicio: baja»
-  if(typeof rutDo==='function'){const r0=rutDo;window.rutDo=rutDo=function(t){try{const m=mStartMap();String(t||'').split(/\r?\n/).forEach(x=>{if(!x.includes('|'))return;const p=x.split('|').map(y=>y.trim()),k=p.find(y=>/^inicio:/i.test(y));if(k&&p[0])m[p[0]]=/sub/i.test(k)?'sube':'baja'});localStorage.setItem('emaxStartMap',JSON.stringify(m))}catch(e){}return r0.apply(this,arguments)}}
+  if(typeof rutDo==='function'){const r0=rutDo;window.rutDo=rutDo=function(t){t=window.EMAX_rutN?EMAX_rutN(t):t;try{const m=mStartMap();String(t||'').split(/\r?\n/).forEach(x=>{if(!x.includes('|'))return;const p=x.split('|').map(y=>y.trim()),k=p.find(y=>/^inicio:/i.test(y));if(k&&p[0])m[p[0]]=/sub/i.test(k)?'sube':'baja'});localStorage.setItem('emaxStartMap',JSON.stringify(m))}catch(e){}return r0.apply(this,arguments)}}
   draw()})();
 // ---------- «Tu entrenador te explica»: fase, agujetas, fuerza y descanso según tus datos ----------
 function coachMsgs(){const L=logs(),C=checks().slice().sort((a,b)=>a.date<b.date?-1:1),td=today(),M=[];if(!L.length&&!C.length)return M;
@@ -4987,8 +4988,8 @@ function add(){const bar=document.getElementById('cpgBar');if(!bar||document.get
 setInterval(add,1500);document.addEventListener('DOMContentLoaded',add);})();</script>
 <script>/* pegar rutina: tolera espacios duros, citas «> » de WhatsApp/correo y viñetas • en vez de · */
 (function(){const N=t=>String(t==null?'':t).replace(/^\uFEFF/,'').replace(/[\u00a0\u2007\u202f]/g,' ').split(/\r?\n/).map(l=>l.replace(/^\s*(?:>\s?)+/,'')).join('\n').replace(/ [•∙⋅] /g,' · ');
-if(typeof rutImport==='function'){const _i=rutImport;rutImport=function(t){return _i.call(this,N(t))}}
-if(typeof rutDo==='function'){const _d=rutDo;rutDo=function(t){return _d.call(this,N(t))};try{window.rutDo=rutDo}catch(e){}}})();</script>
+if(typeof rutImport==='function'){const _i=rutImport;rutImport=function(t){t=window.EMAX_rutN?EMAX_rutN(t):t;return _i.call(this,N(t))}}
+if(typeof rutDo==='function'){const _d=rutDo;rutDo=function(t){t=window.EMAX_rutN?EMAX_rutN(t):t;return _d.call(this,N(t))};try{window.rutDo=rutDo}catch(e){}}})();</script>
 <script>/* Borrar una sesión del historial: segundo toque para confirmar y «Deshacer» 15 s */
 (function(){const h=document.getElementById('hist');if(!h||typeof logs!=='function'||typeof saveLogs!=='function')return;let armId='',armAt=0;const EN=()=>!!window.EMAX_EN;
 h.addEventListener('click',ev=>{const b=ev.target.closest('.x');if(!b)return;const id=b.dataset.id;
@@ -5015,6 +5016,18 @@ sv.addEventListener('click',()=>{setTimeout(()=>{try{const L=logs();const e=L[L.
  const m=document.getElementById('logMsg');if(m)m.textContent=(EN()?'📈 Next session with less help: ':'📈 La próxima sesión, menos ayuda: ')+t+(nx<=0?(EN()?'. If you get 5 reps with your bodyweight, tell César.':'. Si sacas 5 repeticiones con tu peso, díselo a César.'):'.');
 }catch(x){}},60)})})();</script>
 <script>try{if(typeof saveLogs==='function'){const _sl=saveLogs;saveLogs=function(){window.__dOLc=null;return _sl.apply(this,arguments)}}}catch(e){}</script>
+<script>/* carga rara al guardar (¿un cero de más o de menos?): pide confirmar con un segundo toque */
+(function(){const sv=document.getElementById('logSave');if(!sv||typeof logs!=='function')return;let armK='',armAt=0;const EN=()=>!!window.EMAX_EN;
+const num=t=>{const m=String(t||'').replace(',','.').match(/\d+(?:\.\d+)?/);return m?+m[0]:NaN};
+sv.addEventListener('click',e=>{try{const ld=(document.getElementById('lLoad')||{}).value||'',ex=((document.getElementById('name')||{}).value||'').trim();const v=num(ld);if(!ex||!(v>0))return;
+ const ps=logs().filter(x=>x.ex===ex&&x.load).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,3).map(x=>num(x.load)).filter(x=>x>0);if(!ps.length)return;const far=q=>{const r=v/q;return (r>=1.6||r<=0.5)&&Math.abs(v-q)>=8};if(!ps.every(far))return;const p=ps[0];const k=ex+'|'+ld;if(armK===k&&Date.now()-armAt<8000){armK='';return}
+ e.stopImmediatePropagation();e.preventDefault();armK=k;armAt=Date.now();const m=document.getElementById('logMsg');const f=x=>String(x).replace('.',',');
+ if(m)m.textContent=EN()?`⚠️ You entered ${f(v)} and last time it was ${f(p)}. Is that right? If so, tap Save again.`:`⚠️ Has puesto ${f(v)} y la última vez fue ${f(p)}. ¿Está bien? Si es así, pulsa Guardar otra vez.`}catch(x){}},true)})();</script>
+<script>/* ejercicios con ayuda: Registrar ya trae puesta la ayuda que toca (la que dijo «Próxima sesión») */
+window.EMAX_ayPre=function(){try{const NK=(/Base/i.test(document.title)?'emaxBaseRut':'emaxRut')+'Nx';const ld=document.getElementById('lLoad'),ex=((document.getElementById('name')||{}).value||'').trim();if(!ld||ld.dataset.touched||!ex)return;let o={};try{o=JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(x){}const x=o[ex];if(!x)return;
+ if(x.k==='up'&&/de ayuda|assist/i.test(String(x.tm||''))){const m=String(x.tm).replace(',','.').match(/\d+(?:\.\d+)?/);if(m)ld.value='ay. '+m[0].replace('.',',')}
+ else if(x.k==='up'&&/sin ayuda|bodyweight/i.test(String(x.tm||'')))ld.value='0';
+ else if(/^\s*ay/i.test(String(x.load||''))&&(x.k==='cons'||x.k==='keep'))ld.value=x.load}catch(e){}};</script>
 
 <script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */
 (function(){

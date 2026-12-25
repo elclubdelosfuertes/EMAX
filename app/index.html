@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261225164220">
+<meta name="emax-build" content="20261225171607">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261225164220';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261225171607';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
@@ -31,6 +31,11 @@ window.EMAX_dOL=function(D,n,e){const c=[];D.forEach((d,j)=>{if(d&&d.ex&&d.ex.in
  for(const dd of dates){const all=D.map((d,j)=>j).filter(j=>D[j].ex&&D[j].ex.length);const u=score(byD[dd],all);if(u.length===1&&D[u[0]].ex.some(x=>byD[dd].has(x))){const p=u[0];return w.slice().sort((a,b)=>((a-p+N)%N||N)-((b-p+N)%N||N))[0]}}
  return w[0]};</script>
 <script>window.EMAX_dec=x=>{const t=String(x==null?'':x);return (window.EMAX_EN||/^en/i.test((()=>{try{return localStorage.getItem('emaxLang')||''}catch(e){return ''}})()))?t:t.replace(/(\d)\.(\d)/g,'$1,$2')};</script>
+<script>/* reparación única: un fallo antiguo guardaba como LASTRE el peso total (tu peso + lastre) al subir en dominadas/fondos. Si el lastre guardado es casi tu peso corporal, se corrige */
+(function(){try{const K=/Base/i.test(document.title)?'emaxBaseEj':'emaxEj',F='emaxFixLastre1';if(localStorage.getItem(F))return;const L=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(L))return;let n=0;
+L.forEach(s=>{if(!s||s.eq!=='corp')return;const bw=parseFloat(String(s.bw||'').replace(',','.')),tm=parseFloat(String(s.tm||'').replace(',','.'));if(bw>30&&tm>=bw*0.8){const v=Math.max(0,Math.round((tm-bw)*2)/2);s.tm=String(v);n++}});
+try{const NK=(/Base/i.test(document.title)?'emaxBaseRut':'emaxRut')+'Nx',O=JSON.parse(localStorage.getItem(NK)||'{}')||{};let ch=0;L.forEach(s=>{if(!s||s.eq!=='corp')return;const bw=parseFloat(String(s.bw||'').replace(',','.')),x=O[s.name];if(x&&x.k==='up'&&bw>30){const t=parseFloat(String(x.tm).replace(',','.'));if(t>=bw*0.8){x.tm=Math.max(0,Math.round((t-bw)*2)/2);ch++}}});if(ch)localStorage.setItem(NK,JSON.stringify(O))}catch(x){}if(n){localStorage.setItem(K,JSON.stringify(L));setTimeout(()=>{try{const m=document.createElement('div');m.setAttribute('role','status');m.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:#151515;border:1px solid #c9a24a;border-radius:12px;padding:10px 12px;color:#f0ece4;font:14px Inter,system-ui,sans-serif';m.textContent=(window.EMAX_EN?'✅ Fixed the extra load in '+n+' bodyweight exercise(s): it now shows only the added weight.':'✅ Corregido el lastre de '+n+' ejercicio(s) con tu peso: ahora sale solo el peso que te cuelgas.');document.body.appendChild(m);setTimeout(()=>m.remove(),7000)}catch(x){}},1500)}
+localStorage.setItem(F,'1')}catch(e){}})();</script>
 </head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
@@ -518,7 +523,7 @@ function verdict(ctx){
   if(r1>=6&&r2>=6&&!cab7&&!six2){
     v.className='verdict';v.innerHTML=`<span class="v">${r1} + ${r2} · CONSOLIDA</span>6 + 6 al límite, sin una repetición más: repite esta misma carga la próxima sesión. Si vuelves a cerrar 6 + 6 (o te cabe la 7.ª), toca subir.`;
   }else if(r1>=6&&r2>=6){
-    const n=fit(ctx.o,ctx.T+j[0],'ceil');window._upTM=n.v;
+    const n=fit(ctx.o,ctx.T+j[0],'ceil');window._upTM=(eq==='corp'?Math.round((n.v-(num('bw')||0))*100)/100:n.v);
     const txt=eq==='corp'?n.how:`${f2(n.v)} ${ctx.u} (${esc(n.how)})`;
     v.className='verdict up';v.innerHTML=`<span class="v">${r1} + ${r2} · SUBE</span>El salto que te toca es de ${f2(j[0])} a ${f2(j[1])} kg. Con tu equipo, tu nuevo TM es: <b>${txt}</b>. ${cab7n>=2?'<b>Subida obligada:</b> te cabía la 7.ª en las dos.':cab7?'Te cabía la 7.ª en una serie: ya es señal de subir.':'Segunda sesión seguida con 6 + 6: carga consolidada.'} Vuelve a empezar desde 5 repeticiones.`;
   }else if(r1<5||r2<5){
@@ -942,7 +947,7 @@ function bkShow(o){const m=$('bkMsg');if(!o){m.textContent='Eso no parece una co
 
 
 // ---------- progreso por ejercicio + aviso de estancamiento ----------
-const pLoad=e=>{const t=String(e.load||''),m=t.replace(',','.').match(/-?\d+(?:\.\d+)?/);if(!m)return NaN;const v=+m[0];return /ay\.|ayuda|assist/i.test(t)?-Math.abs(v):v},pTxt=(v,e)=>{const g=x=>String(Math.round(x*100)/100).replace('.',',');return v<0?g(-v)+(window.EMAX_EN?' kg assist':' kg de ayuda'):g(v)+(e&&/lb/i.test(e.load||'')?' lb':' kg')};
+const pLoad=e=>{const t=String(e.load||''),m=t.replace(',','.').match(/-?\d+(?:\.\d+)?/);if(!m)return NaN;const v=+m[0];return /ay\.|ayuda|assist|asist/i.test(t)?-Math.abs(v):v},pTxt=(v,e)=>{const g=x=>String(Math.round(x*100)/100).replace('.',',');return v<0?g(-v)+(window.EMAX_EN?' kg assist':' kg de ayuda'):g(v)+(e&&/lb/i.test(e.load||'')?' lb':' kg')};
 const pTop=e=>e.reps?e.reps.every((x,i)=>x>=(i>=2?(e.lo||0):(e.hi||99))):(e.r1>=6&&e.r2>=6);
 function pByEx(){const by={};logs().forEach(e=>{if(isFinite(pLoad(e)))(by[e.ex]=by[e.ex]||[]).push(e)});Object.values(by).forEach(a=>a.sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:0));return by}
 function stuckList(){
@@ -4997,6 +5002,18 @@ h.addEventListener('click',ev=>{const b=ev.target.closest('.x');if(!b)return;con
 (function(){const EN=()=>!!window.EMAX_EN;const arm=new WeakMap();
 document.addEventListener('click',e=>{const b=e.target.closest('#del,#musDel');if(!b)return;const t=arm.get(b);if(t&&Date.now()-t<4000){arm.delete(b);if(b.dataset.oldTxt!=null){b.textContent=b.dataset.oldTxt;delete b.dataset.oldTxt}return}
  e.stopImmediatePropagation();e.preventDefault();arm.set(b,Date.now());if(b.dataset.oldTxt==null)b.dataset.oldTxt=b.textContent;b.textContent=EN()?'Sure? Tap again':'¿Seguro? Toca otra vez';setTimeout(()=>{if(arm.get(b)&&Date.now()-arm.get(b)>=3900){arm.delete(b);if(b.dataset.oldTxt!=null){b.textContent=b.dataset.oldTxt;delete b.dataset.oldTxt}}},4000)},true)})();</script>
+<script>/* dominadas/fondos con ayuda: cuando cierra el tope dos sesiones seguidas, la próxima va con MENOS ayuda (hasta quitarla) */
+(function(){const sv=document.getElementById('logSave');if(!sv||typeof logs!=='function')return;const NK=(document.getElementById('lR3')?'emaxBaseRut':'emaxRut')+'Nx',EN=()=>!!window.EMAX_EN;
+const num=t=>{const m=String(t||'').replace(',','.').match(/\d+(?:\.\d+)?/);return m?+m[0]:NaN},isAy=t=>/ay\.?|ayuda|asist|assist/i.test(String(t||''))||/^\s*[-−]\s*\d/.test(String(t||''));
+const reps=e=>Array.isArray(e.reps)&&e.reps.length?e.reps.map(Number):[+e.r1,+e.r2].filter(x=>x>=0);
+sv.addEventListener('click',()=>{setTimeout(()=>{try{const L=logs();const e=L[L.length-1];if(!e||!isAy(e.load))return;const a=num(e.load);if(!(a>0))return;
+ const hi=+e.hi||((window.PH&&document.getElementById('ph')&&PH[document.getElementById('ph').value])||{}).hi||8;const top=r=>{const x=reps(r).slice(0,2);return x.length>=2&&x.every(v=>v>=hi)};
+ if(!top(e))return;const prev=L.filter(x=>x.ex===e.ex&&x.id!==e.id&&isAy(x.load)&&num(x.load)===a).sort((p,q)=>p.date<q.date?-1:1).pop();const prevOk=prev&&top(prev);const cab=(+(document.getElementById('lRir1')||{}).value||0)>=1;
+ let o={};try{o=JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(x){}if(!prevOk&&!cab){o[e.ex]=Object.assign({},o[e.ex]||{},{k:'cons',d:e.date,load:e.load,reps:reps(e).join(' + '),rpes:e.rpes||[]});localStorage.setItem(NK,JSON.stringify(o));try{window.nxDraw&&nxDraw()}catch(x){}return}const st=a>=15?5:2.5,nx=Math.round((a-st)*2)/2;
+ const t=nx>0?(String(nx).replace('.',',')+(EN()?' kg assist':' kg de ayuda')):(EN()?'no assistance (bodyweight)':'sin ayuda (tu peso)');
+ o[e.ex]=Object.assign({},o[e.ex]||{},{k:'up',tm:t,u:'',d:e.date,load:e.load,reps:reps(e).join(' + '),rpes:e.rpes||[]});localStorage.setItem(NK,JSON.stringify(o));try{window.nxDraw&&nxDraw()}catch(x){}
+ const m=document.getElementById('logMsg');if(m)m.textContent=(EN()?'📈 Next session with less help: ':'📈 La próxima sesión, menos ayuda: ')+t+(nx<=0?(EN()?'. If you get 5 reps with your bodyweight, tell César.':'. Si sacas 5 repeticiones con tu peso, díselo a César.'):'.');
+}catch(x){}},60)})})();</script>
 
 <script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */
 (function(){

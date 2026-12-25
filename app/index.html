@@ -2,15 +2,26 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261225022543">
+<meta name="emax-build" content="20261225043310">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261225022543';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261225043310';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
 <script>window.EMAX_EN=(function(){try{return localStorage.getItem('emaxLang')==='en'}catch(e){return false}})();</script>
-<style id="tapFix">/* dedos con guantes: zonas de toque más grandes sin cambiar el aspecto */.hq,.cpgB{position:relative}.hq::before,.cpgB::before{content:'';position:absolute;inset:-11px -8px}.cpgB{min-height:34px}#tourAgain{display:inline-block;padding:10px 0}</style></head><body>
+<style id="tapFix">/* dedos con guantes: zonas de toque más grandes sin cambiar el aspecto */.hq,.cpgB{position:relative}.hq::before,.cpgB::before{content:'';position:absolute;inset:-11px -8px}.cpgB{min-height:34px}#tourAgain{display:inline-block;padding:10px 0}</style><script>/* copiar: si el navegador no deja copiar solo, se intenta otra vía y, si tampoco, sale el texto listo para copiarlo a mano */
+(function(){try{const C=navigator.clipboard,orig=C&&C.writeText?C.writeText.bind(C):null;
+const EN=()=>!!window.EMAX_EN||/^en/i.test((localStorage.getItem('emaxLang')||''));
+function manual(t){try{const o=document.createElement('div');o.id='cpyFb';o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+o.innerHTML='<div style="background:#151515;border:1px solid #c9a24a;border-radius:14px;max-width:520px;width:100%;padding:16px;color:#f0ece4;font:15px Inter,system-ui,sans-serif"><b style="color:#c9a24a">'+(EN()?'Copy it by hand':'Cópialo a mano')+'</b><p style="margin:6px 0 10px;color:#a39d90;font-size:13px">'+(EN()?'This browser did not let the app copy. The text is selected: press and hold it and choose «Copy».':'Este navegador no ha dejado copiar solo. El texto ya está seleccionado: mantén pulsado y elige «Copiar».')+'</p><textarea readonly style="width:100%;height:42vh;background:#1b1b1b;color:#f0ece4;border:1px solid #3a352c;border-radius:10px;padding:8px;font:13px ui-monospace,Menlo,monospace"></textarea><button type="button" style="margin-top:10px;width:100%;min-height:46px;border:0;border-radius:10px;background:#c9a24a;color:#121212;font:700 15px Inter,system-ui,sans-serif">'+(EN()?'Done':'Listo')+'</button></div>';
+const ta=o.querySelector('textarea');ta.value=t;o.querySelector('button').onclick=()=>o.remove();o.addEventListener('click',e=>{if(e.target===o)o.remove()});const old=document.getElementById('cpyFb');if(old)old.remove();document.body.appendChild(o);setTimeout(()=>{try{ta.focus();ta.select();ta.setSelectionRange(0,t.length)}catch(e){}},60)}catch(e){}}
+function viaExec(t){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;opacity:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand&&document.execCommand('copy');ta.remove();return !!ok}catch(e){return false}}
+const w=function(t){t=String(t==null?'':t);if(!t.trim())return Promise.resolve();const fb=()=>{if(!viaExec(t))manual(t)};if(!orig){fb();return Promise.resolve()}return orig(t).catch(()=>{fb()})};
+if(C){try{C.writeText=w}catch(e){}if(C.writeText!==w){try{Object.defineProperty(C,'writeText',{value:w,configurable:true})}catch(e){}}}
+else{try{Object.defineProperty(navigator,'clipboard',{value:{writeText:w,readText:()=>Promise.reject(new Error('no'))},configurable:true})}catch(e){}}
+window.EMAX_copy=w}catch(e){}})();</script>
+</head><body>
 <!DOCTYPE html>
 <html lang="es" translate="no" class="notranslate">
 <head><meta name="theme-color" content="#111111">
@@ -580,7 +591,7 @@ $('impGo').addEventListener('click',()=>{
 $('expGo').addEventListener('click',async()=>{const txt=savedList().map(toLine).filter(Boolean).join('\n');if(!txt){$('impMsg').textContent='No tienes ejercicios guardados.';return}
   try{await navigator.clipboard.writeText(txt);$('impMsg').textContent='Copiado. Guárdalo como copia de seguridad.';}catch(e){$('impMsg').textContent='No se pudo copiar';}});
 $('clear').addEventListener('click',()=>{$('name').value='';$('tm').value='';$('r1').value='';$('r2').value='';calc()});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window._txt);$('copied').textContent='Copiado';}catch(e){$('copied').textContent='No se pudo copiar';}setTimeout(()=>$('copied').textContent='',2000)});
+$('copy').addEventListener('click',async()=>{if(!window._txt||!String(window._txt).trim()){$('copied').textContent=(window.EMAX_EN?'Fill in the exercise first':'Primero rellena el ejercicio');setTimeout(()=>$('copied').textContent='',2500);return}try{await navigator.clipboard.writeText(window._txt);$('copied').textContent='Copiado';}catch(e){$('copied').textContent='No se pudo copiar';}setTimeout(()=>$('copied').textContent='',2000)});
 
 
 const RUT={key:'emaxRut',ej:'emaxEj',mode:m=>m,ph:null,sel:i=>{try{$('savedSel').value=String(i)}catch(e){}}};
@@ -4713,17 +4724,17 @@ drawSaved();ui();syncLogDefaults();drawHist();drawRpes();
 (function(){
 const K='CdlF-EMAX-2026-k7',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',GRACE='2026-12-16',KEY='emaxAccess';
 const sig=s=>{let h=0x811c9dc5;for(const c of K+s){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}let o='';for(let i=0;i<4;i++){o+=A[h%32];h=Math.floor(h/32)}return o};
-let OLD=null;try{OLD=(localStorage.getItem(KEY)||'').toUpperCase()}catch(e){}
-const parse=c=>{const cc=String(c||'').toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-'),m=cc.match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);if(!m)return null;const okN=sig(m[1]+'|'+m[2]+'|DM')===m[3],okL=sig(m[1]+'|'+m[2])===m[3]&&cc===OLD;if(!okN&&!okL)return null;
+const CN=c=>{const t=String(c||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g,'').replace(/\s*[‐‑‒–—−-]\s*/g,'-');const m=t.match(/(?:^|[^A-Z0-9])([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})(?![A-Z0-9])/)||t.replace(/\s+/g,'').match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);return m?m[1]+'-'+m[2]+'-'+m[3]:t.replace(/\s+/g,'')};let OLD=null;try{OLD=(localStorage.getItem(KEY)||'').toUpperCase()}catch(e){}
+const parse=c=>{const cc=CN(c),m=cc.match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);if(!m)return null;const okN=sig(m[1]+'|'+m[2]+'|DM')===m[3],okL=sig(m[1]+'|'+m[2])===m[3]&&cc===OLD;if(!okN&&!okL)return null;
   const d='20'+m[2].slice(0,2)+'-'+m[2].slice(2,4)+'-'+m[2].slice(4,6);return{name:m[1],exp:d}};
-const other=c=>{const cc=String(c||'').toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-'),m=cc.match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);return m&&sig(m[1]+'|'+m[2]+'|BASE')===m[3]?cc:null};const otherMsg=cc=>(window.EMAX_EN||/^en/i.test(localStorage.getItem('emaxLang')||''))?'This code is for EMAX Base. Open it here: <a href="https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'" style="color:#c9a24a">https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'</a>':'Este código es de EMAX Base, no de esta app. Ábrela aquí: <a href="https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'" style="color:#c9a24a">https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'</a>';
+const other=c=>{const cc=CN(c),m=cc.match(/^([A-Z]{1,10})-(\d{6})-([A-Z2-9]{4})$/);return m&&sig(m[1]+'|'+m[2]+'|BASE')===m[3]?cc:null};const otherMsg=cc=>(window.EMAX_EN||/^en/i.test(localStorage.getItem('emaxLang')||''))?'This code is for EMAX Base. Open it here: <a href="https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'" style="color:#c9a24a">https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'</a>':'Este código es de EMAX Base, no de esta app. Ábrela aquí: <a href="https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'" style="color:#c9a24a">https://elclubdelosfuertes.github.io/EMAX/base/?c='+cc+'</a>';
 const today=()=>(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 const left=exp=>Math.floor((new Date(exp+'T23:59:59')-new Date())/864e5);
 const dmy=d=>d.split('-').reverse().join('/');
 let code=null;try{code=localStorage.getItem(KEY)}catch(e){}
 // enlace personal: …/app/?c=NOMBRE-000000-XXXX entra solo, en cualquier navegador o icono
 try{const q=new URLSearchParams(location.search).get('c')||((location.hash||'').match(/[#&]c=([^&]+)/)||[])[1];const pq=q&&parse(decodeURIComponent(q));
-  if(pq){const v=decodeURIComponent(q).toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-'),pc=parse(code);if(!pc||pc.exp<pq.exp||left(pc.exp)<0){try{localStorage.setItem(KEY,v)}catch(e){}code=v}}}catch(e){}
+  if(pq){const v=CN(decodeURIComponent(q)),pc=parse(code);if(!pc||pc.exp<pq.exp||left(pc.exp)<0){try{localStorage.setItem(KEY,v)}catch(e){}code=v}}}catch(e){}
 const info=parse(code);
 function bar(txt,red,btn){const b=document.createElement('div');b.style.cssText='position:sticky;top:0;z-index:50;padding:10px 14px;font:600 13px Inter,system-ui,sans-serif;text-align:center;'+(red?'background:#b2412f;color:#fff':'background:var(--goldbg);color:var(--ink);border-bottom:1px solid var(--gold)');b.textContent=txt;
   if(btn){const k=document.createElement('button');k.type='button';k.textContent=btn;k.style.cssText='margin-left:8px;border:0;border-radius:8px;padding:6px 12px;background:#121212;color:#c9a24a;font:700 13px Inter,system-ui,sans-serif;cursor:pointer';k.onclick=()=>lock('',true);b.appendChild(k)}document.body.prepend(b)}
@@ -4743,7 +4754,7 @@ function lock(msg,closable){const o=document.createElement('div');o.id='emaxLock
       Object.entries(o.data).forEach(([k,x])=>{try{localStorage.setItem(k,x)}catch(e){}});location.reload()}catch(e){document.getElementById('emaxErr').textContent='La copia está incompleta. Copia el mensaje entero.'}return}}
     if(!p){const oc=other(v);if(oc)document.getElementById('emaxErr').innerHTML=otherMsg(oc);else document.getElementById('emaxErr').textContent='Código no válido. Revísalo o pídeselo a tu entrenador.';return}
     if(left(p.exp)<0){document.getElementById('emaxErr').textContent='Ese código caducó el '+dmy(p.exp)+'.';return}
-    try{localStorage.setItem(KEY,v.toUpperCase().replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\uFEFF]+/g,'').replace(/[‐‑‒–—]/g,'-'))}catch(e){}location.reload()};
+    try{localStorage.setItem(KEY,CN(v))}catch(e){}location.reload()};
   if(closable)document.getElementById('emaxX').onclick=()=>{o.remove();document.documentElement.style.overflow=''};
   document.getElementById('emaxGo').addEventListener('click',go);document.getElementById('emaxCode').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
 if(info){const n=left(info.exp);
@@ -4959,6 +4970,10 @@ function add(){const bar=document.getElementById('cpgBar');if(!bar||document.get
  b.style.cssText='display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:6px 0 10px;border-radius:12px;border:1px solid #c9a24a;background:rgba(201,162,74,.1);color:#f0ece4;font:700 14px Inter,system-ui,sans-serif';
  b.textContent=EN()?'▶ Video: a full day with the app (4 min)':'▶ Vídeo: un día entero con la app (4 min)';b.onclick=open;bar.insertAdjacentElement('afterend',b)}
 setInterval(add,1500);document.addEventListener('DOMContentLoaded',add);})();</script>
+<script>/* pegar rutina: tolera espacios duros, citas «> » de WhatsApp/correo y viñetas • en vez de · */
+(function(){const N=t=>String(t==null?'':t).replace(/^\uFEFF/,'').replace(/[\u00a0\u2007\u202f]/g,' ').split(/\r?\n/).map(l=>l.replace(/^\s*(?:>\s?)+/,'')).join('\n').replace(/ [•∙⋅] /g,' · ');
+if(typeof rutImport==='function'){const _i=rutImport;rutImport=function(t){return _i.call(this,N(t))}}
+if(typeof rutDo==='function'){const _d=rutDo;rutDo=function(t){return _d.call(this,N(t))};try{window.rutDo=rutDo}catch(e){}}})();</script>
 
 <script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */
 (function(){

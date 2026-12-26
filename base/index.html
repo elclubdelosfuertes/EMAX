@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261226020431">
+<meta name="emax-build" content="20261226023450">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261226020431';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261226023450';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}}throw e}}}catch(e){}})();</script>
@@ -3225,43 +3225,88 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
           reps.push({ecc:+(pos?bk:aw).toFixed(2),con:+(pos?aw:bk).toFixed(2),rom:+pk.toFixed(1)});st='start';tIn=v<b5?t:null;lb=t}}}
     return{reps,mx,tops:tops.slice(1)}}
   window._ANALYZE=analyze;
-  function applyCal(n,res,pos){const key=window.EMAX_kx(n);if(!key||!res||res.reps.length<3)return'';const r=res.reps,out=[];
+  function applyCal(n,res,pos,noHist){const key=window.EMAX_kx(n);if(!key||!res||res.reps.length<3)return'';const r=res.reps,out=[];
     // subida: media de las primeras (sin las 3 últimas, que van más lentas)
     const early=r.slice(0,Math.max(2,r.length-3)).map(x=>x.con).sort((a,b)=>a-b),up=early[Math.floor(early.length/2)];
     if(up>0.4&&up<4){const o=gj('emaxUpLearnX');o[key]=+up.toFixed(2);sv('emaxUpLearnX',JSON.stringify(o));out.push(L('subida','lift')+' '+fm(up)+' s')}
     // desde qué repe necesita respirar arriba (pausas de 1,5 s o más)
     const tp=res.tops||[];const i=tp.findIndex(x=>x>=1.5);if(i>=0){const k=Math.max(1,Math.min(6,r.length-(i+1)));const o=gj('emaxBreathK');if(k===3)delete o[key];else o[key]=k;sv('emaxBreathK',JSON.stringify(o));out.push(L('respirar arriba desde la ','breathe at the top from rep ')+(r.length-k+1)+(window.EMAX_EN?'':'.ª'))}
     const R=gj('emaxSensR');R[key]=+Math.max(...r.map(x=>x.rom)).toFixed(1);sv('emaxSensR',JSON.stringify(R));
-    try{const h=gj('emaxSensHist'),avg=r.reduce((a,x)=>a+x.ecc,0)/r.length;(h[key]=h[key]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),n:r.length,ecc:+avg.toFixed(2),bad:r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,neg:S.neg,short:0,src:'video'});h[key]=h[key].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
+    if(!noHist)try{const h=gj('emaxSensHist'),avg=r.reduce((a,x)=>a+x.ecc,0)/r.length;(h[key]=h[key]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),n:r.length,ecc:+avg.toFixed(2),bad:r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length,neg:S.neg,short:0,src:'video'});h[key]=h[key].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
     calAdd(n,1);try{cal2Add(n);cal2Add(n)}catch(e){}return out.join(' · ')}
-  // ---- analizar un vídeo de la galería ----
-  async function vidAnalyze(file){const n=nm();if(!n){alertS(L('Elige primero el ejercicio','Choose the exercise first'));return}
-    sheet(`<p><b>📂 ${L('Analizando tu vídeo','Analysing your video')}</b> · ${esc_(n.split('·').pop().trim())}</p><p class="note" id="vaP">${L('Cargando el detector…','Loading the detector…')}</p><div style="height:8px;border-radius:6px;background:#333;overflow:hidden"><div id="vaB" style="height:100%;width:0;background:var(--gold,#d4af37)"></div></div>`);
+  // ---- analizar un vídeo de la galería: cualquier ejercicio. Mira todas las articulaciones, adivina qué tipo de ejercicio es y lo apunta en el ejercicio de tu rutina que elijas ----
+  const VA_G={knee:'leg',hip:'leg',ankle:'leg',elbow:'up',shoulder:'up'};
+  function vaEcc(n,jt){const s=String(n||'').split('·').pop();
+    if(jt==='knee')return /curl femoral|leg curl|n[oó]rdico|nordic|glute.?ham/i.test(s)?1:-1;
+    if(jt==='hip'){if(/abductor|aductor|adductor|multi.?hip/i.test(s))return 0;return /elevaci[oó]n de piernas|leg raise|crunch|abdominal|sit.?up|rueda/i.test(s)?1:-1}
+    if(jt==='elbow'){if(/curl|b[ií]ceps|martillo|hammer|predicador|scott|remo|row|dominad|pull.?up|chin|jal[oó]n|pulldown|face pull/i.test(s))return 1;if(/press|fondos|dip|tr[ií]ceps|franc|extensi[oó]n|push.?down|patada|kickback|flexi[oó]n|push.?up|jm/i.test(s))return -1;return 0}
+    if(jt==='shoulder'){if(/pullover|straight.?arm|brazos rectos/i.test(s))return 1;if(/elevaci|lateral|raise|frontal|front/i.test(s))return -1;return 0}
+    if(jt==='ankle')return -1;return 0}
+  function vaSeries(F,jt,sd){const out=[];F.forEach(f=>{const a=f.a[jt]&&f.a[jt][sd],v=f.v[jt]&&f.v[jt][sd];if(a!=null&&v>=0.35)out.push([f.t,a])});
+    if(out.length<10)return null;const md=out.map((x,i)=>{const w=out.slice(Math.max(0,i-2),i+3).map(y=>y[1]).sort((a,b)=>a-b);return[x[0],w[w.length>>1]]});
+    const sm=md.map((x,i)=>{const w=md.slice(Math.max(0,i-2),i+3);return[x[0],w.reduce((a,y)=>a+y[1],0)/w.length]});
+    const vs=sm.map(x=>x[1]).sort((a,b)=>a-b),q=p=>vs[Math.min(vs.length-1,Math.max(0,Math.round(p*(vs.length-1))))];return{s:sm,lo:q(0.04),hi:q(0.96),rom:q(0.96)-q(0.04),cov:out.length/Math.max(1,F.length)}}
+  function vaJoints(F){const o=[];Object.keys(J).forEach(jt=>[0,1].forEach(sd=>{const r=vaSeries(F,jt,sd);if(r)o.push({jt,sd,...r,sc:r.rom*Math.min(1,r.cov/0.6)})}));o.sort((a,b)=>b.sc-a.sc);return o}
+  function vaReps(S0,dir,pos){const {s,lo,hi}=S0,R=hi-lo;if(!(R>=10))return{reps:[],mx:R||0,tops:[]};const x=s.map(p=>[p[0],Math.max(0,Math.min(1,(p[1]-lo)/R))]);
+    // E = extremo donde acaba la negativa (0 = ángulo pequeño, 1 = grande)
+    let E;if(dir)E=dir<0?0:1;else{const f=x.slice(0,8).map(p=>p[1]).sort((a,b)=>a-b)[4]||0;const st=f<0.5?0:1;E=pos?st:1-st}
+    const ev=[];let stt=null;x.forEach((p,i)=>{const z=p[1]<0.25?0:p[1]>0.75?1:null;if(z!=null&&z!==stt){ev.push({z,i});stt=z}});
+    // cada bajada/subida se mide entre su punto de partida y su punto de llegada reales (5 % → 95 % del recorrido de esa repetición)
+    const ph=[];for(let k=1;k<ev.length;k++){const a=ev[k-1].i,b=ev[k].i,c=k+1<ev.length?ev[k+1].i:x.length-1,to=ev[k].z;
+      const A=x.slice(a,b+1),B=x.slice(b,c+1),v0=to===1?Math.min(...A.map(p=>p[1])):Math.max(...A.map(p=>p[1])),v1=to===1?Math.max(...B.map(p=>p[1])):Math.min(...B.map(p=>p[1])),sp=v1-v0;if(Math.abs(sp)<0.3)continue;
+      const seg=x.slice(a,c+1),nz=p=>(p[1]-v0)/sp;let i0=0;for(let i=0;i<=b-a;i++){if(nz(seg[i])<=0.05)i0=i}let i1=seg.length-1;for(let i=i0;i<seg.length;i++){if(nz(seg[i])>=0.95){i1=i;break}}
+      const d=(seg[i1][0]-seg[i0][0])/0.87,am=s.slice(a,c+1).map(p=>p[1]);ph.push({to,d:+d.toFixed(2),t0:seg[i0][0],t1:seg[i1][0],rom:Math.abs(sp)*R})}
+    const reps=[],tops=[];const eStart=ev.length&&ev[0].z===E;
+    for(let k=0;k<ph.length;k++){if(ph[k].to!==E)continue;const c=eStart?ph[k-1]:ph[k+1];if(!c)continue;if(ph[k].d<0.25||c.d<0.2||ph[k].d>12||c.d>12)continue;
+      reps.push({ecc:ph[k].d,con:c.d,rom:+Math.max(ph[k].rom,c.rom).toFixed(1),t:eStart?c.t0:ph[k].t0,te:eStart?ph[k].t1:c.t1})}
+    // fuera lo de antes y después de la serie (colocarse, levantarse): ciclos al principio o al final mucho más largos que el resto
+    const per=r=>r.ecc+r.con;if(reps.length>=4){const m=reps.map(per).sort((a,b)=>a-b)[reps.length>>1];while(reps.length>3&&per(reps[0])>m*2.6)reps.shift();while(reps.length>3&&per(reps[reps.length-1])>m*2.6)reps.pop()}
+    for(let k=1;k<reps.length;k++){const g=reps[k].t-reps[k-1].te;tops.push(+Math.max(0,g).toFixed(2))}
+    return{reps:reps.map(r=>({ecc:r.ecc,con:r.con,rom:r.rom})),mx:R,tops}}
+  window._VA2={vaJoints,vaReps,vaEcc,vaSeries,show:(F,D)=>{sheet(`<p><b>📂 ${L('Analizando tu vídeo','Analysing your video')}</b></p><p class="note" id="vaP"></p>`);vaShow(F,D)}};
+  function vaCands(dom){let r=null;const K=(/Base/i.test(document.title)?'emaxBaseRut':'emaxRut');try{r=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+    const td=+(localStorage.getItem(K+'D')||0)||0,seen=new Set(),out=[];if(r&&Array.isArray(r.days))r.days.forEach((d,di)=>(d.ex||[]).forEach(n=>{if(seen.has(n))return;seen.add(n);out.push({n,di,jt:jointFor(n)})}));
+    const g=dom?VA_G[dom.jt]:null,ISO=/plancha|plank|isom[eé]tric|wall sit|colgad|dead hang|cardio|cinta|bici|el[ií]ptica|farmer|paseo del granjero|caminar/i,sc=c=>(ISO.test(c.n)?1000:0)+(dom&&c.jt===dom.jt?0:g&&VA_G[c.jt]===g?1:2)*100+(c.di===td?0:10)+(c.di<td?5:0);out.sort((a,b)=>sc(a)-sc(b));return out}
+  async function vidAnalyze(file){
+    sheet(`<p><b>📂 ${L('Analizando tu vídeo','Analysing your video')}</b></p><p class="note" id="vaP">${L('Cargando el detector…','Loading the detector…')}</p><div style="height:8px;border-radius:6px;background:#333;overflow:hidden"><div id="vaB" style="height:100%;width:0;background:var(--gold,#d4af37)"></div></div>`);
     try{await loadLM()}catch(e){$('vaP').textContent=L('No se pudo cargar el detector (¿sin internet?).','Couldn\'t load the detector (no internet?).');return}
     const u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
     await new Promise((ok,ko)=>{v.onloadeddata=ok;v.onerror=ko;setTimeout(ok,8000)}).catch(()=>{});
-    const D=v.duration;if(!(D>0)){$('vaP').textContent=L('No puedo leer este vídeo.','I can\'t read this video.');URL.revokeObjectURL(u);return}
-    const joint=jointFor(n),pos=(()=>{try{return mPosAuto(n)}catch(e){return!!mPos()}})(),step=1/15,ser=[];let side=null,base=mono(performance.now());
+    const D=v.duration;if(!(D>0)||!isFinite(D)){$('vaP').textContent=L('No puedo leer este vídeo.','I can\'t read this video.');URL.revokeObjectURL(u);return}
+    const step=1/15,F=[];let base=mono(performance.now()),seen=0;const vk={auto:1};
     for(let t=0;t<=D;t+=step){await new Promise(ok=>{const done=()=>{v.removeEventListener('seeked',done);ok()};v.addEventListener('seeked',done);v.currentTime=Math.min(t,D-0.01);setTimeout(done,1500)});
-      let r;try{r=CM.lm.detectForVideo(v,mono(base+t*1000))}catch(e){continue}if(!CM.vk||CM.vkb!==base){CM.vkb=base;CM.vk={auto:1}}const p=pickP(r,CM.vk);if(!p||p==='X')continue;
-      const tri=J[joint],vis=k=>tri[k].reduce((a,i)=>a+((p[i]&&p[i].visibility)||0),0);if(side==null)side=vis(0)>=vis(1)?0:1;if(vis(side)<1.2)continue;
-      const [i,j,k]=tri[side],a=ang3(p[i],p[j],p[k]);if(a!=null)ser.push([t,a]);
-      if(ser.length%5===0){$('vaB').style.width=Math.round(t/D*100)+'%';$('vaP').textContent=L('Analizando… ','Analysing… ')+Math.round(t/D*100)+' %'}}
+      let r;try{r=CM.lm.detectForVideo(v,mono(base+t*1000))}catch(e){continue}const p=pickP(r,vk);if(!p||p==='X')continue;seen++;
+      const f={t,a:{},v:{}};Object.keys(J).forEach(jt=>{f.a[jt]=[];f.v[jt]=[];J[jt].forEach((tri,sd)=>{const ok3=tri.every(i=>p[i]);f.v[jt][sd]=ok3?Math.min(...tri.map(i=>p[i].visibility==null?1:p[i].visibility)):0;f.a[jt][sd]=ok3?ang3(p[tri[0]],p[tri[1]],p[tri[2]]):null})});F.push(f);
+      if(F.length%5===0){$('vaB').style.width=Math.round(t/D*100)+'%';$('vaP').textContent=L('Analizando… ','Analysing… ')+Math.round(t/D*100)+' %'}}
     URL.revokeObjectURL(u);$('vaB').style.width='100%';
-    // suavizado ligero
-    const sm=[];let e=null;ser.forEach(x=>{e=e==null?x[1]:e+(x[1]-e)*0.45;sm.push([x[0],e])});
-    const res=analyze(sm,pos,S.neg||4);S.neg=+($('mNeg')||{}).value||4;try{window._vaLast={res,n:sm.length,D}}catch(e){}
-    if(!res||res.reps.length<2){$('vaP').innerHTML=L('No he encontrado repeticiones claras. Graba de lado, con el cuerpo entero dentro y el móvil quieto (mejor con trípode).','I couldn\'t find clear reps. Film side-on, whole body in view and the phone still (a tripod helps).');return}
-    const r=res.reps,mx=Math.max(...r.map(x=>x.rom)),bad=r.filter(x=>x.ecc<Math.max(2.5,S.neg-1)).length;
-    $('vaP').innerHTML=`<b>${r.length} ${L('repeticiones','reps')}</b><br>${L('Negativas','Eccentrics')}: ${r.map(x=>`<span style="color:${x.ecc>=Math.max(2.5,S.neg-1)?'#3ddc84':'#ff5c5c'}">${fm(x.ecc)} s</span>`).join(' · ')} (${L('objetivo','target')} ${fm(S.neg)} s)<br>${L('Subidas','Lifts')}: ${r.map(x=>fm(x.con)).join(' · ')} s<br>${L('Recorrido','Range')}: ${r.map(x=>Math.round(x.rom/mx*100)).join(' / ')} %`+(bad?`<br>⚠️ ${bad} ${L('negativa'+(bad>1?'s':'')+' demasiado rápida'+(bad>1?'s':''),'too-fast eccentric'+(bad>1?'s':''))}`:'')+
-      `<br><button type="button" class="btn" id="vaUse" style="width:100%;min-height:48px;margin-top:10px">✅ ${L('Usar mi ritmo en el metrónomo','Use my pace on the metronome')}</button>`;
-    $('vaUse').onclick=()=>{const t=applyCal(n,res,pos);$('vaUse').outerHTML=`<p class="note">🎯 ${L('Metrónomo calibrado','Metronome calibrated')}${t?': '+t:''}. ${L('La negativa sigue siendo la de tu fase.','The eccentric stays the one for your phase.')}</p>`;draw()}}
+    vaShow(F,D)}
+  function vaShow(F,D){const JJ=vaJoints(F),dom=JJ[0];try{const h=document.querySelector('#vaSheet p b');if(h)h.textContent='🎥 '+L('Tu vídeo','Your video');const bb=$('vaB');if(bb)bb.parentElement.remove()}catch(e){}try{window._vaLast={F,D,JJ}}catch(e){}
+    if(!dom||dom.rom<12){$('vaP').innerHTML=L('No he encontrado repeticiones claras. Graba de lado, con el cuerpo entero dentro y el móvil quieto (mejor con trípode).','I couldn\'t find clear reps. Film side-on, whole body in view and the phone still (a tripod helps).');return}
+    const C=vaCands(dom),cur=nm(),lowC=dom.cov<0.5?`<p class="note">⚠️ ${L('Solo te he visto bien en el '+Math.round(dom.cov*100)+' % del vídeo: el resultado puede fallar.','I could only see you well in '+Math.round(dom.cov*100)+'% of the video: the result may be off.')}</p>`:'';let pre=cur&&VA_G[jointFor(cur)]===VA_G[dom.jt]?cur:(C[0]&&C[0].n)||cur||'';
+    const GN={leg:L('de pierna','a leg exercise'),up:L('de tren superior (pecho, espalda, hombro o brazos)','an upper-body exercise (chest, back, shoulders or arms)')}[VA_G[dom.jt]];
+    const opts=C.map(c=>`<option value="${esc_(c.n)}"${c.n===pre?' selected':''}>${esc_(c.n)}</option>`).join('')+(cur&&!C.some(c=>c.n===cur)?`<option value="${esc_(cur)}"${cur===pre?' selected':''}>${esc_(cur)}</option>`:'');
+    $('vaP').innerHTML=`<span>${L('Parece','Looks like')} ${GN}.</span>`+(opts?`<label style="display:block;margin-top:8px">${L('¿Qué ejercicio de tu rutina es?','Which exercise from your plan is it?')}<select id="vaEx" style="width:100%;margin-top:4px">${opts}</select></label>`:`<br><span class="note">${L('Pega tu rutina para poder guardarlo en un ejercicio.','Paste your plan to save it to an exercise.')}</span>`)+lowC+`<div id="vaR" style="margin-top:10px"></div>`;
+    const run=()=>{const n=($('vaEx')||{}).value||pre;vaRes(F,JJ,n)};if($('vaEx'))$('vaEx').onchange=run;run()}
+  function vaRes(F,JJ,n){const box=$('vaR');if(!box)return;const jt=n?jointFor(n):JJ[0].jt,S1=JJ.find(x=>x.jt===jt)||null,dom=JJ[0];
+    const negT=(()=>{try{return +($('mNeg')||{}).value||S.neg||4}catch(e){return 4}})(),okN=Math.max(2.5,negT-1);
+    if(!S1||S1.rom<12){box.innerHTML=`<p class="note">⚠️ ${L('En el vídeo casi no se mueve la articulación de este ejercicio. ¿Seguro que es este? Elige otro de la lista.','The joint for this exercise barely moves in the video. Are you sure it\'s this one? Pick another from the list.')}</p>`;return}
+    const pos=(()=>{try{return mPosAuto(n)}catch(e){return false}})(),res=vaReps(S1,vaEcc(n,jt),pos);
+    const warn=dom&&VA_G[dom.jt]!==VA_G[jt]&&dom.rom>S1.rom*1.8?`<p class="note">⚠️ ${L('Lo que más se mueve en el vídeo no encaja con este ejercicio: revisa que sea el correcto.','What moves most in the video doesn\'t match this exercise: check it\'s the right one.')}</p>`:'';
+    if(!res||res.reps.length<2){box.innerHTML=warn+`<p class="note">${L('No he encontrado repeticiones claras en este ejercicio. Graba de lado, con el cuerpo entero dentro y el móvil quieto.','I couldn\'t find clear reps for this exercise. Film side-on, whole body in view, phone still.')}</p>`;return}
+    const r=res.reps,mx=Math.max(...r.map(x=>x.rom)),bad=r.filter(x=>x.ecc<okN).length;
+    box.innerHTML=warn+`<b>${r.length} ${L('repeticiones','reps')}</b><br>${L('Negativas','Eccentrics')}: ${r.map(x=>`<span style="color:${x.ecc>=okN?'#3ddc84':'#ff5c5c'}">${fm(x.ecc)} s</span>`).join(' · ')} (${L('objetivo','target')} ${fm(negT)} s)<br>${L('Subidas','Lifts')}: ${r.map(x=>fm(x.con)).join(' · ')} s<br>${L('Recorrido','Range')}: ${r.map(x=>Math.round(x.rom/mx*100)+'%').join(' · ')}`+
+      (bad?`<br><span style="color:#ff5c5c">${bad} ${L(bad===1?'negativa demasiado rápida':'negativas demasiado rápidas',bad===1?'eccentric too fast':'eccentrics too fast')}</span>`:`<br><span style="color:#3ddc84">✅ ${L('Todas las negativas controladas','All eccentrics controlled')}</span>`)+
+      (n?`<button type="button" class="btn" id="vaSave" style="width:100%;min-height:48px;margin-top:10px">💾 ${L('Guardar en','Save to')} ${esc_(n.split('·').pop().trim())}</button><button type="button" class="btn alt" id="vaUse" style="width:100%;min-height:44px;margin-top:6px">🎯 ${L('Usar también mi ritmo en el metrónomo','Also use my pace on the metronome')}</button>`:'');
+    window._vaN=n;let saved=false;
+    if($('vaSave'))$('vaSave').onclick=()=>{vaHist(n,res,negT);saved=true;$('vaSave').outerHTML=`<p class="note">✅ ${L('Guardado en','Saved to')} ${esc_(n)}. ${L('Tu entrenador lo verá en tu semana.','Your coach will see it in your week.')}</p>`};
+    if($('vaUse'))$('vaUse').onclick=()=>{if(!saved){vaHist(n,res,negT);saved=true}const t=applyCal(n,res,pos,true);$('vaUse').outerHTML=`<p class="note">🎯 ${L('Metrónomo calibrado','Metronome calibrated')}${t?': '+t:''}. ${L('La negativa sigue siendo la de tu fase.','The eccentric stays the one for your phase.')}</p>`;try{draw()}catch(e){}}}
+  function vaHist(n,res,negT){try{const key=window.EMAX_kx(n);if(!key)return;const h=gj('emaxSensHist'),r=res.reps,avg=r.reduce((a,x)=>a+x.ecc,0)/r.length;(h[key]=h[key]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),n:r.length,ecc:+avg.toFixed(2),bad:r.filter(x=>x.ecc<Math.max(2.5,negT-1)).length,neg:negT,short:0,src:'video'});h[key]=h[key].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}}
   window._vidAnalyze=vidAnalyze;
   const esc_=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function sheet(h){let o=$('vaSheet');if(o)o.remove();document.body.insertAdjacentHTML('beforeend',`<div id="vaSheet" style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center"><div style="background:#151515;color:#f0ece4;border:1px solid var(--gold,#d4af37);border-radius:16px 16px 0 0;padding:18px;width:100%;max-width:520px;max-height:85vh;overflow:auto;line-height:1.5">${h}<button type="button" class="btn alt" id="vaX" style="width:100%;margin-top:12px">${L('Cerrar','Close')}</button></div></div>`);$('vaX').onclick=()=>$('vaSheet').remove()}
   const alertS=t=>sheet(`<p>${t}</p>`);
   // ---- recomendación y estado de calibración en «En sala» ----
-  function calUI(){const row=$('snRow');if(!row)return;if(!$('calBox')){(($('metBox')&&$('metBox').parentElement)?$('metBox'):row).insertAdjacentHTML($('metBox')?'beforebegin':'afterbegin',`<div id="calBox" style="margin-bottom:10px"></div><input type="file" id="vaFile" accept="video/*" hidden>`);
+  function calUI(){const row=$('snRow');if(!row)return;if(!$('calBox')){(($('metBox')&&$('metBox').parentElement)?$('metBox'):row).insertAdjacentHTML($('metBox')?'beforebegin':'afterbegin',`<div id="calBox" style="margin-bottom:10px"></div><input type="file" id="vaFile" accept="video/*" hidden><button type="button" class="chipb" id="vaAny" style="margin:0 0 10px">🎥 ${L('Analizar un vídeo de cualquier ejercicio','Analyse a video of any exercise')}</button>`);$('vaAny').onclick=()=>$('vaFile').click();
       $('vaFile').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)vidAnalyze(f)};
       $('calBox').addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;const k=b.dataset.cal;
         if(k==='on'){sv('emaxSens','1');sv('emaxTripod','1');sv('emaxCamRec','1');sv('emaxCoachV','1');try{$('cvOn').checked=true;window.EMAX_talk&&window.EMAX_talk(L('Perfecto. Graba tus dos efectivas y aprendo tu ritmo.','Great. Record your two effective sets and I\'ll learn your pace.'),true)}catch(x){}try{$('snTri').checked=true;$('snRec').checked=true}catch(x){}draw();calDraw()}
@@ -3669,7 +3714,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   setInterval(()=>{try{const now=gj('emaxCalib2'),n=nm();if(!n){lastSeen=now;return}const k=KX(n),a=lastSeen[k]||{},b=now[k]||{};
       if(b.d&&b.d!==a.d&&!mRun){lastSeen=now;setTimeout(()=>{if(!$('mmSheet'))propose(n,k,L('he medido tus 2 efectivas','I measured your 2 effective sets'))},4500);return}lastSeen=now}catch(e){}},1500);
   // la calibración desde un vídeo también se propone (envuelve el botón «Usar mi ritmo»)
-  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#vaUse')))return;const n=nm();if(!n)return;const k=KX(n),p=gj('emaxMetPrev');p[k]={d:D4(),v:vals(k)};sv('emaxMetPrev',JSON.stringify(p));setTimeout(()=>{try{$('vaSheet')&&$('vaSheet').remove()}catch(x){}propose(n,k,L('con tu vídeo','from your video'))},300)},true);
+  document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#vaUse')))return;const n=window._vaN||nm();if(!n)return;const k=KX(n),p=gj('emaxMetPrev');p[k]={d:D4(),v:vals(k)};sv('emaxMetPrev',JSON.stringify(p));setTimeout(()=>{try{$('vaSheet')&&$('vaSheet').remove()}catch(x){}propose(n,k,L('con tu vídeo','from your video'))},300)},true);
   // ---- editor a mano ----
   function editor(n){n=n||nm();if(!n)return;const k=KX(n);let v=vals(k);const lk=locked(k);
     const draw=()=>{const s=sheet(`<h3 style="margin:0 0 6px;color:var(--gold,#d4af37)">🎛️ ${L('Mi metrónomo','My metronome')}</h3><p class="hint" style="margin:0 0 10px">${esc(n.split('·').pop().trim())}${window.EMAX_kx&&KX(n).includes(' @')?' · '+esc(KX(n).split(' @')[1]):''}</p>

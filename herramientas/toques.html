@@ -7,6 +7,9 @@
 .tqW{color:var(--soft);font-weight:400}
 .tqH{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;margin:0!important}
 label:has(>.tqH){position:relative}
+/* avisos generales, solo donde tocan: la copia en Cargas e Historial, y la pregunta de la semana en Cargas */
+body:is([data-v=sala],[data-v=reg]) #bkRem,body:not([data-v=calc]) #wkBar:has(#wkOk){display:none!important}
+.stepBar.rgH{display:none}
 /* Negativa, técnica y test: botones en vez de desplegables */
 .tqO button{font-size:14px;font-weight:600;padding:6px 4px;line-height:1.2}.row2:has(.tqO){grid-template-columns:1fr!important}select.tqH:focus+.tqO{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
 .btUn{white-space:nowrap}
@@ -80,7 +83,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     if(!P.children.length)P.innerHTML='<p class="note" style="margin:0">'+L('No tengo foto de este ejercicio. Si dudas, pregúntale a tu entrenador en «Dudas».','No photo for this exercise. If in doubt, ask your coach in “Help”.')+'</p>'}
   function sala(){var m=$('metBox');if(!m)return;if(!sx){sx=document.createElement('div');sx.id='saEx';sx.setAttribute('data-notr','');sx.innerHTML='<button type="button" class="sxB"><span></span><i></i></button>';var tb=m.parentElement.querySelector('.tabs');if(!tb)return;tb.insertAdjacentElement('afterend',sx);sx.firstChild.onclick=function(){op=!op;last='';sala()}}
     var n=($('name').value||'').trim(),lk=$('salaLoad'),ch=$('slChg');sx.hidden=!n;m.classList.toggle('noKg',!!(n&&lk&&!lk.hidden&&ch&&ch.hidden));m.classList.toggle('kgC',($('eq')||{}).value==='corp');if(!n){last='';return}
-    var pos='',nx='';try{var r=rutGet(),d=r.days[window.sesDayIdx?sesDayIdx():0],i=d.ex.indexOf(n);if(i>=0){pos=L('Ejercicio ','Exercise ')+(i+1)+L(' de ',' of ')+d.ex.length;var dn=window.BT_doneSet?BT_doneSet():new Set(),q=d.ex.slice(i+1).concat(d.ex.slice(0,i)).find(function(x){return !dn.has(x)});nx=q?L(' · luego: ',' · next: ')+tr(sh(q)):L(' · es el último',' · last one')}}catch(e){}
+    var pos='',nx='';try{var r=rutGet(),d=r.days[window.sesDayIdx?sesDayIdx():0],i=d.ex.indexOf(n);if(i>=0){pos=L('Ejercicio ','Exercise ')+(i+1)+L(' de ',' of ')+d.ex.length;var sv=hoy(),dn=new Set(sv);if(window.BT_doneSet)BT_doneSet().forEach(function(x){dn.add(x)});var q=d.ex.slice(i+1).concat(d.ex.slice(0,i)).find(function(x){return !dn.has(x)});nx=q?L(' · luego: ',' · next: ')+tr(sh(q)):d.ex.every(function(x){return sv.has(x)})?L(' · entreno de hoy hecho ✅',' · today’s workout done ✅'):L(' · es el último',' · last one')}}catch(e){}
     var im=document.querySelector('#tecBody .tec2 img'),k=[n,pos,nx,op,en(),im&&im.dataset.f,im&&!!im.src,($('mTec')||{}).textContent].join('|');if(k===last)return;if(last&&last.split('|')[0]!==n)op=false;last=k;
     var b=sx.firstChild;b.firstChild.innerHTML='<b>'+esc(tr(sh(n)))+'</b><small>'+esc(pos+nx)+'</small>';b.lastChild.textContent=L('📷 Ver ','📷 See ')+(op?'▴':'▾');b.setAttribute('aria-expanded',op);b.setAttribute('aria-label',tr(sh(n))+'. '+pos+nx+'. '+L('Ver cómo se hace','See how to do it'));shows()}
   // ---- mientras descansa: qué peso preparar para la serie que viene ----
@@ -94,6 +97,12 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     if(!h){h=document.createElement('span');h.id='efZ';h.className='hint';h.style.margin='0';h.setAttribute('data-notr','');o.insertAdjacentElement('beforebegin',h)}h.hidden=!z;txt(h,L('Pon con el + cuántas repeticiones has hecho.','Use + to enter how many reps you did.'))}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#efBox'))efChk()});
   ['metBox','restBox'].forEach(function(i){var b=$(i);if(b)new MutationObserver(function(m){m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){if(n.id!=='efBox')return;efChk();setTimeout(function(){if(!n.isConnected||document.body.dataset.v!=='sala')return;var q=n.getBoundingClientRect();if(q.top<8||q.bottom>innerHeight-90)n.scrollIntoView({block:q.height>innerHeight-180?'start':'center'})},180)})})}).observe(b,{childList:true})});
+  // ---- ejercicios ya guardados hoy; con todo guardado, Registrar deja de pedir que apuntes ----
+  function hoy(){var h=_CM.today();return new Set(logs().filter(function(e){return e.date===h}).map(function(e){return e.ex}))}
+  function regOk(){var s=document.querySelector('[data-view="reg"] .stepBar:not(#rgNo):not(#rgOk)'),r=rutGet(),d=r&&r.days[window.sesDayIdx?sesDayIdx():0];if(!s)return;var sv=hoy(),k=!!(d&&d.ex.length&&d.ex.every(function(x){return sv.has(x)})),o=$('rgOk');
+    if(k&&!o){o=document.createElement('div');o.id='rgOk';o.className='stepBar';o.setAttribute('data-notr','');o.innerHTML='<b></b> <span></span>';s.insertAdjacentElement('afterend',o)}
+    if(o){o.hidden=!k;txt(o.firstChild,L('✅ Entreno de hoy guardado.','✅ Today’s workout is saved.'));txt(o.lastChild,L('No tienes que apuntar nada más. Lo ves en Historial.','Nothing else to log. You can see it in History.'))}s.classList.toggle('rgH',k)}
+  setInterval(function(){if(document.body.dataset.v==='reg')try{regOk()}catch(e){}},400);
   // ---- negativa, técnica y test del día: un toque en vez de abrir la lista ----
   function opt(id){var s=$(id);if(!s)return;var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
     function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}

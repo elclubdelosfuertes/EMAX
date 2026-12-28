@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228032405">
+<meta name="emax-build" content="20261228034036">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228032405';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228034036';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -5568,6 +5568,12 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
 .rG>.rI{padding:0 12px}
 .rG:not(.open)>.rI{display:none}
 .acF>.acN{display:none!important}
+.acF{display:flex!important;flex-wrap:wrap;gap:8px}
+.acF>.acOk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px!important}
+.acF>.acOk>div{font-size:18px!important}
+.acF>.acOk>b{font-size:13px!important;line-height:1.2}
+.acF>.acOk>br,.acF>.acOk>.hint{display:none}
+.acF>:not(.acOk):not(.acN){order:1;flex:1 1 calc(50% - 4px);box-sizing:border-box}
 #acMore{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 </style>
 <script>
@@ -5600,14 +5606,14 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
     [].forEach.call(G,function(d){var o=!!ro[d.dataset.k],b=d.firstChild,n=d.lastChild.children.length;if(neu)d.dataset.n=N[d.dataset.k]||0;var w=+d.dataset.n;
       d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);text(b.querySelector('i'),o?'▴':'▾');
       text(b.querySelector('small'),n+(en()?(n===1?' exercise':' exercises'):(n===1?' ejercicio':' ejercicios'))+(w?' · 🏆 '+w+(en()?' in 30 days':' en 30 días'):''))})}
-  // ---- logros: los conseguidos y los 3 más cercanos ----
+  // ---- logros: los conseguidos en pequeño y los 3 más cercanos en grande ----
   function ach(){var b=$('achBody');if(!b)return;var G=[].filter.call(b.querySelectorAll('div'),function(d){return d.parentElement===b&&d.children.length>8})[0];if(!G)return;
     var T=[].map.call(G.children,function(e,i){var s=e.querySelectorAll('.hint'),m=/([\d.,]+)\s*\/\s*([\d.,]+)\s*$/.exec(s.length?s[s.length-1].textContent:'');return{e:e,i:i,ok:!m,r:m?parseFloat(m[1])/parseFloat(m[2]):1}});
     var near=T.filter(function(x){return !x.ok}).sort(function(x,y){return y.r-x.r||x.i-y.i}).slice(0,3);
-    T.forEach(function(x){x.e.classList.toggle('acN',!x.ok&&near.indexOf(x)<0)});G.classList.toggle('acF',!all);
+    T.forEach(function(x){x.e.classList.toggle('acOk',x.ok);x.e.classList.toggle('acN',!x.ok&&near.indexOf(x)<0)});G.classList.toggle('acF',!all);
     var hid=T.filter(function(x){return x.e.classList.contains('acN')}).length,B=$('acMore');
     if(!B){B=document.createElement('button');B.type='button';B.id='acMore';B.setAttribute('data-notr','');B.onclick=function(){all=!all;ach()}}
-    if(G.nextElementSibling!==B)G.insertAdjacentElement('afterend',B);B.hidden=!hid;B.setAttribute('aria-expanded',all);
+    if(G.nextElementSibling!==B)G.insertAdjacentElement('afterend',B);B.hidden=!hid&&!T.some(function(x){return x.ok});B.setAttribute('aria-expanded',all);
     text(B,all?(en()?'Show less ▴':'Ver menos ▴'):(en()?'See all '+T.length+' ▾':'Ver los '+T.length+' ▾'))}
   // ---- «Semana equilibrada» solo si no queda ningún músculo de la rutina sin trabajar ----
   function missing(){var W=mgWeek(7),R=rutGet(),fix={},alt={};
@@ -5635,7 +5641,7 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
   var q=false;['hist','recBody','achBody','mgBody'].forEach(function(i){var e=$(i);if(e)new MutationObserver(function(){if(!q){q=true;Promise.resolve().then(function(){draw();q=false})}}).observe(e,{childList:true})});
 })();
 </script>
-<!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones. No quita nada: todo sale al tocar. -->
+<!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones y la calculadora de discos. Además: «Mi rutina» se abre en el día que toca, el peso del check-in sale al momento y aviso de Registrar sin rutina. No quita nada: todo sale al tocar. -->
 <style>
 #logCard.plg>*:not(h2):not(#lcMore){display:none!important}
 #ckCard.plg>*:not(h2):not(#ckMore):not(#ckAdv):not(#ckMsg){display:none!important}
@@ -5652,6 +5658,11 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
 #ckMore i,#kcMore i,#svMore i{font-style:normal;color:var(--gold);white-space:nowrap}
 #lcMore i,#apMore i{font-style:normal;color:var(--gold)}
 #list.plg>.it:not(.eff){display:none}
+.rutLd.plg{border:0;padding:0}
+.rutLd.plg>*:not(.ldMore):not(#rutTot){display:none!important}
+.ldMore{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;padding:8px 12px;cursor:pointer}
+.ldMore i{font-style:normal;color:var(--gold)}
+body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:none}
 </style>
 <script>
 (function(){
@@ -5705,16 +5716,40 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
     if(run)kc=true;b.hidden=run;C.classList.toggle('plg',!kc);
     var w=$('kcList').textContent.trim();
     put(b,kc?(en()?'Hide':'Ocultar'):(en()?'✍️ Log cardio':'✍️ Apuntar cardio')+(w?' · '+w:''),kc)}
-  function draw(){try{log()}catch(e){}try{aps()}catch(e){}try{chk()}catch(e){}try{saved()}catch(e){}try{cardio()}catch(e){}}
+  // ---- Cargas: calculadora «¿solo sabes los discos?» en una línea; el total sigue a la vista ----
+  var ld=false;
+  function plates(){var L=document.querySelector('#rutList .rutLd');if(!L)return;var b=L.querySelector('.ldMore');
+    if(!b){b=mk('',function(){ld=!ld;plates()});b.removeAttribute('id');b.className='ldMore';L.prepend(b)}
+    L.classList.toggle('plg',!ld);put(b,en()?'🧮 Only know the plates? Work out the total':'🧮 ¿Solo sabes los discos? Calcula el total',ld)}
+  // ---- «Mi rutina» se abre en el día que toca (si el cliente ha elegido otro para hoy, manda él) ----
+  var tried='';
+  function day(){var D=$('rutDays');if(!D||!window.sesDayIdx||!window.BT_ovGet||BT_ovGet()!=null||document.querySelector('.rutI.on'))return;
+    var i=sesDayIdx();if(i==null)return;var on=D.querySelector('[aria-pressed=true]'),b=D.querySelector('[data-d="'+i+'"]'),k=hoy()+'|'+i+'|'+(on?on.dataset.d:'');
+    if(!b||b===on||k===tried)return;tried=k;
+    // tocar un día también lo apunta como «hoy hago este»: aquí no lo ha elegido nadie, así que esa nota se deja como estaba
+    var N=['emaxRutHoy','emaxBaseRutHoy'],V=N.map(function(n){return localStorage.getItem(n)});
+    try{b.click()}finally{N.forEach(function(n,j){if(V[j]===null)localStorage.removeItem(n);else localStorage.setItem(n,V[j])})}
+    b=D.querySelector('[aria-pressed=true]');if(b)D.scrollLeft=Math.max(0,b.offsetLeft-D.offsetLeft-16)}
+  // ---- Registrar sin rutina: el aviso dice qué hacer primero ----
+  function noRut(){var R=null;try{R=rutGet()}catch(e){}var no=!(R&&R.days&&R.days.length);document.body.classList.toggle('noRut',no);if(!no)return;
+    var s=document.querySelector('[data-view=reg]>.stepBar:not(#rgNo)'),b=$('rgNo');if(!s)return;
+    if(!b){b=document.createElement('div');b.id='rgNo';b.className='stepBar';b.setAttribute('data-notr','');b.innerHTML='<b></b> <span></span><button type="button" class="stepGo"></button>';
+      b.lastChild.onclick=function(){var n=document.querySelector('.nav [data-go=calc]');if(n)n.click();var c=$('rutCard');if(c)setTimeout(function(){c.scrollIntoView({block:'center'})},80)};s.insertAdjacentElement('afterend',b)}
+    text(b.children[0],en()?'First, paste your routine.':'Primero, pega tu rutina.');
+    text(b.children[1],en()?"It's the message your coach sends you. Then you'll log all of the day's exercises here in one go.":'Es el mensaje que te manda tu entrenador. Después apuntarás aquí todos los ejercicios del día de una vez.');
+    text(b.children[2],en()?'📋 Go paste my routine':'📋 Ir a pegar mi rutina')}
+  function draw(){try{log()}catch(e){}try{aps()}catch(e){}try{chk()}catch(e){}try{saved()}catch(e){}try{cardio()}catch(e){}try{plates()}catch(e){}try{day()}catch(e){}try{noRut()}catch(e){}}
   // los sitios de la app que llevan a este formulario lo abren solos; el 🧠 también
   document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#toReg,#efMore,#efReg,#vaLog,#logCard .cpgB')&&!lc){lc=true;log()}
     if(t.closest&&t.closest('#ckCard .cpgB')&&!ck&&$('ckCard').classList.contains('plg'))$('ckMore').click();
     if(t.closest&&t.closest('#kcCard .cpgB')&&!kc){kc=true;cardio()}
     // guardado: se pliega solo (si faltan las horas de sueño no se guarda y sigue abierto)
     if(t.closest&&t.closest('#ckSave')&&parseFloat(String($('ckSleep').value).replace(',','.'))>=0)ck=false;
+    // el peso recién apuntado sale ya en Historial, sin recargar
+    if(t.closest&&t.closest('#ckSave'))setTimeout(function(){try{engDraw()}catch(e){}},150);
     setTimeout(draw,60);setTimeout(draw,200)},true);
   document.addEventListener('focusin',function(e){if(!lc&&e.target.closest&&e.target.closest('#logCard')&&e.target.id!=='lcMore'&&!e.target.closest('h2')){lc=true;log()}});
-  draw();var bl=$('btList');if(bl)new MutationObserver(function(){saved()}).observe(bl,{childList:true});var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
+  draw();var bl=$('btList');if(bl)new MutationObserver(function(){saved()}).observe(bl,{childList:true});var rl=$('rutList');if(rl)new MutationObserver(function(){plates()}).observe(rl,{childList:true});var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
 })();
 </script>
 </body></html>

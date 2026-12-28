@@ -28,6 +28,12 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
 .rG>.rI{padding:0 12px}
 .rG:not(.open)>.rI{display:none}
 .acF>.acN{display:none!important}
+.acF{display:flex!important;flex-wrap:wrap;gap:8px}
+.acF>.acOk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px!important}
+.acF>.acOk>div{font-size:18px!important}
+.acF>.acOk>b{font-size:13px!important;line-height:1.2}
+.acF>.acOk>br,.acF>.acOk>.hint{display:none}
+.acF>:not(.acOk):not(.acN){order:1;flex:1 1 calc(50% - 4px);box-sizing:border-box}
 #acMore{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
 </style>
 <script>
@@ -60,14 +66,14 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
     [].forEach.call(G,function(d){var o=!!ro[d.dataset.k],b=d.firstChild,n=d.lastChild.children.length;if(neu)d.dataset.n=N[d.dataset.k]||0;var w=+d.dataset.n;
       d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);text(b.querySelector('i'),o?'▴':'▾');
       text(b.querySelector('small'),n+(en()?(n===1?' exercise':' exercises'):(n===1?' ejercicio':' ejercicios'))+(w?' · 🏆 '+w+(en()?' in 30 days':' en 30 días'):''))})}
-  // ---- logros: los conseguidos y los 3 más cercanos ----
+  // ---- logros: los conseguidos en pequeño y los 3 más cercanos en grande ----
   function ach(){var b=$('achBody');if(!b)return;var G=[].filter.call(b.querySelectorAll('div'),function(d){return d.parentElement===b&&d.children.length>8})[0];if(!G)return;
     var T=[].map.call(G.children,function(e,i){var s=e.querySelectorAll('.hint'),m=/([\d.,]+)\s*\/\s*([\d.,]+)\s*$/.exec(s.length?s[s.length-1].textContent:'');return{e:e,i:i,ok:!m,r:m?parseFloat(m[1])/parseFloat(m[2]):1}});
     var near=T.filter(function(x){return !x.ok}).sort(function(x,y){return y.r-x.r||x.i-y.i}).slice(0,3);
-    T.forEach(function(x){x.e.classList.toggle('acN',!x.ok&&near.indexOf(x)<0)});G.classList.toggle('acF',!all);
+    T.forEach(function(x){x.e.classList.toggle('acOk',x.ok);x.e.classList.toggle('acN',!x.ok&&near.indexOf(x)<0)});G.classList.toggle('acF',!all);
     var hid=T.filter(function(x){return x.e.classList.contains('acN')}).length,B=$('acMore');
     if(!B){B=document.createElement('button');B.type='button';B.id='acMore';B.setAttribute('data-notr','');B.onclick=function(){all=!all;ach()}}
-    if(G.nextElementSibling!==B)G.insertAdjacentElement('afterend',B);B.hidden=!hid;B.setAttribute('aria-expanded',all);
+    if(G.nextElementSibling!==B)G.insertAdjacentElement('afterend',B);B.hidden=!hid&&!T.some(function(x){return x.ok});B.setAttribute('aria-expanded',all);
     text(B,all?(en()?'Show less ▴':'Ver menos ▴'):(en()?'See all '+T.length+' ▾':'Ver los '+T.length+' ▾'))}
   // ---- «Semana equilibrada» solo si no queda ningún músculo de la rutina sin trabajar ----
   function missing(){var W=mgWeek(7),R=rutGet(),fix={},alt={};

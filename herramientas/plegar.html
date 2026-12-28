@@ -1,4 +1,4 @@
-<!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones. No quita nada: todo sale al tocar. -->
+<!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones y la calculadora de discos. Además: «Mi rutina» se abre en el día que toca, el peso del check-in sale al momento y aviso de Registrar sin rutina. No quita nada: todo sale al tocar. -->
 <style>
 #logCard.plg>*:not(h2):not(#lcMore){display:none!important}
 #ckCard.plg>*:not(h2):not(#ckMore):not(#ckAdv):not(#ckMsg){display:none!important}
@@ -15,6 +15,11 @@
 #ckMore i,#kcMore i,#svMore i{font-style:normal;color:var(--gold);white-space:nowrap}
 #lcMore i,#apMore i{font-style:normal;color:var(--gold)}
 #list.plg>.it:not(.eff){display:none}
+.rutLd.plg{border:0;padding:0}
+.rutLd.plg>*:not(.ldMore):not(#rutTot){display:none!important}
+.ldMore{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;padding:8px 12px;cursor:pointer}
+.ldMore i{font-style:normal;color:var(--gold)}
+body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:none}
 </style>
 <script>
 (function(){
@@ -68,15 +73,39 @@
     if(run)kc=true;b.hidden=run;C.classList.toggle('plg',!kc);
     var w=$('kcList').textContent.trim();
     put(b,kc?(en()?'Hide':'Ocultar'):(en()?'✍️ Log cardio':'✍️ Apuntar cardio')+(w?' · '+w:''),kc)}
-  function draw(){try{log()}catch(e){}try{aps()}catch(e){}try{chk()}catch(e){}try{saved()}catch(e){}try{cardio()}catch(e){}}
+  // ---- Cargas: calculadora «¿solo sabes los discos?» en una línea; el total sigue a la vista ----
+  var ld=false;
+  function plates(){var L=document.querySelector('#rutList .rutLd');if(!L)return;var b=L.querySelector('.ldMore');
+    if(!b){b=mk('',function(){ld=!ld;plates()});b.removeAttribute('id');b.className='ldMore';L.prepend(b)}
+    L.classList.toggle('plg',!ld);put(b,en()?'🧮 Only know the plates? Work out the total':'🧮 ¿Solo sabes los discos? Calcula el total',ld)}
+  // ---- «Mi rutina» se abre en el día que toca (si el cliente ha elegido otro para hoy, manda él) ----
+  var tried='';
+  function day(){var D=$('rutDays');if(!D||!window.sesDayIdx||!window.BT_ovGet||BT_ovGet()!=null||document.querySelector('.rutI.on'))return;
+    var i=sesDayIdx();if(i==null)return;var on=D.querySelector('[aria-pressed=true]'),b=D.querySelector('[data-d="'+i+'"]'),k=hoy()+'|'+i+'|'+(on?on.dataset.d:'');
+    if(!b||b===on||k===tried)return;tried=k;
+    // tocar un día también lo apunta como «hoy hago este»: aquí no lo ha elegido nadie, así que esa nota se deja como estaba
+    var N=['emaxRutHoy','emaxBaseRutHoy'],V=N.map(function(n){return localStorage.getItem(n)});
+    try{b.click()}finally{N.forEach(function(n,j){if(V[j]===null)localStorage.removeItem(n);else localStorage.setItem(n,V[j])})}
+    b=D.querySelector('[aria-pressed=true]');if(b)D.scrollLeft=Math.max(0,b.offsetLeft-D.offsetLeft-16)}
+  // ---- Registrar sin rutina: el aviso dice qué hacer primero ----
+  function noRut(){var R=null;try{R=rutGet()}catch(e){}var no=!(R&&R.days&&R.days.length);document.body.classList.toggle('noRut',no);if(!no)return;
+    var s=document.querySelector('[data-view=reg]>.stepBar:not(#rgNo)'),b=$('rgNo');if(!s)return;
+    if(!b){b=document.createElement('div');b.id='rgNo';b.className='stepBar';b.setAttribute('data-notr','');b.innerHTML='<b></b> <span></span><button type="button" class="stepGo"></button>';
+      b.lastChild.onclick=function(){var n=document.querySelector('.nav [data-go=calc]');if(n)n.click();var c=$('rutCard');if(c)setTimeout(function(){c.scrollIntoView({block:'center'})},80)};s.insertAdjacentElement('afterend',b)}
+    text(b.children[0],en()?'First, paste your routine.':'Primero, pega tu rutina.');
+    text(b.children[1],en()?"It's the message your coach sends you. Then you'll log all of the day's exercises here in one go.":'Es el mensaje que te manda tu entrenador. Después apuntarás aquí todos los ejercicios del día de una vez.');
+    text(b.children[2],en()?'📋 Go paste my routine':'📋 Ir a pegar mi rutina')}
+  function draw(){try{log()}catch(e){}try{aps()}catch(e){}try{chk()}catch(e){}try{saved()}catch(e){}try{cardio()}catch(e){}try{plates()}catch(e){}try{day()}catch(e){}try{noRut()}catch(e){}}
   // los sitios de la app que llevan a este formulario lo abren solos; el 🧠 también
   document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#toReg,#efMore,#efReg,#vaLog,#logCard .cpgB')&&!lc){lc=true;log()}
     if(t.closest&&t.closest('#ckCard .cpgB')&&!ck&&$('ckCard').classList.contains('plg'))$('ckMore').click();
     if(t.closest&&t.closest('#kcCard .cpgB')&&!kc){kc=true;cardio()}
     // guardado: se pliega solo (si faltan las horas de sueño no se guarda y sigue abierto)
     if(t.closest&&t.closest('#ckSave')&&parseFloat(String($('ckSleep').value).replace(',','.'))>=0)ck=false;
+    // el peso recién apuntado sale ya en Historial, sin recargar
+    if(t.closest&&t.closest('#ckSave'))setTimeout(function(){try{engDraw()}catch(e){}},150);
     setTimeout(draw,60);setTimeout(draw,200)},true);
   document.addEventListener('focusin',function(e){if(!lc&&e.target.closest&&e.target.closest('#logCard')&&e.target.id!=='lcMore'&&!e.target.closest('h2')){lc=true;log()}});
-  draw();var bl=$('btList');if(bl)new MutationObserver(function(){saved()}).observe(bl,{childList:true});var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
+  draw();var bl=$('btList');if(bl)new MutationObserver(function(){saved()}).observe(bl,{childList:true});var rl=$('rutList');if(rl)new MutationObserver(function(){plates()}).observe(rl,{childList:true});var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
 })();
 </script>

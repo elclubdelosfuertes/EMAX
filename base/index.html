@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228232329">
+<meta name="emax-build" content="20261228233208">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228232329';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228233208';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -5727,7 +5727,7 @@ body[data-v=sala] #sala:not([hidden]),#metBox:not([hidden]){display:flex!importa
     if(!b){b=document.createElement('button');b.type='button';b.id='slMore';b.className='slF';b.setAttribute('data-notr','');b.onclick=function(){m.classList.toggle('more');man=true;draw()};r.insertAdjacentElement('beforebegin',b)}
     // siempre plegado (los avisos del sensor ya salen junto al dial); si toca recalibrar, se avisa en el rótulo
     var lt=document.querySelector('#calBox .learnT'),w=!!lt&&/🔁|2\.ª|2nd/.test(lt.textContent);
-    var o=m.classList.contains('more'),t=(en()?'🎛️ Metronome help: fit me, record, voice…':'🎛️ Ayudas: ajustarlo a mí, grabar, voz…')+(w?(en()?' · 🔁 calibrate':' · 🔁 calibrar'):'');
+    var o=m.classList.contains('more'),t=(en()?'🎛️ Settings: my pace, sound, voice, record':'🎛️ Ajustes: mi ritmo, sonido, voz, grabar')+(w?(en()?' · 🔁 calibrate':' · 🔁 calibrar'):'');
     if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-expanded',o)}
   draw();setInterval(draw,1500);
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -6804,7 +6804,7 @@ body[data-v=sala] #instBox{display:none!important}
     if(k==='p')return L('Luego: ¡sube!','Next: lift!');
     if(k==='u')return L('Luego: arriba, y baja en '+n+' s','Next: top, then lower in '+n+' s');
     return L('Luego: baja despacio en '+n+' s','Next: lower slowly in '+n+' s')}
-  function idle(){var t=$('rtTrk');if(t){t.classList.remove('on');ball(t,1,'↓')}put($('rtNx'),L('Sigue la bola: es tu peso. Baja cuando baja y sube cuando sube.','Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.'));put($('rtPr'),L('🎯 Practicar el ritmo sin peso (30 s)','🎯 Practise the rhythm with no weight (30 s)'));$('rtPr').hidden=false}
+  function idle(){var t=$('rtTrk');if(t){t.classList.remove('on');ball(t,1,'↓')}put($('rtNx'),L('Sigue la bola: es tu peso. Baja cuando baja y sube cuando sube.','Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.'));put($('rtPr'),L('🎯 Practicar 30 s sin peso','🎯 Practise 30 s, no weight'));$('rtPr').hidden=false}
   var live=false;
   function loop(){var D;try{D=window._mDbg()}catch(e){return}
     if(!D.run){if(live){live=false;idle()}return}
@@ -6954,7 +6954,7 @@ body[data-v=sala] #instBox{display:none!important}
     function key(ev){if(ev.key==='Escape')close()}document.addEventListener('keydown',key);
     I.oninput=draw;document.getElementById('dqX').onclick=close;
     Li.onclick=function(ev){var b=ev.target.closest('.dqG');if(!b)return;var t=Q[+b.dataset.i][6];close();go(t)};draw();window.EMAX_dqClose=close}
-  function go(t){var b=document.querySelector('.nav [data-go="'+t[0]+'"]');if(b&&document.body.dataset.v!==t[0])b.click();setTimeout(function(){var x=null;t[1].split(',').some(function(s){var y=document.querySelector(s);if(!y)return false;x=x||y;var c=y.closest('.card')||y;if(c.getClientRects().length){x=y;return true}return false});if(!x)return;for(var p=x;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true}
+  function go(t){var b=document.querySelector('.nav [data-go="'+t[0]+'"]');if(b&&document.body.dataset.v!==t[0])b.click();setTimeout(function(){var x=null;t[1].split(',').some(function(s){var y=document.querySelector(s);if(!y)return false;x=x||y;var c=y.closest('.card')||y;if(c.getClientRects().length){x=y;return true}return false});if(!x)return;if(window.EMAX_abreEl)EMAX_abreEl(x);for(var p=x;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true}
       if(!x.getClientRects().length)x=x.closest('.card')||x;if(!x.getClientRects().length)return;x.scrollIntoView({block:x.offsetHeight>window.innerHeight*.6?'start':'center'});x.classList.add('dqHi');setTimeout(function(){x.classList.remove('dqHi')},2500)},350)}
   var b=document.createElement('button');b.type='button';b.id='navQ';b.setAttribute('data-notr','');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 4.2 2.7c-.9.5-1.4 1-1.4 2"/><path d="M12 17.2v.1"/></svg><span></span>';
   nav.appendChild(b);var lab=function(){b.lastChild.textContent=EN()?'Help':'Dudas'};lab();setTimeout(lab,1200);new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
@@ -7594,12 +7594,28 @@ tobillo:{p:'El equilibrio baja el riesgo de volver a torcértelo. Y en el Aquile
 </script>
 <!-- 🎛️ Ajustes del metrónomo ordenados: cada cosa en su apartado, con para qué sirve, cómo está y si ayuda a calibrar. Solo coloca lo que ya existe; no quita nada. -->
 <style>
-#ajTop{border:1px solid var(--gold);border-radius:12px;background:rgba(212,175,55,.08);padding:10px 12px;margin:0 0 10px;font-size:15px;line-height:1.45}
-.ajG{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
-.ajG>button{width:100%;min-height:56px;display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;gap:8px;align-items:center;text-align:left;background:transparent;border:0;color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer}
+/* pantalla corta: lo de cada serie a la vista y el resto en cajones */
+#metBox>#fo_peso{order:7}#metBox>#qBar{order:8}#metBox>#salaLoad{order:9}#metBox>#fo_col{order:10}#metBox>#mCol{order:11}#metBox>#mTec{order:12}#metBox>#fo_uni{order:13}#metBox>#uniBox{order:14}#metBox>#duoBox{order:15}#metBox>#slMore{order:16}#metBox>#brRow{order:17}
+#metBox>#usRow{order:4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+#metBox>#usP{order:4;margin:0 0 8px;padding:10px 12px 10px 32px;border:1px solid var(--gold);border-radius:12px;font-size:15px;line-height:1.4;display:grid;gap:6px}
+#metBox.corre>#usRow,#metBox.corre>#usP,#usP[hidden]{display:none!important}
+#usRow button{margin:0!important;width:100%;min-height:44px;border:1px dashed var(--gold);border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;padding:4px 6px}
+#usRow button[aria-expanded=true]{background:rgba(212,175,55,.14);border-style:solid}
+#metBox:not(.corre)>#brCue:empty{min-height:0!important;margin:0!important}
+.foB{width:100%;min-height:46px;margin:0 0 6px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.25 Inter,system-ui,sans-serif;text-align:left;padding:6px 12px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.foB[hidden]{display:none}
+.foB small{margin-left:auto;font-size:13px;font-weight:600;color:var(--gold);text-align:right}
+.foB::after{content:'▾';color:var(--gold)}.foB[aria-expanded=true]::after{content:'▴'}.foB[aria-expanded=true]{border-color:var(--gold)}
+#sala>#musCard{margin:4px 0 6px!important}#sala>#gymQ{margin-top:4px!important}
+#metBox>#slMore{margin:0 0 6px;min-height:46px}
+#metBox.fo:not(.f_peso):not(.noKg)>#salaLoad,#metBox.fo:not(.f_peso)>#qBar,#metBox.fo:not(.f_col)>#mCol,#metBox.fo:not(.f_col)>#mTec,#metBox.fo:not(.f_uni)>#uniBox,#metBox.fo:not(.f_uni)>#duoBox{display:none!important}
+#ajTop{font-size:14px;line-height:1.4;margin:2px 0 8px}
+.ajG{border:1px solid var(--line);border-radius:10px;margin:0 0 6px;overflow:hidden}
+.ajG>button{width:100%;min-height:50px;display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;gap:8px;align-items:center;text-align:left;background:transparent;border:0;color:var(--ink);padding:5px 12px;font:inherit;cursor:pointer}
 .ajG>button>i{font-style:normal;font-size:20px}
 .ajG>button b{display:block;font-size:15px;line-height:1.25}
-.ajG>button small{display:block;font-size:13px;line-height:1.3;color:var(--muted,#a39d90);margin-top:2px}
+.ajG>button small{display:block;font-size:13px;line-height:1.3;color:var(--muted,#a39d90);margin-top:1px}
+.ajG:not(.on)>button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ajG>button>span{min-width:0}
 .ajG>button u{text-decoration:none;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted,#a39d90);white-space:nowrap}
 .ajG>button u.s{border-color:var(--gold);color:var(--gold)}
 .ajG>button::after{content:'▾';color:var(--gold)}
@@ -7610,13 +7626,15 @@ tobillo:{p:'El equilibrio baja el riesgo de volver a torcértelo. Y en el Aquile
 .ajG:not(.on)>div{display:none}
 .ajG .ajQ{font-size:15px;line-height:1.45}
 .ajG .ajQ b{color:var(--gold)}
+.ajG .ajM p{margin:4px 0 0;font-size:15px;line-height:1.45}.ajG .ajM b{color:var(--gold)}
+.ajG #mAj{margin:0!important}#mAjB .row2{align-items:start}#mAjB select{height:auto!important;min-height:44px;align-self:start}.ajG #regCard{margin:0!important}
 .ajG #snRow{border:0!important;padding:0!important}
 .ajG #hfRow{border:0!important;padding:0!important}
 .ajG #hfRow>b:first-child,#brRow>#brOpt,label.ajNo,#calBox.ajN .hint{display:none!important}
 .ajG #hfRow input{width:20px;height:20px;flex:none;margin-top:3px}
 .ajG #hfRow label>span{font-weight:400}
 .ajG summary{cursor:pointer;min-height:32px;font-size:14px}
-@media(max-width:360px){.ajG>button u{grid-column:2;grid-row:2;justify-self:start}.ajG>button::after{grid-column:4;grid-row:1}}
+@media(max-width:360px){.ajG>button{grid-template-columns:24px minmax(0,1fr) auto 12px;padding:5px 10px;gap:6px}}
 </style>
 <script>
 (function(){
@@ -7637,11 +7655,14 @@ tobillo:{p:'El equilibrio baja el riesgo de volver a torcértelo. Y en el Aquile
     ['rec','🎥',L('Grabar mis series','Record my sets'),g('emaxCamRec','0')==='1'&&g('emaxRecOK')?L('Se graban todas tus efectivas','All your working sets are recorded'):L('Solo cuando pulsas «Grabar esta serie»','Only when you tap “Record this set”'),1,
       L('<b>Para qué sirve:</b> ver tu técnica y, si quieres, enseñársela a tu entrenador.<br><b>Cómo va ahora:</b> la cámara está apagada. Con «🎥 Grabar esta serie», al lado de «Empezar», se graba esa serie y se apaga. Marca la casilla de abajo si prefieres que se graben todas tus efectivas sin pulsar.<br><b>¿Cuenta para calibrar?</b> Sí. Vale cualquier efectiva grabada en la que se te vea bien y hagas 3 repeticiones o más.',
         '<b>What it’s for:</b> seeing your technique and, if you want, showing it to your coach.<br><b>How it works now:</b> the camera is off. With “🎥 Record this set”, next to “Start”, that set is recorded and the camera turns off. Tick the box below if you prefer to record every working set without tapping.<br><b>Does it count for calibration?</b> Yes. Any recorded working set counts if you’re clearly in view and do 3 reps or more.'),
-      function(){return[lab('snRec'),$('recLine')]}],
+      function(){return[lab('snRec'),$('recLine'),$('regCard'),$('vaAny')]}],
     ['air','🫁',L('Coger aire arriba','Breathe at the top'),(($('brBtn')||{}).textContent||'').replace(/^[^:]*:\s*/,'')+(g('emaxNoApnea','0')==='1'?L(' · sin aguantar el aire',' · no breath-holding'):''),2,
       L('<b>Para qué sirve:</b> arriba el metrónomo te espera para que respires antes de la siguiente repetición.<br><b>¿Cuenta para calibrar?</b> Aprende sola: si tocas la pantalla cuando ya estás listo, sabe cuánto aire necesitas. No hace falta grabar.<br><b>Importante:</b> marca «Sin apnea» si tienes la tensión alta, problemas de corazón o de ojos, estás embarazada o te mareas.',
         '<b>What it’s for:</b> at the top the metronome waits for you to breathe before the next rep.<br><b>Does it count for calibration?</b> It learns by itself: if you tap the screen when you’re ready, it knows how much air you need. No recording needed.<br><b>Important:</b> tick “No breath-holding” if you have high blood pressure, heart or eye problems, are pregnant, or get dizzy.'),
       function(){var b=$('brBtn'),h=$('ajAir')||(b&&b.nextElementSibling&&b.nextElementSibling.classList.contains('hint')?b.nextElementSibling:null);if(h&&!h.id){h.id='ajAir';var q=document.createElement('details');q.id='ajAirD';q.innerHTML='<summary class="hint" data-notr></summary>';h.insertAdjacentElement('beforebegin',q);q.appendChild(h)}var D=$('ajAirD');if(D){var z=L('¿Cuántos segundos espera?','How many seconds does it wait?');if(D.firstChild.textContent!==z)D.firstChild.textContent=z}return[b,D,lab('brCueOn'),lab('brNoAp')]}],
+    ['son','🔊',L('Velocidad y sonido','Speed and sound'),L('bajada ','lowering ')+(($('mNeg')||{}).value||'')+' s · '+L('cuenta atrás ','countdown ')+(($('mPrep')||{}).value||'0')+' s',0,
+      L('<b>Para qué sirve:</b> elegir cuánto dura la bajada, la pausa de abajo, la cuenta atrás y la voz.<br><b>¿Los pitidos te llegan tarde?</b> Pasa con cascos Bluetooth. En «Sincronizar sonido» elige tus cascos o «Calibrar tocando al ritmo».','<b>What it’s for:</b> choosing how long the lowering, the pause at the bottom and the countdown last, and the voice.<br><b>Do the beeps arrive late?</b> That happens with Bluetooth headphones. In “Sync sound” choose your headphones or calibrate by tapping.'),
+      function(){return[$('mAj'),lab('mLat'),$('mLatH')]}],
     ['voz','🎧',L('Voz del copiloto','Copilot voice'),g('emaxCoachV','1')==='1'?({min:L('Sí · habla poco','On · talks a little'),full:L('Sí · habla mucho','On · talks a lot')}[($('cvLvl')||{}).value]||L('Sí · normal','On · normal')):no(),0,
       L('<b>Para qué sirve:</b> te cuenta las repeticiones, te avisa si bajas rápido y te anima, para que no mires la pantalla. Mejor con cascos.','<b>What it’s for:</b> it counts your reps, warns you if you lower too fast and cheers you on, so you don’t have to look at the screen. Best with headphones.'),
       function(){var l=lab('cvLvl');if(l){var n=l.nextElementSibling;if(!$('ajVoz')&&n&&n.classList.contains('hint'))n.id='ajVoz'}return[$('cvBtn'),lab('cvOn'),l,$('ajVoz')]}],
@@ -7660,19 +7681,40 @@ tobillo:{p:'El equilibrio baja el riesgo de volver a torcértelo. Y en el Aquile
   function draw(){var r=$('brRow');if(!r||!$('brOpt')||!$('snRow')||!$('vbOn')||!$('cvLvl')||!$('calBox')||!$('bodyRow')||!$('mmBtn'))return;
     window.EMAX_aj=1;var q=$('gymQ'),mb=$('metBox');if(q&&r.contains(q)&&mb)mb.insertAdjacentElement('beforebegin',q);
     var t=$('ajTop');if(!t){t=document.createElement('div');t.id='ajTop';t.setAttribute('data-notr','');r.insertAdjacentElement('afterbegin',t)}
-    set(t,L('<b>No tienes que tocar nada.</b> El metrónomo ya funciona. Si quieres que vaya a tu ritmo, haz solo el primer apartado. Lo demás es a tu gusto.','<b>You don’t have to touch anything.</b> The metronome already works. If you want it at your pace, just do the first section. The rest is up to you.'));
+    set(t,L('<b>Ya funciona sin tocar nada.</b> Para que vaya a tu ritmo, haz solo el 🎯.','<b>It already works as it is.</b> To set it to your pace, just do the 🎯 one.'));
     var last=t;G().forEach(function(x){var id='aj_'+x[0],d=$(id);
-      if(!d){d=document.createElement('section');d.id=id;d.className='ajG';d.innerHTML='<button type="button" data-notr><i></i><span><b></b><small></small></span><u></u></button><div id="'+id+'_c"><p class="ajQ" data-notr></p></div>';d.firstChild.setAttribute('aria-controls',id+'_c');
+      if(!d){d=document.createElement('section');d.id=id;d.className='ajG';d.innerHTML='<button type="button" data-notr><i></i><span><b></b><small></small></span><u></u></button><div id="'+id+'_c"><p class="ajQ" data-notr></p><details class="ajM" data-notr><summary class="hint"></summary><p></p></details></div>';d.firstChild.setAttribute('aria-controls',id+'_c');
         d.firstChild.onclick=function(){ab=ab===x[0]?'':x[0];draw();if(ab)setTimeout(function(){var y=d.getBoundingClientRect().top;if(y<70)scrollBy(0,y-80)},30)}}
       if(last.nextElementSibling!==d)last.insertAdjacentElement('afterend',d);last=d;
       var on=ab===x[0],b=d.firstChild,c=d.lastChild;d.classList.toggle('on',on);b.setAttribute('aria-expanded',on);set(b.children[0],x[1]);
       set(b.querySelector('b'),x[2]);var sm=b.querySelector('small');if(sm.textContent!==x[3])sm.textContent=x[3];
       var u=b.querySelector('u'),tx=x[4]===1?L('calibra','calibrates'):x[4]===2?L('aprende sola','self-learning'):L('a tu gusto','optional');if(u.textContent!==tx)u.textContent=tx;u.className=x[4]?'s':'';
-      set(c.firstChild,x[5]);var pv=c.firstChild;x[6]().forEach(function(n){if(!n)return;if(pv.nextElementSibling!==n)pv.insertAdjacentElement('afterend',n);pv=n})});
+      var cut=x[5].indexOf('<br>'),mo=c.children[1];set(c.firstChild,cut<0?x[5]:x[5].slice(0,cut));mo.hidden=cut<0;if(cut>0){set(mo.firstChild,L('Saber más','Learn more'));set(mo.lastChild,x[5].slice(cut+4))}var pv=mo;x[6]().forEach(function(n){if(!n)return;if(pv.nextElementSibling!==n)pv.insertAdjacentElement('afterend',n);pv=n})});
     var nn=false;try{var s0=EMAX_calState(nm());nn=s0.st==='none'}catch(e){}$('calBox').classList.toggle('ajN',nn&&!!$('calBox').querySelector('.learnT'));
     var o=lab('cvOn');if(o)o.classList.add('ajNo')}
+  // ---- cajones de la pantalla y «Cómo se usa» ----
+  var fo={},F=[['peso','⚖️',function(){return L('Peso y repeticiones','Weight and reps')},['qBar','salaLoad'],function(){var a=[];if($('qW')&&!$('qW').hidden)a.push($('qWv').textContent);var t=document.querySelector('#qTc [aria-pressed=true]');if(t&&t.textContent!=='∞'){var n=t.textContent.replace(/\D+/g,'');if(n)a.push(n+' reps')}return a.join(' · ')}],
+    ['col','📍',function(){return L('Cómo colocarme','How to set up')},['mCol','mTec'],function(){var n=$('mCol').querySelectorAll('[data-i]').length,q=(($('mCol').textContent.match(/⬜/g))||[]).length;return n?(q?L((n-q)+' de '+n,(n-q)+' of '+n):'✅'):''}],
+    ['uni','🦵',function(){return L('A una mano o en pareja','One side or with a partner')},['uniBox','duoBox'],function(){var u=$('uniTg')&&$('uniTg').getAttribute('aria-pressed')==='true',d=$('duoTg')&&$('duoTg').getAttribute('aria-pressed')==='true';return[u?L('a una mano','one side'):'',d?L('en pareja','partner'):''].filter(Boolean).join(' · ')||L('No','Off')}]];
+  function pasos(){var v=function(i){var e=$(i);return e?parseFloat(e.value)||0:0},pr=v('mPrep'),ne=v('mNeg'),pa=v('mPause');
+    var up=false;try{up=!!window.mPos()}catch(e){}
+    var q=pa?L(' y quédate quieto abajo '+String(pa).replace('.',',')+' s',' and hold still at the bottom for '+pa+' s'):'';
+    var baja=L('<b>Baja con ella en '+ne+' s</b>'+q+'.','<b>Lower with it for '+ne+' s</b>'+q+'.'),aire=L('Arriba, coge aire. Si te está esperando y ya estás listo, toca la pantalla.','Breathe at the top. If it’s waiting and you’re ready, tap the screen.');
+    return ['Pulsa <b>Empezar</b>'+(pr?' y colócate: tienes '+pr+' s.':'.')].map(function(x){return L(x,'Tap <b>Start</b>'+(pr?' and get in position: you have '+pr+' s.':'.'))}).concat(up?[L('La bola es tu peso. En este ejercicio <b>primero subes</b>. ','The ball is your weight. In this exercise <b>you lift first</b>. ')+aire,baja]:[L('La bola es tu peso. ','The ball is your weight. ')+baja,L('<b>Sube</b> cuando ella sube. ','<b>Lift</b> when it lifts. ')+aire],
+      L('Al llegar a tus repeticiones para solo. Si acabas antes, pulsa <b>Parar</b>. Luego viene el descanso.','It stops by itself at your target reps. If you finish earlier, tap <b>Stop</b>. Then comes the rest.')).map(function(x){return '<li>'+x+'</li>'}).join('')}
+  function marco(){var m=$('metBox'),pr=$('rtPr');if(!m||!$('qBar')||!$('mCol')||!$('uniBox')||!$('duoBox')||!pr)return;
+    var run=false;try{run=!!window._mDbg().run}catch(e){}m.classList.toggle('corre',run);
+    var r=$('usRow');if(!r){r=document.createElement('div');r.id='usRow';r.setAttribute('data-notr','');pr.insertAdjacentElement('beforebegin',r);r.innerHTML='<button type="button" id="usBt" aria-expanded="false" aria-controls="usP"></button>';r.appendChild(pr);r.insertAdjacentHTML('afterend','<ol id="usP" data-notr hidden></ol>');
+      $('usBt').onclick=function(){var p=$('usP');p.hidden=!p.hidden;marco()}}
+    set($('usBt'),L('❓ Cómo se usa','❓ How to use it'));$('usBt').setAttribute('aria-expanded',!$('usP').hidden);set($('usP'),pasos());
+    m.classList.add('fo');F.forEach(function(x){var b=$('fo_'+x[0]);if(!b){b=document.createElement('button');b.type='button';b.id='fo_'+x[0];b.className='foB';b.setAttribute('data-notr','');b.innerHTML='<span></span><small></small>';b.onclick=function(){fo[x[0]]=!fo[x[0]];marco()};m.appendChild(b)}
+      var on=!!fo[x[0]],s=x[4]();b.hidden=x[3].every(function(i){var e=$(i);return !e||e.hidden});m.classList.toggle('f_'+x[0],on);b.setAttribute('aria-expanded',on);set(b.firstChild,x[1]+' '+x[2]());if(b.lastChild.textContent!==s)b.lastChild.textContent=s})}
+  // si otra parte de la app lleva a algo guardado en un cajón, se abre
+  window.EMAX_abreEl=function(e){F.forEach(function(x){if(x[3].some(function(i){var y=$(i);return y&&y.contains(e)}))fo[x[0]]=true});var g0=e.closest&&e.closest('.ajG');if(g0){ab=g0.id.slice(3);var m=$('metBox');if(m&&!m.classList.contains('more'))$('slMore').click()}try{draw();marco()}catch(x){}};
+  $('mGo').addEventListener('click',function(){setTimeout(function(){try{marco()}catch(e){}},30)});
+  $('metBox').addEventListener('click',function(){setTimeout(function(){try{marco()}catch(e){}},60)});
   window.EMAX_ajAbre=function(k){var m=$('metBox'),b=$('slMore');if(m&&b&&!m.classList.contains('more'))b.click();ab=k;draw();var d=$('aj_'+k);if(d)d.scrollIntoView({block:'center'})};
-  setInterval(function(){try{draw()}catch(e){}},700);
+  setInterval(function(){try{draw();marco()}catch(e){}},700);
   document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
 })();

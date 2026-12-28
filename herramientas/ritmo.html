@@ -43,7 +43,7 @@
     if(k==='p')return L('Luego: ¡sube!','Next: lift!');
     if(k==='u')return L('Luego: arriba, y baja en '+n+' s','Next: top, then lower in '+n+' s');
     return L('Luego: baja despacio en '+n+' s','Next: lower slowly in '+n+' s')}
-  function idle(){var t=$('rtTrk');if(t){t.classList.remove('on');ball(t,1,'↓')}put($('rtNx'),L('Sigue la bola: es tu peso. Baja cuando baja y sube cuando sube.','Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.'));put($('rtPr'),L('🎯 Practicar el ritmo sin peso (30 s)','🎯 Practise the rhythm with no weight (30 s)'));$('rtPr').hidden=false}
+  function idle(){var t=$('rtTrk');if(t){t.classList.remove('on');ball(t,1,'↓')}put($('rtNx'),L('Sigue la bola: es tu peso. Baja cuando baja y sube cuando sube.','Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.'));put($('rtPr'),L('🎯 Practicar 30 s sin peso','🎯 Practise 30 s, no weight'));$('rtPr').hidden=false}
   var live=false;
   function loop(){var D;try{D=window._mDbg()}catch(e){return}
     if(!D.run){if(live){live=false;idle()}return}

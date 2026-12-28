@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228122119">
+<meta name="emax-build" content="20261228122801">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228122119';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228122801';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -941,8 +941,9 @@ function bkShow(o){const m=$('bkMsg');if(!o){m.textContent='Eso no parece una co
     try{const keep=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('emax'))keep.push(k)}
       // el código de acceso y el idioma de ESTE móvil se mantienen (una copia vieja traía un código caducado o ninguno y bloqueaba la app)
       const mine={};['emaxAccess','emaxLang'].forEach(k=>{const v=localStorage.getItem(k);if(v)mine[k]=v});
-      keep.forEach(k=>localStorage.removeItem(k));
-      Object.entries(bkPend.data).forEach(([k,v])=>localStorage.setItem(k,v));Object.entries(mine).forEach(([k,v])=>localStorage.setItem(k,v));}
+      const antes=keep.map(k=>[k,localStorage.getItem(k)]);keep.forEach(k=>localStorage.removeItem(k));
+      try{Object.entries(bkPend.data).forEach(([k,v])=>localStorage.setItem(k,v))}catch(err){Object.keys(bkPend.data).forEach(k=>localStorage.removeItem(k));antes.forEach(([k,v])=>localStorage.setItem(k,v));throw err}
+      Object.entries(mine).forEach(([k,v])=>localStorage.setItem(k,v));}
     catch(e){$('bkMsg').textContent='No se pudo recuperar en este navegador.';return}
     $('bkMsg').textContent='Copia recuperada. Recargando…';setTimeout(()=>location.reload(),700)});
 })();
@@ -1285,7 +1286,7 @@ function ckSummary(days){
   if(!l.length)return cons;
   const av=k=>(l.reduce((t,c)=>t+c[k],0)/l.length),f1=v=>v.toFixed(1).replace('.',',');
   const low=l.filter(c=>c.sleep<6).length,ws=l.filter(c=>c.w),dt=l.filter(c=>c.diet);
-  let t=`\nRecuperación (${l.length} check-ins): sueño medio ${f1(av('sleep'))} h${low?' ('+low+' noches por debajo de 6 h)':''} · calidad ${f1(av('q'))}/5 · energía ${f1(av('en'))}/5 · estrés ${f1(av('st'))}/5 · agujetas ${f1(av('so'))}/5`;
+  let t=`\nRecuperación (${l.length} check-ins): sueño medio ${f1(av('sleep'))} h${low?' ('+low+(low===1?' noche':' noches')+' por debajo de 6 h)':''} · calidad ${f1(av('q'))}/5 · energía ${f1(av('en'))}/5 · estrés ${f1(av('st'))}/5 · agujetas ${f1(av('so'))}/5`;
   if(ws.length)t+=` · peso ${String(ws[0].w).replace('.',',')} → ${String(ws[ws.length-1].w).replace('.',',')} kg`;
   if(dt.length)t+=` · dieta cumplida ${dt.filter(c=>c.diet==='si').length}/${dt.length} días${dt.filter(c=>c.diet==='medias').length?' ('+dt.filter(c=>c.diet==='medias').length+' a medias)':''}`;
   {const cd=l.filter(c=>c.cardio>0);if(l.some(c=>'cardio' in c))t+=` · cardio ${cd.reduce((a,c)=>a+c.cardio,0)} min en ${cd.length} día${cd.length===1?'':'s'}`}
@@ -1419,7 +1420,7 @@ function fatDraw(){const s=fatState();['fatReg','fatHist'].forEach(id=>{const b=
   $('ckSave').addEventListener('click',()=>{try{fatDraw()}catch(e){}});
   const dh=drawHist;drawHist=function(){dh.apply(this,arguments);try{recDraw();fatDraw()}catch(e){}};
   const st=semText;semText=function(){let t=st.apply(this,arguments);
-    try{const f=new Date(new Date(today()+'T12:00:00')-6*864e5).toISOString().slice(0,10),r=recWeek(f);if(r.length)t+=`\n🏆 Récords esta semana: ${r.join(' · ')}`}catch(e){}
+    try{const f=new Date(new Date(today()+'T12:00:00')-6*864e5).toISOString().slice(0,10),r=recWeek(f);if(r.length)t+=`\n🏆 Récords esta semana: ${r.join(' · ').replace(/kg assist/g,'kg de ayuda')}`}catch(e){}
     try{const age=d=>Math.round((new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5),cl=checks().filter(c=>age(c.date)<7&&age(c.date)>=0),cd=cl.filter(c=>c.cardio>0),tot=cd.reduce((a,c)=>a+c.cardio,0);t=t.replace(/ · cardio \d+ min en \d+ días?/,'');if(cl.some(c=>'cardio' in c))t+=`\n🫀 Cardio: ${tot} min en ${cd.length} día${cd.length===1?'':'s'}`}catch(e){}
     try{const s=fatState();if(s.lv)t+=`\n${s.lv===2?'🛑 AVISO DE DESCARGA':'⚠️ Recuperación justa'}: ${s.bad} de ${s.n} check-ins con fatiga alta${s.perf?' · '+s.perf+' señales de bajón':''}`}catch(e){}
     return t};
@@ -2205,7 +2206,8 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
     if(!l.length)tx+='\n\nEste mes no he registrado sesiones.';
     const by={};l.forEach(e=>{(by[e.ex]=by[e.ex]||[]).push(e)});const prog=[];
     Object.entries(by).forEach(([ex,a])=>{const v0=pLoad(a[0]),v1=pLoad(a[a.length-1]),sh=ex.split('·').pop().trim();
-      prog.push(`• ${sh}: ${isFinite(v0)?f1(v0):'—'} → ${isFinite(v1)?f1(v1):'—'} kg${isFinite(v0)&&isFinite(v1)&&v0>0&&v1!==v0?` (${v1>v0?'+':''}${Math.round((v1/v0-1)*100)} %)`:''} · ${a.length} ${a.length>1?'sesiones':'sesión'} · última: ${semReps(a[a.length-1])}`)});
+      const pes=(v,e)=>isFinite(v)?pTxt(v,e).replace('kg assist','kg de ayuda'):'—',uni=s=>(s.match(/ (?:kg.*|lb)$/)||[''])[0],A=pes(v0,a[0]),B=pes(v1,a[a.length-1]);
+      prog.push(`• ${sh}: ${uni(A)===uni(B)?A.replace(/ (?:kg.*|lb)$/,''):A} → ${B}${isFinite(v0)&&isFinite(v1)&&v0>0&&v1>0&&uni(A)===uni(B)&&v1!==v0?` (${v1>v0?'+':''}${Math.round((v1/v0-1)*100)} %)`:''} · ${a.length} ${a.length>1?'sesiones':'sesión'} · última: ${semReps(a[a.length-1])}`)});
     if(prog.length)tx+='\n\n*Cargas del mes (primera → última)*\n'+prog.join('\n');
     const last=Object.values(by).map(a=>a[a.length-1]),ups=last.filter(e=>/^(✅|⬆️)/.test(semVer(e))).length;if(ups)tx+=`\n\n✅ ${ups} ejercicio${ups>1?'s':''} en el tope o para subir`;
     {const ap=l.filter(e=>!e.reps);if(ap.length){const tot=ap.length*2,nf=ap.reduce((s,e)=>s+(e.rir1!==''&&e.rir1!=null&&+e.rir1>=1)+(e.rir2!==''&&e.rir2!=null&&+e.rir2>=1),0);tx+=`\n🎯 Efectivas al fallo técnico: ${tot-nf} de ${tot}${nf?' · ⚠️ '+nf+' sin llegar al fallo':''}`}}
@@ -2213,7 +2215,7 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
     l.filter(e=>e.pain>=5).forEach(e=>{tx+=`\n⚠️ Dolor ${e.pain}/10 en ${e.ex}${e.zone?' ('+e.zone+')':''} el ${dmy(e.date)}`});
     try{const W=checks().filter(c=>c.w>0&&c.date>=f),a=W.filter(c=>c.date>=daysAgo(6)),b=W.filter(c=>c.date<=daysAgo(21)),av=x=>x.reduce((s,c)=>s+c.w,0)/x.length;
       if(a.length)tx+=`\n⚖️ Peso medio: ${f1(av(a))} kg${b.length?' ('+(av(a)-av(b)>=0?'+':'')+f1(av(a)-av(b))+' kg vs hace un mes)':''}`}catch(e){}
-    try{const R=[];Object.entries(by).forEach(([ex,a])=>{const old=logs().filter(e=>e.ex===ex&&e.date<f).map(pLoad).filter(isFinite),mx=Math.max(...a.map(pLoad).filter(isFinite));if(isFinite(mx)&&(!old.length||mx>Math.max(...old)))R.push(`${ex.split('·').pop().trim()} ${f1(mx)} kg`)});if(R.length)tx+=`\n🏆 Récords del mes: ${R.slice(0,10).join(' · ')}`}catch(e){}
+    try{const R=[];Object.entries(by).forEach(([ex,a])=>{const old=logs().filter(e=>e.ex===ex&&e.date<f).map(pLoad).filter(isFinite),mx=Math.max(...a.map(pLoad).filter(isFinite));if(isFinite(mx)&&old.length&&mx>Math.max(...old))R.push(`${ex.split('·').pop().trim()} ${pTxt(mx,a.find(e=>pLoad(e)===mx)).replace('kg assist','kg de ayuda')}`)});if(R.length)tx+=`\n🏆 Récords del mes: ${R.slice(0,10).join(' · ')}`}catch(e){}
     try{tx+=ckSummary(28)}catch(e){}
     return tx};
   (function(){const g=$('semGo');if(!g)return;g.insertAdjacentHTML('afterend','<button class="chipb" type="button" id="monGo" style="min-height:44px">📅 Mandar mi mes (para revisar tu dieta y tus cargas)</button>');

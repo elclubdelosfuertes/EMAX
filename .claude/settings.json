@@ -1,12 +1,7 @@
 {
   "permissions": {
     "allow": [
-      "mcp__Composio_MCP__COMPOSIO_SEARCH_TOOLS",
-      "mcp__Composio_MCP__COMPOSIO_SEARCH_SKILLS",
-      "mcp__Composio_MCP__COMPOSIO_GET_TOOL_SCHEMAS",
-      "mcp__Composio_MCP__COMPOSIO_MANAGE_CONNECTIONS",
-      "mcp__Composio_MCP__COMPOSIO_WAIT_FOR_CONNECTIONS",
-      "mcp__Composio_MCP__COMPOSIO_MULTI_EXECUTE_TOOL",
+      "mcp__Composio_MCP",
       "mcp__Metricool_Social_Media_Management"
     ]
   }

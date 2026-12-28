@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228031803">
+<meta name="emax-build" content="20261228032405">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228031803';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228032405';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -5635,12 +5635,21 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
   var q=false;['hist','recBody','achBody','mgBody'].forEach(function(i){var e=$(i);if(e)new MutationObserver(function(){if(!q){q=true;Promise.resolve().then(function(){draw();q=false})}}).observe(e,{childList:true})});
 })();
 </script>
-<!-- Plegados: «Registrar un solo ejercicio» y las aproximaciones de Cargas. No quita nada: todo sale al tocar. -->
+<!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones. No quita nada: todo sale al tocar. -->
 <style>
 #logCard.plg>*:not(h2):not(#lcMore){display:none!important}
-#lcMore,#apMore{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;padding:8px 12px;cursor:pointer}
+#ckCard.plg>*:not(h2):not(#ckMore):not(#ckAdv):not(#ckMsg){display:none!important}
+#ckCard.plg>#ckMsg:empty{display:none}
+#kcCard.plg>*:not(h2):not(#kcMore){display:none!important}
+#btList.plg>.sv{display:none!important}
+#btList.plg.todo{display:none!important}
+#kcCard>.stack{display:grid;gap:14px}
+#kcCard>.stack>:empty{display:none}
+#kcBle,#kcPulse{min-height:48px!important;padding:8px 12px;line-height:1.3}
+#lcMore,#apMore,#ckMore,#kcMore,#svMore{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;padding:8px 12px;cursor:pointer}
 #apMore{margin-top:14px}
-#lcMore[hidden],#apMore[hidden]{display:none}
+#lcMore[hidden],#apMore[hidden],#ckMore[hidden],#kcMore[hidden],#svMore[hidden]{display:none}
+#ckMore i,#kcMore i,#svMore i{font-style:normal;color:var(--gold);white-space:nowrap}
 #lcMore i,#apMore i{font-style:normal;color:var(--gold)}
 #list.plg>.it:not(.eff){display:none}
 </style>
@@ -5667,11 +5676,45 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
     b.hidden=w;l.classList.toggle('plg',!o&&A.length>0);
     var n=A.length;
     put(b,en()?(o?'Hide warm-up sets':'Plates and rest for the '+n+' warm-up sets'):(o?'Ocultar las series previas':'Discos y descanso de las '+n+' series previas'),o)}
-  function draw(){try{log()}catch(e){}try{aps()}catch(e){}}
+  // ---- Check-in de hoy ya hecho: una línea, con el consejo del entrenador a la vista ----
+  var ck=false;
+  // mismo criterio que la app: el día cambia a las 4 de la madrugada
+  function hoy(){var d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function ckToday(){try{return checks().filter(function(c){return c.date===hoy()}).pop()}catch(e){return null}}
+  // al abrirlo para cambiarlo salen los datos guardados (tras recargar, el formulario vuelve a los de fábrica)
+  function ckFill(c){if($('ckSleep').value!=='')return;var V={ckSleep:c.sleep,ckQ:c.q,ckE:c.en,ckS:c.st,ckA:c.so,ckW:c.w==null?'':c.w,ckD:c.diet||'',ckC:c.cardio||''};
+    Object.keys(V).forEach(function(k){var e=$(k);if(!e||V[k]===undefined)return;e.value=V[k];e.dispatchEvent(new Event('input',{bubbles:true}))})}
+  function chk(){var C=$('ckCard');if(!C)return;var c=ckToday(),b=$('ckMore'),d=$('ckDate').value,has=!!c&&(!d||d===hoy());
+    if(!b){b=mk('ckMore',function(){ck=!ck;if(ck){var c=ckToday();if(c)ckFill(c)}chk()});C.querySelector('h2').insertAdjacentElement('afterend',b)}
+    var a=$('ckAdv');
+    if(has&&!a&&!ck){a=document.createElement('div');a.id='ckAdv';a.setAttribute('role','status');a.style.cssText='border:1px solid var(--gold);background:var(--goldbg);border-radius:14px;padding:12px 14px;margin-top:10px;line-height:1.5';var ts=null;try{ts=localStorage.getItem('emaxTipSeen')}catch(e){}a.innerHTML=ckAdvice(c);/* volver a enseñarlo no gasta consejos */try{if(ts===null)localStorage.removeItem('emaxTipSeen');else localStorage.setItem('emaxTipSeen',ts)}catch(e){}$('ckSave').insertAdjacentElement('afterend',a)}
+    // el consejo va detrás del «?», para que el «?» siga junto a «Guardar check-in»
+    if(a){var q=a.nextElementSibling;if(q&&q.classList.contains('hq')){q.insertAdjacentElement('afterend',a);a.classList.remove('hqW')}}
+    b.hidden=!has;C.classList.toggle('plg',has&&!ck);
+    put(b,en()?'✅ Today\'s check-in saved':'✅ Check-in de hoy guardado',ck);text(b.lastChild,ck?(en()?'Hide ▴':'Ocultar ▴'):(en()?'Change ▾':'Cambiar ▾'))}
+  // ---- Registrar toda la sesión: los ya guardados, juntos (desde 2) ----
+  var sv=false;
+  function saved(){var l=$('btList');if(!l)return;var n=l.querySelectorAll('.btR.sv').length,b=$('svMore');
+    if(!b){b=mk('svMore',function(){sv=!sv;saved()});l.insertAdjacentElement('beforebegin',b)}
+    b.hidden=n<2;l.classList.toggle('plg',n>1&&!sv);l.classList.toggle('todo',n===l.children.length);
+    put(b,'✅ '+n+(en()?' exercises saved':' ejercicios guardados'),sv)}
+  // ---- Cardio: plegado; con el cronómetro en marcha, siempre abierto ----
+  var kc=false;
+  function cardio(){var C=$('kcCard');if(!C)return;var b=$('kcMore'),run=/^⏹/.test($('kcGo').textContent);
+    if(!b){b=mk('kcMore',function(){kc=!kc;cardio()});C.querySelector('h2').insertAdjacentElement('afterend',b)}
+    if(run)kc=true;b.hidden=run;C.classList.toggle('plg',!kc);
+    var w=$('kcList').textContent.trim();
+    put(b,kc?(en()?'Hide':'Ocultar'):(en()?'✍️ Log cardio':'✍️ Apuntar cardio')+(w?' · '+w:''),kc)}
+  function draw(){try{log()}catch(e){}try{aps()}catch(e){}try{chk()}catch(e){}try{saved()}catch(e){}try{cardio()}catch(e){}}
   // los sitios de la app que llevan a este formulario lo abren solos; el 🧠 también
-  document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#toReg,#efMore,#efReg,#vaLog,#logCard .cpgB')&&!lc){lc=true;log()}},true);
+  document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#toReg,#efMore,#efReg,#vaLog,#logCard .cpgB')&&!lc){lc=true;log()}
+    if(t.closest&&t.closest('#ckCard .cpgB')&&!ck&&$('ckCard').classList.contains('plg'))$('ckMore').click();
+    if(t.closest&&t.closest('#kcCard .cpgB')&&!kc){kc=true;cardio()}
+    // guardado: se pliega solo (si faltan las horas de sueño no se guarda y sigue abierto)
+    if(t.closest&&t.closest('#ckSave')&&parseFloat(String($('ckSleep').value).replace(',','.'))>=0)ck=false;
+    setTimeout(draw,60);setTimeout(draw,200)},true);
   document.addEventListener('focusin',function(e){if(!lc&&e.target.closest&&e.target.closest('#logCard')&&e.target.id!=='lcMore'&&!e.target.closest('h2')){lc=true;log()}});
-  draw();var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
+  draw();var bl=$('btList');if(bl)new MutationObserver(function(){saved()}).observe(bl,{childList:true});var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
 })();
 </script>
 </body></html>

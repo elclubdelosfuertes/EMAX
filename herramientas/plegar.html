@@ -1,9 +1,18 @@
-<!-- Plegados: «Registrar un solo ejercicio» y las aproximaciones de Cargas. No quita nada: todo sale al tocar. -->
+<!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones. No quita nada: todo sale al tocar. -->
 <style>
 #logCard.plg>*:not(h2):not(#lcMore){display:none!important}
-#lcMore,#apMore{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;padding:8px 12px;cursor:pointer}
+#ckCard.plg>*:not(h2):not(#ckMore):not(#ckAdv):not(#ckMsg){display:none!important}
+#ckCard.plg>#ckMsg:empty{display:none}
+#kcCard.plg>*:not(h2):not(#kcMore){display:none!important}
+#btList.plg>.sv{display:none!important}
+#btList.plg.todo{display:none!important}
+#kcCard>.stack{display:grid;gap:14px}
+#kcCard>.stack>:empty{display:none}
+#kcBle,#kcPulse{min-height:48px!important;padding:8px 12px;line-height:1.3}
+#lcMore,#apMore,#ckMore,#kcMore,#svMore{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;padding:8px 12px;cursor:pointer}
 #apMore{margin-top:14px}
-#lcMore[hidden],#apMore[hidden]{display:none}
+#lcMore[hidden],#apMore[hidden],#ckMore[hidden],#kcMore[hidden],#svMore[hidden]{display:none}
+#ckMore i,#kcMore i,#svMore i{font-style:normal;color:var(--gold);white-space:nowrap}
 #lcMore i,#apMore i{font-style:normal;color:var(--gold)}
 #list.plg>.it:not(.eff){display:none}
 </style>
@@ -30,10 +39,44 @@
     b.hidden=w;l.classList.toggle('plg',!o&&A.length>0);
     var n=A.length;
     put(b,en()?(o?'Hide warm-up sets':'Plates and rest for the '+n+' warm-up sets'):(o?'Ocultar las series previas':'Discos y descanso de las '+n+' series previas'),o)}
-  function draw(){try{log()}catch(e){}try{aps()}catch(e){}}
+  // ---- Check-in de hoy ya hecho: una línea, con el consejo del entrenador a la vista ----
+  var ck=false;
+  // mismo criterio que la app: el día cambia a las 4 de la madrugada
+  function hoy(){var d=new Date(Date.now()-4*36e5);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function ckToday(){try{return checks().filter(function(c){return c.date===hoy()}).pop()}catch(e){return null}}
+  // al abrirlo para cambiarlo salen los datos guardados (tras recargar, el formulario vuelve a los de fábrica)
+  function ckFill(c){if($('ckSleep').value!=='')return;var V={ckSleep:c.sleep,ckQ:c.q,ckE:c.en,ckS:c.st,ckA:c.so,ckW:c.w==null?'':c.w,ckD:c.diet||'',ckC:c.cardio||''};
+    Object.keys(V).forEach(function(k){var e=$(k);if(!e||V[k]===undefined)return;e.value=V[k];e.dispatchEvent(new Event('input',{bubbles:true}))})}
+  function chk(){var C=$('ckCard');if(!C)return;var c=ckToday(),b=$('ckMore'),d=$('ckDate').value,has=!!c&&(!d||d===hoy());
+    if(!b){b=mk('ckMore',function(){ck=!ck;if(ck){var c=ckToday();if(c)ckFill(c)}chk()});C.querySelector('h2').insertAdjacentElement('afterend',b)}
+    var a=$('ckAdv');
+    if(has&&!a&&!ck){a=document.createElement('div');a.id='ckAdv';a.setAttribute('role','status');a.style.cssText='border:1px solid var(--gold);background:var(--goldbg);border-radius:14px;padding:12px 14px;margin-top:10px;line-height:1.5';var ts=null;try{ts=localStorage.getItem('emaxTipSeen')}catch(e){}a.innerHTML=ckAdvice(c);/* volver a enseñarlo no gasta consejos */try{if(ts===null)localStorage.removeItem('emaxTipSeen');else localStorage.setItem('emaxTipSeen',ts)}catch(e){}$('ckSave').insertAdjacentElement('afterend',a)}
+    // el consejo va detrás del «?», para que el «?» siga junto a «Guardar check-in»
+    if(a){var q=a.nextElementSibling;if(q&&q.classList.contains('hq')){q.insertAdjacentElement('afterend',a);a.classList.remove('hqW')}}
+    b.hidden=!has;C.classList.toggle('plg',has&&!ck);
+    put(b,en()?'✅ Today\'s check-in saved':'✅ Check-in de hoy guardado',ck);text(b.lastChild,ck?(en()?'Hide ▴':'Ocultar ▴'):(en()?'Change ▾':'Cambiar ▾'))}
+  // ---- Registrar toda la sesión: los ya guardados, juntos (desde 2) ----
+  var sv=false;
+  function saved(){var l=$('btList');if(!l)return;var n=l.querySelectorAll('.btR.sv').length,b=$('svMore');
+    if(!b){b=mk('svMore',function(){sv=!sv;saved()});l.insertAdjacentElement('beforebegin',b)}
+    b.hidden=n<2;l.classList.toggle('plg',n>1&&!sv);l.classList.toggle('todo',n===l.children.length);
+    put(b,'✅ '+n+(en()?' exercises saved':' ejercicios guardados'),sv)}
+  // ---- Cardio: plegado; con el cronómetro en marcha, siempre abierto ----
+  var kc=false;
+  function cardio(){var C=$('kcCard');if(!C)return;var b=$('kcMore'),run=/^⏹/.test($('kcGo').textContent);
+    if(!b){b=mk('kcMore',function(){kc=!kc;cardio()});C.querySelector('h2').insertAdjacentElement('afterend',b)}
+    if(run)kc=true;b.hidden=run;C.classList.toggle('plg',!kc);
+    var w=$('kcList').textContent.trim();
+    put(b,kc?(en()?'Hide':'Ocultar'):(en()?'✍️ Log cardio':'✍️ Apuntar cardio')+(w?' · '+w:''),kc)}
+  function draw(){try{log()}catch(e){}try{aps()}catch(e){}try{chk()}catch(e){}try{saved()}catch(e){}try{cardio()}catch(e){}}
   // los sitios de la app que llevan a este formulario lo abren solos; el 🧠 también
-  document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#toReg,#efMore,#efReg,#vaLog,#logCard .cpgB')&&!lc){lc=true;log()}},true);
+  document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#toReg,#efMore,#efReg,#vaLog,#logCard .cpgB')&&!lc){lc=true;log()}
+    if(t.closest&&t.closest('#ckCard .cpgB')&&!ck&&$('ckCard').classList.contains('plg'))$('ckMore').click();
+    if(t.closest&&t.closest('#kcCard .cpgB')&&!kc){kc=true;cardio()}
+    // guardado: se pliega solo (si faltan las horas de sueño no se guarda y sigue abierto)
+    if(t.closest&&t.closest('#ckSave')&&parseFloat(String($('ckSleep').value).replace(',','.'))>=0)ck=false;
+    setTimeout(draw,60);setTimeout(draw,200)},true);
   document.addEventListener('focusin',function(e){if(!lc&&e.target.closest&&e.target.closest('#logCard')&&e.target.id!=='lcMore'&&!e.target.closest('h2')){lc=true;log()}});
-  draw();var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
+  draw();var bl=$('btList');if(bl)new MutationObserver(function(){saved()}).observe(bl,{childList:true});var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
 })();
 </script>

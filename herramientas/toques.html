@@ -447,3 +447,23 @@ body.rcOn{overflow:hidden}body.rcOn #instBox{display:none!important}
   new MutationObserver(function(){caja2();hist()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
+<style>#qTl{white-space:normal!important;min-width:0;max-width:100%}#camArm{order:2;display:block;width:100%;min-height:44px;margin:0 0 10px;background:none;border:1px dashed #5a5140;border-radius:12px;color:#d9d2c4;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}#camArm[aria-pressed=true]{border:1px solid #e5484d;background:rgba(229,72,77,.12);color:#fff}#camArm[hidden],#rsBar[hidden]{display:none!important}
+#rsBar{order:-1;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;min-height:48px;margin:8px 0;padding:8px 14px;border-radius:12px;border:1px solid var(--gold,#c9a24a);background:var(--goldbg,rgba(212,175,55,.12));color:#f0ece4;font:600 15px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}#rsBar i{font-style:normal;color:var(--gold,#c9a24a);flex:none}
+#tabRest.enSer{opacity:.4}#mGo.enDes{background:none;border:1px solid var(--gold,#c9a24a);color:var(--gold,#c9a24a);line-height:1.15}#mGo.enDes::after{content:attr(data-des);display:block;font:500 12.5px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;opacity:.9}</style>
+<script>
+// ⏱️ o serie o descanso, nunca los dos: en la serie el descanso queda bloqueado; descansando, el metrónomo lo dice
+(function(){var g=function(i){return document.getElementById(i)},go=g('mGo'),tr=g('tabRest'),tm=g('tabMet'),mb=g('metBox');if(!go||!tr||!tm||!mb||typeof window._SALA!=='function')return;
+  var L=function(a,b){return window.EMAX_EN?b:a},duo=function(){try{return !!JSON.parse(localStorage.getItem('emaxDuo')||'false')}catch(e){return false}},av=0,
+    b=document.createElement('button');b.type='button';b.id='rsBar';b.hidden=true;b.setAttribute('data-notr','');mb.insertAdjacentElement('afterbegin',b);
+  b.onclick=function(){if(!_SALA().mRun)tr.click()};
+  document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('#tabRest');if(!x||duo()||!_SALA().mRun)return;e.stopImmediatePropagation();e.preventDefault();av=Date.now()+3500;pinta()},true);
+  function pon(h){if(b.innerHTML!==h)b.innerHTML=h}
+  function pinta(){var o=_SALA(),run=o.mRun&&!duo(),des=o.rInt&&!o.mRun,ver=!mb.hidden;tr.classList.toggle('enSer',run);tr.setAttribute('aria-disabled',String(run));
+    if(run&&!ver){tm.click();ver=true}if(!run)av=0;
+    go.classList.toggle('enDes',des);if(des){var d=L('y saltar el descanso','and skip the rest');if(go.getAttribute('data-des')!==d)go.setAttribute('data-des',d)}
+    if(run&&av>Date.now()){pon('<span>'+L('Estás en la serie. El descanso empieza solo al terminar.','You’re in your set. Rest starts by itself when you finish.')+'</span>');b.hidden=false}
+    else if(des&&ver){pon('<span>⏱️ '+L('Descansando','Resting')+' · <b>'+g('rNum').textContent+'</b></span><i>'+L('Ver descanso ›','See rest ›')+'</i>');b.hidden=false}
+    else b.hidden=true}
+  go.addEventListener('click',function(){setTimeout(pinta,30)});tr.addEventListener('click',function(){setTimeout(pinta,0)});tm.addEventListener('click',function(){setTimeout(pinta,0)});setInterval(function(){try{pinta()}catch(e){}},400);
+})();
+</script>

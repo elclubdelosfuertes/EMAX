@@ -39,10 +39,9 @@ body[data-v=sala] #sala:not([hidden]),#metBox:not([hidden]){display:flex!importa
   var man=false;
   function draw(){var m=$('metBox'),r=$('brRow');if(!m||!r)return;var b=$('slMore');
     if(!b){b=document.createElement('button');b.type='button';b.id='slMore';b.className='slF';b.setAttribute('data-notr','');b.onclick=function(){m.classList.toggle('more');man=true;draw()};r.insertAdjacentElement('beforebegin',b)}
-    // con el sensor encendido se abre solo (ahí salen sus mensajes); si toca recalibrar, se avisa en el rótulo
-    if(!man){var sn=false;try{sn=localStorage.getItem('emaxSens')==='1'}catch(e){}if(sn)m.classList.add('more')}
+    // siempre plegado (los avisos del sensor ya salen junto al dial); si toca recalibrar, se avisa en el rótulo
     var lt=document.querySelector('#calBox .learnT'),w=!!lt&&/🔁|2\.ª|2nd/.test(lt.textContent);
-    var o=m.classList.contains('more'),t=(en()?'🎛️ Voice, breathing, hands-free and sensor':'🎛️ Voz, respiración, manos libres y sensor')+(w?(en()?' · 🔁 calibrate':' · 🔁 calibrar'):'');
+    var o=m.classList.contains('more'),t=(en()?'🎛️ Metronome help: fit me, record, voice…':'🎛️ Ayudas: ajustarlo a mí, grabar, voz…')+(w?(en()?' · 🔁 calibrate':' · 🔁 calibrar'):'');
     if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-expanded',o)}
   draw();setInterval(draw,1500);
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

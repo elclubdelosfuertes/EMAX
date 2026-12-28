@@ -1,0 +1,85 @@
+<!-- 🎛️ Ajustes del metrónomo ordenados: cada cosa en su apartado, con para qué sirve, cómo está y si ayuda a calibrar. Solo coloca lo que ya existe; no quita nada. -->
+<style>
+#ajTop{border:1px solid var(--gold);border-radius:12px;background:rgba(212,175,55,.08);padding:10px 12px;margin:0 0 10px;font-size:15px;line-height:1.45}
+.ajG{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
+.ajG>button{width:100%;min-height:56px;display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;gap:8px;align-items:center;text-align:left;background:transparent;border:0;color:var(--ink);padding:8px 12px;font:inherit;cursor:pointer}
+.ajG>button>i{font-style:normal;font-size:20px}
+.ajG>button b{display:block;font-size:15px;line-height:1.25}
+.ajG>button small{display:block;font-size:13px;line-height:1.3;color:var(--muted,#a39d90);margin-top:2px}
+.ajG>button u{text-decoration:none;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid var(--line);color:var(--muted,#a39d90);white-space:nowrap}
+.ajG>button u.s{border-color:var(--gold);color:var(--gold)}
+.ajG>button::after{content:'▾';color:var(--gold)}
+.ajG.on>button::after{content:'▴'}
+.ajG.on{border-color:var(--gold)}
+.ajG>div{padding:2px 12px 12px;display:grid;gap:10px}
+.ajG>div>*{margin:0!important}
+.ajG:not(.on)>div{display:none}
+.ajG .ajQ{font-size:15px;line-height:1.45}
+.ajG .ajQ b{color:var(--gold)}
+.ajG #snRow{border:0!important;padding:0!important}
+.ajG #hfRow{border:0!important;padding:0!important}
+.ajG #hfRow>b:first-child,#brRow>#brOpt,label.ajNo,#calBox.ajN .hint{display:none!important}
+.ajG #hfRow input{width:20px;height:20px;flex:none;margin-top:3px}
+.ajG #hfRow label>span{font-weight:400}
+.ajG summary{cursor:pointer;min-height:32px;font-size:14px}
+@media(max-width:360px){.ajG>button u{grid-column:2;grid-row:2;justify-self:start}.ajG>button::after{grid-column:4;grid-row:1}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},en=function(){return document.documentElement.lang==='en'||!!window.EMAX_EN},L=function(a,b){return en()?b:a};
+  var g=function(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+  var lab=function(i){var e=$(i);return e&&e.closest('label')},nm=function(){var e=$('name');return e?e.value.trim():''};
+  var si=function(){return L('Sí','On')},no=function(){return L('No','Off')};
+  function cal(){var n=nm();if(!n)return[L('Elige un ejercicio','Choose an exercise'),0];
+    try{if(EMAX_sensWhere(n).k==='no')return[L('En este ejercicio no hace falta','Not needed for this exercise'),0];var c=window._CAM&&_CAM.cal,s=EMAX_calState(n);
+      if(c&&c.left>0&&c.n===n)return[L('Preparado: pulsa «Empezar» en tu efectiva y grabo','Ready: tap “Start” on your working set and I record'),0];
+      return s.st==='ok'?[L('Hecho en este ejercicio · se repite en '+s.left+(s.left===1?' día':' días'),'Done for this exercise · again in '+s.left+(s.left===1?' day':' days')),0]:s.st==='half'?[L('Te falta grabar la 2.ª efectiva','Your 2nd working set is missing'),1]:s.st==='old'?[L('Toca repetirlo: tu ritmo ha cambiado','Time to repeat: your pace has changed'),1]:[L('Sin hacer en este ejercicio','Not done for this exercise'),0]}catch(e){return['',0]}}
+  // clave, icono, título, estado, etiqueta (1 = calibra, 2 = aprende sola, 0 = a tu gusto), para qué sirve, piezas
+  function G(){return[
+    ['cal','🎯',L('Que el metrónomo se ajuste a mí','Make the metronome fit me'),cal()[0],1,
+      L('<b>Para qué sirve:</b> grabas tus 2 efectivas y la app mide cuánto tardas en subir y cuánto aire necesitas arriba. Así el metrónomo va a tu ritmo y no a uno de fábrica.<br><b>Cuándo:</b> una vez por ejercicio y otra cada 2 semanas. El resto de días no hace falta grabar.<br><b>Cómo:</b> móvil de lado a ti y quieto, mejor en un trípode. Con cascos te va guiando la voz.<br><b>Si no lo haces:</b> el metrónomo funciona igual, con el ritmo normal.',
+        '<b>What it’s for:</b> you record your 2 working sets and the app measures how long your lift takes and how much air you need at the top. Then the metronome follows your pace instead of a default one.<br><b>When:</b> once per exercise and again every 2 weeks. No need to record on other days.<br><b>How:</b> phone side-on and still, best on a tripod. With headphones the voice guides you.<br><b>If you skip it:</b> the metronome still works, at the normal pace.'),
+      function(){return[$('calBox'),$('mmBtn'),$('bodyRow')]}],
+    ['rec','🎥',L('Grabar mis series','Record my sets'),g('emaxCamRec','0')==='1'&&g('emaxRecOK')?L('Se graban todas tus efectivas','All your working sets are recorded'):L('Solo cuando pulsas «Grabar esta serie»','Only when you tap “Record this set”'),1,
+      L('<b>Para qué sirve:</b> ver tu técnica y, si quieres, enseñársela a tu entrenador.<br><b>Cómo va ahora:</b> la cámara está apagada. Con «🎥 Grabar esta serie», al lado de «Empezar», se graba esa serie y se apaga. Marca la casilla de abajo si prefieres que se graben todas tus efectivas sin pulsar.<br><b>¿Cuenta para calibrar?</b> Sí. Vale cualquier efectiva grabada en la que se te vea bien y hagas 3 repeticiones o más.',
+        '<b>What it’s for:</b> seeing your technique and, if you want, showing it to your coach.<br><b>How it works now:</b> the camera is off. With “🎥 Record this set”, next to “Start”, that set is recorded and the camera turns off. Tick the box below if you prefer to record every working set without tapping.<br><b>Does it count for calibration?</b> Yes. Any recorded working set counts if you’re clearly in view and do 3 reps or more.'),
+      function(){return[lab('snRec'),$('recLine')]}],
+    ['air','🫁',L('Coger aire arriba','Breathe at the top'),(($('brBtn')||{}).textContent||'').replace(/^[^:]*:\s*/,'')+(g('emaxNoApnea','0')==='1'?L(' · sin aguantar el aire',' · no breath-holding'):''),2,
+      L('<b>Para qué sirve:</b> arriba el metrónomo te espera para que respires antes de la siguiente repetición.<br><b>¿Cuenta para calibrar?</b> Aprende sola: si tocas la pantalla cuando ya estás listo, sabe cuánto aire necesitas. No hace falta grabar.<br><b>Importante:</b> marca «Sin apnea» si tienes la tensión alta, problemas de corazón o de ojos, estás embarazada o te mareas.',
+        '<b>What it’s for:</b> at the top the metronome waits for you to breathe before the next rep.<br><b>Does it count for calibration?</b> It learns by itself: if you tap the screen when you’re ready, it knows how much air you need. No recording needed.<br><b>Important:</b> tick “No breath-holding” if you have high blood pressure, heart or eye problems, are pregnant, or get dizzy.'),
+      function(){var b=$('brBtn'),h=$('ajAir')||(b&&b.nextElementSibling&&b.nextElementSibling.classList.contains('hint')?b.nextElementSibling:null);if(h&&!h.id){h.id='ajAir';var q=document.createElement('details');q.id='ajAirD';q.innerHTML='<summary class="hint" data-notr></summary>';h.insertAdjacentElement('beforebegin',q);q.appendChild(h)}var D=$('ajAirD');if(D){var z=L('¿Cuántos segundos espera?','How many seconds does it wait?');if(D.firstChild.textContent!==z)D.firstChild.textContent=z}return[b,D,lab('brCueOn'),lab('brNoAp')]}],
+    ['voz','🎧',L('Voz del copiloto','Copilot voice'),g('emaxCoachV','1')==='1'?({min:L('Sí · habla poco','On · talks a little'),full:L('Sí · habla mucho','On · talks a lot')}[($('cvLvl')||{}).value]||L('Sí · normal','On · normal')):no(),0,
+      L('<b>Para qué sirve:</b> te cuenta las repeticiones, te avisa si bajas rápido y te anima, para que no mires la pantalla. Mejor con cascos.','<b>What it’s for:</b> it counts your reps, warns you if you lower too fast and cheers you on, so you don’t have to look at the screen. Best with headphones.'),
+      function(){var l=lab('cvLvl');if(l){var n=l.nextElementSibling;if(!$('ajVoz')&&n&&n.classList.contains('hint'))n.id='ajVoz'}return[$('cvBtn'),lab('cvOn'),l,$('ajVoz')]}],
+    ['vib','📳',L('Vibración y aviso al bajar','Vibration and lowering alert'),[$('vbOn')&&$('vbOn').checked?L('Vibra','Vibrates'):L('Sin vibración','No vibration'),$('fsOn')&&$('fsOn').checked?L('avisa al empezar a bajar','alerts as you start lowering'):L('sin aviso al bajar','no lowering alert')].join(' · '),0,
+      L('<b>Para qué sirve:</b> notas el ritmo en la mano aunque haya ruido. El aviso marca el primer segundo de la bajada, que es donde el peso se suele escapar.','<b>What it’s for:</b> you feel the rhythm in your hand even in a noisy gym. The alert marks the first second of lowering, which is where the weight usually gets away.'),
+      function(){return[lab('vbOn'),lab('fsOn')]}],
+    ['mano','🙌',L('Manos libres','Hands-free'),[g('emaxHfBtn','0')==='1'?L('Botón de los cascos','Headphone button'):'',g('emaxHfVoz','0')==='1'?L('Órdenes por voz','Voice commands'):''].filter(Boolean).join(' · ')||no(),0,
+      L('<b>Para qué sirve:</b> empezar, bajar o parar sin tocar el móvil: con el botón de tus cascos o hablando.','<b>What it’s for:</b> start, lower or stop without touching your phone: with your headphone button or by talking.'),
+      function(){return[$('hfRow')]}],
+    ['sen','📱',L('Sensor del móvil (en pruebas)','Phone sensor (beta)'),g('emaxSens','0')==='1'?L('Encendido','On'):L('Apagado · no lo necesitas','Off · you don’t need it'),1,
+      L('<b>Para qué sirve:</b> en ejercicios de pierna, con el móvil en el bolsillo, mide cada bajada sin cámara y te dice «¡frena!» si vas rápido.<br><b>¿Cuenta para calibrar?</b> Sí, en pierna calibra sin grabarte. En los demás ejercicios hace falta la cámara: ahí manda «Grabar mis series».<br><b>Las casillas:</b> «Llevo trípode» usa la cámara también en pierna. «Medir todas las series» sigue midiendo aunque ya esté calibrado: solo si quieres ver tus datos cada día.',
+        '<b>What it’s for:</b> on leg exercises, with the phone in your pocket, it measures every lowering without the camera and says “slow down!” if you go fast.<br><b>Does it count for calibration?</b> Yes, for legs it calibrates without recording you. Other exercises need the camera: that’s “Record my sets”.<br><b>The boxes:</b> “I have a tripod” uses the camera for legs too. “Measure every set” keeps measuring even when calibrated: only if you want to see your numbers every day.'),
+      function(){return[$('snRow')]}]]}
+  var ab='',lg='';
+  function set(e,h){if(e&&e._h!==h){e._h=h;e.innerHTML=h}}
+  function draw(){var r=$('brRow');if(!r||!$('brOpt')||!$('snRow')||!$('vbOn')||!$('cvLvl')||!$('calBox')||!$('bodyRow')||!$('mmBtn'))return;
+    window.EMAX_aj=1;var q=$('gymQ'),mb=$('metBox');if(q&&r.contains(q)&&mb)mb.insertAdjacentElement('beforebegin',q);
+    var t=$('ajTop');if(!t){t=document.createElement('div');t.id='ajTop';t.setAttribute('data-notr','');r.insertAdjacentElement('afterbegin',t)}
+    set(t,L('<b>No tienes que tocar nada.</b> El metrónomo ya funciona. Si quieres que vaya a tu ritmo, haz solo el primer apartado. Lo demás es a tu gusto.','<b>You don’t have to touch anything.</b> The metronome already works. If you want it at your pace, just do the first section. The rest is up to you.'));
+    var last=t;G().forEach(function(x){var id='aj_'+x[0],d=$(id);
+      if(!d){d=document.createElement('section');d.id=id;d.className='ajG';d.innerHTML='<button type="button" data-notr><i></i><span><b></b><small></small></span><u></u></button><div id="'+id+'_c"><p class="ajQ" data-notr></p></div>';d.firstChild.setAttribute('aria-controls',id+'_c');
+        d.firstChild.onclick=function(){ab=ab===x[0]?'':x[0];draw();if(ab)setTimeout(function(){var y=d.getBoundingClientRect().top;if(y<70)scrollBy(0,y-80)},30)}}
+      if(last.nextElementSibling!==d)last.insertAdjacentElement('afterend',d);last=d;
+      var on=ab===x[0],b=d.firstChild,c=d.lastChild;d.classList.toggle('on',on);b.setAttribute('aria-expanded',on);set(b.children[0],x[1]);
+      set(b.querySelector('b'),x[2]);var sm=b.querySelector('small');if(sm.textContent!==x[3])sm.textContent=x[3];
+      var u=b.querySelector('u'),tx=x[4]===1?L('calibra','calibrates'):x[4]===2?L('aprende sola','self-learning'):L('a tu gusto','optional');if(u.textContent!==tx)u.textContent=tx;u.className=x[4]?'s':'';
+      set(c.firstChild,x[5]);var pv=c.firstChild;x[6]().forEach(function(n){if(!n)return;if(pv.nextElementSibling!==n)pv.insertAdjacentElement('afterend',n);pv=n})});
+    var nn=false;try{var s0=EMAX_calState(nm());nn=s0.st==='none'}catch(e){}$('calBox').classList.toggle('ajN',nn&&!!$('calBox').querySelector('.learnT'));
+    var o=lab('cvOn');if(o)o.classList.add('ajNo')}
+  window.EMAX_ajAbre=function(k){var m=$('metBox'),b=$('slMore');if(m&&b&&!m.classList.contains('more'))b.click();ab=k;draw();var d=$('aj_'+k);if(d)d.scrollIntoView({block:'center'})};
+  setInterval(function(){try{draw()}catch(e){}},700);
+  document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
+})();
+</script>

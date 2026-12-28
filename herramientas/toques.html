@@ -10,6 +10,7 @@ label:has(>.tqH){position:relative}
 /* avisos generales, solo donde tocan: la copia en Cargas e Historial, y la pregunta de la semana en Cargas */
 body:is([data-v=sala],[data-v=reg]) #bkRem,body:not([data-v=calc]) #wkBar:has(#wkOk){display:none!important}
 .stepBar.rgH{display:none}
+#dlB,.dlB{border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45;text-align:left}.dlB p{margin:4px 0 8px}.dlB a,.dlB button{min-height:44px;margin:0 6px 0 0}.dlB a{display:inline-flex;align-items:center;text-decoration:none}#btDolE{display:grid;gap:6px;font-size:14px}#btDolE .tqG{margin:0;display:grid;grid-template-columns:1fr}#btDolE .tqG button{text-align:left;padding:8px 12px}#btDolE[hidden]{display:none}
 #vuB{border:1px solid var(--gold);background:var(--goldbg);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}#vuB b{font-size:15px}#vuB p{margin:4px 0 0}#vuB button{min-height:44px;margin-top:6px}
 /* Negativa, técnica y test: botones en vez de desplegables */
 .tqO button{font-size:14px;font-weight:600;padding:6px 4px;line-height:1.2}.row2:has(.tqO){grid-template-columns:1fr!important}select.tqH:focus+.tqO{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
@@ -162,6 +163,37 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     if(c.firstElementChild!==o)c.insertAdjacentElement('afterbegin',o)}
   setTimeout(function(){var s0=window.sesDraw;if(typeof s0==='function')window.sesDraw=function(){var r=s0.apply(this,arguments);try{vuelve()}catch(e){}return r};try{vuelve()}catch(e){}},0);
   setInterval(function(){if(document.body.dataset.v==='calc')try{vuelve()}catch(e){}},1000);
+  // ---- 🩹 dolor: en qué ejercicio, y aviso al entrenador de un toque ----
+  var dSel={};
+  function dNo(){return +$('btPain').value===0}
+  function dRows(){return [].map.call(document.querySelectorAll('#btList .btR:not(.sv)'),function(x){return x.dataset.n})}
+  function dSh(n){return String(n).split('·').pop().trim()}
+  window.EMAX_dolEn=function(n){var R=dRows();return R.length<2&&!Object.keys(dSel).length||!!dSel[n]};
+  window.EMAX_dolFalta=function(){return dRows().length>1&&!dRows().some(function(n){return dSel[n]})};
+  // el ejercicio que duele y no se hizo no se guarda: que quede escrito igualmente
+  window.EMAX_dolFuera=function(todo,date){if(dNo())return '';var X=dRows().filter(function(n){return dSel[n]&&todo.indexOf(n)<0});if(!X.length)return '';var z=$('btZone').value.trim(),p=+$('btPain').value;
+    try{localStorage.setItem('emaxDolX',JSON.stringify({d:date,id:'x'+Date.now(),l:X.map(function(n){return{ex:n,pain:p,zone:z}})}))}catch(e){}
+    return 'Dolor '+p+'/10'+(z?' ('+z+')':'')+' en '+X.map(dSh).join(' y ')+', sin hacer'};
+  (function(){var z=$('btZoneL'),r=$('btPain'),q=$('btPainV');if(!z||!r)return;var b=document.createElement('div');b.id='btDolE';b.hidden=true;b.setAttribute('data-notr','');z.insertAdjacentElement('afterend',b);
+    function draw(){if(dNo()){dSel={};b.hidden=true;return}var R=dRows();b.hidden=false;
+      var h=(R.length>1?'<span>'+L('¿En qué ejercicio?','In which exercise?')+'</span><div class="tqG" role="group">'+R.map(function(n,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+!!dSel[n]+'">'+esc(tr(dSh(n)))+'</button>'}).join('')+'</div>':'')+
+        '<span class="hint" style="margin:0">'+(+r.value>=5?L('🩹 Con 5 o más, ese ejercicio no sube de peso la próxima vez.','🩹 At 5 or more, that exercise won’t go up in weight next time.'):L('Con 5 o más, ese ejercicio no sube de peso.','At 5 or more, that exercise won’t go up in weight.'))+'</span>';
+      if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
+    b.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;var n=dRows()[+x.dataset.i];if(dSel[n])delete dSel[n];else dSel[n]=1;draw()});
+    r.addEventListener('input',draw);new MutationObserver(draw).observe(q,{childList:true,characterData:true,subtree:true});new MutationObserver(draw).observe($('btList'),{childList:true});draw();setTimeout(function(){D.push(draw)},0)})();
+  function dGet(){var td=_CM.today(),no='',A=[],id='',d='';try{no=localStorage.getItem('emaxDolNo')||''}catch(e){}
+    var ok=function(x){var n=Math.round((new Date(td+'T12:00:00')-new Date(x+'T12:00:00'))/864e5);return n>=0&&n<=3};
+    logs().forEach(function(e){if(+e.pain>=5&&ok(e.date)&&e.date>=d){if(e.date>d)A=[];d=e.date;A.push(e);id=e.id}});
+    try{var X=JSON.parse(localStorage.getItem('emaxDolX')||'null');if(X&&X.d&&ok(X.d)&&X.d>=d&&X.l.some(function(e){return e.pain>=5})){if(X.d>d)A=[];d=X.d;X.l.forEach(function(e){A.push({ex:e.ex,pain:e.pain,zone:e.zone,no:1})});id+=X.id}}catch(e){}
+    return A.length&&id!==no?{a:A,d:d,id:id}:null}
+  function dBox(o,x){var f=x.d.slice(8)+'/'+x.d.slice(5,7),m='Hola, el '+f+' he notado dolor entrenando:\n'+x.a.map(function(e){return '• '+e.ex+': '+e.pain+'/10'+(e.zone?' ('+e.zone+')':'')+(e.no?' · no lo hice':e.load?' · '+e.load:'')}).join('\n')+'\n¿Qué hago con '+(x.a.length>1?'esos ejercicios':'ese ejercicio')+'?';
+    var h='<b>🩹 '+L('Apuntaste dolor','You logged pain')+'</b><p>'+x.a.map(function(e){return esc(tr(dSh(e.ex)))+': <b>'+e.pain+'/10</b>'+(e.zone?' ('+esc(e.zone)+')':'')}).join('<br>')+'</p><p>'+L('Avisa a tu entrenador antes de repetirlo. Si es fuerte, se hincha o no se va en unos días, ve al médico o al fisio.','Tell your coach before you do it again. If it is strong, swells or doesn’t go away in a few days, see a doctor or physio.')+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(m)+'">💬 '+L('Avisar a mi entrenador','Tell my coach')+'</a><button type="button" class="chipb">'+L('Ya está','Done')+'</button>';
+    o.className='dlB';if(o.dataset.h!==h){o.dataset.h=h;o.innerHTML=h;var fin=function(){try{localStorage.setItem('emaxDolNo',x.id)}catch(e){}document.querySelectorAll('.dlB').forEach(function(y){y.remove()})};o.querySelector('button').onclick=fin;o.querySelector('a').onclick=function(){setTimeout(fin,400)}}}
+  function duele(){var c=$('sesCard'),o=$('dlB'),x=dGet();if(!c||c.hidden||!x){if(o)o.remove();return}
+    if(!o){o=document.createElement('div');o.id='dlB';o.setAttribute('data-notr','')}dBox(o,x);if(o.parentNode!==c)c.insertAdjacentElement('afterbegin',o)}
+  setTimeout(function(){var s0=window.sesDraw,u0=window.sumShow;if(typeof s0==='function')window.sesDraw=function(){var r=s0.apply(this,arguments);try{duele()}catch(e){}return r};
+    if(typeof u0==='function')window.sumShow=function(){var r=u0.apply(this,arguments);try{var b=$('sumImg'),x=dGet();if(b&&x){var o=document.createElement('div');o.setAttribute('data-notr','');dBox(o,x);o.style.margin='0';b.parentNode.insertBefore(o,b.parentNode.children[1])}}catch(e){}return r};try{duele()}catch(e){}},0);
+  setInterval(function(){if(document.body.dataset.v==='calc')try{duele()}catch(e){}},1000);
   // ---- negativa, técnica y test del día: un toque en vez de abrir la lista ----
   function opt(id){var s=$(id);if(!s)return;var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
     function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}

@@ -43,7 +43,7 @@ body[data-v=sala] #instBox{display:none!important}
     var days=Math.round((new Date(today()+'T12:00:00')-new Date(e.date+'T12:00:00'))/864e5),rr=R(e),c=cmp(e),pain=+e.pain>=5,gap=days>=14;
     var when=days===1?L('ayer','yesterday'):L('hace '+days+' días',days+' days ago');
     if(i===0||(n.e&&k===0))o.push(L('📒 <b>La última vez</b> (','📒 <b>Last time</b> (')+when+'): '+kg(e.load)+' × '+rr.join(' + ')+'.');
-    if(i===0||(n.e&&k===0&&!nA)){if(pain)o.push(L('⚠️ Apuntaste dolor '+(+e.pain)+'/10'+(e.zone?' ('+esc(e.zone)+')':'')+'. Empieza ligero y atento: si vuelve, para, cambia de ejercicio y díselo a tu entrenador.','⚠️ You logged pain '+(+e.pain)+'/10'+(e.zone?' ('+esc(e.zone)+')':'')+'. Start light and pay attention: if it returns, stop, switch exercise and tell your coach.'));
+    if(i===0||(n.e&&k===0&&!nA)){if(pain)o.push(L('⚠️ Apuntaste dolor '+(+e.pain)+'/10'+(e.zone?' ('+esc(e.zone)+')':'')+'. Empieza ligero y atento: si vuelve, para, cámbialo con «🔁 Cambiar» y díselo a tu entrenador.','⚠️ You logged pain '+(+e.pain)+'/10'+(e.zone?' ('+esc(e.zone)+')':'')+'. Start light and pay attention: if it returns, stop, change it with “🔁 Swap” and tell your coach.'));
       if(gap)o.push(L('📅 Vuelves tras un parón: hoy no toca récord. Usa las aproximaciones para medirte y, si pesan de más, baja la carga.','📅 You are back after a break: no records today. Use your warm-ups to gauge yourself and, if they feel heavy, lower the load.'))}
     if(n.n==='Test'&&(pain||gap))o.push(L('Hoy, aunque salga fácil, mantén la carga.','Today, even if it feels easy, keep the load.'));
     if(!n.e)return o;

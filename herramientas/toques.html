@@ -15,6 +15,10 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
 .sxB>span{flex:1;min-width:0}.sxB b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.sxB small{font-size:13px;font-weight:400;color:var(--soft)}.sxB i{font-style:normal;color:var(--gold);white-space:nowrap}
 #sxP{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:10px 12px}#sxP img{width:100%;height:auto;border-radius:8px}
 #saEx[hidden]{display:none}#saEx{display:grid;gap:0}#sala>#saEx{order:15}#sxP .tec2{grid-template-columns:1fr 1fr!important}#sxP figure{margin:0}#sxP figcaption{font-size:12px;color:var(--soft);text-align:center;margin-top:4px}#sxP{margin-top:-1px}.sxB[aria-expanded=true]{border-radius:12px 12px 0 0}
+/* descanso: qué peso preparar, un solo botón principal y las respuestas en una fila */
+#rsN{border:1px solid var(--gold);border-radius:12px;background:var(--goldbg);padding:8px 12px;margin:0 0 8px;text-align:center;font-size:14px;line-height:1.35}#rsN[hidden]{display:none}#rsN b{display:block;font-size:18px;overflow-wrap:anywhere}#rsN small{font-size:14px;color:var(--soft)}
+#restBox #rStop{background:none;border:1px solid var(--line);color:var(--ink);font-size:15px;min-height:44px}#rQuick:not([hidden]){grid-template-columns:1fr 1fr 2.1fr!important}#rQuick button{white-space:nowrap;padding-left:4px;padding-right:4px}
+#efRir{gap:5px!important}#efRir button{flex:1 1 auto;min-width:0!important;padding:0 7px!important;font-size:14px!important}
 #metBox>#efBox{order:0}
 /* falta el peso: la casilla para ponerlo, pegada al aviso que la pide */
 #metBox.noKg>#salaLoad{order:2}#metBox.noKg #slHint,#metBox.noKg:not(.kgC) #slTop{display:none!important}
@@ -76,7 +80,11 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     var pos='',nx='';try{var r=rutGet(),d=r.days[window.sesDayIdx?sesDayIdx():0],i=d.ex.indexOf(n);if(i>=0){pos=L('Ejercicio ','Exercise ')+(i+1)+L(' de ',' of ')+d.ex.length;var dn=window.BT_doneSet?BT_doneSet():new Set(),q=d.ex.slice(i+1).concat(d.ex.slice(0,i)).find(function(x){return !dn.has(x)});nx=q?L(' · luego: ',' · next: ')+tr(sh(q)):L(' · es el último',' · last one')}}catch(e){}
     var im=document.querySelector('#tecBody .tec2 img'),k=[n,pos,nx,op,en(),im&&im.dataset.f,im&&!!im.src,($('mTec')||{}).textContent].join('|');if(k===last)return;if(last&&last.split('|')[0]!==n)op=false;last=k;
     var b=sx.firstChild;b.firstChild.innerHTML='<b>'+esc(tr(sh(n)))+'</b><small>'+esc(pos+nx)+'</small>';b.lastChild.textContent=L('📷 Ver ','📷 See ')+(op?'▴':'▾');b.setAttribute('aria-expanded',op);b.setAttribute('aria-label',tr(sh(n))+'. '+pos+nx+'. '+L('Ver cómo se hace','See how to do it'));shows()}
-  setInterval(function(){if(document.body.dataset.v==='sala')sala()},400);
+  // ---- mientras descansa: qué peso preparar para la serie que viene ----
+  function prepa(){var d=document.querySelector('#restBox .dial');if(!d)return;var e=$('rsN');if(!e){e=document.createElement('div');e.id='rsN';e.hidden=true;e.setAttribute('data-notr','');d.insertAdjacentElement('afterend',e)}
+    var q=window._seq||[],o=window._SALA?_SALA():{},n=q[o.ari],p=q[o.ari-1],m=n&&($('mSerH').textContent||'').match(/^(.*) · ([^·]*\breps?\b.*)$/);e.hidden=!(o.rInt&&m);if(e.hidden)return;
+    var h='<small>'+(p&&p.how===n.how?L('Mismo peso:','Same weight:'):L('🏋️ Ve preparando:','🏋️ Get this ready:'))+'</small><b>'+esc(m[1])+'</b><small>'+esc($('mSerT').textContent+' · '+m[2])+'</small>';if(e.innerHTML!==h)e.innerHTML=h}
+  setInterval(function(){if(document.body.dataset.v==='sala'){sala();try{prepa()}catch(x){}}},400);
   document.querySelector('.nav').addEventListener('click',function(){setTimeout(sala,0)});
   // ---- al acabar una serie, la ficha para apuntarla siempre a la vista; y sin repeticiones no se guarda ----
   function efChk(){var o=$('efOk'),c=$('efBox');if(!o||!c)return;var r=+($('efR')||{}).textContent,z=!(r>0),h=$('efZ');o.disabled=z||!c.querySelector('#efRir [aria-pressed=true]');

@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228024625">
+<meta name="emax-build" content="20261228025301">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228024625';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228025301';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -5536,6 +5536,82 @@ body:not(.hqOff) .hqW{width:calc(100% - 32px)!important;justify-self:start}
   document.addEventListener('keydown',function(e){var b=e.target;if((e.key==='Enter'||e.key===' ')&&b.matches&&b.matches('.card>.cpgBox>b')){e.preventDefault();b.click();var n=b.parentElement&&b.parentElement.firstElementChild;if(n)n.focus()}});
   draw();setInterval(draw,700);
   document.addEventListener('click',function(){setTimeout(draw,30)});
+})();
+</script>
+<!-- Historial: «Mandar mi semana» arriba, sesiones agrupadas por día, logros cercanos y aviso de semana sin terminar. No quita nada. -->
+<style>
+body[data-v=hist] .out>.hcH{order:-1}
+.hcH{display:flex!important;flex-direction:column;align-items:stretch}
+.hcH>*{order:5}
+.hcH>h2{order:1;align-self:flex-start}
+.hcH>.hcS{order:2}
+.hcH>.hcS{margin-bottom:0!important}
+.hcH>.hcS .note:empty{display:none}
+#semGo,#monGo{padding-block:8px;line-height:1.3}
+.hcH>.cpgBox{order:3}
+.hD{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hD>button{width:100%;min-height:52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;background:transparent;border:0;color:var(--ink);padding:8px 12px;font-size:14px;cursor:pointer}
+.hD>button b{font-weight:700}
+.hD>button small{grid-column:1;color:var(--soft);font-size:13px}
+.hD>button i{grid-column:2;grid-row:1/3;font-style:normal;color:var(--gold)}
+.hD.pain{border-color:var(--red)}
+.hD>.hI{display:grid;gap:0;padding:0 12px}
+.hD:not(.open)>.hI{display:none}
+.hD .h{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 0}
+.hD .h.up .flag{color:var(--gold)}
+.hD .h.pain .flag{color:var(--red)}
+.acF>.acN{display:none!important}
+#acMore{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},en=function(){return document.documentElement.lang==='en'||!!window.EMAX_EN},open={},all=false;
+  var MG=[['chest','Pecho'],['back','Espalda'],['sh','Hombro'],['bi','Bíceps'],['tri','Tríceps'],['abs','Abdomen'],['quad','Cuádriceps'],['fem','Femoral'],['glu','Glúteo'],['calf','Gemelo']];
+  function text(e,t){if(e&&e.textContent!==t)e.textContent=t}
+  function top(){var h=$('hist'),c=h&&h.closest('.card');if(!c)return;c.classList.add('hcH');var s=$('semGo');if(s&&s.parentElement.parentElement===c)s.parentElement.classList.add('hcS')}
+  // ---- una línea por día; el detalle, al tocar ----
+  function days(){var h=$('hist');if(!h)return;var L=[].filter.call(h.children,function(e){return e.classList.contains('h')});
+    if(L.length){var cur=null,key='';L.forEach(function(e){var t=(e.querySelector('.t')||e).textContent,k=(/^\s*(\S+)/.exec(t)||[])[1]||'';
+      if(!cur||k!==key){key=k;cur=document.createElement('div');cur.className='hD';cur.dataset.k=k;cur.innerHTML='<button type="button" data-notr=""><b></b><i></i><small></small></button><div class="hI"></div>';h.insertBefore(cur,e)}
+      cur.lastChild.appendChild(e)})}
+    [].forEach.call(h.querySelectorAll('.hD'),function(d){var I=d.lastChild.querySelectorAll('.h');if(!I.length){d.remove();return}
+      var g=[],pain=0,up=0;[].forEach.call(I,function(e){var p=e.querySelector('.t').textContent.split('·');if(p.length>2){var m=p[1].trim();if(g.indexOf(m)<0)g.push(m)}if(e.classList.contains('pain'))pain++;else if(e.classList.contains('up'))up++});
+      var o=!!open[d.dataset.k],b=d.firstChild,n=I.length;d.classList.toggle('open',o);d.classList.toggle('pain',pain>0);b.setAttribute('aria-expanded',o);
+      text(b.querySelector('b'),d.dataset.k+(g.length?' · '+g.slice(0,3).join(', ')+(g.length>3?'…':''):''));
+      text(b.querySelector('i'),o?'▴':'▾');
+      text(b.querySelector('small'),n+(en()?(n===1?' exercise':' exercises'):(n===1?' ejercicio':' ejercicios'))+(up?' · ✅ '+up+(en()?' ready to go up':' para subir'):'')+(pain?' · ⚠️ '+(en()?'pain in ':'dolor en ')+pain:''))})}
+  // ---- logros: los conseguidos y los 3 más cercanos ----
+  function ach(){var b=$('achBody');if(!b)return;var G=[].filter.call(b.querySelectorAll('div'),function(d){return d.parentElement===b&&d.children.length>8})[0];if(!G)return;
+    var T=[].map.call(G.children,function(e,i){var s=e.querySelectorAll('.hint'),m=/([\d.,]+)\s*\/\s*([\d.,]+)\s*$/.exec(s.length?s[s.length-1].textContent:'');return{e:e,i:i,ok:!m,r:m?parseFloat(m[1])/parseFloat(m[2]):1}});
+    var near=T.filter(function(x){return !x.ok}).sort(function(x,y){return y.r-x.r||x.i-y.i}).slice(0,3);
+    T.forEach(function(x){x.e.classList.toggle('acN',!x.ok&&near.indexOf(x)<0)});G.classList.toggle('acF',!all);
+    var hid=T.filter(function(x){return x.e.classList.contains('acN')}).length,B=$('acMore');
+    if(!B){B=document.createElement('button');B.type='button';B.id='acMore';B.setAttribute('data-notr','');B.onclick=function(){all=!all;ach()}}
+    if(G.nextElementSibling!==B)G.insertAdjacentElement('afterend',B);B.hidden=!hid;B.setAttribute('aria-expanded',all);
+    text(B,all?(en()?'Show less ▴':'Ver menos ▴'):(en()?'See all '+T.length+' ▾':'Ver los '+T.length+' ▾'))}
+  // ---- «Semana equilibrada» solo si no queda ningún músculo de la rutina sin trabajar ----
+  function missing(){var W=mgWeek(7),R=rutGet(),fix={},alt={};
+    if(!R||!R.days||!R.days.length)return MG.filter(function(m){return /^(chest|back|sh|quad)$/.test(m[0])&&!W[m[0]]});
+    R.days.forEach(function(d){var o=/pares|impares/i.test(d.n)?alt:fix;(d.ex||[]).forEach(function(n){var p=grpOf(n).pri;if(p)o[p]=1})});
+    var M=MG.filter(function(m){return fix[m[0]]&&!W[m[0]]});
+    // días alternos (semanas pares/impares): basta con haber hecho uno de los dos
+    var A=Object.keys(alt).filter(function(k){return !fix[k]});if(A.length&&!A.some(function(k){return W[k]}))M=M.concat(MG.filter(function(m){return A.indexOf(m[0])>=0}));
+    return M}
+  var sig='';
+  function week(){var b=$('mgBody');if(!b)return;
+    // si cambian los registros (borrar, deshacer), el mapa se vuelve a calcular
+    try{var s=JSON.stringify([mgWeek(7),(rutGet()||{}).days]);if(s!==sig){sig=s;mgDraw()}}catch(e){}
+    var p=[].filter.call(b.querySelectorAll('p.hint'),function(e){return e.dataset.wk||/equilibrada|Balanced week/i.test(e.textContent)})[0];if(!p)return;var M;try{M=missing()}catch(e){return}
+    if(!M.length)return;p.dataset.wk='1';p.setAttribute('data-notr','');
+    var E={chest:'chest',back:'back',sh:'shoulders',bi:'biceps',tri:'triceps',abs:'abs',quad:'quads',fem:'hamstrings',glu:'glutes',calf:'calves'};
+    var N=M.map(function(m){return en()?E[m[0]]:m[1].toLowerCase()}),l=N.length>1?N.slice(0,-1).join(', ')+(en()?' and ':' y ')+N[N.length-1]:N[0];
+    text(p,en()?'⏳ Week in progress. Not trained in the last 7 days: '+l+'.':'⏳ Semana en marcha. Sin trabajar en los últimos 7 días: '+l+'.')}
+  function draw(){try{top()}catch(e){}try{days()}catch(e){}try{ach()}catch(e){}try{week()}catch(e){}}
+  document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var b=t.closest('.hD>button');if(b){var k=b.parentElement.dataset.k;open[k]=!open[k];days();return}
+    // «Ir a Historial» para borrar algo de hoy: deja abierto el último día
+    if(t.closest('#unHist'))setTimeout(function(){draw();var d=document.querySelector('.hD');if(d){open[d.dataset.k]=true;days();d.scrollIntoView({block:'center'})}},300)},true);
+  draw();setInterval(function(){if(document.body.dataset.v==='hist')draw()},1000);
+  var q=false;['hist','achBody','mgBody'].forEach(function(i){var e=$(i);if(e)new MutationObserver(function(){if(!q){q=true;Promise.resolve().then(function(){draw();q=false})}}).observe(e,{childList:true})});
 })();
 </script>
 </body></html>

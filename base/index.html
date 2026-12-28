@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228205546">
+<meta name="emax-build" content="20261228220326">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228205546';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228220326';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -6893,7 +6893,7 @@ body[data-v=sala] #instBox{display:none!important}
   ['r','Me he equivocado al apuntar','Ve a «Historial», borra esa sesión con la ✕ y apúntala otra vez en «Registrar» con su fecha.','I logged something wrong','Go to “History”, delete that session with the ✕ and log it again in “Log” with its date.','corregir borrar error editar fecha mistake edit delete wrong',['hist','#hist']],
   ['r','¿Cómo mando la semana a mi entrenador?','En «Historial» pulsa «📤 Mandar mi semana a mi entrenador». Hazlo cada domingo: con eso te ajusta el entreno y la dieta.','How do I send my week to my coach?','In “History” tap “📤 Send my week to my coach”. Do it every Sunday: that is how your training and diet get adjusted.','enviar resumen whatsapp domingo send week report',['hist','#semGo']],
   ['r','¿Para qué es el check-in?','Sueño, energía, estrés y agujetas. Con eso se ve si te recuperas bien. Sé sincero: no es un examen. Sin check-in no se puede guardar la sesión.','What is the check-in for?','Sleep, energy, stress and soreness. It shows if you are recovering well. Be honest: it is not an exam. You can\'t save the session without it.','sueño energia check in checkin sleep',['reg','#ckCard']],
-  ['r','Tengo una rutina nueva. ¿Dónde la pongo?','Copia entero el mensaje de tu entrenador. En «Mi rutina» pulsa «📋 Pegar otra rutina» y pégalo. Tus cargas y tu historial no se pierden.','I have a new routine. Where do I put it?','Copy your coach\'s whole message. In “My routine” tap “📋 Paste another routine” and paste it. Your loads and history are kept.','pegar rutina nueva codigo importar paste new routine',['calc','#rutNew']],
+  ['r','Tengo una rutina nueva. ¿Dónde la pongo?','Copia entero el mensaje de tu entrenador. En «Mi rutina» pulsa «📋 Pegar otra rutina» y pégalo. Verás qué cambia y qué pesos ya tienes: tus cargas y tu historial no se pierden.','I have a new routine. Where do I put it?','Copy your coach\'s whole message. In “My routine” tap “📋 Paste another routine” and paste it. You will see what changes and which weights you already have: your loads and history are kept.','pegar rutina nueva codigo importar paste new routine',['calc','#rutNew']],
   ['v','¿Cuánta agua bebo?','Guíate por la orina: amarillo claro va bien, oscura es que falta. Bebe durante el día y da sorbos entre series. Si tu plan pone una cantidad, manda tu plan.','How much water do I drink?','Go by your urine: light yellow is fine, dark means drink more. Drink through the day and sip between sets. If your plan gives an amount, follow your plan.','agua beber hidratacion water drink',null],
   ['v','¿Puedo cambiar una comida de la dieta?','Sí, por otra de las opciones que te da tu plan para esa misma comida. Si quieres algo que no sale, pregúntalo antes. Con alergias, no cambies nada por tu cuenta.','Can I swap a meal in my diet?','Yes, for another of the options your plan gives for that same meal. If you want something that isn\'t there, ask first. With allergies, don\'t change anything on your own.','dieta comida comer cambiar alimento sustituir pizza diet food swap meal',null],
   ['v','Me he saltado la dieta un día','No pasa nada y no lo compenses comiendo menos mañana. Vuelve a tu plan en la siguiente comida y márcalo sincero en el check-in.','I broke my diet one day','It\'s fine, and don\'t make up for it by eating less tomorrow. Go back to your plan at the next meal and be honest in the check-in.','saltado dieta fin de semana cena fuera pizza capricho hamburguesa cheat diet broke',null],
@@ -7188,7 +7188,7 @@ body.iniOn{overflow:hidden}body.iniOn #instBox,body.iniNo #instBox,body.sinRut #
   function mete(t){var m=$('iniM');
     if(!/\n==/.test(t)||t.indexOf('|')<0){m.textContent=t.trim()?X('Ahí no viene la rutina. Copia el mensaje entero de tu entrenador: mantenlo pulsado y elige «Copiar».','The routine is not in there. Copy your coach’s whole message: press and hold it and choose “Copy”.'):'';return false}
     try{rutDo(t)}catch(e){}
-    if(dias()){fin();return true}
+    if(dias()){fin();return true}if($('rcB')){m.textContent='';return true}
     m.textContent=X('No he podido leer la rutina. Cópiala entera otra vez, o avisa a tu entrenador.','I could not read the routine. Copy the whole message again, or tell your coach.');return false}
   function draw(){var b=$('iniB');if(!b){b=document.createElement('div');b.id='iniB';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('data-notr','');document.body.appendChild(b);document.body.classList.add('iniOn')}
     var li=function(a){return '<ol>'+a.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol>'},dos=paso==='rut'&&(inst||!movil),n=dos?'':X(paso==='app'?'PASO 1 DE 2':'PASO 2 DE 2',paso==='app'?'STEP 1 OF 2':'STEP 2 OF 2'),h='<div><div class="k"><span>'+(n||'EL CLUB DE LOS FUERTES')+'</span><button type="button" class="b l" id="iniEN">'+X('English','Español')+'</button></div>';
@@ -7214,7 +7214,7 @@ body.iniOn{overflow:hidden}body.iniOn #instBox,body.iniNo #instBox,body.sinRut #
     on('iniV',function(){fin();try{tourShow()}catch(e){}});on('iniN',fin);
     on('iniP',function(){var ta=$('iniT'),man=function(){ta.hidden=false;ta.focus();$('iniM').textContent=X('Mantén pulsado el recuadro y elige «Pegar».','Press and hold the box and choose “Paste”.')};try{navigator.clipboard.readText().then(function(t){if(!t.trim())man();else if(!mete(t))ta.hidden=false},man)}catch(e){man()}});
     if($('iniT'))$('iniT').addEventListener('input',function(){if(this.value.trim())mete(this.value)})}
-  window.EMAX_ini=function(){if(get('emaxTour'))return true;if(!vacio())return false;paso=!inst&&movil&&!get('emaxInstNo')?'app':'rut';draw();return true};
+  window.EMAX_iniFin=fin;window.EMAX_ini=function(){if(get('emaxTour'))return true;if(!vacio())return false;paso=!inst&&movil&&!get('emaxInstNo')?'app':'rut';draw();return true};
   new MutationObserver(function(){if(paso)draw();setTimeout(pq,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   // el código se puso pegando el mensaje entero: la rutina venía dentro
   try{var pend=sessionStorage.getItem('emaxRutPend');if(pend){sessionStorage.removeItem('emaxRutPend');setTimeout(function(){if($('emaxLock'))return;if(!dias()){rutDo(pend);if(dias())fin()}},300)}}catch(e){}
@@ -7227,6 +7227,86 @@ body.iniOn{overflow:hidden}body.iniOn #instBox,body.iniNo #instBox,body.sinRut #
     var h='<summary>🤔 '+X('¿Qué peso pongo?','What weight do I use?')+' ▾</summary><ol><li>'+X('Empieza con un peso ligero.','Start with a light weight.')+'</li><li>'+X('Súbelo poco a poco, descansando entre pruebas.','Go up little by little, resting between tries.')+'</li><li>'+(BASE?X('Para en el que te deje hacer '+(f?'<b>'+f+' repeticiones</b>':'las repeticiones que te pide la app')+' limpias, dejando en recámara las que te dice arriba.','Stop at the one that lets you do '+(f?'<b>'+f+' clean reps</b>':'the reps the app asks for')+', leaving in reserve what it says above.'):X('Para en el que solo te deje hacer <b>5 o 6 repeticiones</b> limpias.','Stop at the one that only lets you do <b>5 or 6 clean reps</b>.'))+'</li><li>'+X('Escríbelo aquí. Solo lo haces una vez: la app lo recuerda.','Type it here. You only do this once: the app remembers it.')+'</li></ol>';
     if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h}}
   setTimeout(function(){pq();var o=new MutationObserver(pq);if($('salaTm'))o.observe($('salaTm'),{attributes:true,attributeFilter:['placeholder']});if($('slEdit'))o.observe($('slEdit'),{attributes:true,attributeFilter:['hidden']})},900);
+})();
+</script>
+<!-- Cambio de rutina: al pegar una nueva, qué sigue, qué es nuevo y qué pesos ya hay. También avisa si la rutina es de la otra app. -->
+<style>
+#rcB{position:fixed;inset:0;z-index:96;background:#121212;color:#f0ece4;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));font:16px/1.45 Inter,system-ui,sans-serif}
+#rcB>div{max-width:440px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:12px}
+#rcB h2{font:400 32px/1.1 Anton,Impact,sans-serif;margin:0}#rcB p{margin:0}
+#rcB .o{background:#2a2413;border:1px solid #c9a24a;border-radius:14px;padding:12px}
+#rcB details,#rcB .w{background:#1b1b1b;border:1px solid #3a352c;border-radius:14px;padding:0 14px}
+#rcB summary{cursor:pointer;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;list-style:none}#rcB summary::-webkit-details-marker{display:none}#rcB summary:after{content:'▾';color:#c9a24a}#rcB details[open] summary:after{content:'▴'}
+#rcB ul{list-style:none;margin:0;padding:0 0 8px}#rcB li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #2c2820;font-size:15px}#rcB li small{color:#b0a898;font-size:13px;display:block}#rcB li>b{color:#c9a24a;white-space:nowrap}
+#rcB button,#rcB a.g{font:700 16px Inter,system-ui,sans-serif;min-height:52px;border-radius:12px;border:0;background:#c9a24a;color:#121212;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#rcB button.b{background:transparent;border:1px solid #3a352c;color:#f0ece4;min-height:46px;font-size:15px}#rcB li button{width:auto;min-height:44px;font-size:14px;padding:0 14px;white-space:nowrap}
+body.rcOn{overflow:hidden}body.rcOn #instBox{display:none!important}
+</style>
+<script>
+(function(){
+  if(typeof rutDo!=='function')return;
+  var $=function(i){return document.getElementById(i)},X=function(a,b){return window.EMAX_EN?b:a},BASE=/Base/i.test(document.title),EJ=BASE?'emaxBaseEj':'emaxEj',CK='emaxRutCmp',UK='emaxRutAnt'+(BASE?'B':'');
+  var E=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var J=function(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},put=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  var corto=function(n){n=String(n);n=n.indexOf(' · ')>0?n.split(' · ').slice(1).join(' · '):n;return window.EMAX_EN&&window.EMAX_tr?EMAX_tr(n):n};
+  var num=function(v){return X(String(v).replace('.',','),String(v))},hay=function(s){return !!(s&&s.tm!==''&&s.tm!=null&&isFinite(+s.tm)&&+s.tm!==0)};
+  function peso(s,v){v=+(v==null?s.tm:v)||0;if(s.eq==='corp')return !v?X('tu peso','bodyweight'):v<0?num(-v)+X(' kg de ayuda',' kg assistance'):'+'+num(v)+' kg';if(s.eq==='pila')return s.unitS==='lb'?num(v)+' lb':X('pila ','stack ')+num(v);return num(v)+' kg'}
+  function dias(){try{var r=rutGet();return r&&r.days?r.days:[]}catch(e){return[]}}
+  function todos(D){var o={};D.forEach(function(d,i){(d.ex||[]).forEach(function(n){if(!(n in o))o[n]=d.n})});return o}
+  function reps(p){var m=String(p||'').match(/x(\d+)-(\d+)$/);return m?(m[1]===m[2]?m[1]:m[1]+'–'+m[2]):''}
+  function foto(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('emax')===0&&k!==CK&&k!=='emaxLang')o[k]=localStorage.getItem(k)}return o}
+  function nLogs(){try{return logs().length}catch(e){return 0}}
+  // peso que trae el mensaje para cada ejercicio
+  function delCoach(t){var o={};try{t=window.EMAX_rutN?EMAX_rutN(t):t;String(t).split(/\r?\n/).forEach(function(l){l=l.trim();if(l.charAt(0)==='#'||l.indexOf('|')<0)return;var s=rutParse(l.replace(/\|\s*pos:[^|]*/i,''));if(s&&hay(s)&&!(s.name in o))o[s.name]={tm:+s.tm,eq:s.eq}})}catch(e){}return o}
+  function compara(A,ejA,plA,coA,co){var B=dias(),a=todos(A),b=todos(B),ej={},n0={},pl=J('emaxPlanEx',{}),R={at:Date.now(),d:B.filter(function(d){return (d.ex||[]).length}).length,ig:[],nu:[],ya:[],co:[],r:null,n:nLogs()},cam={};
+    ejA.forEach(function(s){n0[s.name]=s});(window.EMAX_ejs?EMAX_ejs():J(EJ,[])).forEach(function(s){ej[s.name]=s});
+    Object.keys(b).forEach(function(n){var s=n0[n];if(n in a){R.ig.push([n,b[n],hay(s)?s:0]);var x=reps(plA[n]),y=reps(pl[n]);if(x&&y&&x!==y){var k=x+'|'+y;cam[k]=(cam[k]||0)+1}}else R.nu.push([n,b[n],hay(s)?s:0,hay(ej[n])||(ej[n]||{}).eq==='corp'?ej[n]:0]);
+      var c=co[n],v=coA[n];if(c&&hay(s)&&s.eq===c.eq&&+s.tm!==c.tm&&!(v&&v.tm===c.tm))R.co.push([n,s,c.tm])});
+    Object.keys(a).forEach(function(n){if(!(n in b))R.ya.push([n,a[n],hay(n0[n])?n0[n]:0])});
+    var top=Object.keys(cam).sort(function(p,q){return cam[q]-cam[p]})[0];if(top)R.r=top.split('|').concat(cam[top]);
+    // lo justo de cada ejercicio, para no llenar la memoria
+    var c=function(s){return s?{tm:s.tm,eq:s.eq,unitS:s.unitS}:0};['ig','nu','ya'].forEach(function(k){R[k].forEach(function(z){z[2]=c(z[2]);if(z.length>3)z[3]=c(z[3])})});R.co.forEach(function(z){z[1]=c(z[1])});
+    var f=function(D){return JSON.stringify(D.map(function(d){return d.ex||[]}))};R.mis=f(A)===f(B);return R}
+  function cierra(){var b=$('rcB');if(b)b.remove();document.body.classList.remove('rcOn')}
+  function caja(h){cierra();var b=document.createElement('div');b.id='rcB';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('data-notr','');b.innerHTML='<div>'+h+'</div>';document.body.appendChild(b);document.body.classList.add('rcOn');return b}
+  function usa(n,v){var l=window.EMAX_ejs?EMAX_ejs():J(EJ,[]),s=l.find(function(y){return y.name===n});if(!s)return;s.tm=String(v);put(EJ,l);try{if($('name').value===n){$('tm').value=String(v);calc()}}catch(e){}try{drawSaved()}catch(e){}try{drawRut()}catch(e){}}
+  function ver(R){R=R||J(CK,null);if(!R)return;var ant=null;try{ant=JSON.parse(sessionStorage.getItem(UK)||'null')}catch(e){}if(nLogs()!==R.n||!ant||ant.at!==R.at)ant=null;
+    var N=R.ig.length+R.nu.length,solo=!R.nu.length&&!R.ya.length,dia=function(d){var m=String(d).match(/^d[ií]a\s*(\d+)/i);return m?X('Día ','Day ')+m[1]:(window.EMAX_EN&&window.EMAX_tr?EMAX_tr(d):d)};
+    var li=function(z,der,sub){return '<li><span>'+E(corto(z[0]))+(sub?'<small>'+E(sub)+'</small>':'')+'</span><b>'+E(der)+'</b></li>'};
+    var blo=function(t,L,ab,nota){return L.length?'<details'+(ab?' open':'')+'><summary><span>'+t+' · '+L.length+'</span></summary>'+(nota?'<p style="padding:0 0 10px;font-size:15px;color:#b0a898">'+nota+'</p>':'')+'<ul>'+L.join('')+'</ul></details>':''};
+    var h='<h2>'+(solo&&R.mis?X('Es la misma rutina que ya tenías','This is the same routine you had'):solo?X('Mismos ejercicios, nuevo orden','Same exercises, new order'):X('Tu rutina nueva está lista','Your new routine is ready'))+'</h2><p>'+R.d+X(R.d===1?' día · ':' días · ',R.d===1?' day · ':' days · ')+N+X(N===1?' ejercicio. Tus':' ejercicios. Tus pesos y tu historial siguen guardados.',(N===1?' exercise':' exercises')+'. Your weights and history are still saved.')+'</p>';
+    if(R.r)h+='<p class="o">🔁 <b>'+X('Cambian las repeticiones: ahora '+R.r[1]+' (antes '+R.r[0]+').','The reps change: now '+R.r[1]+' (before: '+R.r[0]+').')+'</b> '+(parseInt(R.r[1])>parseInt(R.r[0])?X('Son más que antes: si con tu peso no llegas, baja un poco.','That is more than before: if you cannot reach them with your weight, go a little lighter.'):X('Empieza con el peso que ya tienes. La app te dirá cuándo subir.','Start with the weight you already have. The app will tell you when to go up.'))+'</p>';
+    if(R.co.length)h+='<div class="w"><p style="padding:12px 0 8px"><b>⚖️ '+X('Tu entrenador ha puesto otro peso','Your coach has set a different weight')+'</b></p><ul>'+R.co.map(function(z,i){return '<li><span>'+E(corto(z[0]))+'<small>'+X('Tú tienes ','You have ')+E(peso(z[1]))+'</small></span><button type="button" data-co="'+i+'"'+(z[3]?' disabled':'')+'>'+(z[3]?'✅ ':X('Usar ','Use '))+E(peso(z[1],z[2]))+'</button></li>'}).join('')+'</ul></div>';
+    var sin=R.nu.filter(function(z){return !z[2]&&!z[3]}).length;
+    h+=blo('🆕 '+X('Nuevos','New'),R.nu.map(function(z){return li(z,z[2]?peso(z[2]):z[3]?peso(z[3]):X('sin peso','no weight'),dia(z[1])+(z[2]?X(' · ya lo hiciste antes',' · you did it before'):''))}),true,sin?X('Si pone «sin peso», lo eliges al hacerlo: en sala pulsa «🤔 ¿Qué peso pongo?».','If it says “no weight”, you choose it when you do it: in the gym tap “🤔 What weight do I use?”.'):'');
+    h+=blo('✅ '+X('Siguen, con tu peso','Staying, with your weight'),R.ig.map(function(z){return li(z,z[2]?peso(z[2]):X('sin peso','no weight'),dia(z[1]))}));
+    h+=blo('👋 '+X('Ya no están','No longer there'),R.ya.map(function(z){return li(z,z[2]?peso(z[2]):'—')}),false,X('Tus pesos se guardan por si vuelven.','Your weights are kept in case they come back.'));
+    h+='<button type="button" id="rcOk">'+X('Ver qué toca hoy','See what’s on today')+'</button>'+(ant&&!(solo&&R.mis&&!R.r)?'<button type="button" class="b" id="rcAnt">'+X('↶ Volver a la rutina anterior','↶ Go back to the previous routine')+'</button>':'');
+    var b=caja(h);R.v=1;put(CK,R);
+    $('rcOk').onclick=function(){cierra();chip();try{go('calc',true)}catch(e){}window.scrollTo(0,0)};
+    b.addEventListener('click',function(e){var c=e.target.closest('[data-co]');if(!c||c.disabled)return;var z=R.co[+c.dataset.co];usa(z[0],z[2]);z[3]=1;[R.ig,R.nu].forEach(function(L){L.forEach(function(q){if(q[0]===z[0]&&q[2])q[2].tm=z[2]})});put(CK,R);var y=b.scrollTop;ver(R);$('rcB').scrollTop=y});
+    if($('rcAnt'))$('rcAnt').onclick=function(){var t=this;if(t.dataset.s!=='1'){t.dataset.s='1';t.textContent=X('¿Seguro? Toca otra vez para volver','Sure? Tap again to go back');return}
+      Object.keys(ant.k).forEach(function(k){if(ant.k[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,ant.k[k])});localStorage.removeItem(CK);sessionStorage.removeItem(UK);location.reload()}}
+  function otra(t,sigue){var u=(String(t).match(/https:\/\/elclubdelosfuertes\.github\.io\/EMAX\/(app|base)\/\?c=[A-Z0-9-]+/i)||[])[0],mia=new RegExp('/EMAX/'+(BASE?'app':'base')+'/','i');if(!u||!mia.test(u))u='https://elclubdelosfuertes.github.io/EMAX/'+(BASE?'app':'base')+'/';
+    var n=BASE?'EMAX App (Dosis Máxima)':'EMAX Base',y=BASE?'EMAX Base':'EMAX App';
+    caja('<h2>'+X('Esta rutina es de la otra app','This routine is for the other app')+'</h2><p>'+X('Es para <b>'+n+'</b> y ahora estás en '+y+'. No he cambiado nada: tu rutina de aquí sigue igual.','It is for <b>'+n+'</b> and you are in '+y+'. Nothing has changed: your routine here is the same.')+'</p><p>'+X('Abre la otra app con el botón y pega allí el mismo mensaje.','Open the other app with the button and paste the same message there.')+'</p><a class="g" href="'+E(u)+'">'+X('Abrir ','Open ')+(BASE?'EMAX App':'EMAX Base')+'</a><button type="button" class="b" id="rcNo">'+X('Cancelar','Cancel')+'</button><button type="button" class="b" id="rcSi">'+X('Ponerla aquí igualmente','Use it here anyway')+'</button>');
+    $('rcNo').onclick=function(){cierra();if($('rutTxt')){$('rutTxt').value='';$('rutTxt').hidden=true}};$('rcSi').onclick=function(){cierra();sigue()}}
+  var r0=rutDo,fuerza=false;
+  window.rutDo=rutDo=function(t){var f=(String(t||'').match(/^#\s*fase:\s*(\w+)/im)||[])[1],yo=this,ar=arguments;
+    if(!fuerza&&f&&(BASE?f==='dm':/^(adapt|m1|m2|m3|m45|m68)$/.test(f))&&String(t).indexOf('|')>0){otra(t,function(){fuerza=true;try{window.rutDo(t)}finally{fuerza=false}if(dias().length&&$('iniB')&&window.EMAX_iniFin)EMAX_iniFin()});return}
+    var A=dias(),hab=A.some(function(d){return (d.ex||[]).length}),antes=foto(),ejA=window.EMAX_ejs?EMAX_ejs():J(EJ,[]),plA=J('emaxPlanEx',{}),coA=J('emaxRutCo',{}),at0=(function(){try{return rutGet().at}catch(e){return 0}})();
+    var r=r0.apply(yo,ar);
+    var at1=(function(){try{return rutGet().at}catch(e){return 0}})();if(at1===at0)return r;
+    var co=delCoach(t);put('emaxRutCo',co);if(!hab)return r;
+    setTimeout(function(){try{var R=compara(A,ejA,plA,coA,co),d=foto(),k={};Object.keys(d).concat(Object.keys(antes)).forEach(function(x){if(d[x]!==antes[x])k[x]=antes[x]==null?null:antes[x]});
+      put(CK,R);try{sessionStorage.setItem(UK,JSON.stringify({at:R.at,k:k}))}catch(e){}ver(R)}catch(e){}},350);return r};
+  // para volver a mirarlo durante dos semanas
+  function chip(){var n=$('rutNew');if(!n)return;var R=J(CK,null),c=$('rcCh'),si=R&&Date.now()-R.at<12096e5&&!(R.mis&&!R.r&&!R.nu.length&&!R.ya.length);if(!si){if(c)c.remove();return}
+    if(!c){c=document.createElement('button');c.type='button';c.id='rcCh';c.className='chipb';c.setAttribute('data-notr','');c.style.cssText='margin:2px 0 10px 8px';c.onclick=function(){ver()};n.insertAdjacentElement('afterend',c)}
+    c.textContent=X('🔄 Qué cambió','🔄 What changed')}
+  chip();new MutationObserver(function(){chip();if($('rcOk'))ver()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  // si la página se recargó justo al pegar (cambio de idioma), se enseña ahora
+  setTimeout(function(){var R=J(CK,null);if(R&&!R.v&&Date.now()-R.at<864e5&&!$('emaxLock'))ver(R)},900);
 })();
 </script>
 </body></html>

@@ -7,6 +7,9 @@
 .tqW{color:var(--soft);font-weight:400}
 .tqH{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;margin:0!important}
 label:has(>.tqH){position:relative}
+/* Negativa, técnica y test: botones en vez de desplegables */
+.tqO button{font-size:14px;font-weight:600;padding:6px 4px;line-height:1.2}.row2:has(.tqO){grid-template-columns:1fr!important}select.tqH:focus+.tqO{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
+.btUn{white-space:nowrap}
 label.tqN>input[type=range]{display:none}
 #tqS button{font-size:15px}
 body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
@@ -91,7 +94,15 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     if(!h){h=document.createElement('span');h.id='efZ';h.className='hint';h.style.margin='0';h.setAttribute('data-notr','');o.insertAdjacentElement('beforebegin',h)}h.hidden=!z;txt(h,L('Pon con el + cuántas repeticiones has hecho.','Use + to enter how many reps you did.'))}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#efBox'))efChk()});
   ['metBox','restBox'].forEach(function(i){var b=$(i);if(b)new MutationObserver(function(m){m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){if(n.id!=='efBox')return;efChk();setTimeout(function(){if(!n.isConnected||document.body.dataset.v!=='sala')return;var q=n.getBoundingClientRect();if(q.top<8||q.bottom>innerHeight-90)n.scrollIntoView({block:q.height>innerHeight-180?'start':'center'})},180)})})}).observe(b,{childList:true})});
-  var D=[];['ckQ','ckE','ckS','ckA'].forEach(five);['btPain','lPain'].forEach(pain);sleep();reps();
+  // ---- negativa, técnica y test del día: un toque en vez de abrir la lista ----
+  function opt(id){var s=$(id);if(!s)return;var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
+    function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}
+      [].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===s.value)})}
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();s.value=b.dataset.v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));draw()});
+    s.addEventListener('change',draw);setInterval(function(){if(document.body.dataset.v==='reg')draw()},500);draw();D.push(draw)}
+  // ---- check-in guardado con el entreno ya hecho: baja solo a guardarlo ----
+  $('ckSave').addEventListener('click',function(){var n0=0;try{n0=checks().some(function(c){return c.date===_CM.today()})}catch(e){}if(n0)return;setTimeout(function(){try{var b=$('btSave'),c=$('btCard');if(document.body.dataset.v!=='reg'||!b||!c||!/\d/.test(b.textContent)||!checks().some(function(x){return x.date===_CM.today()}))return;window.scrollTo({top:c.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})}catch(e){}},1100)},true);
+  var D=[];['btNeg','btTec','btTest','lNeg','lTest'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);['btPain','lPain'].forEach(pain);sleep();reps();
   function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>

@@ -1,0 +1,57 @@
+<!-- Cabecera compacta (la mete build.py al final del body). Solo cambia la presentación: reutiliza los botones y avisos que ya existen. -->
+<style>
+header.top>p{font-size:12px!important;line-height:1.3!important;margin:4px 0 0!important}
+#cpgBar,#vidTut{display:none!important}
+#hcRow{display:flex;gap:8px;margin-top:8px}
+#hcRow button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;padding:4px 6px}
+#ckNag:not([hidden]),#remind:not([hidden]){display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px!important;margin-top:8px!important;padding:4px 6px 4px 12px!important;border-radius:12px!important}
+#ckNag>b,#remind>b{flex:1 1 0;min-width:0;font-size:14px;line-height:1.25}
+#ckNag>.note,#remind>.note:not(#remMsg){order:3;flex-basis:100%;font-size:12.5px!important;line-height:1.3;padding-bottom:4px}
+#remMsg{order:4;flex-basis:100%}
+#remMsg:empty{display:none}
+#ckNag>div,#remind>div{flex-wrap:nowrap!important;align-items:center}
+#ckNag>div{gap:4px!important}
+#ckNag>div>:not(#ckGo):not(#ckLater){order:3;margin:0!important;flex:none}
+#ckNag .btn,#remind .btn{min-height:44px;padding:4px 10px;font-size:14px;margin:0}
+#ckLater{background:transparent!important;color:var(--soft)!important;border-color:transparent!important}
+#wkBar.hc{gap:4px!important;margin-top:8px!important;padding:2px 12px 8px!important;border-radius:12px!important}
+#wkBar.hc>div:first-child{flex-wrap:nowrap!important;align-items:center!important}
+#wkBar.hc>div:first-child>b{flex:1;font-size:14px}
+#wkBar.hc>div:first-child>:not(b):not(#wkEd){margin:0!important;flex:none}
+#wkBar.hc #wkEd{min-height:44px!important}
+#wkBar.hc>div:nth-of-type(2){height:4px!important}
+#wkBar.hc>span{font-size:13px!important}
+#wkBar.hc>span{font-size:12px!important}
+#wkBar.hc,#ckNag{position:relative}
+#wkBar.hc .hqB,#ckNag .hqB{position:absolute;left:0;right:0;top:100%;z-index:30;margin:4px 0 0!important;background:#2a2417!important;color:#f0ece4;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#hcRow button{white-space:nowrap;font-size:13px}
+#hcRow #hcVid{flex:1.35}
+#wkBar.hc{border-color:var(--line)!important;background:transparent!important}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},en=function(){return document.documentElement.lang==='en'||!!window.EMAX_EN};
+  function put(e,t){if(e&&e.textContent!==t)e.textContent=t}
+  function draw(){
+    var bar=$('cpgBar'),vid=$('vidTut'),row=$('hcRow');
+    if(bar&&!row){row=document.createElement('div');row.id='hcRow';row.setAttribute('data-notr','');
+      row.innerHTML='<button type="button" id="hcCop"></button><button type="button" id="hcVid"></button>';bar.insertAdjacentElement('beforebegin',row);
+      $('hcCop').onclick=function(){var t=$('cpgTg');if(t)t.click();draw()};
+      $('hcVid').onclick=function(){var v=$('vidTut');if(v)v.click()}}
+    if(row){var t=$('cpgTg'),on=!!t&&/Ocultar|Hide/.test(t.textContent);
+      put($('hcCop'),'🧠 '+(en()?'Copilot: ':'Copiloto: ')+(on?(en()?'on':'sí'):(en()?'off':'no')));
+      $('hcCop').setAttribute('aria-pressed',on);put($('hcVid'),en()?'▶ A full day (4 min)':'▶ Un día entero (4 min)');$('hcVid').hidden=!vid}
+    var c=document.querySelector('#ckNag>b');if(c){c.setAttribute('data-notr','');put(c,en()?"Today's check-in due":'Falta check-in de hoy')}
+    var g=$('ckGo');if(g){g.setAttribute('data-notr','');put(g,en()?'Do it':'Hacerlo')}
+    var w=$('wkBar');if(w){var ed=$('wkEd');w.classList.toggle('hc',!!ed);
+      if(ed){var b=w.querySelector('b'),m=/(?:Mes|Month)\s+(\d+)\s+\S+\s+(\d+)[\s\S]*?(?:semana|week)\s+(\d+)\s+\S+\s+(\d+)\s*·?\s*(.*)/i.exec(b.textContent);
+        if(m){b.setAttribute('data-notr','');var f=m[5].replace(/\s*\((?:mes|month)[^)]*\)/i,'');put(b,(en()?'📅 Month ':'📅 Mes ')+m[1]+'/'+m[2]+(en()?' · week ':' · semana ')+m[3]+'/'+m[4]);var sp=w.querySelector(':scope>span:not(.hqB)');if(sp&&f&&!$('hcPh')){var h=document.createElement('b');h.id='hcPh';h.setAttribute('data-notr','');h.textContent=f+' · ';sp.insertBefore(h,sp.firstChild)}}}}
+  }
+  var q=false;function later(){if(!q){q=true;requestAnimationFrame(function(){q=false;draw()})}}
+  document.addEventListener('click',function(e){var x=document.querySelector('#wkBar.hc .hqB,#ckNag .hqB');if(!x)return;
+    var box=x.closest('#wkBar,#ckNag'),q=e.target.closest&&e.target.closest('.hq');x.remove();if(q&&box.contains(q)){e.preventDefault();e.stopPropagation()}},true);
+  draw();var band=document.querySelector('.band');
+  if(band)new MutationObserver(function(l){for(var i=0;i<l.length;i++){var t=l[i].target;if(t===band||(t.closest&&t.closest('#wkBar,#cpgBar,#ckNag')))return later()}}).observe(band,{childList:true,subtree:true});
+  new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>

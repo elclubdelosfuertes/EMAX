@@ -34,6 +34,8 @@ INST=r'''
 })();
 </script>
 '''
+# cabecera compacta: check-in, semana, copiloto y vídeo en menos espacio
+CAB=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cabecera.html'),encoding='utf-8').read()
 SW="""/* EMAX: funciona sin conexión. La página se pide primero a internet (para tener siempre la última versión) y si no hay, sale la guardada. Fotos, voces y ejercicios se guardan al verlos. */
 const C='emax-__B__';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','ex.json']).catch(()=>{})));self.skipWaiting()});
@@ -76,7 +78,7 @@ def build(src,dst,name,short,shim,label):
     s=s.replace("Tus entrenos solo están en este móvil. Si se borra el navegador, se pierden. Haz la copia y guárdala en tu WhatsApp: 10 segundos.","Por si cambias de móvil: haz una copia de vez en cuando y guárdala en tus Notas (Historial → Hacer copia → Copiar entera).")
     i=s.index('<head>')+6
     s=s[:i]+'\n'+(SHIM if shim else '')+head(name,short)+s[i:]
-    j=s.rfind('</body>');s=s[:j]+INST+s[j:]
+    j=s.rfind('</body>');s=s[:j]+INST+CAB+s[j:]
     os.makedirs(os.path.join(OUT,dst),exist_ok=True)
     open(os.path.join(OUT,dst,'index.html'),'w').write(s)
     json.dump({"name":name,"short_name":short,"id":"./","start_url":"./","scope":"./","display":"standalone","lang":"es","background_color":"#121212","theme_color":"#121212",

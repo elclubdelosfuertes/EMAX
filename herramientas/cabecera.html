@@ -40,7 +40,7 @@ header.top>p{font-size:12px!important;line-height:1.3!important;margin:4px 0 0!i
       $('hcVid').onclick=function(){var v=$('vidTut');if(v)v.click()}}
     if(row){var t=$('cpgTg'),on=!!t&&/Ocultar|Hide/.test(t.textContent);
       put($('hcCop'),'🧠 '+(en()?'Copilot: ':'Copiloto: ')+(on?(en()?'on':'sí'):(en()?'off':'no')));
-      $('hcCop').setAttribute('aria-pressed',on);put($('hcVid'),en()?'▶ A full day (4 min)':'▶ Un día entero (4 min)');$('hcVid').hidden=!vid}
+      $('hcCop').setAttribute('aria-pressed',on);put($('hcVid'),en()?'▶ A full day (5 min)':'▶ Un día entero (5 min)');$('hcVid').hidden=!vid}
     var c=document.querySelector('#ckNag>b');if(c){c.setAttribute('data-notr','');put(c,en()?"Today's check-in due":'Falta check-in de hoy')}
     var g=$('ckGo');if(g){g.setAttribute('data-notr','');put(g,en()?'Do it':'Hacerlo')}
     var w=$('wkBar');if(w){var ed=$('wkEd');w.classList.toggle('hc',!!ed);

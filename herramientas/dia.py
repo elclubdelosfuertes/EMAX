@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Graba «▶ Un día entero (4 min)» (tutorial.mp4 en español y tutorial_en.mp4 en inglés, en app/ y base/) con la web real del repo.
+"""Graba «▶ Un día entero (5 min)» (tutorial.mp4 en español y tutorial_en.mp4 en inglés, en app/ y base/) con la web real del repo.
 
 Uso: python3 herramientas/dia.py RAIZ_DEL_REPO [CARPETA_SALIDA] [app|base|todas] [es|en]
 Hace un día completo con un cliente de demostración (Lucas, datos inventados): cada paso toca de verdad la app,

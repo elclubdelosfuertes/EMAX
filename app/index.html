@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228122801">
+<meta name="emax-build" content="20261228123243">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228122801';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228123243';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -670,7 +670,7 @@ const rutEjSet=l=>{try{localStorage.setItem(RUT.ej,JSON.stringify(l))}catch(e){}
 function rutGet(){try{return JSON.parse(localStorage.getItem(RUT.key)||'null')}catch(e){return null}}
 let rutD=0,rutCur='';try{rutD=+localStorage.getItem(RUT.key+'D')||0}catch(e){}
 const rutShort=n=>String(n).includes(' · ')?String(n).split(' · ').slice(1).join(' · '):String(n);
-const rutUnit=s=>s.eq==='pila'?(s.unitS==='lb'?' lb':' (pila)'):s.eq==='manc'?' kg por mancuerna':s.eq==='corp'?' kg de lastre':' kg';
+const rutUnit=s=>s.eq==='pila'?(s.unitS==='lb'?' lb':' (pila)'):s.eq==='manc'?' kg por mancuerna':s.eq==='corp'?(parseFloat(String(s.tm).replace(',','.'))<0?' kg de ayuda':' kg de lastre'):' kg';
 const rutHasTM=s=>s&&s.tm!==''&&s.tm!=null&&isFinite(+s.tm)&&+s.tm!==0;
 function rutImport(txt){txt=window.EMAX_rutN?EMAX_rutN(txt):txt;
   const lines=String(txt).split(/\r?\n/).map(x=>x.trim().replace(/^[*_~]+|[*_~]+$/g,'').trim()).filter(Boolean);
@@ -724,7 +724,7 @@ function drawRut(){
   const pend=d.ex.filter(nm=>!rutHasTM(l.find(y=>y.name===nm))).length;
   $('rutPend').textContent=pend?`Te falta poner la carga en ${pend} ejercicio${pend>1?'s':''}. Toca cada uno y escríbela una sola vez: la app la recuerda.`:'Todo listo: toca un ejercicio, mira tus cargas y dale al metrónomo.';
   $('rutList').innerHTML=d.ex.map((nm,k)=>{const s=l.find(y=>y.name===nm)||{},on=nm===rutCur;
-    return `<div class="rutI${on?' on':''}"><button type="button" class="rutH" data-n="${esc(nm)}" aria-expanded="${on}"><span class="rn">${k+1}</span><span class="rt"><b>${esc(rutShort(nm))}</b><small${rutHasTM(s)?'':' class="warn"'}>${rutHasTM(s)?'Efectivas: '+String(s.tm).replace('.',',')+rutUnit(s):'Falta tu carga'}${s.mode==='principal'?' · 4 aprox.':''}</small></span></button>${on?`<div class="rutX">
+    return `<div class="rutI${on?' on':''}"><button type="button" class="rutH" data-n="${esc(nm)}" aria-expanded="${on}"><span class="rn">${k+1}</span><span class="rt"><b>${esc(rutShort(nm))}</b><small${rutHasTM(s)?'':' class="warn"'}>${rutHasTM(s)?'Efectivas: '+String(s.tm).replace('.',',').replace(s.eq==='corp'?/^[-−]/:/^$/,'')+rutUnit(s):'Falta tu carga'}${s.mode==='principal'?' · 4 aprox.':''}</small></span></button>${on?`<div class="rutX">
       <div class="rutPh" id="rutPh"></div>
       <label class="rutTm">${rutLoaded(s)?'Carga total de tus series efectivas (máquina o barra + discos)':'Carga de tus series efectivas'}<input id="rutTm" type="number" inputmode="decimal" step="0.5" value="${esc(s.tm??'')}" placeholder="${s.eq==='pila'?'Número de la pila':'kg'}"></label>${rutLoaded(s)?rutLdHTML(s):''}
       <div class="row2"><button type="button" class="chipb" data-go2="calc">Ver mis cargas</button><button type="button" class="chipb" data-go2="sala">Metrónomo</button></div></div>`:''}</div>`}).join('');
@@ -734,7 +734,7 @@ function rutPick(nm){const l=rutEj(),i=l.findIndex(y=>y.name===nm);if(i<0)return
   if(rutCur){const b=document.querySelector('.rutI.on');if(b)b.scrollIntoView({behavior:'smooth',block:'start'})}}
 function rutTM(v){const l=rutEj(),i=l.findIndex(y=>y.name===rutCur);if(i<0)return;l[i].tm=v;rutEjSet(l);
   if($('name').value===rutCur){$('tm').value=v;try{calc();store()}catch(e){}}
-  const sm=document.querySelector('.rutI.on small');if(sm){const ok=rutHasTM(l[i]);sm.className=ok?'':'warn';sm.textContent=ok?'Efectivas: '+String(v).replace('.',',')+rutUnit(l[i]):'Falta tu carga'}}
+  const sm=document.querySelector('.rutI.on small');if(sm){const ok=rutHasTM(l[i]);sm.className=ok?'':'warn';sm.textContent=ok?'Efectivas: '+String(v).replace('.',',').replace(l[i].eq==='corp'?/^[-−]/:/^$/,'')+rutUnit(l[i]):'Falta tu carga'}}
 function rutDo(t){t=window.EMAX_rutN?EMAX_rutN(t):t;const r=rutImport(t);
   if(!r.ok){$('rutMsg').textContent='No he encontrado ejercicios en lo que has pegado. Pega el mensaje entero de tu entrenador.';return}
   $('rutTxt').value='';$('rutTxt').hidden=true;$('rutMsg').textContent=`Rutina guardada: ${r.days} día${r.days>1?'s':''} y ${r.ok} ejercicios.`+(r.bad?` ${r.bad} líneas no entendidas.`:'');
@@ -824,7 +824,7 @@ $('logSave').addEventListener('click',()=>{
   ['lR1','lR2','lNotes','lZone','lRir1','lRir2','lNeg','lTest','lLoad'].forEach(k=>$(k).value='');$('lLoad').dataset.touched='';document.querySelectorAll('#lRpes select').forEach(x=>x.value='');$('lPain').value=0;$('lPainV').textContent='0';$('lZoneL').hidden=true;
   let msg='Sesión guardada';
   if(cabN&&r1>=6&&r2>=6&&window._upTM){const nt=window._upTM;$('tm').value=nt;$('tm').dispatchEvent(new Event('input',{bubbles:true}));try{calc();store();const l2=rutEj(),k=l2.findIndex(y=>y.name===e.ex);if(k>=0){l2[k].tm=String(nt);rutEjSet(l2)}}catch(x){}
-    msg=`Te cabía la 7.ª: ${cabN>1?'tus series no han':'una serie no ha'} sido efectiva al 100 %. Tu TM sube solo a ${String(nt).replace('.',',')} kg para la próxima sesión.`}
+    msg=`Te cabía la 7.ª: ${cabN>1?'tus series no han':'una serie no ha'} sido efectiva al 100 %. Tu TM sube solo a ${String(nt).replace('.',',')} ${$('eq').value==='pila'&&$('unitS').value==='lb'?'lb':'kg'} para la próxima sesión.`}
   else if(cabN){msg=`⚠️ Te cabían repeticiones: ${cabN>1?'tus series no han':'una serie no ha'} sido efectiva. La próxima sesión, con este mismo peso, llega al fallo técnico.`}
   $('logMsg').textContent=msg;drawHist();if(cabN){setTimeout(()=>$('logMsg').textContent='',9000)}else{setTimeout(()=>$('logMsg').textContent='',2000);setTimeout(()=>go('hist',true),600)}
 });
@@ -1814,7 +1814,7 @@ function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage
   window.sesDayIdx=()=>dayToday();
   // ---- resumen de la sesión ----
   function stats(i){const td=today(),L=logs().filter(e=>e.date===td),o=sesGet();let recs=[];try{recs=recWeek(td)}catch(e){}
-    let ton=0;L.forEach(e=>{const v=pLoad(e),r=recReps(e);if(isFinite(v)&&r)ton+=v*r});
+    let ton=0;L.forEach(e=>{const v=pLoad(e),r=recReps(e);if(v>0&&r)ton+=v*r*(/lb/i.test(e.load||'')?.4536:1)});ton=Math.round(ton);
     const min=o.t0?Math.max(1,Math.round((Date.now()-o.t0)/60000)):null,r=rutGet();
     return{L,recs,ton:Math.round(ton),tut:Math.round(o.tut),sets:o.sets,min,day:r&&r.days[i]?r.days[i].n:''}}
   const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -1868,7 +1868,7 @@ function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage
   // fase y nº de series de cada ejercicio (EMAX Base)
   const exS=nm=>(rutEj().find(y=>y.name===nm)||{});
   function P(nm){if(!BASE)return{n:2,opt:false};const s=exS(nm),p=(typeof PH!=='undefined'&&PH[s.ph||$('ph').value])||{n:3,sets:'3'};return{n:p.n,opt:p.sets==='2–3',p}}
-  function lastLoad(nm){const l=logs().filter(e=>e.ex===nm&&e.load).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1));if(l[0])return l[0].load;const s=exS(nm);return rutHasTM(s)?String(s.tm).replace('.',',')+rutUnit(s):''}
+  function lastLoad(nm){const l=logs().filter(e=>e.ex===nm&&e.load).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:-1));if(l[0])return l[0].load;const s=exS(nm);return rutHasTM(s)?String(s.tm).replace('.',',').replace(s.eq==='corp'?/^[-−]/:/^$/,'')+rutUnit(s):''}
   function complete(nm,d){if(!d)return false;const p=P(nm),need=p.opt?p.n-1:p.n;
     if(!String(d.load||'').trim())return false;const S=d.sets||[];
     for(let i=0;i<need;i++){if(!S[i]||!(+S[i].r>=0)||S[i].r===''||S[i].r==null)return false}
@@ -1957,7 +1957,7 @@ function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage
       $('lPain').value=$('btPain').value;$('lPainV').textContent=$('btPain').value;$('lZone').value=$('btZone').value;$('lZoneL').hidden=+$('btPain').value===0;
       $('lNeg').value=neg;$('lTest').value=BASE?sh2:(x.test||sh2);$('lNotes').value=[$('btNotes').value.trim(),x.notes].filter(Boolean).join(' · ');
       const n0=logs().length;$('logSave').click();
-      if(logs().length>n0){ok++;const t=$('logMsg').textContent;if(/cab[ií]a|⚠️|sube/i.test(t))warn.push(sh(nm)+': '+t);const it2=dAll();delete it2[nm];dSave(it2)}
+      if(logs().length>n0){ok++;const t=$('logMsg').textContent;if(/cab[ií]a|⚠️|sube|menos ayuda|less help/i.test(t))warn.push(sh(nm)+': '+t);const it2=dAll();delete it2[nm];dSave(it2)}
       else{err=sh(nm)+': '+($('logMsg').textContent||'falta algún dato');break}}
     rutCur='';try{const l=rutEj(),i=l.findIndex(y=>y.name===cur);if(i>=0){load(l[i]);RUT.sel(i)}}catch(e){}try{drawRut()}catch(e){}
     ['btNotes','btZone'].forEach(k=>$(k).value='');$('btPain').value=0;$('btPainV').textContent='0';$('btZoneL').hidden=true;
@@ -1994,7 +1994,8 @@ function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage
   // al guardar: preparar datos, subir la carga si toca y apuntar el veredicto
   let pre=null;
   $('logSave').addEventListener('click',()=>{const ex=$('name').value.trim(),s=rutEj().find(y=>y.name===ex)||{};
-    try{const ld=num(($('lLoad')||{}).value),tmv=String($('tm').value||'').trim(),corp=$('eq').value==='corp';if(isFinite(ld)&&(corp?ld>=0:ld>0)&&(tmv===''||num(tmv)!==ld)){$('tm').value=String(ld);const L2=rutEj(),k2=L2.findIndex(y=>y.name===ex);if(k2>=0&&num(L2[k2].tm)!==ld){L2[k2].tm=String(ld);rutEjSet(L2)}s.tm=String(ld);try{calc();store()}catch(x){}}}catch(x){}
+    try{const corp=$('eq').value==='corp',raw0=String(($('lLoad')||{}).value||''),d0=num((raw0.replace(',','.').match(/\d+(?:\.\d+)?/)||[''])[0]),ay=corp&&d0>0&&(/ay\.?|ayuda|asist|assist/i.test(raw0)||/^\s*[-−]/.test(raw0)||/asistid/i.test(ex)),raw=ay&&!/ay|asist/i.test(raw0)?String(d0).replace('.',',')+' ay. kg':raw0; // con ayuda, el número va en negativo por dentro
+      if(ay)$('lLoad').value=raw;const ld=ay?-d0:num(raw0),tmv=String($('tm').value||'').trim();if(isFinite(ld)&&(corp||ld>0)&&(tmv===''||num(tmv)!==ld)){$('tm').value=String(ld);const L2=rutEj(),k2=L2.findIndex(y=>y.name===ex);if(k2>=0&&num(L2[k2].tm)!==ld){L2[k2].tm=String(ld);rutEjSet(L2)}s.tm=String(ld);try{calc();store()}catch(x){}$('lLoad').value=raw}}catch(x){}
 pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
     if(BASE&&$('cab')){const r=+$('lRir1').value;$('cab').value=$('lRir1').value===''?'0':r>=2?'2':r>=1?'1':'0'}},true);
   $('logSave').addEventListener('click',()=>{if(!pre)return;const P0=pre;pre=null;const L=logs();if(L.length<=P0.n)return;const e=L[L.length-1],v=$('verdict');
@@ -4256,7 +4257,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
   // tarjeta para compartir
   function data(){const Lg=logs(),dates=[...new Set(Lg.map(e=>e.date))],weeks=new Set(Lg.map(e=>wkKey(e.date)));let rec=0;try{const t=new Date(today()+'T12:00:00');t.setDate(t.getDate()-30);rec=recWeek(t.toISOString().slice(0,10)).length}catch(e){}
     const best=[];try{Object.entries(pByEx()).forEach(([ex,a])=>{let mx=0;a.forEach(e=>{const v=pLoad(e);if(v>mx)mx=v});if(mx>0)best.push([ex.split('·').pop().trim(),mx])})}catch(e){}best.sort((a,b)=>b[1]-a[1]);
-    let st=0;try{st=streak()}catch(e){}let ton=0;try{Lg.forEach(e=>{const v=pLoad(e),r=(Array.isArray(e.reps)?e.reps:[e.r1,e.r2,e.r3]).reduce((a,b)=>a+(+b||0),0);if(v>0&&r>0)ton+=v*r})}catch(e){}return{ses:dates.length,wk:weeks.size,rec,best:best.slice(0,3),st,ton}}
+    let st=0;try{st=streak()}catch(e){}let ton=0;try{Lg.forEach(e=>{const v=pLoad(e),r=(Array.isArray(e.reps)?e.reps:[e.r1,e.r2,e.r3]).reduce((a,b)=>a+(+b||0),0);if(v>0&&r>0)ton+=v*r*(/lb/i.test(e.load||'')?.4536:1)})}catch(e){}return{ses:dates.length,wk:weeks.size,rec,best:best.slice(0,3),st,ton}}
   function draw(){const D=data(),c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),G='#d4a72c';
     x.fillStyle='#0b0b0b';x.fillRect(0,0,1080,1350);const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'rgba(212,167,44,.18)');g.addColorStop(.5,'rgba(212,167,44,0)');x.fillStyle=g;x.fillRect(0,0,1080,1350);
     x.strokeStyle=G;x.lineWidth=6;x.strokeRect(40,40,1000,1270);
@@ -4277,7 +4278,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
     $('shGo').addEventListener('click',()=>{if(!logs().length){$('shMsg').textContent=' '+L('Primero registra algún entreno.','Log a workout first.');return}share($('shMsg'))})},1200);
   window._SHARE=()=>draw();
   // 📈 MI SEMANA en formato historia (1080×1920): entrenos, récords, kilos, negativas bien hechas, racha y logros
-  function wdata(){const k=wkKey(),Lg=logs().filter(e=>wkKey(e.date)===k),days=new Set(Lg.map(e=>e.date)).size;let rec=0;try{rec=recWeek(k).length}catch(e){}let ton=0;try{Lg.forEach(e=>{const v=pLoad(e),r=(Array.isArray(e.reps)?e.reps:[e.r1,e.r2,e.r3]).reduce((a,b)=>a+(+b||0),0);if(v>0&&r>0)ton+=v*r})}catch(e){}
+  function wdata(){const k=wkKey(),Lg=logs().filter(e=>wkKey(e.date)===k),days=new Set(Lg.map(e=>e.date)).size;let rec=0;try{rec=recWeek(k).length}catch(e){}let ton=0;try{Lg.forEach(e=>{const v=pLoad(e),r=(Array.isArray(e.reps)?e.reps:[e.r1,e.r2,e.r3]).reduce((a,b)=>a+(+b||0),0);if(v>0&&r>0)ton+=v*r*(/lb/i.test(e.load||'')?.4536:1)})}catch(e){}
     let nN=0,nOk=0;try{const h=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxSensHist')||'{}')),end=(()=>{const t=new Date(k+'T12:00:00');t.setDate(t.getDate()+6);return t.toISOString().slice(0,10)})();Object.values(h).forEach(a=>(a||[]).forEach(x=>{if(x.d>=k&&x.d<=end){nN+=x.n||0;nOk+=(x.n||0)-(x.bad||0)}}))}catch(e){}
     let st=0;try{st=streak()}catch(e){}let ach=0;try{ach=typeof achList==='function'?achList().filter(a=>a.ok).length:0}catch(e){}
     const ups=[];try{Object.entries(pByEx()).forEach(([ex,a])=>{const w=a.filter(e=>wkKey(e.date)===k),b=a.filter(e=>wkKey(e.date)<k);if(!w.length||!b.length)return;const mw=Math.max(...w.map(pLoad)),mb=Math.max(...b.map(pLoad));if(mw>mb)ups.push([ex.split('·').pop().trim(),mb,mw])})}catch(e){}
@@ -5416,18 +5417,21 @@ h.addEventListener('click',ev=>{const b=ev.target.closest('.x');if(!b)return;con
 (function(){const EN=()=>!!window.EMAX_EN;const arm=new WeakMap();
 document.addEventListener('click',e=>{const b=e.target.closest('#del,#musDel');if(!b)return;const t=arm.get(b);if(t&&Date.now()-t<4000){arm.delete(b);if(b.dataset.oldTxt!=null){b.textContent=b.dataset.oldTxt;delete b.dataset.oldTxt}return}
  e.stopImmediatePropagation();e.preventDefault();arm.set(b,Date.now());if(b.dataset.oldTxt==null)b.dataset.oldTxt=b.textContent;b.textContent=EN()?'Sure? Tap again':'¿Seguro? Toca otra vez';setTimeout(()=>{if(arm.get(b)&&Date.now()-arm.get(b)>=3900){arm.delete(b);if(b.dataset.oldTxt!=null){b.textContent=b.dataset.oldTxt;delete b.dataset.oldTxt}}},4000)},true)})();</script>
-<script>/* dominadas/fondos con ayuda: cuando cierra el tope dos sesiones seguidas, la próxima va con MENOS ayuda (hasta quitarla) */
-(function(){const sv=document.getElementById('logSave');if(!sv||typeof logs!=='function')return;const NK=(document.getElementById('lR3')?'emaxBaseRut':'emaxRut')+'Nx',EN=()=>!!window.EMAX_EN;
+<script>/* dominadas/fondos con ayuda: cuando toca subir, la próxima va con MENOS ayuda (hasta quitarla). Decide lo mismo que el resto de la app, también al guardar toda la sesión */
+(function(){const sv=document.getElementById('logSave');if(!sv||typeof logs!=='function')return;const BASE=!!document.getElementById('lR3'),NK=(BASE?'emaxBaseRut':'emaxRut')+'Nx',EK=BASE?'emaxBaseEj':'emaxEj',EN=()=>!!window.EMAX_EN,$=i=>document.getElementById(i);
 const num=t=>{const m=String(t||'').replace(',','.').match(/\d+(?:\.\d+)?/);return m?+m[0]:NaN},isAy=t=>/ay\.?|ayuda|asist|assist/i.test(String(t||''))||/^\s*[-−]\s*\d/.test(String(t||''));
-const reps=e=>Array.isArray(e.reps)&&e.reps.length?e.reps.map(Number):[+e.r1,+e.r2].filter(x=>x>=0);
-sv.addEventListener('click',()=>{setTimeout(()=>{try{const L=logs();const e=L[L.length-1];if(!e||!isAy(e.load))return;const a=num(e.load);if(!(a>0))return;
- const hi=+e.hi||((window.PH&&document.getElementById('ph')&&PH[document.getElementById('ph').value])||{}).hi||8;const top=r=>{const x=reps(r).slice(0,2);return x.length>=2&&x.every(v=>v>=hi)};
- if(!top(e))return;const prev=L.filter(x=>x.ex===e.ex&&x.id!==e.id&&isAy(x.load)&&num(x.load)===a).sort((p,q)=>p.date<q.date?-1:1).pop();const prevOk=prev&&top(prev);const cab=(+(document.getElementById('lRir1')||{}).value||0)>=1;
- let o={};try{o=JSON.parse(localStorage.getItem(NK)||'{}')||{}}catch(x){}if(!prevOk&&!cab){o[e.ex]=Object.assign({},o[e.ex]||{},{k:'cons',d:e.date,load:e.load,reps:reps(e).join(' + '),rpes:e.rpes||[]});localStorage.setItem(NK,JSON.stringify(o));try{window.nxDraw&&nxDraw()}catch(x){}return}const st=a>=15?5:2.5,nx=Math.round((a-st)*2)/2;
- const t=nx>0?(String(nx).replace('.',',')+(EN()?' kg assist':' kg de ayuda')):(EN()?'no assistance (bodyweight)':'sin ayuda (tu peso)');
- o[e.ex]=Object.assign({},o[e.ex]||{},{k:'up',tm:t,u:'',d:e.date,load:e.load,reps:reps(e).join(' + '),rpes:e.rpes||[]});localStorage.setItem(NK,JSON.stringify(o));try{window.nxDraw&&nxDraw()}catch(x){}
- const m=document.getElementById('logMsg');if(m)m.textContent=(EN()?'📈 Next session with less help: ':'📈 La próxima sesión, menos ayuda: ')+t+(nx<=0?(EN()?'. If you get 5 reps with your bodyweight, tell César.':'. Si sacas 5 repeticiones con tu peso, díselo a César.'):'.');
-}catch(x){}},60)})})();</script>
+const gj=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v||d}catch(e){return d}},sj=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),reps=e=>Array.isArray(e.reps)&&e.reps.length?e.reps:[e.r1,e.r2];
+// arreglo de lo ya guardado: en ejercicios «asistidos» el número es la ayuda; antes se podía guardar como lastre (+20 kg) y pedir cada vez más
+try{const L=logs(),mal={};let c=0;L.forEach(e=>{if(/asistid/i.test(e.ex||'')&&!isAy(e.load)&&num(e.load)>0){e.load=String(num(e.load)).replace('.',',')+' ay. kg';mal[e.ex]=1;c++}});if(c)saveLogs(L);
+ const J=gj(EK,[]),o=gj(NK,{});let j=0;if(Array.isArray(J))J.forEach(s=>{if(!s||!/asistid/i.test(s.name||'')||s.eq!=='corp')return;const t=parseFloat(String(s.tm||'').replace(',','.'));if(!(t>0)&&!mal[s.name])return;const u=L.filter(e=>e.ex===s.name&&isAy(e.load)).sort((a,b)=>a.date<b.date?-1:1).pop();s.tm=String(-(u?num(u.load):Math.abs(t||0))||0);j++;if(o[s.name])delete o[s.name]});
+ if(j){sj(EK,J);sj(NK,o);['drawRut','drawHist','nxDraw'].forEach(f=>{try{window[f]&&window[f]()}catch(e){}})}}catch(e){}
+let n0=0;document.addEventListener('click',e=>{if(e.target===sv||(e.target.closest&&e.target.closest('#logSave')))n0=logs().length},true);
+sv.addEventListener('click',()=>{try{const L=logs();if(L.length<=n0)return;const e=L[L.length-1],o=gj(NK,{}),x=o[e.ex];if(!isAy(e.load)||!x||x.k!=='up')return;const a=num(e.load);if(!(a>0))return;
+ const st=a>=15?5:2.5,nx=Math.max(0,Math.round((a-st)*2)/2),t=nx>0?(String(nx).replace('.',',')+(EN()?' kg assist':' kg de ayuda')):(EN()?'no assistance (bodyweight)':'sin ayuda (tu peso)');
+ o[e.ex]=Object.assign({},x,{tm:t,u:'',d:e.date,load:e.load,reps:reps(e).join(' + '),rpes:e.rpes||[]});sj(NK,o);
+ const J=gj(EK,[]),s=Array.isArray(J)&&J.find(y=>y&&y.name===e.ex);if(s){s.tm=String(nx?-nx:0);sj(EK,J)}
+ if($('name').value.trim()===e.ex){$('tm').value=String(nx?-nx:0);$('tm').dispatchEvent(new Event('input',{bubbles:true}))}try{window.nxDraw&&nxDraw()}catch(z){}
+ const say=()=>{const m=$('logMsg');if(m)m.textContent=(EN()?'📈 Next session with less help: ':'📈 La próxima sesión, menos ayuda: ')+t+(nx<=0?(EN()?'. If you get 5 reps with your bodyweight, tell César.':'. Si sacas 5 repeticiones con tu peso, díselo a César.'):'.')};say();if(!window._batch)setTimeout(say,60)}catch(z){}})})();</script>
 <script>try{if(typeof saveLogs==='function'){const _sl=saveLogs;saveLogs=function(){window.__dOLc=null;return _sl.apply(this,arguments)}}}catch(e){}</script>
 <script>/* repeticiones imposibles al guardar (66 en vez de 6): pide confirmar con un segundo toque */
 (function(){let armK='',armAt=0;const EN=()=>!!window.EMAX_EN;const G={logSave:['#lR1,#lR2,#lR3','logMsg'],btSave:['#btCard input[data-k^="r"]:not([data-k^="rir"])','btMsg']};
@@ -6010,7 +6014,9 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     "⚠️ No se pudo guardar: la memoria del navegador está llena. Haz tu copia (💾 en Historial) y borra datos de navegación de otras webs; tus entrenos no se tocan.":"⚠️ Couldn’t save: the browser’s storage is full. Make your backup (💾 in History) and clear browsing data from other sites; your workouts stay untouched.",
     "Sesión guardada":"Session saved",
     "Te cabía la 7.ª: tus series no han sido efectiva al 100 %. Tu TM sube solo a @ kg para la próxima sesión.":"You had a 7th rep left: your sets weren’t 100% effective. Your TM goes up by itself to @ kg for next session.",
+    "Te cabía la 7.ª: tus series no han sido efectiva al 100 %. Tu TM sube solo a @ lb para la próxima sesión.":"You had a 7th rep left: your sets weren’t 100% effective. Your TM goes up by itself to @ lb for next session.",
     "Te cabía la 7.ª: una serie no ha sido efectiva al 100 %. Tu TM sube solo a @ kg para la próxima sesión.":"You had a 7th rep left: one set wasn’t 100% effective. Your TM goes up by itself to @ kg for next session.",
+    "Te cabía la 7.ª: una serie no ha sido efectiva al 100 %. Tu TM sube solo a @ lb para la próxima sesión.":"You had a 7th rep left: one set wasn’t 100% effective. Your TM goes up by itself to @ lb for next session.",
     "⚠️ Te cabían repeticiones: tus series no han sido efectiva. La próxima sesión, con este mismo peso, llega al fallo técnico.":"⚠️ You had reps left: your sets weren’t effective. Next session, with this same weight, go to technical failure.",
     "⚠️ Te cabían repeticiones: una serie no ha sido efectiva. La próxima sesión, con este mismo peso, llega al fallo técnico.":"⚠️ You had reps left: one set wasn’t effective. Next session, with this same weight, go to technical failure.",
     "Dolor @/10 en @":"Pain @/10 in @",

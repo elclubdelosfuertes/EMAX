@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228143204">
+<meta name="emax-build" content="20261228144141">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228143204';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228144141';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -1483,7 +1483,7 @@ function fatDraw(){const s=fatState();['fatReg','fatHist'].forEach(id=>{const b=
   function serLab(s,i){const n=s[i],nA=s.filter(x=>!x.e).length,nE=s.length-nA;return n.e?`Efectiva ${i-nA+1} de ${nE}`:`Aproximación ${i+1} de ${nA}`+(n.n==='Test'?' · test del día':'')}
   function serDraw(){const s=window._seq||[],i=Math.min(AR.i,s.length),n=s[i];
     const T=$('mSerT'),H=$('mSerH');
-    if(!s.length){const nb=$('eq').value==='corp'&&!(parseFloat(String($('bw').value).replace(',','.'))>0);const hasN=!!$('name').value.trim();T.textContent=nb?'Falta tu peso corporal':hasN?'Pon el peso de tus efectivas':'Elige tu ejercicio';H.textContent=nb?'Ponlo en Cargas (o tu peso en el check-in) y te saldrá cada serie con su lastre.':hasN?'Escríbelo aquí debajo (⚖️) y te salen todas las series con su carga.':'En Cargas o en Mi rutina: aquí te saldrá cada serie con su carga.';$('mSerP').disabled=$('mSerN').disabled=true}
+    if(!s.length){const nb=$('eq').value==='corp'&&!(parseFloat(String($('bw').value).replace(',','.'))>0);const hasN=!!$('name').value.trim();T.textContent=nb?'Falta tu peso corporal':hasN?'Pon el peso de tus efectivas':'Elige tu ejercicio';H.textContent=nb?'Escríbelo aquí debajo (⚖️) y te saldrá cada serie con su lastre.':hasN?'Escríbelo aquí debajo (⚖️) y te salen todas las series con su carga.':'En Cargas o en Mi rutina: aquí te saldrá cada serie con su carga.';$('mSerP').disabled=$('mSerN').disabled=true}
     else if(!n){T.textContent='Ejercicio terminado';H.textContent='Ve a Registrar y apunta tus efectivas.';$('mSerP').disabled=false;$('mSerN').disabled=true}
     else{const tot=($('eq').value!=='corp'&&isFinite(n.v)&&!/^\s*\d/.test(n.how))?String(Math.round(n.v*100)/100).replace('.',',')+' '+unit()+' · ':'';T.textContent=serLab(s,i);H.textContent=`${tot}${n.how} · ${n.r} reps${n.e?' · al fallo técnico':''}`;$('mSerP').disabled=i===0;$('mSerN').disabled=false}
     const f=$('fsSer');if(f)f.textContent=n?`${serLab(s,i)} · ${n.how} · ${n.r} reps`:'';
@@ -2358,7 +2358,7 @@ window._CM={get txt(){return cpTxt},set txt(f){cpTxt=f},draw:()=>cpDraw(),cur:()
     $('slBwR').hidden=!(corp&&!bwOk);if(corp&&!bwOk&&!open&&!seqOk)open=true;$('slBwL').textContent=T('Tu peso corporal (kg):','Your body weight (kg):');
     if($('slTxt').textContent!==t1)$('slTxt').textContent=t1;
     $('slChg').hidden=!has;$('slChg').textContent=ed?T('✅ Me quedo en este peso','✅ Keep this weight'):T('⬆️ Subí / cambié el peso','⬆️ I changed the weight');
-    if($('slEdit').hidden===ed)$('slEdit').hidden=!ed;$('salaTmGo').textContent=T('Guardar','Save');$('salaTm').placeholder=corp?(/asistid/i.test(n||'')?T('Ayuda de la máquina en kg','Machine assistance in kg'):T('Lastre en kg (0 = sin lastre)','Added kg (0 = none)')):T('Nuevo peso (kg o nº de pila)','New weight (kg or stack number)');
+    if($('slEdit').hidden===ed)$('slEdit').hidden=!ed;$('salaTmGo').textContent=T('Guardar','Save');$('salaTm').placeholder=corp?(/asistid/i.test(n||'')?T('Ayuda de la máquina en kg','Machine assistance in kg'):has?T('Lastre en kg (0 = sin lastre)','Added kg (0 = none)'):T('0 = sin lastre','0 = none')):has?T('Nuevo peso (kg o nº de pila)','New weight (kg or stack number)'):T('Kg o nº pila','Kg / stack');
     const na=noAp(n);$('slApL').textContent=T('Aproximaciones:','Warm-up sets:');$('slApY').textContent=T('Con','With');$('slApN').textContent=T('Sin','Without');
     $('slApY').setAttribute('aria-pressed',String(!na));$('slApN').setAttribute('aria-pressed',String(na));
     $('slHint').textContent=T('Cambia el peso cuando subas o bajes y quita las aproximaciones donde no tocan (por ejemplo, dominadas neutras). Se guarda para la próxima vez.','Change the weight when you go up or down, and remove warm-up sets where they don\'t apply (e.g. neutral-grip pull-ups). Saved for next time.')};
@@ -5919,7 +5919,7 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     [/\bMes (\d+) de (\d+) de la Base\b/,'Month $1 of $2 of Base'],
     [/Tu récord:/,'Your record:'],[/^(⏳ )?Esta semana te falta:$/,'$1Still missing this week:'],
     [/Lo siguiente es el test del día/,'Next up: the test of the day'],[/Lo siguiente es una efectiva/,'Next up: an effective set'],
-    [/\bsin llegar al fallo\b/,'not to failure'],[/\bSerie suave\b/,'Easy set'],
+    [/\bsin llegar al fallo\b/,'not to failure'],[/\bSerie suave\b/,'Easy set'],[/^Solo peso corporal(?= · )/,'Bodyweight only'],
     [/Tu equipo no permite una carga menor aquí: usa la mínima posible o sáltate esta (?:aproximación|serie)\./,'Your equipment doesn\u2019t go any lighter here: use the lightest load you can or skip this set.'],
     [/Tope del rango en todas: toca subir/,'Top of the range on every set: time to go up'],
     [/Por si cambias de móvil: haz una copia de vez en cuando y guárdala en tus Notas \(Historial → Hacer copia → Copiar entera\)\./,'In case you change phones: make a backup now and then and keep it in your Notes (History → Make a backup → Copy all).']
@@ -6068,7 +6068,7 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     "Esto es lo que pasa cuando no te guardas ni una repe. Sigue así.":"This is what happens when you don’t hold back a single rep. Keep it up.",
     "Técnica, control y constancia: así se sube. Sigue así.":"Technique, control and consistency: that’s how you go up. Keep it up.",
     "Falta tu peso corporal":"Your bodyweight is missing",
-    "Ponlo en Cargas (o tu peso en el check-in) y te saldrá cada serie con su lastre.":"Enter it in Loads (or in your check-in) and you’ll see the added weight for every set.",
+    "Escríbelo aquí debajo (⚖️) y te saldrá cada serie con su lastre.":"Type it just below (⚖️) and you’ll see the added weight for every set.",
     "🧪 ¿Cómo ha ido el test del día?":"🧪 How did the test of the day go?",
     "¿Cómo fue el test del día?":"How did the test of the day go?",
     "Test del día: @":"Test of the day: @",
@@ -6848,6 +6848,8 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
 #sxP{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:10px 12px}#sxP img{width:100%;height:auto;border-radius:8px}
 #saEx[hidden]{display:none}#saEx{display:grid;gap:0}#sala>#saEx{order:15}#sxP .tec2{grid-template-columns:1fr 1fr!important}#sxP figure{margin:0}#sxP figcaption{font-size:12px;color:var(--soft);text-align:center;margin-top:4px}#sxP{margin-top:-1px}.sxB[aria-expanded=true]{border-radius:12px 12px 0 0}
 #metBox>#efBox{order:0}
+/* falta el peso: la casilla para ponerlo, pegada al aviso que la pide */
+#metBox.noKg>#salaLoad{order:2}#metBox.noKg #slHint,#metBox.noKg:not(.kgC) #slTop{display:none!important}
 </style>
 <script>
 (function(){
@@ -6902,7 +6904,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     P.innerHTML='';var f=document.querySelector('#tecBody .tec2');if(f)P.appendChild(f.cloneNode(true));var k=$('mTec');if(k&&k.textContent.trim()&&!k.hidden){var c=document.createElement('p');c.style.cssText='margin:8px 0 0;font-size:14px;line-height:1.45';c.textContent=k.textContent.trim();P.appendChild(c)}
     if(!P.children.length)P.innerHTML='<p class="note" style="margin:0">'+L('No tengo foto de este ejercicio. Si dudas, pregúntale a tu entrenador en «Dudas».','No photo for this exercise. If in doubt, ask your coach in “Help”.')+'</p>'}
   function sala(){var m=$('metBox');if(!m)return;if(!sx){sx=document.createElement('div');sx.id='saEx';sx.setAttribute('data-notr','');sx.innerHTML='<button type="button" class="sxB"><span></span><i></i></button>';var tb=m.parentElement.querySelector('.tabs');if(!tb)return;tb.insertAdjacentElement('afterend',sx);sx.firstChild.onclick=function(){op=!op;last='';sala()}}
-    var n=($('name').value||'').trim();sx.hidden=!n;if(!n){last='';return}
+    var n=($('name').value||'').trim(),lk=$('salaLoad'),ch=$('slChg');sx.hidden=!n;m.classList.toggle('noKg',!!(n&&lk&&!lk.hidden&&ch&&ch.hidden));m.classList.toggle('kgC',($('eq')||{}).value==='corp');if(!n){last='';return}
     var pos='',nx='';try{var r=rutGet(),d=r.days[window.sesDayIdx?sesDayIdx():0],i=d.ex.indexOf(n);if(i>=0){pos=L('Ejercicio ','Exercise ')+(i+1)+L(' de ',' of ')+d.ex.length;var dn=window.BT_doneSet?BT_doneSet():new Set(),q=d.ex.slice(i+1).concat(d.ex.slice(0,i)).find(function(x){return !dn.has(x)});nx=q?L(' · luego: ',' · next: ')+tr(sh(q)):L(' · es el último',' · last one')}}catch(e){}
     var im=document.querySelector('#tecBody .tec2 img'),k=[n,pos,nx,op,en(),im&&im.dataset.f,im&&!!im.src,($('mTec')||{}).textContent].join('|');if(k===last)return;if(last&&last.split('|')[0]!==n)op=false;last=k;
     var b=sx.firstChild;b.firstChild.innerHTML='<b>'+esc(tr(sh(n)))+'</b><small>'+esc(pos+nx)+'</small>';b.lastChild.textContent=L('📷 Ver ','📷 See ')+(op?'▴':'▾');b.setAttribute('aria-expanded',op);b.setAttribute('aria-label',tr(sh(n))+'. '+pos+nx+'. '+L('Ver cómo se hace','See how to do it'));shows()}

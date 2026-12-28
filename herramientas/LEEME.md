@@ -5,7 +5,7 @@
    - Mete el manifest, los iconos y la línea de «añadir a pantalla de inicio».
    - Hace que la pantalla del código acepte también una copia EMAXCOPIA1.
    - En EMAX Base separa los datos con el prefijo `base:` para que no se mezclen con EMAX App en el mismo dominio.
-   - Añade la cabecera compacta (`herramientas/cabecera.html`) y el orden de «En sala» (`herramientas/sala.html`). Para cambiarlos, edita esos archivos, no los `index.html`.
+   - Añade la cabecera compacta (`herramientas/cabecera.html`), el orden de «En sala» (`herramientas/sala.html`) y el sitio de las explicaciones 🧠 y los «?» (`herramientas/ayudas.html`). Para cambiarlos, edita esos archivos, no los `index.html`.
 3. Commit y push a `main`. GitHub Pages publica en 1–2 minutos.
 
 ## Fotos, voces y demás archivos (¡importante!)

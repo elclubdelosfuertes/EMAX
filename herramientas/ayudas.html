@@ -1,0 +1,53 @@
+<!-- Explicaciones 🧠 plegadas y «?» al lado de su botón o su texto. Solo coloca: no mueve ni quita nada. -->
+<style>
+.card>.cpgBox:not(.open){padding:0 12px;margin:0;border-color:var(--line);background:transparent;cursor:pointer}
+.card>.cpgBox:not(.open)>*{display:none}
+.card>.cpgBox>b:first-child{display:flex!important;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer}
+.card>.cpgBox.open>b:first-child{min-height:28px}
+.card>.cpgBox>b:first-child::after{content:'▴';color:var(--gold)}
+.card>.cpgBox:not(.open)>b:first-child{font-size:0}
+.card>.cpgBox:not(.open)>b:first-child::before{content:'🧠 Cómo funciona';font-size:14px;font-weight:600}
+html[lang=en] .card>.cpgBox:not(.open)>b:first-child::before{content:'🧠 How it works'}
+.card>.cpgBox:not(.open)>b:first-child::after{content:'▾';font-size:14px}
+.hqL{grid-template-columns:minmax(0,max-content) minmax(24px,1fr)!important;column-gap:6px!important}
+.hqL>*{grid-column:1/-1}
+.hqL>:first-child:not(.hq){grid-column:1}
+.hqL>.hq{grid-column:2;justify-self:start;align-self:start;margin:0}
+body:not(.hqOff) .hqW{width:calc(100% - 32px)!important;justify-self:start}
+.hq.hqP{justify-self:end;margin:var(--hqt,0) 0 var(--hqb,0)}
+.hqP+.hqB{margin-top:-8px!important}
+.hqG{grid-template-columns:minmax(0,1fr) 24px!important}
+.hqG>*{grid-column:1/-1}
+.hqG>button:not(.hq){grid-column:1}
+.hqG>.hq{grid-column:2;align-self:center;margin:0}
+</style>
+<script>
+(function(){
+  function each(s,f){Array.prototype.forEach.call(document.querySelectorAll(s),f)}
+  function set(e,k,v){if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v)}
+  function draw(){
+    each('.hq',function(q){if(q.closest('#ckNag,#wkBar')||!q.getClientRects().length)return;var P=q.parentElement,cs=getComputedStyle(P);
+      if(!/grid/.test(cs.display))return;
+      if(P.tagName==='LABEL'){P.classList.add('hqL');return}
+      if(P.classList.contains('row2')){P.classList.add('hqG');return}
+      var e=q.previousElementSibling;if(!e)return;e.classList.add('hqW');q.classList.add('hqP');
+      // el «?» sube a la altura del centro de su botón
+      var h=e.offsetHeight,g=parseFloat(cs.rowGap)||0;set(q,'--hqt',(-(h/2+11+g))+'px');set(q,'--hqb',(h/2-11)+'px')});
+    each('.card>.cpgBox>b:first-child',function(b){b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-expanded',b.parentElement.classList.contains('open'))})}
+  function off(){var t=document.getElementById('cpgTg');return !!t&&/Mostrar|Show/.test(t.textContent)}
+  var last=null;
+  document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+    // botón redondo 🧠 del título: abre y cierra la explicación
+    var r=t.closest('.cpgB');if(r&&r.id!=='cpgTg'){var c=r.closest('.card'),x=c&&c.querySelector(':scope>.cpgBox');if(!x)return;
+      if(x.hidden||(off()&&x.classList.contains('open'))){x.classList.add('open');setTimeout(draw,0);return}
+      x.classList.toggle('open');e.preventDefault();e.stopPropagation();draw();return}
+    var b=t.closest('.card>.cpgBox');if(b&&(!b.classList.contains('open')||t.closest('b')===b.firstElementChild)){b.classList.toggle('open');draw();return}
+    // «?»: la ayuda sale justo debajo y se cierra al volver a tocar
+    var q=t.closest('.hq');if(!q||q.closest('#ckNag,#wkBar'))return;
+    if(last&&last.q===q&&last.b.isConnected){last.b.remove();last=null;e.preventDefault();e.stopPropagation();return}
+    setTimeout(function(){var h=document.querySelector('.hqB');if(!h)return;if(q.classList.contains('hqP'))q.insertAdjacentElement('afterend',h);last={q:q,b:h}},0)},true);
+  document.addEventListener('keydown',function(e){var b=e.target;if((e.key==='Enter'||e.key===' ')&&b.matches&&b.matches('.card>.cpgBox>b')){e.preventDefault();b.click();var n=b.parentElement&&b.parentElement.firstElementChild;if(n)n.focus()}});
+  draw();setInterval(draw,700);
+  document.addEventListener('click',function(){setTimeout(draw,30)});
+})();
+</script>

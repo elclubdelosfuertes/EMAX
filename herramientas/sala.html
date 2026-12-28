@@ -32,13 +32,6 @@ body[data-v=sala] #sala:not([hidden]),#metBox:not([hidden]){display:flex!importa
 #slMore{margin:8px 0}
 #slMore::after{content:'▾';color:var(--gold)}
 #slMore[aria-expanded=true]::after{content:'▴'}
-#sala>.cpgBox{margin:8px 0!important}
-#sala>.cpgBox:not(.open){padding:0 12px!important;cursor:pointer}
-#sala>.cpgBox:not(.open)>*{display:none}
-#sala>.cpgBox>b:first-child{display:flex!important;justify-content:space-between;align-items:center;min-height:42px;cursor:pointer}
-#sala>.cpgBox>b:first-child::after{content:'Cómo funciona ▾';color:var(--gold);font-size:14px}
-html[lang=en] #sala>.cpgBox>b:first-child::after{content:'How it works ▾'}
-#sala>.cpgBox.open>b:first-child::after,html[lang=en] #sala>.cpgBox.open>b:first-child::after{content:'▴'}
 </style>
 <script>
 (function(){
@@ -51,8 +44,6 @@ html[lang=en] #sala>.cpgBox>b:first-child::after{content:'How it works ▾'}
     var lt=document.querySelector('#calBox .learnT'),w=!!lt&&/🔁|2\.ª|2nd/.test(lt.textContent);
     var o=m.classList.contains('more'),t=(en()?'🎛️ Voice, breathing, hands-free and sensor':'🎛️ Voz, respiración, manos libres y sensor')+(w?(en()?' · 🔁 calibrate':' · 🔁 calibrar'):'');
     if(b.textContent!==t)b.textContent=t;b.setAttribute('aria-expanded',o)}
-  document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('#sala>.cpgBox');if(!h)return;
-    if(!h.classList.contains('open')||e.target.closest('b')===h.firstElementChild)h.classList.toggle('open')});
   draw();setInterval(draw,1500);
   new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

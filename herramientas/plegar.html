@@ -1,0 +1,39 @@
+<!-- Plegados: «Registrar un solo ejercicio» y las aproximaciones de Cargas. No quita nada: todo sale al tocar. -->
+<style>
+#logCard.plg>*:not(h2):not(#lcMore){display:none!important}
+#lcMore,#apMore{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3;padding:8px 12px;cursor:pointer}
+#apMore{margin-top:14px}
+#lcMore[hidden],#apMore[hidden]{display:none}
+#lcMore i,#apMore i{font-style:normal;color:var(--gold)}
+#list.plg>.it:not(.eff){display:none}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},en=function(){return document.documentElement.lang==='en'||!!window.EMAX_EN},K='emaxApVer';
+  function text(e,t){if(e.textContent!==t)e.textContent=t}
+  function mk(id,fn){var b=document.createElement('button');b.type='button';b.id=id;b.setAttribute('data-notr','');b.innerHTML='<span></span><i></i>';b.onclick=fn;return b}
+  function put(b,t,o){text(b.firstChild,t);text(b.lastChild,o?'▴':'▾');b.setAttribute('aria-expanded',o)}
+  // ---- Registrar un solo ejercicio: plegado si hay rutina (para eso está «Registrar toda la sesión») ----
+  var lc=false;
+  function log(){var c=$('logCard');if(!c)return;var R=null;try{R=rutGet()}catch(e){}
+    var has=!!(R&&R.days&&R.days.length&&$('btCard')),b=$('lcMore');
+    if(!b){b=mk('lcMore',function(){lc=!lc;log()});c.querySelector('h2').insertAdjacentElement('afterend',b)}
+    b.hidden=!has;c.classList.toggle('plg',has&&!lc);
+    put(b,lc?(en()?'Hide':'Ocultar'):(en()?'✍️ Log just one exercise':'✍️ Apuntar un ejercicio suelto'),lc)}
+  // ---- Cargas: las efectivas siempre a la vista; las aproximaciones, al tocar (se recuerda si las dejas abiertas) ----
+  function open(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+  var tmp=null;
+  function aps(){var l=$('list');if(!l)return;var A=l.querySelectorAll('.it:not(.eff)'),b=$('apMore');
+    if(!b){b=mk('apMore',function(){tmp=$('list').classList.contains('plg');try{localStorage.setItem(K,tmp?'1':'0')}catch(e){}aps()});l.insertAdjacentElement('beforebegin',b)}
+    // con una sola serie previa no compensa plegar; y un aviso (equipo que no llega, demasiados discos) no se esconde nunca
+    var w=A.length<2||[].some.call(A,function(e){return e.querySelector('.warn')}),o=(tmp===null?open():tmp)||w;
+    b.hidden=w;l.classList.toggle('plg',!o&&A.length>0);
+    var n=A.length;
+    put(b,en()?(o?'Hide warm-up sets':'Plates and rest for the '+n+' warm-up sets'):(o?'Ocultar las series previas':'Discos y descanso de las '+n+' series previas'),o)}
+  function draw(){try{log()}catch(e){}try{aps()}catch(e){}}
+  // los sitios de la app que llevan a este formulario lo abren solos; el 🧠 también
+  document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('#toReg,#efMore,#efReg,#vaLog,#logCard .cpgB')&&!lc){lc=true;log()}},true);
+  document.addEventListener('focusin',function(e){if(!lc&&e.target.closest&&e.target.closest('#logCard')&&e.target.id!=='lcMore'&&!e.target.closest('h2')){lc=true;log()}});
+  draw();var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
+})();
+</script>

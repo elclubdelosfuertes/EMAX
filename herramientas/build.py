@@ -34,8 +34,8 @@ INST=r'''
 })();
 </script>
 '''
-# cabecera compacta: check-in, semana, copiloto y vídeo en menos espacio
-CAB=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cabecera.html'),encoding='utf-8').read()
+# cabecera compacta y orden de «En sala»
+CAB=''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),encoding='utf-8').read() for f in ('cabecera.html','sala.html'))
 SW="""/* EMAX: funciona sin conexión. La página se pide primero a internet (para tener siempre la última versión) y si no hay, sale la guardada. Fotos, voces y ejercicios se guardan al verlos. */
 const C='emax-__B__';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','ex.json']).catch(()=>{})));self.skipWaiting()});

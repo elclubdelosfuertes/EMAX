@@ -1,0 +1,38 @@
+<!-- Compacto: una sola ayuda por tarjeta (en la línea del título), series en una fila y botones que caben juntos. No quita ninguna función. -->
+<style>
+/* el 🧠 del título abre y cierra la explicación; cerrada ya no ocupa una fila aparte */
+.card>h2:has(>.cpgB){display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1 1 100%;min-width:0;width:100%;grid-column:1/-1;justify-self:stretch}
+.card>h2>.cpgB{flex:none;width:auto!important;height:auto!important;min-height:36px;margin:-4px 0!important;padding:0 10px!important;border-radius:999px!important;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line)!important;background:transparent!important;position:relative}
+.card>h2>.cpgB::before{content:'';position:absolute;inset:-5px -4px}
+.card>h2>.cpgB::after{content:'Ayuda ▾';font:600 13px/1 Inter,system-ui,sans-serif;color:var(--gold);letter-spacing:0}
+.card>h2>.cpgB[aria-expanded=true]::after{content:'Ayuda ▴'}
+html[lang=en] .card>h2>.cpgB::after{content:'Help ▾'}
+html[lang=en] .card>h2>.cpgB[aria-expanded=true]::after{content:'Help ▴'}
+.card>h2:has(>.cpgB)~.cpgBox:not(.open){display:none!important}
+/* con un título largo o en un móvil estrecho, solo 🧠 ▾ para no partir el título */
+.card>h2:has(>.cpgS){gap:3px}.card>h2>.cpgB.cpgS{padding:0 6px!important;gap:3px}.card>h2>.cpgB.cpgS::after{content:'▾'!important}.card>h2>.cpgB.cpgS[aria-expanded=true]::after{content:'▴'!important}
+/* Registrar: carga y las 3 series de la Base en la misma fila */
+#btList .btG:has([data-k=r2]){grid-template-columns:1.45fr 1fr 1fr 1fr!important;gap:6px}
+#btList .btG:has([data-k=r2]) input{padding-left:8px;padding-right:4px}
+#btList .btH{flex-wrap:nowrap;align-items:baseline}
+#btList .btH>.hint{flex:none;white-space:nowrap}
+@media(max-width:350px){#btList .btG:has([data-k=r2]){grid-template-columns:1.75fr 1fr 1fr 1fr!important}#btList .btG:has([data-k=r2]) input{padding-left:6px;font-size:16px;letter-spacing:-.3px}}
+/* calendario: botón y hora juntos */
+#icsRow{display:grid!important;grid-template-columns:minmax(0,1fr) auto}
+#icsRow>#icsMsg{grid-column:1/-1}
+#icsRow>#icsMsg:empty{display:none}
+/* gimnasio: caben en una fila */
+#rutCard div:has(>#gymAdd){gap:6px 5px!important}
+#rutCard div:has(>#gymAdd)>.chipb{padding-left:9px;padding-right:9px;font-size:13px}
+#rutCard #gymAdd{font-size:0!important}
+#rutCard #gymAdd::before{content:'＋ Otro';font-size:13px}
+html[lang=en] #rutCard #gymAdd::before{content:'＋ Another'}
+</style>
+<script>
+(function(){
+  function draw(){Array.prototype.forEach.call(document.querySelectorAll('.card>h2>.cpgB'),function(b){var x=b.closest('.card').querySelector(':scope>.cpgBox'),o=!!x&&!x.hidden&&x.classList.contains('open')?'true':'false',en=document.documentElement.lang==='en';
+    if(b.getAttribute('aria-expanded')!==o)b.setAttribute('aria-expanded',o);var l=en?'How it works':'Cómo funciona';if(b.getAttribute('aria-label')!==l)b.setAttribute('aria-label',l);
+    var h=b.parentElement,w=h.clientWidth;if(w&&b.dataset.w!==String(w)){b.dataset.w=w;b.classList.remove('cpgS');var g=document.createRange();g.setStart(h,0);g.setEndBefore(b);var y=g.getClientRects(),a=y[0],z=y[y.length-1];if(a&&z&&z.top-a.top>a.height/2)b.classList.add('cpgS')}})}
+  draw();setInterval(draw,900);addEventListener('resize',draw);document.addEventListener('click',function(){setTimeout(draw,30)},true);
+})();
+</script>

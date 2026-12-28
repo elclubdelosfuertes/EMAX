@@ -35,7 +35,7 @@ INST=r'''
 </script>
 '''
 # cabecera compacta, orden de «En sala», explicaciones plegadas y «?»
-CAB=''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),encoding='utf-8').read() for f in ('cabecera.html','sala.html','ayudas.html','historial.html','plegar.html','ingles.html','compacto.html','copiloto.html'))
+CAB=''.join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),encoding='utf-8').read() for f in ('cabecera.html','sala.html','ayudas.html','historial.html','plegar.html','ingles.html','compacto.html','copiloto.html','ritmo.html','dudas.html'))
 SW="""/* EMAX: funciona sin conexión. La página se pide primero a internet (para tener siempre la última versión) y si no hay, sale la guardada. Fotos, voces y ejercicios se guardan al verlos. */
 const C='emax-__B__';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png','ex.json']).catch(()=>{})));self.skipWaiting()});

@@ -1,0 +1,97 @@
+<!-- Ritmo: guía visual del metrónomo (una bola que es tu peso), qué viene después y práctica sin peso. Solo LEE el metrónomo (window._mDbg); no cambia sus tiempos ni sus sonidos. -->
+<style>
+#metBox>.dial.rtD{width:min(240px,62vw);left:-22px}
+#rtTrk{position:absolute;left:calc(100% + 14px);top:7%;bottom:7%;width:30px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line);opacity:.45;transition:opacity .2s;pointer-events:none}
+#rtTrk.on{opacity:1}
+.rtB{position:absolute;left:50%;top:0;width:28px;height:28px;margin:0 0 0 -14px;border-radius:50%;background:var(--gold,#c9a24a);color:#111;font:800 17px/28px Inter,system-ui,sans-serif;text-align:center;will-change:transform}
+.rtM{position:absolute;left:5px;right:5px;height:1px;background:var(--gold,#c9a24a);opacity:.45}
+#rtNx{text-align:center;font-size:14px;min-height:20px;margin:0;color:var(--soft)}
+#metBox>#rtNx{order:3}
+#rtPr{width:100%;min-height:44px;border:1px dashed var(--gold);border-radius:10px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;margin:8px 0}
+#metBox>#rtPr{order:4}
+#fsBox #rtFs{position:absolute;right:22px;top:50%;height:46vh;margin-top:-23vh;width:38px;border-radius:19px;border:2px solid currentColor;opacity:.9;pointer-events:none}
+#fsBox:has(#rtFs){padding-right:72px!important;padding-left:16px!important}
+#fsBox #rtFs .rtB{color:inherit;background:currentColor;width:32px;height:32px;margin-left:-16px}
+#fsBox #rtFsN{font:700 17px Inter,system-ui,sans-serif;opacity:.9;margin-top:10px;min-height:22px}
+#rtSes{width:100%;margin:0 0 10px}#metBox>#rtSes{order:1}
+#rtOv{position:fixed;inset:0;z-index:130;background:#121212;color:#f0ece4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));text-align:center;font-family:Inter,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overflow:auto}
+#rtOv h3{font:400 26px/1.1 Anton,Impact,sans-serif;letter-spacing:1px;color:#c9a24a;margin:0}
+#rtOv p{margin:0;font-size:16px;line-height:1.45;max-width:340px}
+#rtOv button{min-height:48px;border-radius:12px;border:1px solid #c9a24a;background:transparent;color:#f0ece4;font:700 16px Inter,system-ui,sans-serif;padding:0 18px;width:min(340px,100%)}
+#rtOv button.g{background:#c9a24a;color:#111}
+#rtPad{position:relative;width:min(300px,80vw);height:min(340px,42vh);border:2px solid #3a352c;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-right:60px}
+#rtPad.press{border-color:#c9a24a;background:#2a2416}
+#rtPad b{font:400 44px/1.1 Anton,Impact,sans-serif}
+#rtPad span{font-size:15px;color:#c9bfae;min-height:22px}
+#rtPad .t{position:absolute;right:18px;top:18px;bottom:18px;width:36px;border-radius:18px;border:1px solid #3a352c}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},en=function(){return !!window.EMAX_EN},L=function(a,b){return en()?b:a};
+  if(!$('metBox')||!$('mGo')||typeof window._mDbg!=='function')return;
+  function fm(x){return String(Math.round(x*10)/10).replace('.',en()?'.':',')}
+  function dress(){var d=document.querySelector('#metBox>.dial');if(!d)return;
+    if(!$('rtTrk')){d.classList.add('rtD');d.insertAdjacentHTML('beforeend','<div id="rtTrk" aria-hidden="true" data-notr><i class="rtM" style="top:25%"></i><i class="rtM" style="top:50%"></i><i class="rtM" style="top:75%"></i><div class="rtB">↓</div></div>');
+      d.insertAdjacentHTML('afterend','<p id="rtNx" data-notr></p><button type="button" id="rtPr" data-notr></button>');$('rtPr').onclick=practice}
+    var f=$('fsBox');if(f&&!$('rtFs')){f.insertAdjacentHTML('beforeend','<div id="rtFs" aria-hidden="true" data-notr><div class="rtB"><span></span></div></div>');var t=$('fsTap');if(t)t.insertAdjacentHTML('beforebegin','<div id="rtFsN" data-notr></div>')}
+    idle()}
+  function put(e,t){if(e&&e.textContent!==t)e.textContent=t}
+  // h: 1 = el peso arriba, 0 = abajo
+  function ball(trk,h,sy){if(!trk)return;var b=trk.querySelector('.rtB'),H=trk.clientHeight-b.offsetHeight;b.style.transform='translateY('+(Math.max(0,1-h)*H).toFixed(1)+'px)';var s=trk.id==='rtFs'?null:b;if(s)put(s,sy)}
+  function next(P){var k=P.key.charAt(0),pau=P.pau>0.05,n=fm(P.neg);
+    if(k==='d')return pau?L('Luego: pausa abajo ','Next: pause at the bottom ')+fm(P.pau)+' s':L('Luego: sube','Next: lift');
+    if(k==='p')return L('Luego: ¡sube!','Next: lift!');
+    if(k==='u')return L('Luego: arriba, y baja en '+n+' s','Next: top, then lower in '+n+' s');
+    return L('Luego: baja despacio en '+n+' s','Next: lower slowly in '+n+' s')}
+  function idle(){var t=$('rtTrk');if(t){t.classList.remove('on');ball(t,1,'↓')}put($('rtNx'),L('Sigue la bola: es tu peso. Baja cuando baja y sube cuando sube.','Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.'));put($('rtPr'),L('🎯 Practicar el ritmo sin peso (30 s)','🎯 Practise the rhythm with no weight (30 s)'));$('rtPr').hidden=false}
+  var live=false;
+  function loop(){var D;try{D=window._mDbg()}catch(e){return}
+    if(!D.run){if(live){live=false;idle()}return}
+    live=true;var t=(performance.now()-D.T0)/1000,T=$('rtTrk'),F=$('fsBox')&&!$('fsBox').hidden?$('rtFs'):null,h=1,sy='↓',nx='';
+    var hold=false;try{hold=!!(window._BRON&&window._BRON())}catch(e){}
+    var P=D.ph(Math.max(0,t));
+    if(t<0){h=P.pos?0:1;sy='•';nx=P.pos?L('Primero: sube el peso','First: lift the weight'):L('Primero: baja despacio en '+fm(P.neg)+' s','First: lower slowly in '+fm(P.neg)+' s')}
+    else{h=P.pos?P.frac:1-P.frac;var k=P.key.charAt(0);sy=k==='d'?'↓':k==='u'?'↑':'•';nx=hold?L('Coge aire. Luego: baja en '+fm(P.neg)+' s','Breathe in. Next: lower in '+fm(P.neg)+' s'):next(P)}
+    T.classList.add('on');ball(T,h,sy);if(F){ball(F,h,sy);put($('rtFsN'),nx)}put($('rtNx'),nx);
+    requestAnimationFrame(loop)}
+  $('mGo').addEventListener('click',function(){setTimeout(function(){var D;try{D=window._mDbg()}catch(e){return}if(!D.run)return;$('rtPr').hidden=true;if(!live)requestAnimationFrame(loop);
+    // el círculo entero a la vista, sin quedar tapado por el menú de abajo
+    try{var d=document.querySelector('#metBox>.dial').getBoundingClientRect(),n=document.querySelector('.nav').getBoundingClientRect(),g=($('mGoRow')||$('mGo')).getBoundingClientRect();if(d.bottom+70>n.top||g.top<0)window.scrollTo({top:window.scrollY+g.top-10,behavior:'smooth'})}catch(e){}},60)});
+  // sin ejercicio elegido: empezar la sesión de hoy desde aquí mismo
+  function ses(){var g=$('sesGo'),b=$('rtSes'),no=!(($('name')||{}).value||'').trim()&&!!g&&!g.disabled;if(no&&!b){b=document.createElement('button');b.type='button';b.id='rtSes';b.className='btn';b.setAttribute('data-notr','');b.onclick=function(){var x=$('sesGo');if(x)x.click()};$('metBox').insertBefore(b,$('metBox').firstChild)}if(b){b.hidden=!no;if(no)put(b,L('▶ Empezar la sesión de hoy','▶ Start today\'s session'))}}
+  ses();setInterval(ses,1500);
+  setInterval(function(){try{if(!live&&window._mDbg().run){$('rtPr').hidden=true;requestAnimationFrame(loop)}}catch(e){}},700);
+
+  // ---- práctica sin peso: mira una repetición y luego sigue tres con el dedo ----
+  function practice(){if($('rtOv')||window._mDbg().run)return;var o=document.createElement('div');o.id='rtOv';o.setAttribute('data-notr','');o.setAttribute('role','dialog');o.setAttribute('aria-label',L('Practicar el ritmo','Practise the rhythm'));
+    o.innerHTML='<h3>'+L('PRACTICA EL RITMO','PRACTISE THE RHYTHM')+'</h3><p id="rtTx">'+L('La bola es tu peso. Primero <b>mira y escucha</b> una repetición. Después haz tres con el dedo: <b>aprieta mientras baja y suelta cuando sube</b>.','The ball is your weight. First <b>watch and listen</b> to one rep. Then do three with your finger: <b>press while it lowers, release when it lifts</b>.')+'</p><div id="rtPad"><b id="rtW">·</b><span id="rtS"></span><div class="t"><div class="rtB">↓</div></div></div><button type="button" class="g" id="rtGo">'+L('Empezar','Start')+'</button><button type="button" id="rtX">'+L('Cerrar','Close')+'</button>';
+    document.body.appendChild(o);var run=false,raf=0,trk=o.querySelector('.t'),on=false,ev=[],bp=window.EMAX_beep;
+    var close=function(){run=false;cancelAnimationFrame(raf);try{window.EMAX_mCancel&&EMAX_mCancel(sch)}catch(e){}removeEventListener('popstate',close);o.remove()},sch=[];$('rtX').onclick=close;
+    var neg=+$('mNeg').value||4,pau=Math.max(1,+$('mPause').value||1),up=1.5,top=1.5,C=top+neg+pau+up,N=4,t0=0,E=[],ei=0;
+    var pad=$('rtPad');pad.addEventListener('pointerdown',function(e){e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(x){}on=true;pad.classList.add('press');if(run)ev.push([1,(performance.now()-t0)/1000])});
+    ['pointerup','pointercancel'].forEach(function(n){pad.addEventListener(n,function(){if(!on)return;on=false;pad.classList.remove('press');if(run)ev.push([0,(performance.now()-t0)/1000])})});
+    pad.addEventListener('contextmenu',function(e){e.preventDefault()});
+    $('rtGo').onclick=function(){ev=[];E=[];ei=0;sch=[];for(var r=0;r<N;r++){var a=r*C+top;for(var s=0;s<neg;s++)E.push([a+s,'d']);E.push([a+neg,'p']);E.push([a+neg+pau,'u'])}
+      try{var A=window.EMAX_AC();if(A.state==='suspended')A.resume()}catch(e){}$('rtGo').style.visibility='hidden';put($('rtTx'),L('Mira y escucha. Cuenta los segundos de la bajada.','Watch and listen. Count the seconds of the lowering.'));t0=performance.now()+900;run=true;raf=requestAnimationFrame(tick)};
+    function tick(){if(!run)return;var t=(performance.now()-t0)/1000,lat=0;try{lat=window.EMAX_lat()}catch(e){}
+      while(ei<E.length&&E[ei][0]-lat-0.12<=t){var at=Math.max(0,E[ei][0]-lat-t),k=E[ei][1];window._mCollect=sch;try{if(k==='d')bp(330,.16,.9,'square',0,at);else if(k==='p'){bp(1320,.12,.8,'square',0,at);bp(1320,.12,.8,'square',0,at+.15)}else bp(500,.35,.9,'sawtooth',1400,at)}catch(e){}window._mCollect=null;ei++}
+      if(t>=N*C){fin();return}
+      var tt=Math.max(0,t),r=Math.floor(tt/C),u=tt-r*C,h=1,w,s='',sy='•';
+      if(u<top){w=L('ARRIBA','TOP');s=r?L('prepárate para apretar','get ready to press'):''}
+      else if(u<top+neg){h=1-(u-top)/neg;w=L('BAJA ','LOWER ')+(Math.floor(u-top)+1);s=r?L('aprieta y aguanta','press and hold'):L('despacio, sin dejarlo caer','slowly, do not drop it');sy='↓'}
+      else if(u<top+neg+pau){h=0;w=L('PAUSA','PAUSE');s=r?L('sigue apretando','keep pressing'):L('quieto abajo, sin soltar','still at the bottom, stay tight')}
+      else{h=(u-top-neg-pau)/up;w=L('¡SUBE!','LIFT!');s=r?L('suelta el dedo','release your finger'):L('con fuerza','with power');sy='↑'}
+      put($('rtW'),w);put($('rtS'),s);ball(trk,h,sy);if(r)put($('rtTx'),L('Ahora tú ('+r+' de '+(N-1)+'): aprieta mientras baja, suelta cuando sube.','Your turn ('+r+' of '+(N-1)+'): press while it lowers, release when it lifts.'));
+      raf=requestAnimationFrame(tick)}
+    function fin(){run=false;var d=[],i,r;for(r=1;r<N;r++){[[1,r*C+top],[0,r*C+top+neg+pau]].forEach(function(q){var b=null;ev.forEach(function(x){if(x[0]===q[0]){var y=x[1]-q[1];if(Math.abs(y)<1.6&&(b===null||Math.abs(y)<Math.abs(b)))b=y}});if(b!==null)d.push(b)})}
+      put($('rtW'),d.length>=4?'✓':'·');put($('rtS'),'');$('rtGo').style.visibility='';put($('rtGo'),L('Repetir','Again'));var m,cal='';
+      if(d.length<4)m=L('No me ha dado tiempo a medirte. Aprieta el recuadro mientras la bola baja y suéltalo cuando sube.','I could not measure you. Press the box while the ball lowers and release when it lifts.');
+      else{d.sort(function(a,b){return a-b});var md=(d[(d.length-1)>>1]+d[d.length>>1])/2,x=fm(Math.abs(md));
+        if(md>0.3){m=L('Vas <b>'+x+' s tarde</b>. No esperes al pitido: cuenta con él y sigue la bola. ¿Usas auriculares Bluetooth? El sonido les llega tarde: ajústalo aquí.','You are <b>'+x+' s late</b>. Do not wait for the beep: count along and follow the ball. Using Bluetooth headphones? Sound reaches them late: adjust it here.');cal=1}
+        else if(md<-0.3)m=L('Vas <b>'+x+' s adelantado</b>. No tengas prisa: aguanta cada segundo de la bajada.','You are <b>'+x+' s early</b>. No rush: own every second of the lowering.');
+        else m=L('<b>¡Clavado!</b> Llevas el ritmo. Haz lo mismo con el peso: baja lo que baja la bola.','<b>Spot on!</b> You have the rhythm. Do the same with the weight: lower as the ball lowers.')}
+      $('rtTx').innerHTML=m;if(cal&&!$('rtCal')){$('rtGo').insertAdjacentHTML('beforebegin','<button type="button" id="rtCal">'+L('🎧 Ajustar el sonido a mis auriculares','🎧 Match the sound to my headphones')+'</button>');$('rtCal').onclick=function(){close();var s=$('mLat');if(s){s.value='cal';s.dispatchEvent(new Event('change',{bubbles:true}))}}}}
+    history.state;addEventListener('popstate',close)}
+  dress();setTimeout(dress,900);new MutationObserver(function(){if(!live)idle()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>

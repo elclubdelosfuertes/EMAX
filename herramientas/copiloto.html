@@ -73,11 +73,16 @@ body[data-v=sala] #instBox{display:none!important}
       if(!n.e&&i>0)h=h.replace(/ (Calientas, ensayas|You warm up, rehearse)[^<]*/,L(i===1?' Mismo recorrido que en las efectivas.':' Más peso, misma técnica: sube decidido.',i===1?' Same range as your effective sets.':' More weight, same technique: drive up with intent.'));
       return h+(m.length?'<span class="cmMem">'+m.join('<br>')+'</span>':'')},h)};
   safe(C.draw);
+  // el nombre de la bienvenida y el de «Mi semana» son el mismo: si falta uno, se toma del otro (si su código ya trae nombre, manda el código)
+  function nombre(prev){safe(function(){var w=g('who'),n=(localStorage.getItem('emaxNombre')||'').trim();if(!w)return;var v=w.value.trim(),cod=/^[A-Z]{2,}-/i.test(localStorage.getItem('emaxAccess')||'');
+    if(n&&!cod&&(!v||(prev&&v===prev))){w.value=n;localStorage.setItem('emaxWho',n)}else if(v&&!n)localStorage.setItem('emaxNombre',v.split(/\s+/)[0].slice(0,24))})}
+  nombre();var ant=safe(function(){return(localStorage.getItem('emaxNombre')||'').trim()},'');
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#welSave'))setTimeout(function(){nombre(ant);ant=(localStorage.getItem('emaxNombre')||'').trim()},50)},true);
   // nombre de cada selector para lectores de pantalla
   [['mNeg','Segundos de bajada','Lowering seconds'],['mPause','Pausa abajo','Pause at the bottom'],['mUp','Subida','Lifting pace'],['mStart','Cómo empieza la repetición','How the rep starts'],['mPrep','Cuenta atrás antes de empezar','Countdown before starting'],['mVoice','Voz','Voice']].forEach(function(x){var e=g(x[0]);if(e&&!e.getAttribute('aria-label'))e.setAttribute('aria-label',L(x[1],x[2]))});
   // ---- repetición y objetivo en grande ----
   var rp=g('mRep');if(rp&&rp.parentElement){rp.parentElement.classList.add('cmRep');rp.parentElement.parentElement.classList.add('cmFila')}
-  function goal(){safe(function(){var t=C.target(),x=t>0?String(t):'';if(!rp)return;if(x){if(rp.dataset.t!==x)rp.dataset.t=x}else if(rp.dataset.t)delete rp.dataset.t;var fr=g('fsRep'),y=x&&C.run?L('Objetivo: ','Target: ')+x:'';if(fr){if(y){if(fr.dataset.t!==y)fr.dataset.t=y}else if(fr.dataset.t)delete fr.dataset.t}})}
+  function goal(){safe(function(){var t=C.target(),x=t>0&&!((window._seq||[]).length&&!C.cur())?String(t):'';if(!rp)return;if(x){if(rp.dataset.t!==x)rp.dataset.t=x}else if(rp.dataset.t)delete rp.dataset.t;var fr=g('fsRep'),y=x&&C.run?L('Objetivo: ','Target: ')+x:'';if(fr){if(y){if(fr.dataset.t!==y)fr.dataset.t=y}else if(fr.dataset.t)delete fr.dataset.t}})}
   // ---- parar sin ninguna repetición: la serie no se da por hecha ----
   g('mGo').addEventListener('click',function(){if(C.run||C.reps>0)return;setTimeout(function(){if(C.run||C.reps>0)return;g('mPh').textContent='Listo';g('mNum').textContent='—';var h=L('Sin repeticiones: esta serie no cuenta. Pulsa «Empezar» cuando quieras.','No reps: this set does not count. Tap «Start» whenever you want.');[g('mSum'),g('rSum')].forEach(function(e){if(e&&!e.hidden)e.innerHTML=h})},0)});
   // ---- una llamada o el móvil corta la serie a medias: al volver se puede contar ----

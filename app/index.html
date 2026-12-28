@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228034036">
+<meta name="emax-build" content="20261228042632">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228034036';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228042632';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -5750,6 +5750,56 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     setTimeout(draw,60);setTimeout(draw,200)},true);
   document.addEventListener('focusin',function(e){if(!lc&&e.target.closest&&e.target.closest('#logCard')&&e.target.id!=='lcMore'&&!e.target.closest('h2')){lc=true;log()}});
   draw();var bl=$('btList');if(bl)new MutationObserver(function(){saved()}).observe(bl,{childList:true});var rl=$('rutList');if(rl)new MutationObserver(function(){plates()}).observe(rl,{childList:true});var l=$('list');if(l)new MutationObserver(function(){aps()}).observe(l,{childList:true});setInterval(draw,1000);
+})();
+</script>
+<!-- Versión en inglés: textos que el traductor de la app aún dejaba en español. En español no hace nada.
+     No se toca «FIN DE LA SERIE» ni las fases SUBE/BAJA/PAUSA del metrónomo: la voz las lee de la pantalla. -->
+<script>
+(function(){
+  if(!(window.EMAX_EN||document.documentElement.lang==='en'))return;
+  var M={'pectoral':'chest','hombro':'shoulders','hombros':'shoulders','hombro posterior':'rear delts','hombro lateral':'side delts','hombro anterior':'front delts','tríceps':'triceps','bíceps':'biceps','dorsal':'lats','espalda':'back','espalda alta':'upper back','espalda media':'mid back','lumbar':'lower back','trapecio':'traps','cuádriceps':'quads','femoral':'hamstrings','glúteo':'glutes','gemelo':'calves','gemelos':'calves','aductor':'adductors','aductores':'adductors','abductor':'abductors','abductores':'abductors','abdomen':'abs','antebrazo':'forearms','cuello':'neck','braquial':'brachialis','deltoides posterior':'rear delts','dorsal ancho':'lats','pecho superior':'upper chest','romboides':'rhomboids','trapecio medio':'mid traps','serrato':'serratus'};
+  var mus=function(s){return s.split(', ').map(function(x){return M[x.trim().toLowerCase()]||x}).join(', ')};
+  var R=[
+    [/^Trabaja ([^·]+?)(?: · (?:ayuda|assists) (.+))?$/,function(a,b,c){return 'Works '+mus(b)+(c?' · assists '+mus(c):'')}],
+    [/^FINAL$/,'FINISH'],[/^INICIO$/,'START'],
+    [/^2 (?:series|sets), pero de verdad\.$/,'2 sets, but for real.'],[/^Hoy se controla cada (?:negativa|eccentric)\.$/,'Today every eccentric is controlled.'],
+    [/^kilos (?:movidos|lifted)$/,'kg lifted'],[/^Socio nº /,'Member no. '],[/^🏆 (\d+) récord(s?) hoy$/,function(a,n){return '🏆 '+n+' record'+(n==='1'?'':'s')+' today'}],
+    [/^Fin de la serie$/,'Set finished'],[/^Sin repeticiones registradas\.?$/,'No reps recorded.'],
+    [/^Serie completa:$/,'Set complete:'],[/^Válida:$/,'Valid:'],
+    [/repeticiones con la (?:negativa|eccentric) de ([\d.,]+) s marcada/,'reps with the $1 s eccentric'],
+    [/\(rango ([\d–-]+)\)/,'(range $1)'],[/ llegando (?:al fallo técnico|to technical failure)/,' reaching technical failure'],
+    [/s por repetición/,'s per rep'],[/bajo tensión/,'under tension'],
+    [/^(\d+) de (\d+):$/,'$1 of $2:'],[/^(\s*)1 repeticiones\b/,'$11 rep'],[/^(\s*\d+) repeticiones\b/,'$1 reps'],
+    [/si no llegabas con buena técnica, hoy la carga te queda grande\./,'if you couldn\u2019t get there with good technique, the load is too heavy today.'],
+    [/y (\d+) consejos? más ▾/,function(a,n){return 'and '+n+' more tip'+(n==='1'?'':'s')+' ▾'}],[/^Ocultar ▴$/,'Hide ▴'],
+    [/\bMes (\d+) de (\d+) de la Base\b/,'Month $1 of $2 of Base'],
+    [/Tu récord:/,'Your record:'],[/^(⏳ )?Esta semana te falta:$/,'$1Still missing this week:'],
+    [/Lo siguiente es el test del día/,'Next up: the test of the day'],[/Lo siguiente es una efectiva/,'Next up: an effective set'],
+    [/\bsin llegar al fallo\b/,'not to failure'],[/\bSerie suave\b/,'Easy set'],[/^Arriba · prepárate$/,'Top · get ready'],
+    [/Tu equipo no permite una carga menor aquí: usa la mínima posible o sáltate esta (?:aproximación|serie)\./,'Your equipment doesn\u2019t go any lighter here: use the lightest load you can or skip this set.'],
+    [/Tope del rango en todas: toca subir/,'Top of the range on every set: time to go up'],
+    [/Por si cambias de móvil: haz una copia de vez en cuando y guárdala en tus Notas \(Historial → Hacer copia → Copiar entera\)\./,'In case you change phones: make a backup now and then and keep it in your Notes (History → Make a backup → Copy all).']
+  ];
+  // bienvenida, guía de los primeros pasos, pantalla completa y resumen de la sesión
+  var T={'Buenos días,':'Good morning,','Buenas tardes,':'Good afternoon,','Buenas noches,':'Good evening,','EL CLUB TE ESPERA':'THE CLUB IS WAITING','Guardar mi nombre':'Save my name','Entrar a entrenar':'Start training','¿No es tu nombre? Cámbialo':'Not your name? Change it','Hoy vienes a aprender a controlar el peso.':'Today you\u2019re here to learn to control the weight.','La técnica de hoy es la fuerza de mañana.':'Today\u2019s technique is tomorrow\u2019s strength.','Cada serie limpia te acerca a la Dosis Máxima.':'Every clean set takes you closer to Dosis Máxima.','Paso a paso, mes a mes.':'Step by step, month by month.','Constancia antes que prisa.':'Consistency before speed.','Entrenar no es llevar una carga del punto A al punto B.':'Training isn\u2019t moving a load from point A to point B.','Ni una repetición más en el tanque.':'Not one more rep in the tank.','La Dosis Máxima no se negocia.':'Dosis Máxima is non-negotiable.','Atrás':'Back','¡A entrenar!':'Let\u2019s train!','Saltar':'Skip','Siguiente':'Next','Bienvenido a Dosis Máxima':'Welcome to Dosis Máxima','Bienvenido al Club':'Welcome to the Club','1 · Pega tu rutina':'1 · Paste your program','2 · Tu máquina y tu carga':'2 · Your machine and your load','3 · En sala':'3 · In the gym','4 · Registra sin trampas':'4 · Log it honestly','4 · Registra con sinceridad':'4 · Log it honestly','Toca para terminar la serie':'Tap to finish the set','Toca para parar':'Tap to stop','Toca para empezar':'Tap to start','Prepárate':'Get ready','📸 Crear imagen para historias':'📸 Create image for stories','SESIÓN EN CURSO':'SESSION IN PROGRESS'};
+  var X=[[/^Aquí se demuestra de qué estás hecho/,'This is where you show what you\u2019re made of. The app organises your training: you just do it. 4 steps, 30 seconds.'],
+    [/^Esta app te guía semana a semana/,'This app guides you week by week up to Dosis Máxima. It organises your training: you just do it. 4 steps, 30 seconds.'],
+    [/^Tu entrenador te manda la rutina por WhatsApp/,'Your coach sends you the program on WhatsApp. Copy all of it, open the app from its icon and tap “Paste program”. Your days and exercises appear, with photos.'],
+    [/^En cada ejercicio elige tu máquina .* y tu carga\./,'For each exercise choose your machine (or type the plates per side) and your load. The app works out the warm-up sets and the plates for every set.'],
+    [/^En cada ejercicio elige tu máquina .* y tu peso de trabajo/,'For each exercise choose your machine (or type the plates per side) and your working weight. The app works out the warm-ups and the plates.'],
+    [/^Metrónomo para la .* descanso automático:/,'Metronome for the eccentric and automatic rest: stop the metronome and the right rest starts. The screen stays on.'],
+    [/^Metrónomo para la .* descanso automático según tu fase/,'Metronome for the eccentric and automatic rest for your phase. The screen stays on.'],
+    [/^Las efectivas van .* Si te cabía, la app sube tu peso/,'Effective sets go to technical failure: not even one more rep possible. If you had one left, the app raises your weight. Every week, tap “Send my week” for your coach.'],
+    [/^Apunta tus series y cuántas repeticiones más te cabían/,'Log your sets and how many more reps you had left. That\u2019s how the app knows when to go up. Every week, tap “Send my week” for your coach.'],
+    [/^¿Vienes de la app antigua\?/,'Coming from the old app? Paste your backup here (EMAXCOPIA1…) and get everything back.']];
+  function fix(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.id==='mGo'||p.closest('[contenteditable],[data-notr],a[href*="wa.me"]'))return;
+    var v=n.nodeValue;if(!/[a-záéíóú]{2}|INICIO|FINAL|EL CLUB TE|SESIÓN/.test(v))return;var a=v.match(/^\s*/)[0],z=v.slice(a.length).match(/\s*$/)[0],s=v.slice(a.length,v.length-z.length),t=s;if(!s)return;
+    if(T.hasOwnProperty(s)&&p.id!=='mPh')t=T[s];X.forEach(function(x){if(x[0].test(t))t=x[1]});
+    R.forEach(function(r){t=t.replace(r[0],r[1])});if(t!==s)n.nodeValue=a+t+z}
+  function walk(e){if(e.nodeType===3)return fix(e);if(e.nodeType!==1)return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),c;while(c=w.nextNode())fix(c);
+    if(e.querySelector){var i=e.querySelector('#welIn');if(i)i.placeholder='What\u2019s your name?'}}
+  walk(document.body);
+  new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')fix(m.target);else Array.prototype.forEach.call(m.addedNodes,walk)})}).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
 </script>
 </body></html>

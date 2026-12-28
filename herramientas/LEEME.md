@@ -5,7 +5,7 @@
    - Mete el manifest, los iconos y la línea de «añadir a pantalla de inicio».
    - Hace que la pantalla del código acepte también una copia EMAXCOPIA1.
    - En EMAX Base separa los datos con el prefijo `base:` para que no se mezclen con EMAX App en el mismo dominio.
-   - Añade la cabecera compacta (`herramientas/cabecera.html`), el orden de «En sala» (`herramientas/sala.html`), el sitio de las explicaciones 🧠 y los «?» (`herramientas/ayudas.html`) y el orden de Historial (`herramientas/historial.html`), y lo plegado en Registrar y Cargas (`herramientas/plegar.html`). Para cambiarlos, edita esos archivos, no los `index.html`.
+   - Añade la cabecera compacta (`herramientas/cabecera.html`), el orden de «En sala» (`herramientas/sala.html`), el sitio de las explicaciones 🧠 y los «?» (`herramientas/ayudas.html`) y el orden de Historial (`herramientas/historial.html`), y lo plegado en Registrar y Cargas (`herramientas/plegar.html`), y los textos que faltaban en inglés (`herramientas/ingles.html`). Para cambiarlos, edita esos archivos, no los `index.html`.
 3. Commit y push a `main`. GitHub Pages publica en 1–2 minutos.
 
 ## Fotos, voces y demás archivos (¡importante!)
@@ -17,3 +17,9 @@ Cuando se añadan ejercicios con foto nueva:
 
 ## Vídeos guía (se regraban cada lunes)
 `python3 herramientas/videos.py . guias` graba `guias/app.mp4` y `guias/base.mp4` con la web real (rutinas de demo en `herramientas/demo/`). Hazlo después de `build.py` y súbelo en el mismo commit. Las apps los abren desde Historial → ❓ Ayuda → «▶ Ver el vídeo guía». Si cambian los botones, revisa los selectores de `steps_for()`.
+
+## Vídeo «Un día entero» (`app/tutorial.mp4` y `base/tutorial.mp4`)
+`python3 herramientas/dia.py . CARPETA` graba los dos con la web real y datos inventados y los deja en `CARPETA/app/tutorial.mp4` y `CARPETA/base/tutorial.mp4` (añade `app` o `base` al final para grabar uno solo; unos 2 minutos cada uno). Míralos y cópialos encima de los del repo.
+- Se graba aquí: **no lo sustituyas por el `tutorial.mp4` de los artefactos, que es el antiguo.**
+- No hace falta cada lunes: solo cuando cambien las pantallas. Si falta un botón, el programa se para y dice en qué paso.
+- Necesita Playwright, Pillow y ffmpeg.

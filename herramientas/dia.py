@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Graba «▶ Un día entero (4 min)» (app/tutorial.mp4 y base/tutorial.mp4) con la web real del repo.
+"""Graba «▶ Un día entero (4 min)» (tutorial.mp4 en español y tutorial_en.mp4 en inglés, en app/ y base/) con la web real del repo.
 
-Uso: python3 herramientas/dia.py RAIZ_DEL_REPO [CARPETA_SALIDA] [app|base]
+Uso: python3 herramientas/dia.py RAIZ_DEL_REPO [CARPETA_SALIDA] [app|base|todas] [es|en]
 Hace un día completo con un cliente de demostración (Lucas, datos inventados): cada paso toca de verdad la app,
 resalta el botón y pone el rótulo debajo. Si un botón deja de existir, se para y dice en qué paso: así no sale un
 vídeo mal sin que nadie se entere. Necesita playwright (chromium), Pillow y ffmpeg.
@@ -82,7 +82,7 @@ def steps(app):
     s('AL ACABAR', 'Revisa repeticiones y peso', 'Pon cuántas repeticiones sacaste en cada ' + ('efectiva' if A else 'serie') + ' y marca si te cabía alguna más. Con eso la app calcula sola tu próxima sesión.', ['@rellena', 700], '#btList .btR', False)
     s('AL ACABAR', 'Para toda la sesión', 'Marca si hiciste la negativa lenta en todas, ' + ('cómo fue el test del día (la aproximación 4)' if A else 'si la técnica fue limpia') + ' y si te dolió algo y dónde.', [('btNeg', 'si'), ('btTest' if A else 'btTec', 'mantuve' if A else 'si'), 600], '#btCom', False)
     s('AL ACABAR', 'Guardar toda la sesión', 'Un toque al final y queda todo apuntado en tu móvil.', [], '#btSave', True)
-    s('AL ACABAR', 'Sesión terminada', 'Te sale el resumen: ejercicios, tiempo bajo tensión, kilos movidos y récords. Puedes crear una imagen para compartirla.', ["document.getElementById('btSave').click()", 3500, '@resumen', 900], '[role=dialog][aria-label="Resumen de la sesión"] > div', False)
+    s('AL ACABAR', 'Sesión terminada', 'Te sale el resumen: ejercicios, tiempo bajo tensión, kilos movidos y récords. Puedes crear una imagen para compartirla.', ["document.getElementById('btSave').click()", 3500, '@resumen', 900], '[role=dialog]:has(#sumX) > div', False)
     s('AL ACABAR', 'La próxima vez, sube o mantén', 'Si sacas 6 y 6 en las dos efectivas, la próxima sesión te propone subir peso. Si no, mantienes hasta conseguirlo. La app lo calcula sola.' if A else 'Cuando llegas al tope de repeticiones en todas las series, la próxima sesión te sube el peso. Si no, mantienes hasta conseguirlo. La app lo calcula sola.', ["document.getElementById('sumX')&&document.getElementById('sumX').click()", nav('hist'), 1500, '@abrehoy', 600], '#hist .hD', False)
     s('TU PROGRESO', 'Tu mapa muscular', 'Qué músculos has trabajado esta semana y cuántas series lleva cada uno. Así ves si algo se queda corto.', [], '#mgCard', False)
     s('TU PROGRESO', 'Mis récords', 'Tus mejores marcas, ordenadas por músculo: toca uno y las ves todas. Cuando bates una, te lo celebra.', ["(document.querySelector('#recCard .rG button')||document.querySelector('#recCard .rG')).click()", 600], '#recCard', False)
@@ -94,18 +94,73 @@ def steps(app):
     s('EXTRA', 'Cardio con reloj', 'Si te toca cardio, la app te lo guía con su tiempo. Tu máximo son 50 minutos contando 5 de calentamiento.', [nav('reg'), 900, "document.getElementById('kcMore').click()", 800], '#kcGo', True)
     return S
 
+# Versión en inglés: {título en español: (título, texto en EMAX App, texto en EMAX Base si cambia)}. Los botones se citan como los enseña la app.
+CAT = {'PRIMERA VEZ': 'FIRST TIME', 'CADA DÍA': 'EVERY DAY', 'CHECK-IN': 'CHECK-IN', 'TU PROGRAMA': 'YOUR PROGRAM', 'EN EL GIMNASIO': 'AT THE GYM', 'TUS CARGAS': 'YOUR LOADS', 'EN SALA': 'IN THE GYM', 'AL ACABAR': 'WHEN YOU FINISH', 'TU PROGRESO': 'YOUR PROGRESS', 'UNA VEZ POR SEMANA': 'ONCE A WEEK', 'UNA VEZ AL MES': 'ONCE A MONTH', 'AL DÍA SIGUIENTE': 'THE NEXT DAY', 'EXTRA': 'EXTRA'}
+EN = {
+ 'Entra con tu enlace': ('Open your link', 'César sends you a link that already has your code. Open it and save it to your home screen: Share → “Add to Home Screen”.'),
+ 'Un tour de 30 segundos': ('A 30-second tour', 'The first time you open it, you get the basics in 4 steps. Read it once: after that, tap any “?” or 🧠 to see it again.'),
+ 'Tus datos son tuyos': ('Your data is yours', 'Everything is stored only on your phone. The camera never records or sends anything unless you want it to. Read it and tap “I agree, let’s go”.'),
+ 'Pega tu rutina': ('Paste your program', 'Copy the whole message with your program from César and tap “Paste program”. You only do it once; when it changes, paste the new one.'),
+ 'Tu rutina, ordenada por días': ('Your program, day by day', 'Your cycle is 8 days long. Days with the sleepy face are rest days. Below, every exercise with your machine and your loads.', 'Your week: 3 full-body days with rest days in between (the sleepy face). Below, every exercise with your machine and your loads.'),
+ 'Al abrirla te saluda': ('It greets you', 'Every time you open the app you see your welcome screen. Tap “Start training”.'),
+ 'Primero, el check-in': ('First, the check-in', 'It asks for it at the top. It takes 20 seconds: sleep, energy, stress, soreness and morning weight. Without it you can’t save the session.'),
+ 'Rellénalo con sinceridad': ('Fill it in honestly', 'With this César can see if you’re recovering well and adjust your diet or program before you stall. Cardio means yesterday’s.'),
+ 'Guardar check-in': ('Save the check-in', 'One tap and it’s done: it folds away and shows you the tip of the day. Best in the morning, as soon as you get up.'),
+ 'En qué semana vas': ('Which week you’re in', '', 'At the top: your month, your week (out of 35) and this month’s targets: reps, reserve and lowering. Weeks only move forward if you train.'),
+ 'Hoy toca…': ('Today…', 'The app knows which day of your cycle it is. Today: {dia}, with the exercises in the order you should do them.', 'The app knows which day and which week of the program you’re on. Today: {dia}, in the order you should do it.'),
+ 'Calentar: 5 min opcionales': ('Warm up: 5 optional minutes', 'If you want to warm up, 5 minutes of easy cardio. Then straight to the warm-up sets of your first exercise.'),
+ 'Tu ejercicio con tus pesos': ('Your exercise, your weights', 'Tap an exercise and it loads with your machine. Enter your working load just once: the one for your 2 effective sets.', 'Tap an exercise and it loads with your machine. Enter your working load just once: the one for your working sets.'),
+ 'Aproximaciones': ('Warm-up sets', 'The FIRST exercise of the day has 4 warm-up sets to prepare your body; the others only 2. They’re not hard sets: a few reps, then rest.'),
+ 'Calentamiento': ('Warm-up', '', 'In months 1 to 3, the first exercise for each muscle has one “easy set” of 10 reps with half the weight. It doesn’t count as a set and never goes to failure.'),
+ 'Series efectivas: 5–6 reps': ('Effective sets: 5–6 reps', 'Two all-out sets of 5 to 6 reps, lowering slowly. Long rest between them: 3–5 min on the heavy ones.'),
+ 'Series de trabajo: 8–10': ('Working sets: 8–10', '', 'This month, 3 sets of 8 to 10 reps leaving 1–2 in reserve, lowering in 3 seconds. Rest 1:30 min.'),
+ 'El metrónomo de la negativa': ('The lowering metronome', '“In the gym” guides you set by set: which set is next, the weight and the reps. Tap “Start” and get into position.'),
+ 'BAJA lento: la negativa': ('DOWN slowly', 'A low beep every second: lower for 4 s without dropping the weight. This is what builds the most muscle.', 'A low beep every second: lower for 3 s without dropping the weight. This is what builds the most muscle.'),
+ 'Pausa corta': ('A short pause', 'A brief pause at the bottom, then on to the next one. Under the circle you see the rep and your time under tension.'),
+ 'SUBE controlado': ('UP under control', 'A rising beep and a green flash. Lift without jerking. If you reach the top early, tap the screen and the app starts the lowering.'),
+ 'Arriba: un segundo': ('One second at the top', 'One second at the top to squeeze the muscle and get set. If it tells you to breathe, breathe there. Then down again.'),
+ 'Así va una serie': ('How a set works', 'Follow the circle and the beeps: DOWN slowly, pause, UP and one second at the top. You can adjust it any time in “Settings”.'),
+ 'Llegas a tus repeticiones': ('You reach your reps', 'It tells you to control the weight to the end, and the set finishes by itself.'),
+ 'Descanso automático': ('Automatic rest', 'When the set ends the rest timer starts by itself and warns you with 10 seconds left. Respect it: cut it short and the next set suffers.'),
+ 'Ejercicios a una mano': ('One-arm exercises', 'For unilateral exercises: weak side first, rest, and the other side starts by itself with the same reps.'),
+ 'Registrar toda la sesión': ('Log the whole session', 'All the exercises of the day together. What you did with the metronome is already filled in.'),
+ 'Revisa repeticiones y peso': ('Check reps and weight', 'Enter how many reps you got in each effective set and whether you had more left. From that the app works out your next session.', 'Enter how many reps you got in each set and whether you had more left. From that the app works out your next session.'),
+ 'Para toda la sesión': ('For the whole session', 'Mark whether you lowered slowly on every set, how the test of the day went (warm-up set 4) and whether anything hurt, and where.', 'Mark whether you lowered slowly on every set, whether your technique was clean and whether anything hurt, and where.'),
+ 'Guardar toda la sesión': ('Save the whole session', 'One tap at the end and everything is saved on your phone.'),
+ 'Sesión terminada': ('Session finished', 'You get the summary: exercises, time under tension, kilos lifted and records. You can create an image to share it.'),
+ 'La próxima vez, sube o mantén': ('Next time: go up or hold', 'If you get 6 and 6 in both effective sets, the next session suggests more weight. If not, you hold until you do. The app works it out.', 'When you reach the top of the rep range in every set, the next session raises the weight. If not, you hold until you do. The app works it out.'),
+ 'Tu mapa muscular': ('Your muscle map', 'Which muscles you’ve trained this week and how many sets each one has. You can see at a glance if something is falling behind.'),
+ 'Mis récords': ('My records', 'Your best lifts, sorted by muscle: tap one to see them all. When you beat one, the app celebrates it.'),
+ 'Mi progreso': ('My progress', 'Choose an exercise and see how your load has gone up week by week.'),
+ 'Mandar mi semana a César': ('Send my week to César', 'On Sunday, one tap: WhatsApp opens with your summary already written and you just choose César, who checks your progress and adjusts your plan.'),
+ 'Mandar mi mes': ('Send my month', '', 'At the end of the month, this button sends the monthly summary so César can review your diet and loads and prepare next month’s program.'),
+ 'Así le llega a César': ('What César receives', 'Your training, loads, reps, sleep and weight, in Spanish so César can read it. Your data only leaves your phone when you send it.'),
+ 'Mañana: {man}': ('Tomorrow: {man}', 'When you open the app you already see what’s next. If you change the order one day, choose it in “My program” and carry on from there.', 'The next day you see your rest day (or easy cardio). Program weeks only move forward if you train: if you can’t make it one day, you lose nothing.'),
+ 'Cardio con reloj': ('Cardio with a timer', 'If it’s a cardio day, the app guides you with its timer. Your maximum is 50 minutes, including 5 of warm-up.'),
+}
+
+def steps_en(app):
+    out = []
+    for cat, tit, txt, acts, sel, tap in steps(app):
+        e = EN[tit]; x = e[2] if app == 'base' and len(e) > 2 else e[1]
+        if not x: raise SystemExit(f'{app}: falta el texto en inglés de «{tit}»')
+        out.append((CAT[cat], e[0], x, acts, sel, tap))
+    return out
+
 def card(big, small):
     return f'<body style="margin:0;width:{W}px;height:{H+PH}px;background:#0d0d0d;color:#f0ece4;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:0 34px;box-sizing:border-box"><div style="color:#c9a24a;font-size:12px;font-weight:700;letter-spacing:3px;margin-bottom:14px">EL CLUB DE LOS FUERTES</div><div style="font-size:36px;font-weight:800;line-height:1.12">{big}</div><div style="height:4px;width:64px;background:#c9a24a;margin:18px 0"></div><div style="font-size:18px;line-height:1.6;color:#cfc9bd">{small}</div></body>'
 
-def record(app, port, work):
+def record(app, port, work, lang='es'):
+    en = lang == 'en'
     rut = open(os.path.join(V.DEMO, f'rutina_{app}.txt'), encoding='utf-8').read()
     out, info = [], {}
     with sync_playwright() as p:
-        b = p.chromium.launch(args=['--lang=es-ES'], env={**os.environ, 'LANGUAGE': 'es'})
-        ctx = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=DSF, service_workers='block', locale='es-ES')
+        b = p.chromium.launch(args=['--lang=en-GB' if en else '--lang=es-ES'], env={**os.environ, 'LANGUAGE': 'en_GB' if en else 'es'})
+        ctx = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=DSF, service_workers='block', locale='en-GB' if en else 'es-ES')
+        if en: ctx.add_init_script("try{localStorage.setItem('emaxLang','en');localStorage.setItem('base:emaxLang','en')}catch(e){}")
         ctx.add_init_script(INIT); pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         cp = b.new_context(viewport={'width': W, 'height': PH}, device_scale_factor=DSF).new_page()
-        S = steps(app); N = len(S)
+        S = steps_en(app) if en else steps(app); N = len(S)
         def panel(i, cat, tit, txt):
             cp.set_viewport_size({'width': W, 'height': PH})
             cp.set_content(f'<body style="margin:0;background:#0d0d0d;color:#f0ece4;font-family:Inter,system-ui,sans-serif;border-top:2px solid #c9a24a;box-sizing:border-box;height:{PH}px;padding:10px 18px"><div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.6px;color:#c9a24a"><span>{cat}</span><span style="color:#8d877b">{i}/{N}</span></div><div style="font-size:20px;font-weight:700;margin:3px 0 4px">{tit}</div><div id="t" style="font-size:14.2px;line-height:1.36;color:#d5cfc3">{txt}</div></body>')
@@ -118,11 +173,12 @@ def record(app, port, work):
         def phase(x):
             t = time.time()
             while time.time() - t < 45:
-                ok = pg.evaluate("x=>{const p=document.getElementById('mPh').textContent,n=document.getElementById('mNum').textContent;return p.toUpperCase().includes(x.toUpperCase())&&(x!=='BAJA'||+n>=2)}", x)
+                ok = pg.evaluate("x=>{const p=document.getElementById('mPh').textContent,n=document.getElementById('mNum').textContent;return [x,{SUBE:'UP ·','Arriba ·':'TOP ·'}[x]||x].some(y=>p.toUpperCase().includes(y.toUpperCase()))&&(x!=='BAJA'||+n>=2)}", x)
                 if ok: return
                 pg.wait_for_timeout(25)
             raise SystemExit(f'{app}: el metrónomo no llega a «{x}»')
-        full(card('Un día entero con ' + ('EMAX Dosis Máxima' if app == 'app' else 'EMAX Base'), 'Paso a paso: desde que la abres por primera vez hasta que mandas tu semana.'), 'c0.jpg', 4)
+        if en: full(card('A full day with ' + ('EMAX Dosis Máxima' if app == 'app' else 'EMAX Base'), 'Step by step: from the first time you open it to sending your week.'), 'c0.jpg', 4)
+        else: full(card('Un día entero con ' + ('EMAX Dosis Máxima' if app == 'app' else 'EMAX Base'), 'Paso a paso: desde que la abres por primera vez hasta que mandas tu semana.'), 'c0.jpg', 4)
         url = f'http://127.0.0.1:{port}/{app}/index.html'; pg.goto(url); pg.wait_for_timeout(2500)
         for i, (cat, tit, txt, acts, sel, tap) in enumerate(S, 1):
             pg.evaluate("document.querySelectorAll('.vgR,#vgMsg').forEach(e=>e.remove())"); clip = False; shot = None
@@ -133,7 +189,7 @@ def record(app, port, work):
                 elif a == '@demo':
                     pg.evaluate("t=>{rutDo(t);sessionStorage.vgOK='2'}", rut); pg.wait_for_timeout(600); pg.evaluate(SEED, [app == 'app', 'Lucas'])
                     pg.evaluate("for(const k of ['emaxTour','emaxConsent1','emaxApHelp','emaxUpLibre1'])localStorage.setItem(k,'1');localStorage.setItem('emaxGuideSeen','{\"sala\":1,\"reg\":1,\"hist\":1}');localStorage.setItem('emaxWelT',String(Date.now()));for(const k of ['emaxSent','emaxBaseSent'])localStorage.setItem(k,new Date(Date.now()-3*864e5).toISOString().slice(0,10));localStorage.setItem('emaxBkAt',new Date(Date.now()-864e5).toISOString().slice(0,10))"); pg.reload()
-                    pg.wait_for_timeout(1500); info['dia'] = pg.evaluate("rutGet().days[sesDayIdx()].n")
+                    pg.wait_for_timeout(1500); info['dia'] = pg.evaluate("(window.EMAX_EN&&window.EMAX_tr||String)(rutGet().days[sesDayIdx()].n)")
                 elif a == '@cargas':
                     n = pg.evaluate("document.querySelectorAll('#rutCard .rutH').length")
                     for j in list(range(1, n)) + [0]:
@@ -158,9 +214,9 @@ def record(app, port, work):
                     pg.evaluate("_W.length=0;document.getElementById('semGo').click()"); pg.wait_for_timeout(1200)
                     u = pg.evaluate("_W[_W.length-1]||''"); m = urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get('text', [''])[0] or pg.evaluate('_S')
                     if len(m) < 40: raise SystemExit(f'{app}: «Mandar mi semana» no ha preparado el mensaje')
-                    pg.evaluate("m=>{const d=document.createElement('div');d.id='vgMsg';d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0b141a;padding:14px 12px;overflow:hidden';const b=document.createElement('div');b.style.cssText='margin-left:26px;background:#005c4b;color:#e9edef;border-radius:12px 2px 12px 12px;padding:10px 12px;font:13.5px/1.42 Inter,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere';b.textContent=m;d.appendChild(b);document.body.appendChild(d)}", m)
+                    pg.evaluate("m=>{const d=document.createElement('div');d.id='vgMsg';d.setAttribute('data-notr','');d.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0b141a;padding:14px 12px;overflow:hidden';const b=document.createElement('div');b.style.cssText='margin-left:26px;background:#005c4b;color:#e9edef;border-radius:12px 2px 12px 12px;padding:10px 12px;font:13.5px/1.42 Inter,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere';b.textContent=m;d.appendChild(b);document.body.appendChild(d)}", m)
                 elif a == '@manana':
-                    pg.evaluate("sessionStorage.vgT=String(Date.now()+864e5)"); pg.reload(); pg.wait_for_timeout(1500); n = pg.evaluate("rutGet().days[sesDayIdx()]"); info['man'] = 'descanso' if n.get('rest') else n['n']
+                    pg.evaluate("sessionStorage.vgT=String(Date.now()+864e5)"); pg.reload(); pg.wait_for_timeout(1500); n = pg.evaluate("rutGet().days[sesDayIdx()]"); info['man'] = ('rest' if en else 'descanso') if n.get('rest') else n['n']
                 else: pg.evaluate(a)
             if sel and not pg.evaluate(MARK, [sel, tap]): raise SystemExit(f'{app}: paso {i} «{tit}»: no se ve {sel}')
             tit, txt = tit.format(**info) if '{' in tit else tit, txt.format(**info) if '{' in txt else txt
@@ -173,7 +229,8 @@ def record(app, port, work):
                 continue
             if not shot: pg.wait_for_timeout(200); shot = pg.screenshot()
             join(shot, pan, f's{i:02d}.jpg', max(4.2, 1.5 + len(tit + txt) / 30))
-        full(card('Resumen de tu día', '1 · Check-in<br>2 · Hoy toca<br>3 · ' + ('Aproximaciones' if app == 'app' else 'Calentamiento') + '<br>4 · ' + ('Efectivas' if app == 'app' else 'Series') + ' con metrónomo<br>5 · Registrar y guardar<br>6 · El domingo, mandar tu semana<br><br><span style="font-size:14px;color:#a39d90">¿Dudas? Pulsa los «?» y el 🧠 de cada parte. Y si no, escríbele a César.</span>'), 'c1.jpg', 7)
+        if en: full(card('Your day in short', '1 · Check-in<br>2 · Today<br>3 · ' + ('Warm-up sets' if app == 'app' else 'Warm-up') + '<br>4 · ' + ('Effective' if app == 'app' else 'Working') + ' sets with the metronome<br>5 · Log and save<br>6 · On Sunday, send your week<br><br><span style="font-size:14px;color:#a39d90">Questions? Tap the “?” and the 🧠 in each section. If you still have doubts, message César.</span>'), 'c1.jpg', 7)
+        else: full(card('Resumen de tu día', '1 · Check-in<br>2 · Hoy toca<br>3 · ' + ('Aproximaciones' if app == 'app' else 'Calentamiento') + '<br>4 · ' + ('Efectivas' if app == 'app' else 'Series') + ' con metrónomo<br>5 · Registrar y guardar<br>6 · El domingo, mandar tu semana<br><br><span style="font-size:14px;color:#a39d90">¿Dudas? Pulsa los «?» y el 🧠 de cada parte. Y si no, escríbele a César.</span>'), 'c1.jpg', 7)
         b.close()
         if errs: raise SystemExit(f'{app}: la app ha dado errores: {errs[:3]}')
     return out
@@ -189,13 +246,15 @@ def main():
     root = os.path.abspath(_a[1] if len(_a) > 1 else '.'); V.ROOT = root; out = os.path.abspath(_a[2]) if len(_a) > 2 and _a[2] else root
     srv, port = V.serve()
     try:
-        for app in ([_a[3]] if len(_a) > 3 else ['app', 'base']):
+        langs = [_a[4]] if len(_a) > 4 else ['es', 'en']
+        for app, lang in [(a, l) for a in ([_a[3]] if len(_a) > 3 and _a[3] != 'todas' else ['app', 'base']) for l in langs]:
+            suf = '_en' if lang == 'en' else ''
             work = tempfile.mkdtemp(prefix=f'dia_{app}_')
             try:
-                F = record(app, port, work); os.makedirs(os.path.join(out, app), exist_ok=True)
-                encode(F, os.path.join(out, app, 'tutorial.mp4'), work); print(f'{app}: {sum(d for _, d in F):.0f} s')
+                F = record(app, port, work, lang); os.makedirs(os.path.join(out, app), exist_ok=True)
+                encode(F, os.path.join(out, app, f'tutorial{suf}.mp4'), work); print(f'{app} {lang}: {sum(d for _, d in F):.0f} s')
             finally:
-                if os.environ.get('DIA_FOTOS'): shutil.copytree(work, os.path.join(os.environ['DIA_FOTOS'], app), dirs_exist_ok=True)
+                if os.environ.get('DIA_FOTOS'): shutil.copytree(work, os.path.join(os.environ['DIA_FOTOS'], app + suf), dirs_exist_ok=True)
                 shutil.rmtree(work, ignore_errors=True)
     finally: srv.shutdown()
 

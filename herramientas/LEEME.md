@@ -18,8 +18,10 @@ Cuando se añadan ejercicios con foto nueva:
 ## Vídeos guía (se regraban cada lunes)
 `python3 herramientas/videos.py . guias` graba `guias/app.mp4` y `guias/base.mp4` con la web real (rutinas de demo en `herramientas/demo/`). Hazlo después de `build.py` y súbelo en el mismo commit. Las apps los abren desde Historial → ❓ Ayuda → «▶ Ver el vídeo guía». Si cambian los botones, revisa los selectores de `steps_for()`.
 
-## Vídeo «Un día entero» (`app/tutorial.mp4` y `base/tutorial.mp4`)
-`python3 herramientas/dia.py . CARPETA` graba los dos con la web real y datos inventados y los deja en `CARPETA/app/tutorial.mp4` y `CARPETA/base/tutorial.mp4` (añade `app` o `base` al final para grabar uno solo; unos 2 minutos cada uno). Míralos y cópialos encima de los del repo.
+## Vídeo «Un día entero» (`tutorial.mp4` y `tutorial_en.mp4`, en `app/` y en `base/`)
+`python3 herramientas/dia.py . CARPETA` graba los cuatro (dos apps, español e inglés) con la web real y datos inventados y los deja en `CARPETA/app/` y `CARPETA/base/`. Para grabar uno solo añade la app y el idioma: `... CARPETA app en`. Tarda unos 2 minutos cada uno. Míralos y cópialos encima de los del repo.
 - Se graba aquí: **no lo sustituyas por el `tutorial.mp4` de los artefactos, que es el antiguo.**
+- La versión inglesa de la app abre `tutorial_en.mp4` (lo cambia `herramientas/ingles.html`); si no está, abre el español.
+- Los rótulos en inglés están en `EN`, dentro de `dia.py`. Si cambias un título en español, cambia también ahí su clave.
 - No hace falta cada lunes: solo cuando cambien las pantallas. Si falta un botón, el programa se para y dice en qué paso.
 - Necesita Playwright, Pillow y ffmpeg.

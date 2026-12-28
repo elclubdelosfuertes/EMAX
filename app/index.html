@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228054911">
+<meta name="emax-build" content="20261228055720">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228054911';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228055720';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -5906,6 +5906,17 @@ html[lang=en] #rutCard #gymAdd::before{content:'＋ Another'}
 #fotoRem .btn,#fotoRem .chipb{min-height:44px;margin:0;padding:4px 10px;font-size:14px}
 #fotoRem .chipb{border-color:transparent;background:transparent}
 body[data-v=sala] #fotoRem,body[data-v=reg] #fotoRem,body[data-v=hist] #fotoRem,body[data-v=sala] #icsRow,body[data-v=reg] #icsRow,body[data-v=hist] #icsRow{display:none!important}
+/* fotos: sin fotos aún, una línea en vez de un recuadro grande */
+#fotoCmp:has(>.empty){margin-top:8px!important}#fotoCmp>.empty{border:0;padding:0;text-align:left;font-size:13px;line-height:1.4}
+#fotoList:empty,#fotoMsg:empty{display:none!important}
+/* copia: «Hacer copia» a la vista; recuperar y archivo, al tocar (el texto largo ya está en «Ayuda») */
+#bkCard:has(>#bkMas):has(>.cpgBox)>p.note:not(#bkMsg):not(.iosHint){display:none}
+#bkCard:has(>#bkMas):not(.ver)>.row2>:not(#bkSave):not(#bkSave+.hq):not(.hqB){display:none!important}
+#bkMas{width:100%;min-height:46px;margin-top:8px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.25 Inter,system-ui,sans-serif;text-align:left}
+#bkMas::after{content:'▾';color:var(--gold)}#bkMas[aria-expanded=true]::after{content:'▴'}
+#bkMsg:empty{display:none}
+/* empezar sesión: nombres largos repartidos en dos líneas parejas y con aire */
+#sesGo{line-height:1.25;padding:8px 14px;text-wrap:balance;font-size:15px}
 /* calorías: los números a la vista; cómo se calculan, al tocar */
 #enCard:has(+#enMore){margin-bottom:0!important;border-bottom:0!important;border-radius:12px 12px 0 0!important;padding-bottom:0!important}
 #enCard:has(+#enMore):not(.ver)>.hint{display:none}
@@ -5923,6 +5934,8 @@ body[data-v=sala] #fotoRem,body[data-v=reg] #fotoRem,body[data-v=hist] #fotoRem,
     if(r&&!r.hidden){put(r.querySelector('b'),en?'Send your week':'Toca mandar tu semana');put($('remCopy'),en?'📤 Send':'📤 Mandar');put(r.querySelector('.note:not(#remMsg)'),en?'To your coach, every week: one tap and done.':'A tu entrenador, cada semana: un toque y listo.')}
     var f=$('fotoRem');if(f){var b=f.querySelector('b');if(!f.dataset.k)f.dataset.k=/semana|week/.test(b.textContent)?'s':'p';
       put(b,f.dataset.k==='s'?(en?"📸 This week's progress photo":'📸 Toca tu foto de esta semana'):(en?'📸 Take your first progress photo':'📸 Hazte tu primera foto de progreso'));put($('fotoRemGo'),en?'Take it':'Hacerla');put(f.querySelector('.hint'),en?"10 seconds. In a few weeks you'll be glad you have it.":'10 segundos. En unas semanas te alegrarás de tenerla.')}
+    var k=$('bkCard'),row=k&&k.querySelector(':scope>.row2');if(row){var w=$('bkMas');if(!w){w=document.createElement('button');w.type='button';w.id='bkMas';w.onclick=function(){k.classList.toggle('ver');rest()};row.insertAdjacentElement('afterend',w)}
+      put(w,en?'📂 Restore or save as a file':'📂 Recuperar o guardar como archivo');w.setAttribute('aria-expanded',k.classList.contains('ver'))}
     var c=$('enCard');if(c){var m=$('enMore');if(!m||m.previousElementSibling!==c){if(m)m.remove();m=document.createElement('button');m.type='button';m.id='enMore';m.onclick=function(){$('enCard').classList.toggle('ver');rest()};c.insertAdjacentElement('afterend',m)}
       var o=c.classList.contains('ver');put(m,(en?'How is it worked out? ':'¿Cómo se calcula? ')+(o?'▴':'▾'));m.setAttribute('aria-expanded',o)}}
   var d0=draw;draw=function(){d0();try{rest()}catch(e){}};

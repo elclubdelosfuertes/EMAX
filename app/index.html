@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228121329">
+<meta name="emax-build" content="20261228122119">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228121329';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228122119';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -869,15 +869,18 @@ $('share').addEventListener('click',async()=>{
 
 // ---------- mandar mi semana + copia de seguridad ----------
 const DSEM=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+// ¿ya cerró el tope la vez anterior con la misma carga (o más)? Es lo que hace que la app suba el peso
+function semTope2(e){const n=x=>{const s=String(x.load||''),v=parseFloat((s.replace(',','.').match(/\d+(?:\.\d+)?/)||[NaN])[0]);return/ay|asist|assist|^\s*[-−]/i.test(s)?-v:v},ok=x=>Array.isArray(x.reps)&&x.reps.length?x.reps.every((r,i)=>r>=(i>=2?(x.lo||0):(x.hi||99))):(+x.r1>=6&&+x.r2>=6);
+  let p=null;logs().forEach(x=>{if(x.ex===e.ex&&x.date<e.date&&(!p||x.date>=p.date))p=x});if(!p||!ok(p))return false;const a=n(p),b=n(e);return!isFinite(a)||!isFinite(b)||a>=b-.01}
 function semVer(e){
   if(e.reps){const top=e.reps.every((x,i)=>x>=(i>=2?(e.lo||0):(e.hi||99)));
     if(e.rir===''||e.rir==null)return top?'✅ tope del rango':'= mantener';
-    const extra=(+e.rir)-(e.ph==='m68'?1:0);
-    if(top)return extra>=1?'⬆️ sube (le cabía una más)':'✅ tope al límite · consolidar';
-    return '= mantener'}
+    const extra=+e.rir;
+    if(top)return extra>=1?'⬆️ sube (le cabía una más)':semTope2(e)?'⬆️ sube (2.ª sesión seguida en el tope)':'✅ tope al límite · consolidar';
+    return e.lo&&e.reps[0]<e.lo?'⬇️ baja (no llegó al mínimo)':'= mantener'}
   const known=e.rir1!==''&&e.rir1!=null&&e.rir2!==''&&e.rir2!=null,c=[e.rir1,e.rir2].filter(x=>x!==''&&x!=null&&+x>=1).length;
   if(e.r1<5)return '⬇️ back-off';
-  if(e.r1>=6&&e.r2>=6){if(!known)return '✅ tope 6+6';return c>=2?'⬆️ subida obligada (le cabían más en las dos)':c===1?'⬆️ sube (le cabía la 7.ª)':'✅ 6+6 al límite · consolidar'}
+  if(e.r1>=6&&e.r2>=6){if(!known)return '✅ tope 6+6';return c>=2?'⬆️ subida obligada (le cabían más en las dos)':c===1?'⬆️ sube (le cabía la 7.ª)':semTope2(e)?'⬆️ sube (2.ª sesión seguida en el tope)':'✅ 6+6 al límite · consolidar'}
   if(c)return '⚠️ no llegó al fallo (le cabían más)';
   return '= mantener';
 }
@@ -1439,7 +1442,7 @@ function fatState(){
   const age=d=>Math.round((new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5);
   const l=checks().filter(c=>age(c.date)<7).sort((a,b)=>a.date<b.date?1:-1).slice(0,5);
   const bad=l.filter(c=>fatBad(c)>=2).length;
-  const lg=logs().filter(e=>age(e.date)<10),drop=lg.filter(e=>/^⬇️/.test(semVer(e))).length,pain=lg.filter(e=>e.pain>=5).length;
+  const lg=logs().filter(e=>age(e.date)<10),drop=lg.filter(e=>!e.reps&&/^⬇️/.test(semVer(e))).length,pain=lg.filter(e=>e.pain>=5).length;
   // descenso de carga respecto a la sesión anterior del mismo ejercicio
   let fall=0;Object.values(pByEx()).forEach(a=>{for(let i=1;i<a.length;i++)if(age(a[i].date)<10&&pLoad(a[i])<pLoad(a[i-1]))fall++});
   const perf=drop+fall+pain;

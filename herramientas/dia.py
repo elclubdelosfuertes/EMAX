@@ -70,11 +70,12 @@ def steps(app):
     s('TUS CARGAS', 'Aproximaciones' if A else 'Calentamiento', 'El PRIMER ejercicio del día lleva 4 aproximaciones para preparar el cuerpo; los demás, solo 2. No son series de esfuerzo: pocas repeticiones y a descansar.' if A else 'En los meses 1 a 3, el primer ejercicio de cada músculo lleva una «serie suave» de 10 repeticiones con la mitad del peso. No cuenta como serie y no se llega al fallo.', ["document.getElementById('apMore')&&document.getElementById('apMore').offsetHeight&&document.getElementById('apMore').click()", 700], '#stairs', False)
     s('TUS CARGAS', 'Series efectivas: 5–6 reps' if A else 'Series de trabajo: 8–10', 'Dos series a tope, entre 5 y 6 repeticiones, con la negativa (bajada) lenta. Descanso largo entre ellas: 3–5 min en los pesados.' if A else 'Este mes, 3 series de 8 a 10 repeticiones dejando 1–2 en reserva, bajando en 3 segundos. Descanso de 1:30 min.', [], '#list .eff', False)
     s('EN SALA', 'El metrónomo de la negativa', 'En «En sala» la app te guía serie a serie: qué serie toca, con qué peso y cuántas repeticiones. Pulsa «Empezar» y colócate.', [nav('sala'), 1400], '#mGo', True)
+    s('EN SALA', 'Practica sin peso', '¿Te lías con el ritmo? Practica unos 30 segundos con el dedo: la app te dice si vas clavado, tarde o adelantado.', [], '#rtPr', False)
     s('EN SALA', 'BAJA lento: la negativa', ('Pitido grave cada segundo: bajas en 4 s sin dejarte caer.' if A else 'Pitido grave cada segundo: bajas en 3 s sin dejarte caer.') + ' Es lo que más hace crecer el músculo.', ['@empezar', '@fase BAJA'], '', False)
     s('EN SALA', 'Pausa corta', 'Abajo, un respiro y a por la siguiente. Debajo del círculo ves la repetición y el tiempo bajo tensión.', ['@fase PAUSA'], '', False)
     s('EN SALA', 'SUBE controlado', 'Pitido que sube y destello verde. Sube sin tirones. Si llegas arriba antes de tiempo, toca la pantalla y la app empieza la bajada.', ['@fase SUBE'], '', False)
     s('EN SALA', 'Arriba: un segundo', 'Un segundo arriba para apretar el músculo y colocarte. Si te lo pide, respira ahí. Y otra vez abajo.', ['@fase Arriba ·'], '', False)
-    s('EN SALA', 'Así va una serie', 'Sigue el círculo y los pitidos: BAJA lento, pausa, SUBE y un segundo arriba. Lo ajustas cuando quieras en «Ajustes».', ['@clip'], '', False)
+    s('EN SALA', 'Así va una serie', 'Sigue la bola: es tu peso. Baja cuando ella baja y sube cuando ella sube. Debajo te dice siempre lo que viene.', ['@clip'], '', False)
     s('EN SALA', 'Llegas a tus repeticiones', 'Te avisa «controla hasta soltar el peso» y la serie termina sola.', ['@adelanta', '@fase CONTROLA'], '', False)
     s('EN SALA', 'Descanso automático', 'Al terminar la serie el descanso se pone solo y te avisa a falta de 10 segundos. Respétalo: si lo acortas, la siguiente serie sale peor.', ['@fin', 2500], '#rNum', False)
     s('EN SALA', 'Ejercicios a una mano', 'En unilaterales: primero el lado débil, descanso, y el otro lado arranca solo con las mismas repeticiones.', ["document.getElementById('tabMet').click()", 500, "document.getElementById('slMore')&&document.getElementById('slMore').getAttribute('aria-expanded')!=='true'&&document.getElementById('slMore').click()", 900], '#uniTg', False)
@@ -92,10 +93,11 @@ def steps(app):
     s('UNA VEZ POR SEMANA', 'Así le llega a César', 'Tus entrenos, cargas, repeticiones, sueño y peso de la semana. Tus datos solo salen de tu móvil cuando tú lo mandas.', ['@mensaje'], '', False)
     s('AL DÍA SIGUIENTE', 'Mañana: {man}', 'Al abrir la app ya te sale lo que toca al día siguiente. Si un día cambias el orden, elígelo en «Mi rutina» y sigue desde ahí.' if A else 'Al día siguiente te sale tu descanso (o cardio suave). Las semanas del programa solo avanzan si entrenas: si un día no puedes, no pierdes nada.', ['@manana', 2600, nav('calc'), 1200], '#sesCard', False)
     s('EXTRA', 'Cardio con reloj', 'Si te toca cardio, la app te lo guía con su tiempo. Tu máximo son 50 minutos contando 5 de calentamiento.', [nav('reg'), 900, "document.getElementById('kcMore').click()", 800], '#kcGo', True)
+    s('¿ALGUNA DUDA?', 'El botón «Dudas»', 'Siempre está abajo. Escribe lo que quieras saber y te responde. Si no lo tiene, se lo preguntas a César por WhatsApp.', ["document.getElementById('navQ').click()", 400, "(()=>{const i=document.getElementById('dqI');i.value=window.EMAX_EN?'machine taken':'máquina ocupada';i.dispatchEvent(new Event('input',{bubbles:true}))})()", 500], '', False)
     return S
 
 # Versión en inglés: {título en español: (título, texto en EMAX App, texto en EMAX Base si cambia)}. Los botones se citan como los enseña la app.
-CAT = {'PRIMERA VEZ': 'FIRST TIME', 'CADA DÍA': 'EVERY DAY', 'CHECK-IN': 'CHECK-IN', 'TU PROGRAMA': 'YOUR PROGRAM', 'EN EL GIMNASIO': 'AT THE GYM', 'TUS CARGAS': 'YOUR LOADS', 'EN SALA': 'IN THE GYM', 'AL ACABAR': 'WHEN YOU FINISH', 'TU PROGRESO': 'YOUR PROGRESS', 'UNA VEZ POR SEMANA': 'ONCE A WEEK', 'UNA VEZ AL MES': 'ONCE A MONTH', 'AL DÍA SIGUIENTE': 'THE NEXT DAY', 'EXTRA': 'EXTRA'}
+CAT = {'PRIMERA VEZ': 'FIRST TIME', 'CADA DÍA': 'EVERY DAY', 'CHECK-IN': 'CHECK-IN', 'TU PROGRAMA': 'YOUR PROGRAM', 'EN EL GIMNASIO': 'AT THE GYM', 'TUS CARGAS': 'YOUR LOADS', 'EN SALA': 'IN THE GYM', 'AL ACABAR': 'WHEN YOU FINISH', 'TU PROGRESO': 'YOUR PROGRESS', 'UNA VEZ POR SEMANA': 'ONCE A WEEK', 'UNA VEZ AL MES': 'ONCE A MONTH', 'AL DÍA SIGUIENTE': 'THE NEXT DAY', 'EXTRA': 'EXTRA', '¿ALGUNA DUDA?': 'ANY QUESTIONS?'}
 EN = {
  'Entra con tu enlace': ('Open your link', 'César sends you a link that already has your code. Open it and save it to your home screen: Share → “Add to Home Screen”.'),
  'Un tour de 30 segundos': ('A 30-second tour', 'The first time you open it, you get the basics in 4 steps. Read it once: after that, tap any “?” or 🧠 to see it again.'),
@@ -116,10 +118,12 @@ EN = {
  'Series de trabajo: 8–10': ('Working sets: 8–10', '', 'This month, 3 sets of 8 to 10 reps leaving 1–2 in reserve, lowering in 3 seconds. Rest 1:30 min.'),
  'El metrónomo de la negativa': ('The lowering metronome', '“In the gym” guides you set by set: which set is next, the weight and the reps. Tap “Start” and get into position.'),
  'BAJA lento: la negativa': ('DOWN slowly', 'A low beep every second: lower for 4 s without dropping the weight. This is what builds the most muscle.', 'A low beep every second: lower for 3 s without dropping the weight. This is what builds the most muscle.'),
+ 'Practica sin peso': ('Practise with no weight', 'Losing the rhythm? Practise for about 30 seconds with your finger: the app tells you if you are spot on, late or early.'),
+ 'El botón «Dudas»': ('The “Help” button', 'It is always at the bottom. Type what you want to know and it answers. If it does not have it, ask César on WhatsApp.'),
  'Pausa corta': ('A short pause', 'A brief pause at the bottom, then on to the next one. Under the circle you see the rep and your time under tension.'),
  'SUBE controlado': ('UP under control', 'A rising beep and a green flash. Lift without jerking. If you reach the top early, tap the screen and the app starts the lowering.'),
  'Arriba: un segundo': ('One second at the top', 'One second at the top to squeeze the muscle and get set. If it tells you to breathe, breathe there. Then down again.'),
- 'Así va una serie': ('How a set works', 'Follow the circle and the beeps: DOWN slowly, pause, UP and one second at the top. You can adjust it any time in “Settings”.'),
+ 'Así va una serie': ('What a set looks like', 'Follow the ball: it is your weight. Lower when it lowers, lift when it lifts. Below it you always see what comes next.'),
  'Llegas a tus repeticiones': ('You reach your reps', 'It tells you to control the weight to the end, and the set finishes by itself.'),
  'Descanso automático': ('Automatic rest', 'When the set ends the rest timer starts by itself and warns you with 10 seconds left. Respect it: cut it short and the next set suffers.'),
  'Ejercicios a una mano': ('One-arm exercises', 'For unilateral exercises: weak side first, rest, and the other side starts by itself with the same reps.'),
@@ -229,8 +233,8 @@ def record(app, port, work, lang='es'):
                 continue
             if not shot: pg.wait_for_timeout(200); shot = pg.screenshot()
             join(shot, pan, f's{i:02d}.jpg', max(4.2, 1.5 + len(tit + txt) / 30))
-        if en: full(card('Your day in short', '1 · Check-in<br>2 · Today<br>3 · ' + ('Warm-up sets' if app == 'app' else 'Warm-up') + '<br>4 · ' + ('Effective' if app == 'app' else 'Working') + ' sets with the metronome<br>5 · Log and save<br>6 · On Sunday, send your week<br><br><span style="font-size:14px;color:#a39d90">Questions? Tap the “?” and the 🧠 in each section. If you still have doubts, message César.</span>'), 'c1.jpg', 7)
-        else: full(card('Resumen de tu día', '1 · Check-in<br>2 · Hoy toca<br>3 · ' + ('Aproximaciones' if app == 'app' else 'Calentamiento') + '<br>4 · ' + ('Efectivas' if app == 'app' else 'Series') + ' con metrónomo<br>5 · Registrar y guardar<br>6 · El domingo, mandar tu semana<br><br><span style="font-size:14px;color:#a39d90">¿Dudas? Pulsa los «?» y el 🧠 de cada parte. Y si no, escríbele a César.</span>'), 'c1.jpg', 7)
+        if en: full(card('Your day in short', '1 · Check-in<br>2 · Today<br>3 · ' + ('Warm-up sets' if app == 'app' else 'Warm-up') + '<br>4 · ' + ('Effective' if app == 'app' else 'Working') + ' sets with the metronome<br>5 · Log and save<br>6 · On Sunday, send your week<br><br><span style="font-size:14px;color:#a39d90">Anything unclear? Tap “Help”, at the bottom right.</span>'), 'c1.jpg', 7)
+        else: full(card('Resumen de tu día', '1 · Check-in<br>2 · Hoy toca<br>3 · ' + ('Aproximaciones' if app == 'app' else 'Calentamiento') + '<br>4 · ' + ('Efectivas' if app == 'app' else 'Series') + ' con metrónomo<br>5 · Registrar y guardar<br>6 · El domingo, mandar tu semana<br><br><span style="font-size:14px;color:#a39d90">¿Algo no te queda claro? Pulsa «Dudas», abajo a la derecha.</span>'), 'c1.jpg', 7)
         b.close()
         if errs: raise SystemExit(f'{app}: la app ha dado errores: {errs[:3]}')
     return out

@@ -31,7 +31,7 @@ CLEAN = "document.querySelectorAll('#tourBox,#emaxLock,#cnsBox,#bkRem,#dsWarn,.h
 HILITE = """(sel)=>{document.querySelectorAll('.vgHi').forEach(e=>{e.classList.remove('vgHi');e.style.outline=''});const e=document.querySelector(sel);if(!e)return false;
 e.scrollIntoView({block:e.offsetHeight>420?'start':'center'});if(e.offsetHeight>420)window.scrollBy(0,-70);e.classList.add('vgHi');e.style.outline='4px solid #d4a72c';e.style.outlineOffset='3px';return true}"""
 
-EN=['Open the link your coach sends you in Safari (iPhone) or Chrome (Android) and add it to your home screen. Always open it from that icon.', "Tap “Paste program” and paste your coach's whole message. The app sorts the days for you.", 'Every day, “Today” tells you what to train. Tap “▶ Start session” when you get to the gym.', 'Tap an exercise and enter your working load once: the app remembers it and works out the plates.', 'Machine not available? “🔁 Swap exercise” for today only or from now on. Your load is remembered.', 'In the gym: tap “Start”. Lift at your own pace; the app times the lowering with “tick-tick-DOWN!”. Reached the top early? Tap the screen.', "When the set ends tap again and mark “✔ Set done”: the app starts your rest and tells you what's next.", 'Every morning, the check-in: sleep, energy and stress in 20 seconds.', 'When you finish training, log your sets and tap “💾 Save the whole session”.', 'Every Sunday: “📤 Send my week to my coach”. And now and then, “💾 Make a backup”.', "Questions? Tap any “?” and the app explains that button. Let's go! 💪"]
+EN=['Open the link your coach sends you in Safari (iPhone) or Chrome (Android) and add it to your home screen. Always open it from that icon.', "Tap “Paste program” and paste your coach's whole message. The app sorts the days for you.", 'Every day, “Today” tells you what to train. Tap “▶ Start session” when you get to the gym.', 'Tap an exercise and enter your working load once: the app remembers it and works out the plates.', 'Machine not available? “🔁 Swap exercise” for today only or from now on. Your load is remembered.', 'In the gym: tap “Start”. Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.', "When the set ends tap again and mark “✔ Set done”: the app starts your rest and tells you what's next.", 'Every morning, the check-in: sleep, energy and stress in 20 seconds.', 'When you finish training, log your sets and tap “💾 Save the whole session”.', 'Every Sunday: “📤 Send my week to my coach”. And now and then, “💾 Make a backup”.', "Any questions? Tap “Help” at the bottom right: type it and get your answer. Let's go! 💪"]
 LANG='es'
 def steps_for(app):
     nav = lambda v: f"document.querySelector('.nav [data-go={v}]').click()"
@@ -42,12 +42,12 @@ def steps_for(app):
         ('Cada día, «Hoy toca» te dice qué entrenar. Pulsa «▶ Empezar sesión» al llegar al gimnasio.', [nav('calc')], '#sesGo'),
         ('Toca un ejercicio y escribe tu carga de trabajo una sola vez: la app la recuerda y calcula los discos.', [nav('calc')], '.rutI.on .rutX'),
         ('¿No está esa máquina? «🔁 Cambiar ejercicio» y elige solo hoy o desde ahora. Tu carga se recuerda.', [nav('calc')], '.swGo'),
-        ('En sala: pulsa «Empezar». Subes a tu ritmo y la app marca la bajada con «tic-tic-¡BAJA!». Si llegas antes arriba, toca la pantalla.', [nav('sala')], '#mGo'),
+        ('En sala: pulsa «Empezar». Sigue la bola: es tu peso. Baja cuando ella baja y sube cuando ella sube.', [nav('sala')], '#mGo'),
         ('Al acabar la serie vuelve a pulsar y marca «✔ Serie hecha»: la app te pone el descanso y te dice qué viene después.', [nav('sala')], '#seqBox'),
         ('Cada mañana, el check-in: sueño, energía y estrés en 20 segundos.', [nav('reg')], '#ckSave'),
         ('Al terminar de entrenar, apunta tus series y pulsa «💾 Guardar toda la sesión».', [nav('reg')], '#btSave'),
         ('Cada domingo: «📤 Mandar mi semana a mi entrenador». Y de vez en cuando, «💾 Hacer copia».', [nav('hist')], '#semGo'),
-        ('¿Dudas? Toca cualquier «?» y la app te explica ese botón. ¡A por ello! 💪', [nav('hist')], '#hqCard'),
+        ('¿Alguna duda? Pulsa «Dudas», abajo a la derecha: escribe tu pregunta y te responde. ¡A por ello! 💪', [nav('calc')], '#navQ'),
     ]
     if LANG=='en':S=[(EN[i],a,b) for i,(t,a,b) in enumerate(S)]
     return S

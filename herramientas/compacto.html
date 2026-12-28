@@ -27,12 +27,34 @@ html[lang=en] .card>h2>.cpgB[aria-expanded=true]::after{content:'Help ▴'}
 #rutCard #gymAdd{font-size:0!important}
 #rutCard #gymAdd::before{content:'＋ Otro';font-size:13px}
 html[lang=en] #rutCard #gymAdd::before{content:'＋ Another'}
+/* aviso de la foto: título y botones en la misma fila, como los demás avisos */
+#fotoRem{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px!important;padding:6px 8px 8px 12px!important}
+#fotoRem>b{flex:1 1 0;min-width:0;font-size:14px;line-height:1.25}
+#fotoRem>div{flex:none;gap:4px!important;align-items:center}
+#fotoRem>.hint{order:3;flex-basis:100%;font-size:12.5px;line-height:1.3}
+#fotoRem .btn,#fotoRem .chipb{min-height:44px;margin:0;padding:4px 10px;font-size:14px}
+#fotoRem .chipb{border-color:transparent;background:transparent}
+body[data-v=sala] #fotoRem,body[data-v=reg] #fotoRem,body[data-v=hist] #fotoRem,body[data-v=sala] #icsRow,body[data-v=reg] #icsRow,body[data-v=hist] #icsRow{display:none!important}
+/* calorías: los números a la vista; cómo se calculan, al tocar */
+#enCard:has(+#enMore){margin-bottom:0!important;border-bottom:0!important;border-radius:12px 12px 0 0!important;padding-bottom:0!important}
+#enCard:has(+#enMore):not(.ver)>.hint{display:none}
+#enCard:has(+#enMore):not(.ver)>br:last-of-type{display:none}
+#achBody>#enCard:has(+#enMore){margin:0!important}
+#enMore{width:100%;min-height:44px;margin:-10px 0 0!important;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--gold);border-top:0;border-radius:0 0 12px 12px;background:transparent;color:var(--gold);font:600 13px/1.2 Inter,system-ui,sans-serif;text-align:left}
 </style>
 <script>
 (function(){
   function draw(){Array.prototype.forEach.call(document.querySelectorAll('.card>h2>.cpgB'),function(b){var x=b.closest('.card').querySelector(':scope>.cpgBox'),o=!!x&&!x.hidden&&x.classList.contains('open')?'true':'false',en=document.documentElement.lang==='en';
     if(b.getAttribute('aria-expanded')!==o)b.setAttribute('aria-expanded',o);var l=en?'How it works':'Cómo funciona';if(b.getAttribute('aria-label')!==l)b.setAttribute('aria-label',l);
     var h=b.parentElement,w=h.clientWidth;if(w&&b.dataset.w!==String(w)){b.dataset.w=w;b.classList.remove('cpgS');var g=document.createRange();g.setStart(h,0);g.setEndBefore(b);var y=g.getClientRects(),a=y[0],z=y[y.length-1];if(a&&z&&z.top-a.top>a.height/2)b.classList.add('cpgS')}})}
+  function put(e,s){if(!e)return;e.setAttribute('data-notr','');if(e.textContent!==s)e.textContent=s}
+  function rest(){var $=function(i){return document.getElementById(i)},en=document.documentElement.lang==='en',r=$('remind');
+    if(r&&!r.hidden){put(r.querySelector('b'),en?'Send your week':'Toca mandar tu semana');put($('remCopy'),en?'📤 Send':'📤 Mandar');put(r.querySelector('.note:not(#remMsg)'),en?'To your coach, every week: one tap and done.':'A tu entrenador, cada semana: un toque y listo.')}
+    var f=$('fotoRem');if(f){var b=f.querySelector('b');if(!f.dataset.k)f.dataset.k=/semana|week/.test(b.textContent)?'s':'p';
+      put(b,f.dataset.k==='s'?(en?"📸 This week's progress photo":'📸 Toca tu foto de esta semana'):(en?'📸 Take your first progress photo':'📸 Hazte tu primera foto de progreso'));put($('fotoRemGo'),en?'Take it':'Hacerla');put(f.querySelector('.hint'),en?"10 seconds. In a few weeks you'll be glad you have it.":'10 segundos. En unas semanas te alegrarás de tenerla.')}
+    var c=$('enCard');if(c){var m=$('enMore');if(!m||m.previousElementSibling!==c){if(m)m.remove();m=document.createElement('button');m.type='button';m.id='enMore';m.onclick=function(){$('enCard').classList.toggle('ver');rest()};c.insertAdjacentElement('afterend',m)}
+      var o=c.classList.contains('ver');put(m,(en?'How is it worked out? ':'¿Cómo se calcula? ')+(o?'▴':'▾'));m.setAttribute('aria-expanded',o)}}
+  var d0=draw;draw=function(){d0();try{rest()}catch(e){}};
   draw();setInterval(draw,900);addEventListener('resize',draw);document.addEventListener('click',function(){setTimeout(draw,30)},true);
 })();
 </script>

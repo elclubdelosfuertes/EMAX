@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228204206">
+<meta name="emax-build" content="20261228205546">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228204206';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228205546';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -2372,7 +2372,7 @@ $('mSer').insertAdjacentHTML('beforebegin','<div id="cpSala" role="status" style
 const ISO=/curl|elevaci|apertura|extensi[oó]n|pec deck|cruce|face pull|pullover|patada|abductor|aductor|gemelo|femoral|crunch|encogimiento/i;
 function cpTxt(){const E=window.EMAX_EN,_e=(a,b)=>E?b:a,s=window._seq||[],n=curSer(),nm=exN().split('·').pop().trim(),dm=typeof PH==='undefined',neg=$('mNeg')?$('mNeg').value:'4';
   if(!nm)return _e('Elige tu ejercicio en «Hoy toca» o en Cargas y te voy guiando serie a serie.','Choose your exercise in «Today» or in Loads and I will guide you set by set.');
-  if(!s.length)return _e(`Pon tu carga de trabajo en Cargas y te digo cada serie de «${esc(nm)}».`,`Enter your working load in Loads and I will tell you every set of «${esc(nm)}».`);
+  if(!s.length)return _e(`Pon tu peso arriba (⚖️) y te digo cada serie de «${esc(nm)}».`,`Enter your weight above (⚖️) and I will tell you every set of «${esc(nm)}».`);
   if(!n){const nx=$('btNext');return _e(`✅ «${esc(nm)}» terminado. ${nx&&!nx.hidden?'Pulsa «Hecho · Siguiente» y vamos con el siguiente.':'Apúntalo al final en Registrar.'}`,`✅ «${esc(nm)}» done. ${nx&&!nx.hidden?'Tap «Done · Next» and let\'s go to the next one.':'Log it at the end in Log.'}`)}
   const i=s.indexOf(n),nA=s.filter(x=>!x.e).length,eIdx=i-nA,L=[];
   if(rInt&&UNI.wait){L.push(_e(`🦵 <b>Descanso entre lados</b> (${mmss(UNI.chgFor())}). Luego el <b>lado 2</b> con el mismo peso y las mismas repeticiones que el lado 1.`,`🦵 <b>Rest between sides</b> (${mmss(UNI.chgFor())}). Then <b>side 2</b> with the same weight and the same reps as side 1.`))}
@@ -4288,7 +4288,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
     o.innerHTML=`<div style="background:var(--card,#161616);border:1px solid var(--gold,#d4a72c);border-radius:16px;padding:16px;max-width:520px;width:100%;max-height:85vh;overflow:auto">${txt()}<button type="button" class="btn" id="cnsOk" style="width:100%;margin-top:6px">${force?L('Cerrar','Close'):L('Acepto y empiezo','I agree, let\'s go')}</button></div>`;
     document.body.appendChild(o);document.getElementById('cnsOk').addEventListener('click',()=>{if(!force){try{localStorage.setItem(K,new Date().toISOString().slice(0,10))}catch(e){}}o.remove()})}
   const iv=setInterval(()=>{try{if(localStorage.getItem(K)){clearInterval(iv);return}}catch(e){clearInterval(iv);return}
-    const busy=[document.getElementById('emaxLock'),document.getElementById('tourBox')].some(e=>e&&e.isConnected&&getComputedStyle(e).display!=='none'&&!e.hidden);if(!busy)show(false)},1500);
+    const busy=[document.getElementById('emaxLock'),document.getElementById('tourBox'),document.getElementById('iniB')].some(e=>e&&e.isConnected&&getComputedStyle(e).display!=='none'&&!e.hidden);if(!busy)show(false)},1500);
   setTimeout(()=>{const c=document.getElementById('hqCard');if(c&&!document.getElementById('cnsAgain')){c.querySelector('.row2').insertAdjacentHTML('afterend',`<button type="button" class="chipb" id="cnsAgain" style="margin-top:8px">🔒 ${L('Privacidad: qué se guarda','Privacy: what is stored')}</button>`);document.getElementById('cnsAgain').addEventListener('click',()=>show(true))}},2500);
   setTimeout(()=>{const c=document.getElementById('hqCard');if(!c||document.getElementById('vgGo'))return;c.querySelector('.row2').insertAdjacentHTML('beforebegin',`<button type="button" class="btn" id="vgGo" style="width:100%;margin-bottom:8px">▶ ${L('Ver el vídeo guía (1 minuto)','Watch the video guide (1 minute)')}</button>`);document.getElementById('vgGo').addEventListener('click',()=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px';o.innerHTML=`<video src="https://elclubdelosfuertes.github.io/EMAX/guias/app${window.EMAX_EN?'_en':''}.mp4" controls autoplay playsinline style="max-width:100%;max-height:82vh;border-radius:12px;border:1px solid #d4a72c"></video><button type="button" class="btn" style="margin-top:10px;min-width:160px">${L('Cerrar','Close')}</button><p class="hint" style="color:#bbb;margin-top:6px;text-align:center">${L('Se actualiza cada semana con la app tal como está hoy.','Updated every week with the app as it is today.')}</p>`;document.body.appendChild(o);o.querySelector('button').addEventListener('click',()=>o.remove())})},2600);
 })();
@@ -5187,13 +5187,13 @@ function tourShow(){if(document.getElementById('tourBox'))return;let i=0;const o
 (function(){let seen=null;try{seen=localStorage.getItem('emaxTour')}catch(e){}
   const footer=[...document.querySelectorAll('p.note')].pop();if(footer)footer.insertAdjacentHTML('afterend','<p class="note"><a href="#" id="tourAgain">Ver la guía de la app</a></p>');
   const a=$('tourAgain');if(a)a.addEventListener('click',e=>{e.preventDefault();tourShow()});
-  if(seen)return;const wait=()=>{const l=document.getElementById('emaxLock');if(l&&l.isConnected&&getComputedStyle(l).display!=='none'){setTimeout(wait,600);return}tourShow()};setTimeout(wait,700)})();
+  if(seen)return;const wait=()=>{const l=document.getElementById('emaxLock');if(l&&l.isConnected&&getComputedStyle(l).display!=='none'){setTimeout(wait,600);return}if(!(window.EMAX_ini&&EMAX_ini()))tourShow()};setTimeout(wait,700)})();
 
 drawSaved();ui();syncLogDefaults();drawHist();drawRpes();
 }
 </script>
 <script>
-/* emax-fuente 2 · súbelo al cambiar este archivo a mano: build.py no deja publicar encima una fuente más vieja */
+/* emax-fuente 3 · súbelo al cambiar este archivo a mano: build.py no deja publicar encima una fuente más vieja */
 /* ---------- acceso por código · El Club de los Fuertes ---------- */
 (function(){
 const K='CdlF-EMAX-2026-k7',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',GRACE='2026-12-16',KEY='emaxAccess';
@@ -5210,6 +5210,8 @@ let code=null;try{code=localStorage.getItem(KEY)}catch(e){}
 try{const q=new URLSearchParams(location.search).get('c')||((location.hash||'').match(/[#&]c=([^&]+)/)||[])[1];const pq=q&&parse(decodeURIComponent(q));
   if(pq){const v=CN(decodeURIComponent(q)),pc=parse(code);if(!pc||pc.exp<pq.exp||left(pc.exp)<0){try{localStorage.setItem(KEY,v)}catch(e){}code=v}}}catch(e){}
 const info=parse(code);
+// iPhone: el icono de inicio no comparte datos con Safari. Sin manifest, iOS guarda la dirección con el código y el icono entra solo
+try{if(info&&!navigator.standalone&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){const u=new URL(location.href);if(u.searchParams.get('c')!==CN(code)){u.searchParams.set('c',CN(code));history.replaceState(null,'',u.pathname+u.search+u.hash)}document.querySelectorAll('link[rel=manifest]').forEach(e=>e.remove())}}catch(e){}
 function bar(txt,red,btn){const b=document.createElement('div');b.style.cssText='position:sticky;top:0;z-index:50;padding:10px 14px;font:600 13px Inter,system-ui,sans-serif;text-align:center;'+(red?'background:#b2412f;color:#fff':'background:var(--goldbg);color:var(--ink);border-bottom:1px solid var(--gold)');b.textContent=txt;
   if(btn){const k=document.createElement('button');k.type='button';k.textContent=btn;k.style.cssText='margin-left:8px;border:0;border-radius:8px;padding:6px 12px;background:#121212;color:#c9a24a;font:700 13px Inter,system-ui,sans-serif;cursor:pointer';k.onclick=()=>lock('',true);b.appendChild(k);try{const EN=!!window.EMAX_EN,an=/Base/i.test(document.title)?'EMAX Base':'EMAX App',w=document.createElement('a');w.href='https://wa.me/?text='+encodeURIComponent(EN?`Hi César, my ${an} access is about to end. Can you send me a new code?`:`Hola César, se me va a terminar el acceso a ${an}. ¿Me mandas un código nuevo?`);w.target='_blank';w.rel='noopener';w.textContent=EN?'💬 Ask César':'💬 Pedírselo';w.style.cssText='margin-left:10px;color:inherit;text-decoration:underline;font-weight:700';b.appendChild(w)}catch(e){}}document.body.prepend(b)}
 const LX=(a,b)=>{let e=!!window.EMAX_EN;try{e=e||/^en/i.test(localStorage.getItem('emaxLang')||'')}catch(x){}return e?b:a};
@@ -5219,7 +5221,7 @@ function lock(msg,closable){try{const n=sessionStorage.getItem('emaxCopOk');if(n
   '<div style="font:400 34px/1.05 Anton,Impact,sans-serif;margin:14px 0 8px">'+(msg&&/terminó|ended|expired/i.test(msg)?'TU ACCESO HA TERMINADO':msg&&/Este código es de|This code is for/.test(msg)?'CÓDIGO DE OTRA APP':'INTRODUCE TU CÓDIGO')+'</div>'+
   '<p style="color:#a39d90;font-size:14px;margin:0 0 18px">'+(msg||'Tu entrenador te ha enviado un código de acceso por WhatsApp.')+'</p>'+
   '<input id="emaxCode" maxlength="2000000" placeholder="NOMBRE-000000-XXXX" autocomplete="off" autocapitalize="characters" style="width:100%;min-height:48px;border-radius:10px;border:1px solid #3a352c;background:#1b1b1b;color:#f0ece4;font:600 16px ui-monospace,Menlo,monospace;text-align:center;letter-spacing:1px;padding:0 10px">'+
-  '<button id="emaxGo" type="button" style="margin-top:10px;width:100%;min-height:48px;border:0;border-radius:10px;background:#c9a24a;color:#121212;font:700 15px Inter,system-ui,sans-serif;cursor:pointer">Entrar</button>'+
+  '<button id="emaxPega" type="button" data-notr style="margin-top:10px;width:100%;min-height:48px;border:1px solid #c9a24a;border-radius:10px;background:transparent;color:#c9a24a;font:700 15px Inter,system-ui,sans-serif;cursor:pointer">'+LX('📋 Pegar el mensaje de mi entrenador','📋 Paste my coach’s message')+'</button><button id="emaxGo" type="button" style="margin-top:10px;width:100%;min-height:48px;border:0;border-radius:10px;background:#c9a24a;color:#121212;font:700 15px Inter,system-ui,sans-serif;cursor:pointer">Entrar</button>'+
   '<div data-notr style="border-top:1px solid #3a352c;margin-top:16px;padding-top:12px"><p style="color:#f0ece4;font-size:14px;margin:0 0 8px"><b>'+LX('📱 ¿Cambias de móvil?','📱 New phone?')+'</b><br>'+LX('Pega tu copia arriba, o elige el archivo:','Paste your backup above, or choose the file:')+'</p><label style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;border:1px solid #c9a24a;color:#c9a24a;font-weight:700;font-size:15px;cursor:pointer">'+LX('📂 Elegir mi copia','📂 Choose my backup')+'<input type="file" id="emaxCop" accept=".txt,text/plain" style="position:absolute;width:1px;height:1px;opacity:0"></label></div><p id="emaxErr" style="color:#e07a62;font-size:13px;min-height:18px;margin:10px 0 0"></p>'+
   '<p style="color:#6b665c;font-size:12px;margin-top:14px">Tus datos siguen guardados en este móvil. Al renovar, continúas donde lo dejaste.</p>'+(closable?'<button id="emaxX" type="button" style="margin-top:6px;background:none;border:0;color:#a39d90;font:600 14px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer">Ahora no</button>':'')+'</div>';
   document.body.appendChild(o);document.documentElement.style.overflow='hidden';
@@ -5234,11 +5236,14 @@ function lock(msg,closable){try{const n=sessionStorage.getItem('emaxCopOk');if(n
     catch(e){Object.keys(D).forEach(k=>{if(k.startsWith('emax'))localStorage.removeItem(k)});Object.entries(antes).forEach(([k,x])=>localStorage.setItem(k,x));E.textContent=LX('No cabe en este navegador. Tus datos de aquí no se han tocado.','It doesn’t fit in this browser. Your data here was not changed.');return}
     try{sessionStorage.setItem('emaxCopOk',String(b));sessionStorage.setItem('iosSkip','1')}catch(e){}location.reload()};
   document.getElementById('emaxCop').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const t=await f.text();e.target.value='';copia(t)});
+  let bruto='';const IN=document.getElementById('emaxCode'),pend=v=>{const s=x=>x.replace(/\s+/g,''),r=bruto&&s(bruto).indexOf(s(v).slice(0,40))>=0?bruto:v;if(/\n==/.test(r)&&r.includes('|'))try{sessionStorage.setItem('emaxRutPend',r)}catch(e){}};
+  IN.addEventListener('paste',e=>{try{bruto=e.clipboardData.getData('text')||''}catch(x){}if(/\n==/.test(bruto)&&(parse(bruto)||other(bruto))){e.preventDefault();IN.value=bruto;go()}});
+  document.getElementById('emaxPega').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(!t.trim()){IN.focus();document.getElementById('emaxErr').textContent=LX('Mantén pulsado el recuadro de arriba y elige «Pegar».','Press and hold the box above and choose “Paste”.');return}bruto=t;IN.value=t;go()};
   const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);
     if(/EMAXCOPIA/.test(v)){copia(v);return}
     if(!p){const oc=other(v);if(oc)document.getElementById('emaxErr').innerHTML=otherMsg(oc);else document.getElementById('emaxErr').textContent='Código no válido. Revísalo o pídeselo a tu entrenador.';return}
     if(left(p.exp)<0){document.getElementById('emaxErr').textContent='Ese código caducó el '+dmy(p.exp)+'.';return}
-    try{localStorage.setItem(KEY,CN(v))}catch(e){}location.reload()};
+    try{localStorage.setItem(KEY,CN(v))}catch(e){}pend(v);location.reload()};
   if(closable)document.getElementById('emaxX').onclick=()=>{o.remove();document.documentElement.style.overflow=''};
   document.getElementById('emaxGo').addEventListener('click',go);document.getElementById('emaxCode').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
 if(info){const n=left(info.exp);
@@ -6862,6 +6867,8 @@ body[data-v=sala] #instBox{display:none!important}
   ['v','Me he saltado la dieta un día','No pasa nada y no lo compenses comiendo menos mañana. Vuelve a tu plan en la siguiente comida y márcalo sincero en el check-in.','I broke my diet one day','It\'s fine, and don\'t make up for it by eating less tomorrow. Go back to your plan at the next meal and be honest in the check-in.','saltado dieta fin de semana cena fuera pizza capricho hamburguesa cheat diet broke',null],
   ['v','¿Cuándo me peso?','En ayunas, después de ir al baño y siempre en las mismas condiciones. El peso sube y baja cada día: lo que cuenta es la media de la semana.','When do I weigh myself?','Fasted, after the toilet and always in the same conditions. Weight goes up and down daily: what counts is the weekly average.','pesarme bascula peso corporal weigh scale',['reg','#ckW']],
   ['a','Cambio de móvil. ¿Pierdo mis datos?','No, si haces antes una copia: en «Historial», pulsa «💾 Hacer copia» y mándate el archivo por WhatsApp. En el móvil nuevo abre la app, pulsa «📂 Elegir mi copia» y vuelve todo. Las fotos de progreso van en otro archivo: en «Mis fotos de progreso», «💾 Guardar mis fotos» y, en el móvil nuevo, «📂 Recuperar mis fotos».','I\'m changing phone. Do I lose my data?','Not if you make a backup first: in “History”, tap “💾 Make a backup” and send yourself the file on WhatsApp. On the new phone open the app, tap “📂 Choose my backup” and everything is back. Progress photos go in a separate file: in “My progress photos”, tap “💾 Save my photos” and, on the new phone, “📂 Restore my photos”.','copia seguridad movil nuevo perder datos fotos progreso backup phone lose photos',['hist','#bkCard']],
+  ['a','¿Cómo pongo la app en mi pantalla de inicio?','iPhone: abre tu enlace en Safari, pulsa Compartir ⬆︎ y «Añadir a pantalla de inicio». Android: ábrelo en Chrome, pulsa ⋮ y «Instalar app». Después entra siempre desde el icono.','How do I add the app to my home screen?','iPhone: open your link in Safari, tap Share ⬆︎ and “Add to Home Screen”. Android: open it in Chrome, tap ⋮ and “Install app”. Then always open it from the icon.','instalar instalo descargar icono safari chrome iphone android install download icon',null],
+  ['a','El icono me pide un código. ¿Qué pongo?','Copia entero el mensaje de tu entrenador y pulsa «📋 Pegar el mensaje de mi entrenador». La app saca el código sola y, si trae tu rutina, también la carga.','The icon asks me for a code. What do I enter?','Copy your coach\'s whole message and tap “📋 Paste my coach’s message”. The app finds the code by itself and, if your routine is in it, loads it too.','codigo acceso clave entrar bloqueada code access login',null],
   ['a','¿Funciona sin internet?','Sí, una vez abierta e instalada en el móvil. Los vídeos sí necesitan conexión.','Does it work offline?','Yes, once you have opened it and installed it on your phone. Videos do need a connection.','internet conexion cobertura offline wifi datos',null],
   ['a','¿Quién ve mis datos?','Nadie: se quedan en tu móvil. Tu entrenador solo ve lo que tú le mandas.','Who sees my data?','Nobody: it stays on your phone. Your coach only sees what you send.','privacidad datos fotos privacy photos',null],
   ['a','La app va rara o no se actualiza','Ciérrala del todo y ábrela otra vez con internet. Tus datos no se borran. No borres los datos del navegador sin hacer antes una copia.','The app is acting up or won\'t update','Close it fully and open it again with internet. Your data is not deleted. Don\'t clear browser data without a backup first.','error fallo actualizar bloqueada lenta bug update stuck',['hist','#bkCard']],
@@ -7117,6 +7124,77 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
   $('ckSave').addEventListener('click',function(){var n0=0;try{n0=checks().some(function(c){return c.date===_CM.today()})}catch(e){}if(n0)return;setTimeout(function(){try{var b=$('btSave'),c=$('btCard');if(document.body.dataset.v!=='reg'||!b||!c||!/\d/.test(b.textContent)||!checks().some(function(x){return x.date===_CM.today()}))return;window.scrollTo({top:c.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})}catch(e){}},1100)},true);
   var D=[];['btNeg','btTec','btTest','lNeg','lTest'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);['btPain','lPain'].forEach(pain);sleep();reps();
   function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+<!-- Primer día: instalar, pegar el mensaje y a entrenar. Sustituye a la guía de 5 pantallas al abrir (la guía sigue en «Ver cómo funciona»). -->
+<style>
+#iniB{position:fixed;inset:0;z-index:95;background:#121212;color:#f0ece4;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));font:16px/1.45 Inter,system-ui,sans-serif}
+#iniB>div{max-width:420px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#iniB h2{font:400 34px/1.08 Anton,Impact,sans-serif;margin:0;letter-spacing:.3px}#iniB p{margin:0}
+#iniB .k{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:12px;letter-spacing:2px;color:#c9a24a}
+#iniB ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:i}#iniB li{counter-increment:i;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;background:#1b1b1b;border:1px solid #3a352c;border-radius:14px;padding:12px}
+#iniB li:before{content:counter(i);width:34px;height:34px;border-radius:50%;background:#c9a24a;color:#121212;font-weight:800;display:grid;place-items:center}
+#iniB button{font:700 16px Inter,system-ui,sans-serif;min-height:52px;border-radius:12px;border:0;background:#c9a24a;color:#121212;cursor:pointer;width:100%}
+#iniB button.b{background:transparent;border:1px solid #3a352c;color:#f0ece4;min-height:46px;font-size:15px}#iniB button.l{width:auto;min-height:44px;min-width:52px;border-radius:99px;font-size:13px;padding:0 14px}
+#iniB textarea{width:100%;box-sizing:border-box;min-height:110px;border-radius:12px;border:1px solid #c9a24a;background:#1b1b1b;color:#f0ece4;font:16px Inter,system-ui,sans-serif;padding:12px}#iniM:empty{display:none}#iniM{color:#e8c56a;font-weight:600}
+body.iniOn{overflow:hidden}body.iniOn #instBox,body.iniNo #instBox,body.sinRut #ckNag{display:none!important}
+#pqP{margin-top:8px;border:0}#pqP summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold,#c9a24a);font-weight:700;font-size:15px;list-style:none}#pqP summary::-webkit-details-marker{display:none}#pqP ol{margin:0 0 4px;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.4}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},X=function(a,b){return window.EMAX_EN?b:a},BASE=/Base/i.test(document.title);
+  var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}},put=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+  var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,movil=ios||/Android/i.test(ua),
+      fuera=/FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\/|CriOS|FxiOS|EdgiOS/i.test(ua)||(ios&&!/Safari/i.test(ua));
+  function dias(){try{var r=rutGet();return r&&r.days?r.days.filter(function(d){return d.ex?d.ex.length:true}).length:0}catch(e){return 0}}
+  function vacio(){var n=0;try{n=logs().length}catch(e){}return !dias()&&!n}
+  function marca(){document.body.classList.toggle('sinRut',vacio())}
+  var dp=null,paso='',puesta=false;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(paso==='app')draw()});
+  window.addEventListener('appinstalled',function(){puesta=true;if(paso==='app')draw()});
+  function fin(){put('emaxTour','1');var b=$('iniB');if(b)b.remove();document.body.classList.remove('iniOn');paso='';marca();window.scrollTo(0,0)}
+  function mete(t){var m=$('iniM');
+    if(!/\n==/.test(t)||t.indexOf('|')<0){m.textContent=t.trim()?X('Ahí no viene la rutina. Copia el mensaje entero de tu entrenador: mantenlo pulsado y elige «Copiar».','The routine is not in there. Copy your coach’s whole message: press and hold it and choose “Copy”.'):'';return false}
+    try{rutDo(t)}catch(e){}
+    if(dias()){fin();return true}
+    m.textContent=X('No he podido leer la rutina. Cópiala entera otra vez, o avisa a tu entrenador.','I could not read the routine. Copy the whole message again, or tell your coach.');return false}
+  function draw(){var b=$('iniB');if(!b){b=document.createElement('div');b.id='iniB';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('data-notr','');document.body.appendChild(b);document.body.classList.add('iniOn')}
+    var li=function(a){return '<ol>'+a.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol>'},dos=paso==='rut'&&(inst||!movil),n=dos?'':X(paso==='app'?'PASO 1 DE 2':'PASO 2 DE 2',paso==='app'?'STEP 1 OF 2':'STEP 2 OF 2'),h='<div><div class="k"><span>'+(n||'EL CLUB DE LOS FUERTES')+'</span><button type="button" class="b l" id="iniEN">'+X('English','Español')+'</button></div>';
+    if(paso==='app'){
+      var add=X('«Añadir a pantalla de inicio»','“Add to Home Screen”'),abre=X('Abre <b>EMAX</b> desde el icono nuevo y sigue ahí','Open <b>EMAX</b> from the new icon and carry on there');
+      h+='<h2>'+X('Pon la app en tu móvil','Put the app on your phone')+'</h2>';
+      if(puesta)h+='<p>✅ '+X('Ya está instalada. Cierra esta página y abre <b>EMAX</b> desde el icono nuevo.','It is installed. Close this page and open <b>EMAX</b> from the new icon.')+'</p>';
+      else if(ios&&fuera)h+=li([X('Copia la dirección de esta página','Copy the address of this page'),X('Abre <b>Safari</b> 🧭 y pégala arriba','Open <b>Safari</b> 🧭 and paste it at the top'),X('Desde Safari te digo cómo instalarla','From Safari I will show you how to install it')])+'<button type="button" id="iniURL">'+X('📋 Copiar la dirección','📋 Copy the address')+'</button>';
+      else if(ios)h+=li([X('Pulsa <b>Compartir</b> ⬆︎ en Safari','Tap <b>Share</b> ⬆︎ in Safari'),X('Baja y elige <b>','Scroll down and choose <b>')+add+'</b>',abre]);
+      else if(dp)h+='<p>'+X('Con su icono, a pantalla completa y sin necesitar conexión.','With its own icon, full screen and no connection needed.')+'</p><button type="button" id="iniGo">📲 '+X('Instalar la app','Install the app')+'</button>';
+      else h+=li([X('Pulsa el menú <b>⋮</b> del navegador','Tap the browser menu <b>⋮</b>'),X('Elige <b>«Instalar app»</b> o <b>','Choose <b>“Install app”</b> or <b>')+add+'</b>',abre]);
+      h+='<button type="button" class="b" id="iniSeg">'+X('Seguir aquí sin instalarla','Carry on here without installing')+'</button>'}
+    else{
+      h+='<h2>'+X('Pega el mensaje de tu entrenador','Paste your coach’s message')+'</h2>'+li([X('En WhatsApp, mantén pulsado el mensaje de tu entrenador','In WhatsApp, press and hold your coach’s message'),X('Pulsa <b>Copiar</b>','Tap <b>Copy</b>'),X('Vuelve aquí y pulsa el botón','Come back here and tap the button')])
+       +'<button type="button" id="iniP">'+X('📋 Pegar mi rutina','📋 Paste my routine')+'</button><textarea id="iniT" hidden placeholder="'+X('Mantén pulsado aquí y elige «Pegar»','Press and hold here and choose “Paste”')+'"></textarea><p id="iniM" role="status"></p>'
+       +'<button type="button" class="b" id="iniV">'+X('Ver cómo funciona (30 segundos)','See how it works (30 seconds)')+'</button><button type="button" class="b" id="iniN">'+X('Todavía no tengo rutina','I don’t have a routine yet')+'</button>'}
+    b.innerHTML=h+'</div>';
+    $('iniEN').onclick=function(){var l=$('langTg');if(l)l.click()};
+    var on=function(i,f){var e=$(i);if(e)e.onclick=f};
+    on('iniSeg',function(){put('emaxInstNo',String(Date.now()));document.body.classList.add('iniNo');paso='rut';draw()});
+    on('iniGo',function(){var d=dp;dp=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')puesta=true;draw()})});
+    on('iniURL',function(){var e=this;navigator.clipboard.writeText(location.href).then(function(){e.textContent=X('✅ Copiada: ábrela en Safari','✅ Copied: open it in Safari')},function(){})});
+    on('iniV',function(){fin();try{tourShow()}catch(e){}});on('iniN',fin);
+    on('iniP',function(){var ta=$('iniT'),man=function(){ta.hidden=false;ta.focus();$('iniM').textContent=X('Mantén pulsado el recuadro y elige «Pegar».','Press and hold the box and choose “Paste”.')};try{navigator.clipboard.readText().then(function(t){if(!t.trim())man();else if(!mete(t))ta.hidden=false},man)}catch(e){man()}});
+    if($('iniT'))$('iniT').addEventListener('input',function(){if(this.value.trim())mete(this.value)})}
+  window.EMAX_ini=function(){if(get('emaxTour'))return true;if(!vacio())return false;paso=!inst&&movil&&!get('emaxInstNo')?'app':'rut';draw();return true};
+  new MutationObserver(function(){if(paso)draw();setTimeout(pq,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  // el código se puso pegando el mensaje entero: la rutina venía dentro
+  try{var pend=sessionStorage.getItem('emaxRutPend');if(pend){sessionStorage.removeItem('emaxRutPend');setTimeout(function(){if($('emaxLock'))return;if(!dias()){rutDo(pend);if(dias())fin()}},300)}}catch(e){}
+  marca();if(typeof rutDo==='function'){var r0=rutDo;window.rutDo=rutDo=function(){var r=r0.apply(this,arguments);setTimeout(marca,50);return r}}
+  document.addEventListener('click',function(){if(document.body.classList.contains('sinRut'))setTimeout(marca,300)});
+  // ---- «¿Qué peso pongo?» donde se pide, solo si ese ejercicio aún no tiene peso ----
+  function pq(){var E=$('slEdit'),I=$('salaTm');if(!E||!I)return;var d=$('pqP');if(!d){d=document.createElement('details');d.id='pqP';d.setAttribute('data-notr','');E.insertAdjacentElement('afterend',d)}
+    var ph=I.placeholder,ve=!E.hidden&&(ph==='Kg o nº pila'||ph==='Kg / stack');if(d.hidden===ve)d.hidden=!ve;if(!ve)return;
+    var f='';if(BASE)try{f=(($('wkBar')||{}).innerText||'').replace(/\s+/g,' ').match(/(\d+[–-]\d+|\d+) reps.*?(?=·|$)/i)[1]}catch(e){}
+    var h='<summary>🤔 '+X('¿Qué peso pongo?','What weight do I use?')+' ▾</summary><ol><li>'+X('Empieza con un peso ligero.','Start with a light weight.')+'</li><li>'+X('Súbelo poco a poco, descansando entre pruebas.','Go up little by little, resting between tries.')+'</li><li>'+(BASE?X('Para en el que te deje hacer '+(f?'<b>'+f+' repeticiones</b>':'las repeticiones que te pide la app')+' limpias, dejando en recámara las que te dice arriba.','Stop at the one that lets you do '+(f?'<b>'+f+' clean reps</b>':'the reps the app asks for')+', leaving in reserve what it says above.'):X('Para en el que solo te deje hacer <b>5 o 6 repeticiones</b> limpias.','Stop at the one that only lets you do <b>5 or 6 clean reps</b>.'))+'</li><li>'+X('Escríbelo aquí. Solo lo haces una vez: la app lo recuerda.','Type it here. You only do this once: the app remembers it.')+'</li></ol>';
+    if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h}}
+  setTimeout(function(){pq();var o=new MutationObserver(pq);if($('salaTm'))o.observe($('salaTm'),{attributes:true,attributeFilter:['placeholder']});if($('slEdit'))o.observe($('slEdit'),{attributes:true,attributeFilter:['hidden']})},900);
 })();
 </script>
 </body></html>

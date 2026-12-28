@@ -220,3 +220,74 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
   function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
+<!-- Primer día: instalar, pegar el mensaje y a entrenar. Sustituye a la guía de 5 pantallas al abrir (la guía sigue en «Ver cómo funciona»). -->
+<style>
+#iniB{position:fixed;inset:0;z-index:95;background:#121212;color:#f0ece4;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));font:16px/1.45 Inter,system-ui,sans-serif}
+#iniB>div{max-width:420px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
+#iniB h2{font:400 34px/1.08 Anton,Impact,sans-serif;margin:0;letter-spacing:.3px}#iniB p{margin:0}
+#iniB .k{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:12px;letter-spacing:2px;color:#c9a24a}
+#iniB ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:i}#iniB li{counter-increment:i;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;background:#1b1b1b;border:1px solid #3a352c;border-radius:14px;padding:12px}
+#iniB li:before{content:counter(i);width:34px;height:34px;border-radius:50%;background:#c9a24a;color:#121212;font-weight:800;display:grid;place-items:center}
+#iniB button{font:700 16px Inter,system-ui,sans-serif;min-height:52px;border-radius:12px;border:0;background:#c9a24a;color:#121212;cursor:pointer;width:100%}
+#iniB button.b{background:transparent;border:1px solid #3a352c;color:#f0ece4;min-height:46px;font-size:15px}#iniB button.l{width:auto;min-height:44px;min-width:52px;border-radius:99px;font-size:13px;padding:0 14px}
+#iniB textarea{width:100%;box-sizing:border-box;min-height:110px;border-radius:12px;border:1px solid #c9a24a;background:#1b1b1b;color:#f0ece4;font:16px Inter,system-ui,sans-serif;padding:12px}#iniM:empty{display:none}#iniM{color:#e8c56a;font-weight:600}
+body.iniOn{overflow:hidden}body.iniOn #instBox,body.iniNo #instBox,body.sinRut #ckNag{display:none!important}
+#pqP{margin-top:8px;border:0}#pqP summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold,#c9a24a);font-weight:700;font-size:15px;list-style:none}#pqP summary::-webkit-details-marker{display:none}#pqP ol{margin:0 0 4px;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.4}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},X=function(a,b){return window.EMAX_EN?b:a},BASE=/Base/i.test(document.title);
+  var get=function(k){try{return localStorage.getItem(k)}catch(e){return null}},put=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+  var ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inst=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,movil=ios||/Android/i.test(ua),
+      fuera=/FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\/|CriOS|FxiOS|EdgiOS/i.test(ua)||(ios&&!/Safari/i.test(ua));
+  function dias(){try{var r=rutGet();return r&&r.days?r.days.filter(function(d){return d.ex?d.ex.length:true}).length:0}catch(e){return 0}}
+  function vacio(){var n=0;try{n=logs().length}catch(e){}return !dias()&&!n}
+  function marca(){document.body.classList.toggle('sinRut',vacio())}
+  var dp=null,paso='',puesta=false;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(paso==='app')draw()});
+  window.addEventListener('appinstalled',function(){puesta=true;if(paso==='app')draw()});
+  function fin(){put('emaxTour','1');var b=$('iniB');if(b)b.remove();document.body.classList.remove('iniOn');paso='';marca();window.scrollTo(0,0)}
+  function mete(t){var m=$('iniM');
+    if(!/\n==/.test(t)||t.indexOf('|')<0){m.textContent=t.trim()?X('Ahí no viene la rutina. Copia el mensaje entero de tu entrenador: mantenlo pulsado y elige «Copiar».','The routine is not in there. Copy your coach’s whole message: press and hold it and choose “Copy”.'):'';return false}
+    try{rutDo(t)}catch(e){}
+    if(dias()){fin();return true}
+    m.textContent=X('No he podido leer la rutina. Cópiala entera otra vez, o avisa a tu entrenador.','I could not read the routine. Copy the whole message again, or tell your coach.');return false}
+  function draw(){var b=$('iniB');if(!b){b=document.createElement('div');b.id='iniB';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('data-notr','');document.body.appendChild(b);document.body.classList.add('iniOn')}
+    var li=function(a){return '<ol>'+a.map(function(x){return '<li><span>'+x+'</span></li>'}).join('')+'</ol>'},dos=paso==='rut'&&(inst||!movil),n=dos?'':X(paso==='app'?'PASO 1 DE 2':'PASO 2 DE 2',paso==='app'?'STEP 1 OF 2':'STEP 2 OF 2'),h='<div><div class="k"><span>'+(n||'EL CLUB DE LOS FUERTES')+'</span><button type="button" class="b l" id="iniEN">'+X('English','Español')+'</button></div>';
+    if(paso==='app'){
+      var add=X('«Añadir a pantalla de inicio»','“Add to Home Screen”'),abre=X('Abre <b>EMAX</b> desde el icono nuevo y sigue ahí','Open <b>EMAX</b> from the new icon and carry on there');
+      h+='<h2>'+X('Pon la app en tu móvil','Put the app on your phone')+'</h2>';
+      if(puesta)h+='<p>✅ '+X('Ya está instalada. Cierra esta página y abre <b>EMAX</b> desde el icono nuevo.','It is installed. Close this page and open <b>EMAX</b> from the new icon.')+'</p>';
+      else if(ios&&fuera)h+=li([X('Copia la dirección de esta página','Copy the address of this page'),X('Abre <b>Safari</b> 🧭 y pégala arriba','Open <b>Safari</b> 🧭 and paste it at the top'),X('Desde Safari te digo cómo instalarla','From Safari I will show you how to install it')])+'<button type="button" id="iniURL">'+X('📋 Copiar la dirección','📋 Copy the address')+'</button>';
+      else if(ios)h+=li([X('Pulsa <b>Compartir</b> ⬆︎ en Safari','Tap <b>Share</b> ⬆︎ in Safari'),X('Baja y elige <b>','Scroll down and choose <b>')+add+'</b>',abre]);
+      else if(dp)h+='<p>'+X('Con su icono, a pantalla completa y sin necesitar conexión.','With its own icon, full screen and no connection needed.')+'</p><button type="button" id="iniGo">📲 '+X('Instalar la app','Install the app')+'</button>';
+      else h+=li([X('Pulsa el menú <b>⋮</b> del navegador','Tap the browser menu <b>⋮</b>'),X('Elige <b>«Instalar app»</b> o <b>','Choose <b>“Install app”</b> or <b>')+add+'</b>',abre]);
+      h+='<button type="button" class="b" id="iniSeg">'+X('Seguir aquí sin instalarla','Carry on here without installing')+'</button>'}
+    else{
+      h+='<h2>'+X('Pega el mensaje de tu entrenador','Paste your coach’s message')+'</h2>'+li([X('En WhatsApp, mantén pulsado el mensaje de tu entrenador','In WhatsApp, press and hold your coach’s message'),X('Pulsa <b>Copiar</b>','Tap <b>Copy</b>'),X('Vuelve aquí y pulsa el botón','Come back here and tap the button')])
+       +'<button type="button" id="iniP">'+X('📋 Pegar mi rutina','📋 Paste my routine')+'</button><textarea id="iniT" hidden placeholder="'+X('Mantén pulsado aquí y elige «Pegar»','Press and hold here and choose “Paste”')+'"></textarea><p id="iniM" role="status"></p>'
+       +'<button type="button" class="b" id="iniV">'+X('Ver cómo funciona (30 segundos)','See how it works (30 seconds)')+'</button><button type="button" class="b" id="iniN">'+X('Todavía no tengo rutina','I don’t have a routine yet')+'</button>'}
+    b.innerHTML=h+'</div>';
+    $('iniEN').onclick=function(){var l=$('langTg');if(l)l.click()};
+    var on=function(i,f){var e=$(i);if(e)e.onclick=f};
+    on('iniSeg',function(){put('emaxInstNo',String(Date.now()));document.body.classList.add('iniNo');paso='rut';draw()});
+    on('iniGo',function(){var d=dp;dp=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted')puesta=true;draw()})});
+    on('iniURL',function(){var e=this;navigator.clipboard.writeText(location.href).then(function(){e.textContent=X('✅ Copiada: ábrela en Safari','✅ Copied: open it in Safari')},function(){})});
+    on('iniV',function(){fin();try{tourShow()}catch(e){}});on('iniN',fin);
+    on('iniP',function(){var ta=$('iniT'),man=function(){ta.hidden=false;ta.focus();$('iniM').textContent=X('Mantén pulsado el recuadro y elige «Pegar».','Press and hold the box and choose “Paste”.')};try{navigator.clipboard.readText().then(function(t){if(!t.trim())man();else if(!mete(t))ta.hidden=false},man)}catch(e){man()}});
+    if($('iniT'))$('iniT').addEventListener('input',function(){if(this.value.trim())mete(this.value)})}
+  window.EMAX_ini=function(){if(get('emaxTour'))return true;if(!vacio())return false;paso=!inst&&movil&&!get('emaxInstNo')?'app':'rut';draw();return true};
+  new MutationObserver(function(){if(paso)draw();setTimeout(pq,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  // el código se puso pegando el mensaje entero: la rutina venía dentro
+  try{var pend=sessionStorage.getItem('emaxRutPend');if(pend){sessionStorage.removeItem('emaxRutPend');setTimeout(function(){if($('emaxLock'))return;if(!dias()){rutDo(pend);if(dias())fin()}},300)}}catch(e){}
+  marca();if(typeof rutDo==='function'){var r0=rutDo;window.rutDo=rutDo=function(){var r=r0.apply(this,arguments);setTimeout(marca,50);return r}}
+  document.addEventListener('click',function(){if(document.body.classList.contains('sinRut'))setTimeout(marca,300)});
+  // ---- «¿Qué peso pongo?» donde se pide, solo si ese ejercicio aún no tiene peso ----
+  function pq(){var E=$('slEdit'),I=$('salaTm');if(!E||!I)return;var d=$('pqP');if(!d){d=document.createElement('details');d.id='pqP';d.setAttribute('data-notr','');E.insertAdjacentElement('afterend',d)}
+    var ph=I.placeholder,ve=!E.hidden&&(ph==='Kg o nº pila'||ph==='Kg / stack');if(d.hidden===ve)d.hidden=!ve;if(!ve)return;
+    var f='';if(BASE)try{f=(($('wkBar')||{}).innerText||'').replace(/\s+/g,' ').match(/(\d+[–-]\d+|\d+) reps.*?(?=·|$)/i)[1]}catch(e){}
+    var h='<summary>🤔 '+X('¿Qué peso pongo?','What weight do I use?')+' ▾</summary><ol><li>'+X('Empieza con un peso ligero.','Start with a light weight.')+'</li><li>'+X('Súbelo poco a poco, descansando entre pruebas.','Go up little by little, resting between tries.')+'</li><li>'+(BASE?X('Para en el que te deje hacer '+(f?'<b>'+f+' repeticiones</b>':'las repeticiones que te pide la app')+' limpias, dejando en recámara las que te dice arriba.','Stop at the one that lets you do '+(f?'<b>'+f+' clean reps</b>':'the reps the app asks for')+', leaving in reserve what it says above.'):X('Para en el que solo te deje hacer <b>5 o 6 repeticiones</b> limpias.','Stop at the one that only lets you do <b>5 or 6 clean reps</b>.'))+'</li><li>'+X('Escríbelo aquí. Solo lo haces una vez: la app lo recuerda.','Type it here. You only do this once: the app remembers it.')+'</li></ol>';
+    if(d.dataset.h!==h){d.dataset.h=h;d.innerHTML=h}}
+  setTimeout(function(){pq();var o=new MutationObserver(pq);if($('salaTm'))o.observe($('salaTm'),{attributes:true,attributeFilter:['placeholder']});if($('slEdit'))o.observe($('slEdit'),{attributes:true,attributeFilter:['hidden']})},900);
+})();
+</script>

@@ -19,7 +19,7 @@ try{if(sessionStorage.vgT)off=+sessionStorage.vgT-D.now();else sessionStorage.vg
 const N=()=>D.now()+off;function F(...a){return new.target?(a.length?new D(...a):new D(N())):new D(N()).toString()}F.prototype=D.prototype;const pn=performance.now.bind(performance);window._pf=0;performance.now=()=>pn()+_pf;F.now=N;F.parse=D.parse;F.UTC=D.UTC;window.Date=F;
 window._S='';try{Object.defineProperty(navigator,'share',{configurable:true,value:async o=>{_S=(o&&o.text)||''}});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false})}catch(e){}
 window._W=[];window.open=u=>{_W.push(String(u));return null};window.alert=()=>{};window.confirm=()=>true;
-if(sessionStorage.vgOK)setInterval(()=>document.querySelectorAll('#emaxLock,#instBox,#dsWarn,#rutNewPh,#bkRem,#recPop,#fmSheet,#bToast,#motBox,[id^=gd_]'+(sessionStorage.vgOK==='2'?',#tourBox,#cnsBox':'')).forEach(e=>e.remove())||document.querySelectorAll('body>div').forEach(e=>/^\\s*🏅/.test(e.textContent)&&e.remove()),60);
+if(sessionStorage.vgOK)setInterval(()=>document.querySelectorAll('#emaxLock,#instBox,#dsWarn,#rutNewPh,#bkRem,#recPop,#fmSheet,#bToast,#motBox,[id^=gd_]'+(sessionStorage.vgOK==='2'?',#tourBox,#cnsBox,#iniB':'')).forEach(e=>e.remove())||document.querySelectorAll('body>div').forEach(e=>/^\\s*🏅/.test(e.textContent)&&e.remove()),60);
 else setInterval(()=>document.querySelectorAll('#instBox').forEach(e=>e.remove()),60)})()"""
 
 MARK = """([s,tap])=>{document.querySelectorAll('.vgR').forEach(e=>e.remove());const e=typeof s==='string'?document.querySelector(s):null;if(!e||!e.getClientRects().length)return false;
@@ -55,8 +55,8 @@ def steps(app):
     A = app == 'app'; S = []
     def s(*a): S.append(a)
     s('PRIMERA VEZ', 'Entra con tu enlace', 'César te manda un enlace que ya lleva tu código. Ábrelo y guárdalo en la pantalla de inicio: Compartir → «Añadir a pantalla de inicio».', [], '#emaxCode', False)
-    s('PRIMERA VEZ', 'Un tour de 30 segundos', 'La primera vez que la abres te enseña lo básico en 4 pasos. Léelo una vez: luego lo tienes siempre en los «?» y en el 🧠 de cada parte.', ['@libre', 1500], '#tourNext', True)
-    s('PRIMERA VEZ', 'Tus datos son tuyos', 'Todo se guarda solo en tu móvil. La cámara nunca graba ni manda nada si tú no quieres. Léelo y pulsa «Acepto y empiezo».', ["document.getElementById('tourSkip').click()", 2200], '#cnsOk', True)
+    s('PRIMERA VEZ', 'Pega el mensaje y listo', 'Pon la app en tu pantalla de inicio, copia el mensaje entero de tu entrenador y pulsa «Pegar mi rutina». Tus días y ejercicios entran solos.', ['@libre', 1500, "document.getElementById('iniSeg')&&document.getElementById('iniSeg').click()", 600], '#iniP', True)
+    s('PRIMERA VEZ', 'Tus datos son tuyos', 'Todo se guarda solo en tu móvil. La cámara nunca graba ni manda nada si tú no quieres. Léelo y pulsa «Acepto y empiezo».', ["document.getElementById('iniN').click()", 2200], '#cnsOk', True)
     s('PRIMERA VEZ', 'Pega tu rutina', 'Copia el mensaje entero de tu rutina que te manda César y pulsa «Pegar rutina». Solo se hace una vez; cuando cambie, pegas la nueva.', ["document.getElementById('cnsOk').click()", nav('calc'), 1500], '#rutPaste', True)
     s('PRIMERA VEZ', 'Tu rutina, ordenada por días', 'Tu ciclo es de 8 días. Los días con la carita dormida son de descanso. Debajo ves cada ejercicio con tu máquina y tus cargas.' if A else 'Tu semana: 3 días de fullbody con descansos entre medias (la carita dormida). Debajo, cada ejercicio con tu máquina y tus cargas.', ['@demo', 2600, nav('calc'), 1500], '#rutDays', False)
     s('CADA DÍA', 'Al abrirla te saluda', 'Cada vez que abres la app sale tu pantalla de inicio. Pulsa «Entrar a entrenar».', ['emaxWelcome()', 700], '#welGo', True)
@@ -103,7 +103,7 @@ def steps(app):
 CAT = {'PRIMERA VEZ': 'FIRST TIME', 'CADA DÍA': 'EVERY DAY', 'CHECK-IN': 'CHECK-IN', 'TU PROGRAMA': 'YOUR PROGRAM', 'EN EL GIMNASIO': 'AT THE GYM', 'TUS CARGAS': 'YOUR LOADS', 'EN SALA': 'IN THE GYM', 'AL ACABAR': 'WHEN YOU FINISH', 'TU PROGRESO': 'YOUR PROGRESS', 'UNA VEZ POR SEMANA': 'ONCE A WEEK', 'UNA VEZ AL MES': 'ONCE A MONTH', 'AL DÍA SIGUIENTE': 'THE NEXT DAY', 'EXTRA': 'EXTRA', '¿ALGUNA DUDA?': 'ANY QUESTIONS?'}
 EN = {
  'Entra con tu enlace': ('Open your link', 'César sends you a link that already has your code. Open it and save it to your home screen: Share → “Add to Home Screen”.'),
- 'Un tour de 30 segundos': ('A 30-second tour', 'The first time you open it, you get the basics in 4 steps. Read it once: after that, tap any “?” or 🧠 to see it again.'),
+ 'Pega el mensaje y listo': ('Paste the message, done', 'Add the app to your home screen, copy your coach’s whole message and tap “Paste my routine”. Your days and exercises load by themselves.'),
  'Tus datos son tuyos': ('Your data is yours', 'Everything is stored only on your phone. The camera never records or sends anything unless you want it to. Read it and tap “I agree, let’s go”.'),
  'Pega tu rutina': ('Paste your program', 'Copy the whole message with your program from César and tap “Paste program”. You only do it once; when it changes, paste the new one.'),
  'Tu rutina, ordenada por días': ('Your program, day by day', 'Your cycle is 8 days long. Days with the sleepy face are rest days. Below, every exercise with your machine and your loads.', 'Your week: 3 full-body days with rest days in between (the sleepy face). Below, every exercise with your machine and your loads.'),

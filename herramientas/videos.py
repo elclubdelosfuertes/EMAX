@@ -27,7 +27,7 @@ def serve():
 CAP = """([n,t,s])=>{let c=document.getElementById('vgCap');if(!c){c=document.createElement('div');c.id='vgCap';document.body.appendChild(c)}
 c.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:2147483647;background:rgba(0,0,0,.88);border:2px solid #d4a72c;border-radius:16px;padding:12px 14px;color:#fff;font:600 17px/1.3 system-ui;box-shadow:0 6px 24px rgba(0,0,0,.6)';
 c.innerHTML='<div style="color:#d4a72c;font-size:12px;letter-spacing:1px;margin-bottom:4px">'+(document.documentElement.lang==='en'||window.EMAX_EN?'STEP '+n+' OF '+t:'PASO '+n+' DE '+t)+'</div>'+s}"""
-CLEAN = "document.querySelectorAll('#tourBox,#emaxLock,#cnsBox,#bkRem,#dsWarn,.hqB,[id^=gd_],#rutNewPh,#instBox').forEach(e=>e.remove())"
+CLEAN = "document.querySelectorAll('#tourBox,#emaxLock,#cnsBox,#bkRem,#dsWarn,.hqB,[id^=gd_],#rutNewPh,#instBox,#iniB').forEach(e=>e.remove())"
 HILITE = """(sel)=>{document.querySelectorAll('.vgHi').forEach(e=>{e.classList.remove('vgHi');e.style.outline=''});const e=document.querySelector(sel);if(!e)return false;
 e.scrollIntoView({block:e.offsetHeight>420?'start':'center'});if(e.offsetHeight>420)window.scrollBy(0,-70);e.classList.add('vgHi');e.style.outline='4px solid #d4a72c';e.style.outlineOffset='3px';return true}"""
 

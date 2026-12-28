@@ -10,6 +10,7 @@ label:has(>.tqH){position:relative}
 /* avisos generales, solo donde tocan: la copia en Cargas e Historial, y la pregunta de la semana en Cargas */
 body:is([data-v=sala],[data-v=reg]) #bkRem,body:not([data-v=calc]) #wkBar:has(#wkOk){display:none!important}
 .stepBar.rgH{display:none}
+#vuB{border:1px solid var(--gold);background:var(--goldbg);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}#vuB b{font-size:15px}#vuB p{margin:4px 0 0}#vuB button{min-height:44px;margin-top:6px}
 /* Negativa, técnica y test: botones en vez de desplegables */
 .tqO button{font-size:14px;font-weight:600;padding:6px 4px;line-height:1.2}.row2:has(.tqO){grid-template-columns:1fr!important}select.tqH:focus+.tqO{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
 .btUn{white-space:nowrap}
@@ -151,6 +152,16 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     if(k&&!o){o=document.createElement('div');o.id='rgOk';o.className='stepBar';o.setAttribute('data-notr','');o.innerHTML='<b></b> <span></span>';s.insertAdjacentElement('afterend',o)}
     if(o){o.hidden=!k;txt(o.firstChild,L('✅ Entreno de hoy guardado.','✅ Today’s workout is saved.'));txt(o.lastChild,L('No tienes que apuntar nada más. Lo ves en Historial.','Nothing else to log. You can see it in History.'))}s.classList.toggle('rgH',k)}
   setInterval(function(){if(document.body.dataset.v==='reg')try{regOk()}catch(e){}},400);
+  // ---- 👋 vuelve tras 6 días o más sin entrenar: por dónde sigue y con qué peso ----
+  function vuelve(){var c=$('sesCard'),o=$('vuB'),K='emaxVuNo',L0=logs(),td=_CM.today(),last='';L0.forEach(function(e){if(e.date>last)last=e.date});
+    var n=last?Math.round((new Date(td+'T12:00:00')-new Date(last+'T12:00:00'))/864e5):0,no='';try{no=localStorage.getItem(K)}catch(e){}
+    var r=rutGet(),i=window.sesDayIdx?sesDayIdx():null,d=r&&i!=null&&r.days[i];if(!c||c.hidden||!d||n<6||no===last||(window.BT_doneSet&&BT_doneSet().size)){if(o)o.remove();return}
+    var h='<b>👋 '+L('¡Qué bien que vuelvas! Hace '+n+' días de tu último entreno.','Welcome back! It’s been '+n+' days since your last workout.')+'</b><p>'+(d.rest?'':L('Sigue por aquí: ','Carry on here: ')+'<b>'+esc(tr(d.n||''))+'</b>. ')+L('No tienes que recuperar los días perdidos ni juntar entrenos.','You don’t have to make up missed days or squeeze workouts together.')+'</p><p>⚖️ '+
+      (n<14?L('Tus pesos siguen guardados. Si hoy las aproximaciones pesan de más, baja la carga.','Your weights are still saved. If the warm-ups feel heavy today, lower the load.'):L('Hoy no busques récord: mídete con las aproximaciones y, si pesan de más, baja la carga.','No records today: gauge yourself with the warm-ups and, if they feel heavy, lower the load.')+'</p><p>🩹 '+L('Si has parado por lesión o enfermedad, habla con tu entrenador antes de empezar.','If you stopped because of an injury or illness, talk to your coach before you start.'))+'</p><button type="button" class="chipb">'+L('Entendido','Got it')+'</button>';
+    if(!o){o=document.createElement('div');o.id='vuB';o.setAttribute('data-notr','');o.setAttribute('role','status')}if(o.dataset.h!==h){o.dataset.h=h;o.innerHTML=h;o.querySelector('button').onclick=function(){try{localStorage.setItem(K,last)}catch(e){}o.remove()}}
+    if(c.firstElementChild!==o)c.insertAdjacentElement('afterbegin',o)}
+  setTimeout(function(){var s0=window.sesDraw;if(typeof s0==='function')window.sesDraw=function(){var r=s0.apply(this,arguments);try{vuelve()}catch(e){}return r};try{vuelve()}catch(e){}},0);
+  setInterval(function(){if(document.body.dataset.v==='calc')try{vuelve()}catch(e){}},1000);
   // ---- negativa, técnica y test del día: un toque en vez de abrir la lista ----
   function opt(id){var s=$(id);if(!s)return;var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
     function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}

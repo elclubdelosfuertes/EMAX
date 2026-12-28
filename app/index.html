@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228123243">
+<meta name="emax-build" content="20261228123843">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228123243';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228123843';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -555,7 +555,7 @@ function verdict(ctx){
   if(ctx&&r1>=0&&r1<5&&!(r2>=0)){let bo=fit(ctx.o,ctx.T-2.5,'floor');if(bo.v<ctx.T-5)bo=fit(ctx.o,ctx.T-5,'ceil');const btx=$('eq').value==='corp'?bo.how:`${f2(bo.v)} ${ctx.u} (${esc(bo.how)})`;v.className='verdict down';v.innerHTML=`<span class="v">${r1} · BAJA</span>La primera efectiva no llega a 5. Haz la segunda como <b>serie back-off</b> con <b>${btx}</b> (2,5–5 kg menos) buscando al menos 5 con la negativa intacta.`;return}
   if(!ctx||!(r1>=0)||!(r2>=0)){v.className='verdict';v.textContent='Mete tu TM y las repeticiones de tus dos efectivas.';return}
   const j=JUMPS[$('cat').value][$('lvl').value],eq=$('eq').value;
-  const exN=$('name').value.trim(),prev=logs().filter(x=>x.ex===exN&&x.date<((($('lDate')||{}).value)||today())).sort((p,q)=>p.date<q.date?-1:1).pop(),mismaCarga=(x=>{const a=parseFloat(String(x.load||'').replace(',','.')),b=num('tm');if(!isFinite(a)||!isFinite(b))return true;return b<0?Math.abs(a)<=Math.abs(b)+.01:a>=b-.01}),six2=!!(prev&&prev.r1>=6&&prev.r2>=6&&mismaCarga(prev)),cab7n=Math.max(+$('cab7').value||0,(r1>=7)+(r2>=7)),cab7=cab7n>0;
+  const exN=$('name').value.trim(),prev=logs().filter(x=>x.ex===exN&&x.date<((($('lDate')||{}).value)||today())).sort((p,q)=>p.date<q.date?-1:1).pop(),mismaCarga=(x=>{const a=(s=>{const m=s.replace(',','.').match(/\d+(?:\.\d+)?/);return m?(/ay|asist|assist|^\s*[-−]/i.test(s)?-1:1)*+m[0]:NaN})(String(x.load||'')),b=num('tm');return !isFinite(a)||!isFinite(b)||a>=b-.01}),six2=!!(prev&&prev.r1>=6&&prev.r2>=6&&mismaCarga(prev)),cab7n=Math.max(+$('cab7').value||0,(r1>=7)+(r2>=7)),cab7=cab7n>0;
   if(r1>=6&&r2>=6&&!cab7&&!six2){
     v.className='verdict';v.innerHTML=`<span class="v">${r1} + ${r2} · CONSOLIDA</span>6 + 6 al límite, sin una repetición más: repite esta misma carga la próxima sesión. Si vuelves a cerrar 6 + 6 (o te cabe la 7.ª), toca subir.`;
   }else if(r1>=6&&r2>=6){
@@ -878,7 +878,7 @@ function semVer(e){
     const extra=+e.rir;
     if(top)return extra>=1?'⬆️ sube (le cabía una más)':semTope2(e)?'⬆️ sube (2.ª sesión seguida en el tope)':'✅ tope al límite · consolidar';
     return e.lo&&e.reps[0]<e.lo?'⬇️ baja (no llegó al mínimo)':'= mantener'}
-  const known=e.rir1!==''&&e.rir1!=null&&e.rir2!==''&&e.rir2!=null,c=[e.rir1,e.rir2].filter(x=>x!==''&&x!=null&&+x>=1).length;
+  const known=e.rir1!==''&&e.rir1!=null&&e.rir2!==''&&e.rir2!=null,c=[[e.rir1,e.r1],[e.rir2,e.r2]].filter(([x,r])=>(x!==''&&x!=null&&+x>=1)||+r>=7).length;
   if(e.r1<5)return '⬇️ back-off';
   if(e.r1>=6&&e.r2>=6){if(!known)return '✅ tope 6+6';return c>=2?'⬆️ subida obligada (le cabían más en las dos)':c===1?'⬆️ sube (le cabía la 7.ª)':semTope2(e)?'⬆️ sube (2.ª sesión seguida en el tope)':'✅ 6+6 al límite · consolidar'}
   if(c)return '⚠️ no llegó al fallo (le cabían más)';
@@ -987,7 +987,7 @@ function bkShow(o){const m=$('bkMsg');if(!o){m.textContent='Eso no parece una co
 
 
 // ---------- progreso por ejercicio + aviso de estancamiento ----------
-const pLoad=e=>{const t=String(e.load||''),m=t.replace(',','.').match(/-?\d+(?:\.\d+)?/);if(!m)return NaN;const v=+m[0];return /ay\.|ayuda|assist|asist/i.test(t)?-Math.abs(v):v},pTxt=(v,e)=>{const g=x=>String(Math.round(x*100)/100).replace('.',',');return v<0?g(-v)+(window.EMAX_EN?' kg assist':' kg de ayuda'):g(v)+(e&&/lb/i.test(e.load||'')?' lb':' kg')};
+const pLoad=e=>{const t=String(e.load||''),m=t.replace(',','.').match(/-?\d+(?:\.\d+)?/);if(!m)return NaN;const v=+m[0];return /ay|assist|asist/i.test(t)?-Math.abs(v):v},pTxt=(v,e)=>{const g=x=>String(Math.round(x*100)/100).replace('.',',');return v<0?g(-v)+(window.EMAX_EN?' kg assist':' kg de ayuda'):g(v)+(e&&/lb/i.test(e.load||'')?' lb':' kg')};
 const pTop=e=>e.reps?e.reps.every((x,i)=>x>=(i>=2?(e.lo||0):(e.hi||99))):(e.r1>=6&&e.r2>=6);
 function pByEx(){const by={};logs().forEach(e=>{if(isFinite(pLoad(e)))(by[e.ex]=by[e.ex]||[]).push(e)});Object.values(by).forEach(a=>a.sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:0));return by}
 function stuckList(){
@@ -3751,7 +3751,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
     const q=window._seq||[],i=typeof AR!=='undefined'?AR.i:0;if(q.slice(i+1).some(x=>x&&x.e))return'';     // aún queda otra efectiva
     const dmx=!!(window._CM&&_CM.dm),s=e.s.slice(-(q.filter(x=>x&&x.e).length||2));if(!s.length||!lo)return'';const cierra=(r,i,h,l)=>r>=(!dmx&&i>=2?l:h),top=s.every((x,i)=>cierra(x.reps,i,x.hi||hi,x.lo||lo)),dirty=s.some(x=>x.bad||x.short),over=s.some((x,i)=>x.reps>(!dmx&&i>=2?(x.lo||lo):(x.hi||hi)));
     // misma regla que Registrar: se sube al cerrar el tope dos sesiones seguidas con la misma carga, o si cabía una más
-    const tmN=parseFloat(String(($('tm')||{}).value||'').replace(',','.')),ayuda=(($('eq')||{}).value==='corp')&&tmN<0;let antes=false;try{const p=_CM.logs().filter(x=>x.ex===$('name').value.trim()&&x.date<t).sort((a,b)=>a.date<b.date?-1:1).pop();if(p){const R=Array.isArray(p.reps)&&p.reps.length?p.reps:[p.r1,p.r2],c=parseFloat(String(p.load||'').replace(',','.')),ig=!isFinite(c)||!isFinite(tmN)||(ayuda?Math.abs(c)<=Math.abs(tmN)+.01:c>=tmN-.01);antes=ig&&R.every((r,i)=>cierra(+r,i,p.hi||hi,p.lo||lo))}}catch(x){}
+    const tmN=parseFloat(String(($('tm')||{}).value||'').replace(',','.')),ayuda=(($('eq')||{}).value==='corp')&&tmN<0;let antes=false;try{const p=_CM.logs().filter(x=>x.ex===$('name').value.trim()&&x.date<t).sort((a,b)=>a.date<b.date?-1:1).pop();if(p){const R=Array.isArray(p.reps)&&p.reps.length?p.reps:[p.r1,p.r2],c=(s=>{const m=s.replace(',','.').match(/\d+(?:\.\d+)?/);return m?(/ay|asist|assist|^\s*[-−]/i.test(s)?-1:1)*+m[0]:NaN})(String(p.load||'')),ig=!isFinite(c)||!isFinite(tmN)||c>=tmN-.01;antes=ig&&R.every((r,i)=>cierra(+r,i,p.hi||hi,p.lo||lo))}}catch(x){}
     const paso=ayuda?L('quita un poco de ayuda','take off a little assistance'):L('sube la carga','add load');
     if(top&&!dirty&&(over||antes))return L(`⬆️ La próxima vez ${paso} (el salto mínimo de tu equipo): ${over?'te cabían más repeticiones':'segunda sesión seguida en el tope'} y con la técnica limpia.`,`⬆️ Next time ${paso} (your equipment\'s smallest step): ${over?'you had more reps in you':'second session in a row at the top'}, with clean technique.`);
     if(top&&!dirty)return L('✅ Tope conseguido: la próxima vez repite esta misma carga. Si la vuelves a cerrar, o si hoy te cabía una más, subes. Apúntalo en Registrar.','✅ Top reached: next time repeat this same load. If you close it again, or if you had one more rep today, you go up. Log it in Log.');
@@ -5025,7 +5025,7 @@ function motBanner(html,ms){let t=document.getElementById('motBox');if(t)t.remov
 function weekStreak(L){const wk=d=>{const x=new Date(d+'T12:00:00'),day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x.toISOString().slice(0,10)};
   const S=new Set(L.map(e=>wk(e.date)));let n=0,c=new Date(wk(today())+'T12:00:00');while(S.has(c.toISOString().slice(0,10))){n++;c.setDate(c.getDate()-7)}return n}
 function motOnSave(){const L=logs();if(!L.length)return;const e=L[L.length-1];if(e.date!==today())return;
-  const prev=L.slice(0,-1).filter(x=>x.ex===e.ex&&x.date<e.date).pop(),ld=x=>parseFloat(String(x.load||'').replace(',','.')),rp=x=>x.reps?x.reps.reduce((a,b)=>a+(+b||0),0):(+x.r1||0)+(+x.r2||0);
+  const prev=L.slice(0,-1).filter(x=>x.ex===e.ex&&x.date<e.date).pop(),ld=x=>(s=>{const m=s.replace(',','.').match(/\d+(?:\.\d+)?/);return m?(/ay|asist|assist|^\s*[-−]/i.test(s)?-1:1)*+m[0]:NaN})(String(x.load||'')),rp=x=>x.reps?x.reps.reduce((a,b)=>a+(+b||0),0):(+x.r1||0)+(+x.r2||0);
   let k='first';if(prev){const a=ld(e),b=ld(prev);if(e.test==='quede')k='down';else if(isFinite(a)&&isFinite(b)&&a>b)k='up';else if(isFinite(a)&&isFinite(b)&&a<b)k='down';else k=rp(e)>rp(prev)?'reps':'same'}
   if(e.test==='subi')k='up';else if(e.test==='mantuve'&&k!=='up'&&k!=='reps')k='tm';
   const nm=myName(),ws=weekStreak(L),dW=new Set(L.filter(x=>{const d=Math.round((new Date(today()+'T12:00:00')-new Date(x.date+'T12:00:00'))/864e5);return d>=0&&d<7}).map(x=>x.date)).size;
@@ -6333,6 +6333,12 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     "¿Te cabía la @.ª repetición en alguna serie?":"Did you have rep @ left in any set?",
     "¿Te cabía alguna repetición más que el tope?":"Did you have any reps left beyond the top of the range?",
     "No, llegué justo":"No, I just made it",
+    "Mismo peso. Suma 1–2 repeticiones limpias por sesión hasta cerrar @. Subes cuando lo cierres dos sesiones seguidas, o cuando además te quepan dos o más.":"Same weight. Add 1–2 clean reps per session until you get @. You go up when you get it two sessions in a row, or when you also have two or more left.",
+    "¿Te cabían dos repeticiones más, o más de dos?":"Did you have two or more reps left?",
+    "No, como mucho una":"No, one at most",
+    "Sí, dos o más":"Yes, two or more",
+    "Has cerrado @. En esta fase se deja una repetición en recámara: repite este mismo peso la próxima sesión y, si lo vuelves a cerrar, toca subir.":"You got @. In this phase you leave one rep in reserve: repeat this same weight next session and, if you get it again, go up.",
+    "Te cabían dos repeticiones o más: ya es señal de subir. Nuevo peso de trabajo:":"You had two or more reps left: that’s your sign to go up. New working weight:",
     "No, llegué justo al tope":"No, I just reached the top",
     "Sí, me cabía una más":"Yes, I had one more",
     "Sí, en una de las series":"Yes, in one of the sets",

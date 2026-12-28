@@ -11,6 +11,7 @@ label:has(>.tqH){position:relative}
 body:is([data-v=sala],[data-v=reg]) #bkRem,body:not([data-v=calc]) #wkBar:has(#wkOk){display:none!important}
 .stepBar.rgH{display:none}
 #dlB,.dlB{border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45;text-align:left}.dlB p{margin:4px 0 8px}.dlB a,.dlB button{min-height:44px;margin:0 6px 0 0}.dlB a{display:inline-flex;align-items:center;text-decoration:none}#btDolE{display:grid;gap:6px;font-size:14px}#btDolE .tqG{margin:0;display:grid;grid-template-columns:1fr}#btDolE .tqG button{text-align:left;padding:8px 12px}#btDolE[hidden]{display:none}
+#pcB{border:1px solid var(--gold);background:var(--goldbg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;display:grid;gap:8px;margin:0 0 10px}#pcB div{display:flex;gap:8px;align-items:center}#pcB input{flex:1;min-width:0;min-height:48px;font-size:18px}#pcB button{min-height:44px}
 #vuB{border:1px solid var(--gold);background:var(--goldbg);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}#vuB b{font-size:15px}#vuB p{margin:4px 0 0}#vuB button{min-height:44px;margin-top:6px}
 /* Negativa, técnica y test: botones en vez de desplegables */
 .tqO button{font-size:14px;font-weight:600;padding:6px 4px;line-height:1.2}.row2:has(.tqO){grid-template-columns:1fr!important}select.tqH:focus+.tqO{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
@@ -194,6 +195,19 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
   setTimeout(function(){var s0=window.sesDraw,u0=window.sumShow;if(typeof s0==='function')window.sesDraw=function(){var r=s0.apply(this,arguments);try{duele()}catch(e){}return r};
     if(typeof u0==='function')window.sumShow=function(){var r=u0.apply(this,arguments);try{var b=$('sumImg'),x=dGet();if(b&&x){var o=document.createElement('div');o.setAttribute('data-notr','');dBox(o,x);o.style.margin='0';b.parentNode.insertBefore(o,b.parentNode.children[1])}}catch(e){}return r};try{duele()}catch(e){}},0);
   setInterval(function(){if(document.body.dataset.v==='calc')try{duele()}catch(e){}},1000);
+  // ---- ⚖️ peso corporal: sin él, dominadas y fondos no suben nunca. Se pide una vez, al guardar ----
+  function pn(v){v=parseFloat(String(v==null?'':v).replace(',','.'));return v>30&&v<250?v:0}
+  window.EMAX_peso=function(){var c=checks().filter(function(x){return pn(x.w)}).sort(function(a,b){return a.date<b.date?1:-1})[0];if(c)return pn(c.w);
+    var r=0;try{r=pn(JSON.parse(localStorage.getItem('emaxPesoRef')||'0'))}catch(e){}if(r)return r;var x=EMAX_ejs().filter(function(s){return s&&s.eq==='corp'&&pn(s.bw)})[0];return x?pn(x.bw):0};
+  var pNo='';
+  function pCorp(n){var s=EMAX_ejs().filter(function(x){return x&&x.name===n})[0];return !!(s&&s.eq==='corp'&&!pn(s.bw))}
+  document.addEventListener('click',function(e){try{var B=e.target&&e.target.closest&&e.target.closest('#btSave,#logSave');if(!B||window._batch||pNo===_CM.today()||EMAX_peso())return;
+    var N=B.id==='btSave'?[].map.call(document.querySelectorAll('#btList .btR.ok:not(.sv)'),function(x){return x.dataset.n}):[$('name').value.trim()];if(B.id==='logSave'&&(!$('lR1').value||pn($('bw').value)))return;N=N.filter(pCorp);if(!N.length)return;
+    e.stopImmediatePropagation();e.preventDefault();var o=$('pcB');if(o)o.remove();o=document.createElement('div');o.id='pcB';o.setAttribute('data-notr','');o.setAttribute('role','group');
+    o.innerHTML='<b>⚖️ '+L('¿Cuánto pesas?','How much do you weigh?')+'</b><span>'+L('Sin tu peso, la app no puede subirte ','Without your weight, the app can’t progress ')+esc(N.map(function(n){return tr(sh(n))}).join(L(' ni ',' or ')))+'. '+L('Con ponerlo una vez basta.','You only need to enter it once.')+'</span><div><input id="pcI" type="text" inputmode="decimal" placeholder="'+L('Ej. 75','E.g. 75')+'" aria-label="'+L('Tu peso en kilos','Your weight in kilos')+'"><b>kg</b></div><button type="button" class="btn">💾 '+L('Guardar peso y entreno','Save weight and workout')+'</button><button type="button" class="chipb">'+L('Ahora no: guardar sin el peso','Not now: save without it')+'</button><span class="hint" role="status" style="margin:0"></span>';
+    B.insertAdjacentElement('beforebegin',o);var I=$('pcI'),b=o.querySelectorAll('button');function ya(){o.remove();B.click()}
+    b[0].onclick=function(){var v=pn(I.value);if(!v){o.querySelector('.hint').textContent=L('Escribe tu peso en kilos, por ejemplo 75.','Enter your weight in kilos, for example 75.');I.focus();return}try{localStorage.setItem('emaxPesoRef',JSON.stringify(v))}catch(x){}ya()};
+    b[1].onclick=function(){pNo=_CM.today();ya()};o.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){I.focus({preventScroll:true})},350)}catch(x){}},true);
   // ---- negativa, técnica y test del día: un toque en vez de abrir la lista ----
   function opt(id){var s=$(id);if(!s)return;var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
     function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}

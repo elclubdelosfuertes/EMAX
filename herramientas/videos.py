@@ -31,14 +31,14 @@ CLEAN = "document.querySelectorAll('#tourBox,#emaxLock,#cnsBox,#bkRem,#dsWarn,.h
 HILITE = """(sel)=>{document.querySelectorAll('.vgHi').forEach(e=>{e.classList.remove('vgHi');e.style.outline=''});const e=document.querySelector(sel);if(!e)return false;
 e.scrollIntoView({block:e.offsetHeight>420?'start':'center'});if(e.offsetHeight>420)window.scrollBy(0,-70);e.classList.add('vgHi');e.style.outline='4px solid #d4a72c';e.style.outlineOffset='3px';return true}"""
 
-EN=['Open the link your coach sends you in Safari (iPhone) or Chrome (Android) and add it to your home screen. Always open it from that icon.', "Tap “Paste routine” and paste your coach's whole message. The app sorts the days for you.", 'Every day, “Today” tells you what to train. Tap “▶ Start session” when you get to the gym.', 'Tap an exercise and enter your working load once: the app remembers it and works out the plates.', 'Machine not available? “🔁 Swap exercise” for today only or from now on. Your load is remembered.', 'In the gym: tap “Start”. Lift at your own pace; the app times the lowering with “tick-tick-DOWN!”. Reached the top early? Tap the screen.', "When the set ends tap again and mark “✔ Set done”: the app starts your rest and tells you what's next.", 'Every morning, the check-in: sleep, energy and stress in 20 seconds.', 'When you finish training, log your sets and tap “💾 Save whole session”.', 'Every Sunday: “📤 Send my week to my coach”. And now and then, “💾 Back up”.', "Questions? Tap any “?” and the app explains that button. Let's go! 💪"]
+EN=['Open the link your coach sends you in Safari (iPhone) or Chrome (Android) and add it to your home screen. Always open it from that icon.', "Tap “Paste program” and paste your coach's whole message. The app sorts the days for you.", 'Every day, “Today” tells you what to train. Tap “▶ Start session” when you get to the gym.', 'Tap an exercise and enter your working load once: the app remembers it and works out the plates.', 'Machine not available? “🔁 Swap exercise” for today only or from now on. Your load is remembered.', 'In the gym: tap “Start”. Lift at your own pace; the app times the lowering with “tick-tick-DOWN!”. Reached the top early? Tap the screen.', "When the set ends tap again and mark “✔ Set done”: the app starts your rest and tells you what's next.", 'Every morning, the check-in: sleep, energy and stress in 20 seconds.', 'When you finish training, log your sets and tap “💾 Save the whole session”.', 'Every Sunday: “📤 Send my week to my coach”. And now and then, “💾 Make a backup”.', "Questions? Tap any “?” and the app explains that button. Let's go! 💪"]
 LANG='es'
 def steps_for(app):
     nav = lambda v: f"document.querySelector('.nav [data-go={v}]').click()"
     first_ex = "document.querySelector('#rutCard .rutH').click()"
     S = [
         ('Abre el enlace que te manda tu entrenador en Safari (iPhone) o Chrome (Android) y añádela a la pantalla de inicio. Entra siempre desde ese icono.', [nav('calc')], 'header'),
-        ('Pulsa «Pegar rutina» y pega el mensaje entero de tu entrenador. La app te ordena los días solos.', [nav('calc')], '#rutCard'),
+        ('Pulsa «Pegar rutina» y pega el mensaje entero de tu entrenador. La app te ordena los días solos.', [nav('calc')], '#rutNew'),
         ('Cada día, «Hoy toca» te dice qué entrenar. Pulsa «▶ Empezar sesión» al llegar al gimnasio.', [nav('calc')], '#sesGo'),
         ('Toca un ejercicio y escribe tu carga de trabajo una sola vez: la app la recuerda y calcula los discos.', [nav('calc')], '.rutI.on .rutX'),
         ('¿No está esa máquina? «🔁 Cambiar ejercicio» y elige solo hoy o desde ahora. Tu carga se recuerda.', [nav('calc')], '.swGo'),
@@ -76,7 +76,7 @@ def record(app, port, work):
             for a in acts:
                 try: pg.evaluate(a)
                 except Exception: pass
-                pg.wait_for_timeout(500)
+                pg.wait_for_timeout(1600)  # deja que los «?» y lo plegado se coloquen en su sitio
             pg.evaluate(CLEAN)
             if i == 6:  # metrónomo en marcha
                 try:

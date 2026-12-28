@@ -516,7 +516,13 @@
     "pierna":"leg",
     "brazo":"arm",
     "Elige un descanso":"Choose a rest time",
-    "@ repeticiones · deja @.":"@ reps · leave @."};
+    "@ repeticiones · deja @.":"@ reps · leave @.",
+    "Guardar mi nombre":"Save my name",
+    "✍️ Apunta tu efectiva #":"✍️ Log your effective set #",
+    "Apunta tu efectiva #":"Log your effective set #",
+    "Guardar efectiva #":"Save effective set #",
+    "Efectiva # de #":"Effective set # of #",
+    "✍️ Serie de trabajo # de #":"✍️ Working set # of #"};
   var E1={},P1=[],mem=new Map(),q=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/Qzq/g,'(.+?)').replace(/90807/g,'(\\d[\\d.,–-]*)').replace(/80706/g,'(.+?)')};
   Object.keys(N).forEach(function(k){var s=k.replace(/@/g,'Qzq').replace(/#/g,'90807'),m=window.EMAX_tr?EMAX_tr(s):s;
     if(s===k){E1[k]=N[k];E1[m]=N[k]}else [s,m,window.EMAX_tr?EMAX_tr(k.replace(/@/g,'80706').replace(/#/g,'90807')):s].forEach(function(x,i,A){if(A.indexOf(x)===i)P1.push([new RegExp('^'+q(x)+'$'),N[k],x.replace(/Qzq|90807|80706/g,'').length])})});

@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228055720">
+<meta name="emax-build" content="20261228072606">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228055720';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228072606';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -1085,18 +1085,22 @@ function mPhase(t,peek){const top=1,D=mNPc();const nA=r=>peek?(D.n[r]!=null?D.n[
   const T0=pos?up+top:top,pre=(u>=T0-0.8&&u<T0-0.4)?'a'+rep+'x':(u>=T0-0.4&&u<T0)?'a'+rep+'y':(pos?(pau>=0.6&&u>=up+top+neg+pau-0.35):(pau>=0.6&&u>=top+neg+pau-0.35&&u<top+neg+pau))?'b'+rep:'';
   return {rep,acc,neg,pau,up,u,pos,ph,num,frac,key,pre}}
 // SINCRONÍA: el sonido va por delante lo que tarda en salir (altavoz, cable o Bluetooth) y cada pitido se programa en su milisegundo exacto, no al refrescar la pantalla
-function mLatS(){let v=-1;try{const x=localStorage.getItem('emaxUiLat');if(x!==null&&x!==''&&!isNaN(+x))v=+x}catch(e){}if(v>=0)return Math.min(0.5,v/1000);try{if(AC){const a=(AC.outputLatency||0)+(AC.baseLatency||0);if(a>0&&a<0.6)return Math.min(0.4,a)}}catch(e){}return 0}
+function mReactS(){try{const r=+localStorage.getItem('emaxUiReact');return r>0?Math.min(0.3,r/1000):0}catch(e){return 0}}
+function mLatS(){return Math.min(0.7,mLatA()+mReactS())}
+function mLatA(){let v=-1;try{const x=localStorage.getItem('emaxUiLat');if(x!==null&&x!==''&&!isNaN(+x))v=+x}catch(e){}if(v>=0)return Math.min(0.5,v/1000);try{if(AC){const a=(AC.outputLatency||0)+(AC.baseLatency||0);if(a>0&&a<0.6)return Math.min(0.4,a)}}catch(e){}return 0}
 function buzzAt(p,at){if(at>0.005)setTimeout(()=>buzz(p),at*1000);else buzz(p)}
-let mSK='',mSP='',mST=null,mSTk=-1;
+let mSK='',mSP='',mST=null,mSTk=-1,mFGp=0,mFGx=0;
 function mSnd(t){try{if(mSTk!==(window._mSetTok||0)){mSTk=window._mSetTok||0;mSK='';mSP='';mST=null}
-  const L=mLatS(),ts=t+L+0.03;if(mST!=null&&ts<mST-0.001)mST=ts-0.0005;const lo=mST==null?ts:Math.max(mST,ts-0.6),at=x=>Math.max(0,x-L-t);
+  /* mira más adelante cuanto más tarda el móvil en refrescar (cámara, grabación, sensor): así cada pitido ya está programado antes del hueco */
+  {const nw=performance.now(),g=mFGp?nw-mFGp:16;mFGp=nw;mFGx=Math.max(g<1500?g:16,mFGx*0.985)}
+  const LA=Math.min(0.3,Math.max(0.03,mFGx/1000*1.25)),L=mLatS(),ts=t+L+LA;if(mST!=null&&ts<mST-0.001)mST=ts-0.0005;const lo=mST==null?ts:Math.max(mST,ts-0.6),at=x=>Math.max(0,x-L-t);
   if(ts<0){const n=Math.ceil(-ts),k='c'+n;if(k!==mSK){const a2=at(mST==null?ts:Math.max(lo,-n));if(mSK!==''||mST==null){if(n<=3){beep(880,0.12,0.9,'square',0,a2);buzzAt(60,a2)}else beep(660,0.07,0.5,'sine',0,a2)}mSK=k}mST=ts;return}
   const tg=mTarget(),S=mPhase(ts,true);if(tg>0&&S.rep>=tg){mST=ts;return}
   const edge=(fn,cur)=>{let a=lo,b=ts;if(fn(mPhase(a,true))===cur)return a;for(let i=0;i<14;i++){const m=(a+b)/2;if(fn(mPhase(m,true))===cur)b=m;else a=m}return b};
   if(S.pre&&S.pre!==mSP){mSP=S.pre;mSndPre(S.pre,at(edge(x=>x.pre,S.pre)))}
   if(S.key!==mSK){const b=mSK.startsWith('c')&&lo<0?Math.max(lo,0):edge(x=>x.key,S.key);mSK=S.key;mSndKey(S.key,S.pos,at(b))}
   mST=ts}catch(e){}}
-window.EMAX_beep=beep;window.EMAX_AC=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC};window.EMAX_lat=mLatS;
+window.EMAX_beep=beep;window._mDbg=()=>({T0:mT0,run:mRun,ph:x=>mPhase(x,true)});window.EMAX_AC=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC};window.EMAX_lat=mLatS;
 function mSndPre(pre,at){if(pre[0]==='a'){beep(pre.endsWith('y')?1250:1000,0.06,0.8,'square',0,at);buzzAt(25,at)}else beep(1000,0.04,0.5,'sine',0,at)}
 function mSndKey(key,pos,at){if(pos&&key==='u0'&&mPrepS)beep(1200,0.3,0.9,'square',0,at);
   if(key.startsWith('d'))beep(330,0.16,0.9,'square',0,at);
@@ -2923,17 +2927,17 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
     const R=S.R||0,thrL=Math.max(3,R*0.12),thrR=Math.max(3,(R||12)*0.1);
     // quieto en la salida: recoloca la referencia poco a poco (el móvil se mueve en el bolsillo)
     if(S.st==='start'){if(!cam&&Math.abs(th-S.prev)<0.15&&th<thrL)S.g0=S.g0.map((x,i)=>x+(S.g[i]-x)*0.03);
-      if(th>thrL){S.st='away';S.tAway=t;S.peak=th;S.fast=false;S.buf=[[t,th]];
+      if(th>thrL){S.st='away';S.tAway=t;S.m0a=mT0;S.peak=th;S.fast=false;S.buf=[[t,th]];
         if(!S.pos){try{if(window._BRON&&window._BRON())window._BRREL()}catch(e){}}}}
     else if(S.st==='away'){if(th>S.peak){S.peak=th;S.tPeak=t}
       if(!S.pos&&R&&!S.fast){const e=t-S.tAway;if(th/R>0.55&&th/R>e/S.neg+0.38){S.fast=true;beepFast();try{window.dispatchEvent(new Event('emax:fast'))}catch(e){}msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
-      if(th<S.peak-thrR&&S.peak>Math.max(6,R*0.5)){S.st='back';S.tBack0=t;
+      if(th<S.peak-thrR&&S.peak>Math.max(6,R*0.5)){S.st='back';S.tBack0=t;S.m0b=mT0;
         if(S.pos){try{window._UPMARK&&window._UPMARK()}catch(e){}try{if(window._BRON&&window._BRON())window._BRREL()}catch(e){}}}}
     else if(S.st==='back'){
       if(S.pos&&R&&!S.fast){const e=t-(S.tBack0||S.tPeak),pp=(S.peak-th)/S.peak;if(pp>0.55&&pp>e/S.neg+0.38){S.fast=true;beepFast();try{window.dispatchEvent(new Event('emax:fast'))}catch(e){}msg(L('¡FRENA! Baja más lento','SLOW DOWN! Lower slower'),1800);S.ev.push([+tm.toFixed(2),'fast'])}}
       if(th>S.peak){S.st='away';S.peak=th;S.tPeak=t}
       else if(th<thrL){const B=S.buf||[],P=S.peak,ip=B.findIndex(x=>x[0]>=S.tPeak);const cr=(arr,lv,up)=>{for(let i=1;i<arr.length;i++){const a=arr[i-1],b=arr[i];if(up?(a[1]<lv&&b[1]>=lv):(a[1]>lv&&b[1]<=lv)){const f=(lv-a[1])/((b[1]-a[1])||1);return a[0]+f*(b[0]-a[0])}}return null};const A1=B.slice(0,ip+1),B1=B.slice(Math.max(0,ip));const u15=cr(A1,P*0.2,true),u85=cr(A1,P*0.8,true),d85=cr(B1,P*0.8,false),d15=cr(B1,P*0.2,false)??t;const awayD=(u15!=null&&u85!=null)?(u85-u15)/0.6+0.3:S.tPeak-S.tAway,backD=(d85!=null)?(d15-d85)/0.6+0.3:t-S.tPeak;const ecc=S.pos?backD:awayD,con=S.pos?awayD:backD;
-        S.reps.push({ecc:+ecc.toFixed(2),con:+con.toFixed(2),rom:+S.peak.toFixed(1),fast:S.fast});
+        S.reps.push({ecc:+ecc.toFixed(2),con:+con.toFixed(2),rom:+S.peak.toFixed(1),fast:S.fast});try{syncRep(S.pos?(d85!=null?d85-0.2*(d15-d85)/0.6:S.tPeak):((u15!=null&&u85!=null)?u15-0.2*(u85-u15)/0.6:S.tAway),S.pos?S.m0b:S.m0a)}catch(e){}
         S.R=S.R?(S.R*2+S.peak)/3:S.peak;S.st='start';S.ev.push([+tm.toFixed(2),'rep']);
         if(!S.pos){try{window._UPMARK&&window._UPMARK()}catch(e){}}
         const r=S.reps[S.reps.length-1],mxR=Math.max(...S.reps.map(x=>x.rom)),corta=S.reps.length>=2&&r.rom<mxR*0.8;if(corta)r.short=true;msg(`📱 ${L('Rep','Rep')} ${S.reps.length} · ${L('negativa','eccentric')} ${fm(r.ecc)} s${r.ecc<Math.max(2.5,S.neg-1)?' ⚠️':' ✅'}${corta?' · '+L('⚠️ recorrido corto','⚠️ short range'):''}`,0)}}
@@ -3529,7 +3533,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
   setInterval(()=>{try{calUI()}catch(e){}},1500);
   // ---- empezar / parar con el metrónomo ----
   document.addEventListener('click',e=>{const go=e.target.closest&&e.target.closest('#mGo');if(!go)return;
-    if(!mRun){if(!on()||where(nm()).k==='no')return;if(g('emaxSensAlways','0')!=='1'&&calState(nm()).st==='ok'){msg(L('🎯 Calibrado: esta vez no hace falta grabar','🎯 Calibrated: no need to record this time'),2500);return}S.mode=where(nm()).m;S.run=true;try{qReset()}catch(e){}S.lastSet=window._mSetId||0;if(S.mode==='cam'){CM.a0=null;camStart();setTimeout(()=>{try{if(mRun&&(performance.now()-mT0)>-15000){mT0=performance.now()+15000;mPrepS=15}msg(L('⏱️ Tienes 15 s para colocarte delante de la cámara. Si aún no te veo, te espero.','⏱️ You have 15 s to get in front of the camera. If I can\'t see you yet, I\'ll wait.'),3500);try{window.EMAX_talk&&window.EMAX_talk(L('Tienes quince segundos para colocarte.','You have fifteen seconds to get in position.'))}catch(e){}}catch(e){}},0)}else listen();S.g0=null;S.st='start';S.reps=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
+    if(!mRun){if(!on()||where(nm()).k==='no')return;if(g('emaxSensAlways','0')!=='1'&&calState(nm()).st==='ok'){msg(L('🎯 Calibrado: esta vez no hace falta grabar','🎯 Calibrated: no need to record this time'),2500);return}S.mode=where(nm()).m;S.run=true;try{qReset()}catch(e){}S.lastSet=window._mSetId||0;if(S.mode==='cam'){CM.a0=null;camStart();setTimeout(()=>{try{if(mRun&&(performance.now()-mT0)>-15000){mT0=performance.now()+15000;mPrepS=15}msg(L('⏱️ Tienes 15 s para colocarte delante de la cámara. Si aún no te veo, te espero.','⏱️ You have 15 s to get in front of the camera. If I can\'t see you yet, I\'ll wait.'),3500);try{window.EMAX_talk&&window.EMAX_talk(L('Tienes quince segundos para colocarte.','You have fifteen seconds to get in position.'))}catch(e){}}catch(e){}},0)}else listen();S.g0=null;S.st='start';S.reps=[];S.sync=[];S.log=[];S.ev=[];S.peak=0;S.prev=0;S.pos=!!mPos();S.neg=+$('mNeg').value||4;S.R=+(gj('emaxSensR')[nm().toLowerCase()]||0);S.n0=S.n;
       msg(L('📱 Sensor midiendo','📱 Sensor measuring'),0);setTimeout(()=>{if(S.run&&S.mode==='imu'&&S.n===S.n0)msg(L('📱 No llega señal del sensor: el metrónomo sigue normal','📱 No sensor signal: the metronome works as usual'),0)},2500)}
     else if(S.run){S.run=false;fin();if(S.mode==='cam')setTimeout(camStop,400)}},true);
   // anti-bolsillo: con el sensor midiendo hay que tocar dos veces para parar
@@ -3546,11 +3550,30 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
       (r.length>=3?` · ${L('subidas','lifts')} ${fm(r[0].con)} → ${fm(r[r.length-1].con)} s`:'')+cmp;
     const bT=CM.blkT||0,bN=CM.blkN||0;if(bN&&bT>=0.3&&!(Q.relock&&bN<=Q.relock))line+=` · 👤 ${bN} ${L(bN>1?'veces':'vez','×')} ${L('alguien se cruzó','someone crossed')} (${fm(bT)} s ${L('sin verte','unseen')})`+(bT>1?L(': esta serie no cuenta para calibrar',': this set won\'t count for calibration'):'');
     const TUT=r.reduce((a,x)=>a+(+x.ecc||0)+(+x.con||0),0);if(r.length)line+=' · ⏱️ '+L('Tiempo bajo tensión','Time under tension')+' '+Math.round(TUT)+' s';
-    if(QQ.line)line+=' · '+QQ.line;
+    if(QQ.line)line+=' · '+QQ.line;try{line+=syncLine(!(bT>1)&&!QQ.bad)}catch(e){}
     if(!(bT>1)&&!QQ.bad)try{bodyLearn()}catch(e){}
     if(r.length>=3&&!(bT>1)&&!QQ.bad)try{calAdd(n,1);const cu=(window._seq||[])[typeof AR!=='undefined'?AR.i:0];if(!cu||cu.e)cal2Add(nm())}catch(e){}
     try{const h=gj('emaxSensHist');(h[n]=h[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),n:r.length,ecc:+avg.toFixed(2),bad,neg:S.neg,short,tut:Math.round(TUT)});h[n]=h[n].slice(-30);sv('emaxSensHist',JSON.stringify(h))}catch(e){}
     msg('',0);setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.innerHTML.includes('📱 '+L('Sensor','Sensor')))el.insertAdjacentHTML('beforeend','<br>'+line)})},90)}
+
+  // ================= 🎯 SINCRONÍA PERSONA ↔ METRÓNOMO (sensor o cámara) =================
+  // retraso propio de cada medidor: el sensor suaviza ~0,08 s; la cámara tarda en entregar la imagen + detector + suavizado ~0,15 s
+  function syncRep(on,m0){if(!(on>0)||!S.sync)return;const lag=S.mode==='cam'?0.15:0.08,x=on-lag-(m0!=null?m0:mT0)/1000;if(!(x>0))return;
+    let best=null;for(let y=Math.max(0,x-1.6),prev=mPhase(Math.max(0,x-1.61),true).key;y<=x+1.6;y+=0.01){const k=mPhase(y,true).key;if(k!==prev&&/^d\d+-1$/.test(k)){if(best==null||Math.abs(x-y)<Math.abs(x-best))best=y}prev=k}
+    if(best!=null&&Math.abs(x-best)<1.2)S.sync.push(+(x-best).toFixed(3))}
+  const sMed=a=>{const b=a.slice().sort((x,y)=>x-y);return b.length?b[b.length>>1]:0},s1=v=>(Math.round(Math.abs(v)*10)/10).toLocaleString(window.EMAX_EN?'en':'es-ES',{minimumFractionDigits:1});
+  function syncLine(ok){const a=(S.sync||[]).slice(1);if(a.length<2)return'';const m=sMed(a),sp=sMed(a.map(v=>Math.abs(v-m)));
+    let t;if(Math.abs(m)<0.12)t=L('🎯 Sincronía: bajas a tiempo con el pitido','🎯 Sync: you lower right on the beep');else if(m>0)t=L('🎯 Sincronía: empiezas a bajar '+s1(m)+' s tarde respecto al pitido','🎯 Sync: you start lowering '+s1(m)+' s after the beep');else t=L('🎯 Sincronía: te adelantas '+s1(m)+' s al pitido','🎯 Sync: you start '+s1(m)+' s before the beep');
+    t+=sp<=0.08?L(' (muy constante)',' (very steady)'):sp<=0.18?L(' (constante)',' (steady)'):L(' (irregular: escucha los avisos de antes de bajar)',' (uneven: listen to the cues before lowering)');
+    let h=[];try{h=JSON.parse(localStorage.getItem('emaxSyncH')||'[]');if(!Array.isArray(h))h=[]}catch(e){}
+    if(ok){h.push({d:new Date().toISOString().slice(0,10),m:+m.toFixed(3),sp:+sp.toFixed(3),n:a.length,md:S.mode,r:Math.round(mReactS()*1000)});h=h.slice(-20);try{localStorage.setItem('emaxSyncH',JSON.stringify(h))}catch(e){}}
+    // ¿siempre igual de tarde (o de pronto)? → propón ajustar el aviso a esta persona
+    const u=h.slice(-3);if(u.length===3&&u.every(x=>x.sp<=0.2&&x.n>=2)){const mm=sMed(u.map(x=>x.m)),cur=mReactS();
+      if(u.every(x=>x.m>0.12)){const nv=Math.min(300,Math.round((cur+mm)*1000/10)*10);if(nv>Math.round(cur*1000))t+=` <button type="button" class="chip" data-syncfix="${nv}" style="margin-left:4px">${L('🎯 Adelantar el aviso '+s1(nv/1000)+' s','🎯 Cue '+s1(nv/1000)+' s earlier')}</button>`}
+      else if(cur>0&&u.every(x=>x.m<-0.12)){const nv=Math.max(0,Math.round((cur+mm)*1000/10)*10);t+=` <button type="button" class="chip" data-syncfix="${nv}" style="margin-left:4px">${nv?L('🎯 Aviso menos adelantado ('+s1(nv/1000)+' s)','🎯 Less early cue ('+s1(nv/1000)+' s)'):L('🎯 Quitar el adelanto del aviso','🎯 Remove the early cue')}</button>`}}
+    return ' · '+t}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-syncfix]');if(!b)return;const v=+b.dataset.syncfix||0;try{if(v>0)localStorage.setItem('emaxUiReact',String(v));else localStorage.removeItem('emaxUiReact')}catch(x){}
+    b.outerHTML='<b>'+(v>0?L('✓ El aviso sale '+s1(v/1000)+' s antes para ti','✓ The cue now comes '+s1(v/1000)+' s earlier for you'):L('✓ Aviso sin adelanto','✓ Cue without lead'))+'</b>';try{window.dispatchEvent(new Event('emax:lat'))}catch(x){}});
   // ================= 🛡️ SENSOR A PRUEBA DE GYM: bolsillo suelto, andar, pantalla apagada, móvil que se cae, poca luz, trípode movido, máquina que tapa, repes raras =================
   const Q={};function qReset(){Object.assign(Q,{gap:0,drop:0,jit:0,jn:0,ign:0,relock:0,miss:0,dark:0,slow:0,walk:0,lastT:0,v:0,z:0,still:0,gm:Q.gm||0,gs:null,said:{},t0:performance.now(),nRep:0})}qReset();
   const QS=(k,t,ms)=>{if(Q.said[k])return;Q.said[k]=1;msg(t,ms||3500);try{window.EMAX_talk&&window.EMAX_talk(t.replace(/^[^A-Za-zÁÉÍÓÚáéíóúÑñ¿¡]+/,''))}catch(e){}};
@@ -5386,7 +5409,7 @@ B.addEventListener('click',ev=>{try{const w=parseFloat(String((document.getEleme
   const get=()=>{try{return localStorage.getItem('emaxUiLat')}catch(e){return null}},put=v=>{try{if(v===null)localStorage.removeItem('emaxUiLat');else localStorage.setItem('emaxUiLat',String(v))}catch(e){}};
   function draw(){const v=get();let o=[...sel.options].find(x=>x.value===(v===null?'':v));if(!o&&v!==null){o=document.createElement('option');o.value=v;o.dataset.c=1;sel.insertBefore(o,sel.querySelector('option[value=cal]'))}
     [...sel.options].forEach(x=>{if(x.dataset.c){x.textContent=(EN()?'Measured: ':'Medido: ')+x.value+' ms'}});sel.value=v===null?'':v;
-    let a=0;try{a=Math.round(window.EMAX_lat()*1000)}catch(e){}$('mLatH').textContent=(EN()?'The sound is sent ':'El sonido sale ')+a+' ms '+(EN()?'early so you hear it exactly when each phase starts.':'antes para que lo oigas justo cuando empieza cada fase.')}
+    let a=0;try{a=Math.round(window.EMAX_lat()*1000)}catch(e){}let r=0;try{r=+localStorage.getItem('emaxUiReact')||0}catch(e){}$('mLatH').innerHTML=(EN()?'The sound is sent ':'El sonido sale ')+a+' ms '+(EN()?'early so you hear it exactly when each phase starts.':'antes para que lo oigas justo cuando empieza cada fase.')+(r>0?(EN()?' Includes '+r+' ms of personal lead (from your sensor/camera sets). ':' Incluye '+r+' ms de adelanto personal (medido con tu sensor o cámara). ')+'<button type="button" class="chip" id="mReactX">'+(EN()?'Remove':'Quitar')+'</button>':'');const rx=$('mReactX');if(rx)rx.onclick=()=>{try{localStorage.removeItem('emaxUiReact')}catch(e){}draw()}}
   sel.addEventListener('change',()=>{if(sel.value==='cal'){cal();return}put(sel.value===''?null:+sel.value);draw()});
   function cal(){sel.value=get()===null?'':get();const o=document.createElement('div');o.id='mLatCal';o.style.cssText='position:fixed;inset:0;z-index:120;background:#121212;color:#f0ece4;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Inter,system-ui,sans-serif';
     o.innerHTML='<div style="font:400 26px Anton,Impact,sans-serif;letter-spacing:1px;color:#c9a24a">'+(EN()?'TAP TO THE BEAT':'TOCA AL RITMO')+'</div><p style="color:#a39d90;max-width:320px">'+(EN()?'Put on the headphones you train with. Tap the circle exactly with each beep (16 beeps).':'Ponte los auriculares con los que entrenas. Toca el círculo justo con cada pitido (16 pitidos).')+'</p><button type="button" id="mLatTap" style="width:210px;height:210px;border-radius:50%;border:3px solid #c9a24a;background:#1b1b1b;color:#c9a24a;font:700 22px Inter,system-ui,sans-serif;touch-action:manipulation">'+(EN()?'Start':'Empezar')+'</button><p id="mLatMsg" style="min-height:40px;color:#f0ece4"></p><button type="button" id="mLatX" style="border:1px solid #3a352c;background:transparent;color:#a39d90;border-radius:10px;min-height:44px;padding:0 18px">'+(EN()?'Close':'Cerrar')+'</button>';
@@ -5401,7 +5424,7 @@ B.addEventListener('click',ev=>{try{const w=parseFloat(String((document.getEleme
       if(d.length<6){msg.textContent=EN()?'Not enough taps. Try again.':'Pocos toques. Prueba otra vez.';run=false;taps=[];btn.textContent=EN()?'Start':'Empezar';return}
       d.sort((a,b)=>a-b);const med=d[d.length>>1];let ms=Math.round(Math.min(500,Math.max(0,med*1000+30))/10)*10;put(ms);
       msg.textContent=(EN()?'✓ Measured delay: ':'✓ Retraso medido: ')+ms+' ms'+(EN()?'. Saved for this phone.':'. Guardado en este móvil.');btn.textContent='✓';setTimeout(close,2200)}}
-  draw();setTimeout(draw,1500);document.addEventListener('visibilitychange',draw);try{$('mGo').addEventListener('click',()=>setTimeout(draw,400))}catch(e){}})();
+  draw();setTimeout(draw,1500);document.addEventListener('visibilitychange',draw);window.addEventListener('emax:lat',draw);try{$('mGo').addEventListener('click',()=>setTimeout(draw,400))}catch(e){}})();
 </script>
 <script>/* 📲 Invitar a instalar la app (solo en la web, no sale si ya está instalada) */
 (function(){

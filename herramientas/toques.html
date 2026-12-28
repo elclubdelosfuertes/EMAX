@@ -1,0 +1,63 @@
+<!-- Toques: el check-in y las repeticiones se rellenan con botones, sin arrastrar barras ni sacar el teclado. Los campos de siempre siguen debajo y son los que se guardan. -->
+<style>
+.tqG{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.tqG button{min-height:44px;padding:2px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+.tqG button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+.tqP{grid-template-columns:1fr 1fr}.tqP button{font-size:14px;font-weight:600}
+.tqW{color:var(--soft);font-weight:400}
+.tqH{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;margin:0!important}
+label:has(>.tqH){position:relative}
+label.tqN>input[type=range]{display:none}
+#tqS button{font-size:15px}
+body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
+@media(max-width:350px){.nav button{font-size:11px!important}.nav button span{white-space:nowrap}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},en=function(){return !!window.EMAX_EN},L=function(a,b){return en()?b:a};
+  var W={ckQ:[['fatal','mal','normal','bien','genial'],['awful','poor','OK','good','great']],ckE:[['por los suelos','poca','normal','buena','a tope'],['drained','low','normal','good','full']],
+    ckS:[['nada','poco','normal','bastante','muchísimo'],['none','a little','normal','quite a lot','very high']],ckA:[['nada','pocas','normal','bastantes','muchísimas'],['none','a little','some','quite sore','very sore']]};
+  function fire(e,v){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}
+  function txt(e,t){if(e.textContent!==t)e.textContent=t}
+  // ---- del 1 al 5, de un toque ----
+  function five(id){var r=$(id),v=$(id+'v');if(!r||!v)return;var g=document.createElement('div');g.className='tqG';g.setAttribute('data-notr','');g.setAttribute('role','group');
+    for(var i=1;i<6;i++){var b=document.createElement('button');b.type='button';b.dataset.v=i;b.textContent=i;g.appendChild(b)}
+    var w=document.createElement('span');w.className='tqW';w.setAttribute('data-notr','');v.parentElement.appendChild(w);
+    r.classList.add('tqH');r.tabIndex=-1;r.setAttribute('aria-hidden','true');r.closest('label').insertAdjacentElement('beforeend',g);
+    function draw(){var T=W[id][en()?1:0];txt(w,' · '+T[r.value-1]);[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===r.value);b.setAttribute('aria-label',b.dataset.v+' · '+T[b.dataset.v-1])})}
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();fire(r,b.dataset.v);draw()});
+    r.addEventListener('input',draw);new MutationObserver(draw).observe(v,{childList:true,characterData:true,subtree:true});draw();D.push(draw)}
+  // ---- dolor: casi siempre es «nada»; la barra solo sale si algo molesta ----
+  function pain(id){var r=$(id),v=$(id+'V');if(!r||!v)return;var l=r.closest('label'),g=document.createElement('div'),yes=false;g.className='tqG tqP';g.setAttribute('data-notr','');g.innerHTML='<button type="button"></button><button type="button"></button>';l.insertBefore(g,r);
+    function draw(){var o=yes||+r.value>0;txt(g.children[0],L('👍 Nada','👍 None'));txt(g.children[1],L('Sí, algo me molesta','Yes, something hurts'));g.children[0].setAttribute('aria-pressed',!o);g.children[1].setAttribute('aria-pressed',o);l.classList.toggle('tqN',!o)}
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();yes=b===g.children[1];if(yes?+r.value===0:true)fire(r,yes?3:0);draw()});
+    r.addEventListener('input',draw);new MutationObserver(function(){if(+r.value===0)yes=false;draw()}).observe(v,{childList:true,characterData:true,subtree:true});draw();D.push(draw)}
+  // ---- horas de sueño: un toque, o escribirlas si no son justas ----
+  function sleep(){var s=$('ckSleep');if(!s)return;var g=document.createElement('div');g.id='tqS';g.className='tqG';g.setAttribute('data-notr','');g.setAttribute('role','group');g.style.marginTop='0';
+    g.innerHTML=[5,6,7,8,9].map(function(h){return '<button type="button" data-v="'+h+'">'+h+' h</button>'}).join('');(s.closest('.row2')||s.closest('label')).insertAdjacentElement('afterend',g);
+    function draw(){s.placeholder=L('Ej. 7,5','E.g. 7.5');g.setAttribute('aria-label',L('Horas de sueño','Hours of sleep'));[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',parseFloat(String(s.value).replace(',','.'))===+b.dataset.v)})}
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;s.blur();fire(s,b.dataset.v);draw()});s.addEventListener('input',draw);
+    // «Hacerlo» deja el cursor aquí: que no salte el teclado encima de los botones; al tocar el campo sí sale
+    s.inputMode='none';s.addEventListener('pointerdown',function(){s.inputMode='decimal'});s.addEventListener('blur',function(){s.inputMode='none'});$('ckSave').addEventListener('click',function(){setTimeout(draw,50)});draw();D.push(draw)}
+  // ---- repeticiones en «Registrar toda la sesión»: al tocar la casilla salen los números ----
+  var box=null,cur=null;
+  function shut(){if(box)box.remove();box=null;cur=null}
+  function top(nm){try{if(document.getElementById('btTec')){var s=rutEj().find(function(y){return y.name===nm})||{};return PH[s.ph||$('ph').value].hi||10}}catch(e){return 10}return 6}
+  function isR(e){return e&&e.matches&&e.matches('#btList input[data-k^="r"]')}
+  function open(i){if(cur===i)return;shut();cur=i;var R=i.closest('.btR'),a=Math.max(1,top(R.dataset.n)-6),h='';for(var n=a;n<a+9;n++)h+='<button type="button" data-v="'+n+'">'+n+'</button>';
+    box=document.createElement('div');box.className='tqG';box.setAttribute('data-notr','');box.setAttribute('role','group');box.setAttribute('aria-label',L('Repeticiones','Reps'));box.innerHTML=h+'<button type="button" data-v="k" aria-label="'+L('Escribir otro número','Type another number')+'">⌨️</button>';
+    [].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===i.value)});
+    box.addEventListener('pointerdown',function(e){e.preventDefault()});box.addEventListener('mousedown',function(e){e.preventDefault()});
+    box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!cur)return;var c=cur;if(b.dataset.v==='k'){shut();c.inputMode='numeric';c.dataset.tk='1';c.blur();c.focus();return}
+      fire(c,b.dataset.v);var A=[].slice.call(R.querySelectorAll('input[data-k^="r"]')),nx=A.slice(A.indexOf(c)+1).find(function(x){return x.value===''});if(nx){nx.focus();open(nx)}else{shut();c.blur()}});
+    i.closest('.btG').insertAdjacentElement('afterend',box)}
+  function prep(){[].forEach.call(document.querySelectorAll('#btList input[data-k^="r"]'),function(i){i.inputMode='none'});if(box&&!box.isConnected)shut()}
+  function reps(){var l=$('btList');if(!l)return;l.addEventListener('focusin',function(e){if(isR(e.target)){if(!e.target.dataset.tk)open(e.target)}else if(!e.target.closest('.tqG'))shut()});
+    l.addEventListener('focusout',function(e){if(isR(e.target)&&e.target.dataset.tk){var t=e.target;setTimeout(function(){if(document.activeElement!==t){delete t.dataset.tk;t.inputMode='none'}},0)}});
+    l.addEventListener('input',function(e){if(box&&e.target===cur)[].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===cur.value)})});
+    document.addEventListener('pointerdown',function(e){if(box&&!e.target.closest('.tqG')&&!isR(e.target))shut()});
+    new MutationObserver(prep).observe(l,{childList:true});prep()}
+  var D=[];['ckQ','ckE','ckS','ckA'].forEach(five);['btPain','lPain'].forEach(pain);sleep();reps();
+  function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>

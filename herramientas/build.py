@@ -75,6 +75,8 @@ def build(src,dst,name,short,shim,label):
     s=s.replace(LOCK_OLD,LOCK_NEW).replace(HINT_OLD,HINT_NEW)
     # en la web los datos no se borran: recordatorio de copia solo cada 30 días y más suave
     s=s.replace("show=L>=3&&days>=7","show=L>=3&&days>=30")
+    # traductor al inglés: un texto con salto de línea lo atascaba y dejaba en español todo lo que venía detrás
+    s=s.replace('if(!m)return null;const c=m[3];if(!c)return null;let r=core(c)','const c=m[3];if(!c)return null;let r=core(c)').replace('const c=m[3];if(!c)return null;let r=core(c)','if(!m)return null;const c=m[3];if(!c)return null;let r=core(c)')
     s=s.replace("Tus entrenos solo están en este móvil. Si se borra el navegador, se pierden. Haz la copia y guárdala en tu WhatsApp: 10 segundos.","Por si cambias de móvil: haz una copia de vez en cuando y guárdala en tus Notas (Historial → Hacer copia → Copiar entera).")
     i=s.index('<head>')+6
     s=s[:i]+'\n'+(SHIM if shim else '')+head(name,short)+s[i:]

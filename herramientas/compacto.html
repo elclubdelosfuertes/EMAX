@@ -64,7 +64,7 @@ body[data-v=sala] #fotoRem,body[data-v=reg] #fotoRem,body[data-v=hist] #fotoRem,
     var f=$('fotoRem');if(f){var b=f.querySelector('b');if(!f.dataset.k)f.dataset.k=/semana|week/.test(b.textContent)?'s':'p';
       put(b,f.dataset.k==='s'?(en?"📸 This week's progress photo":'📸 Toca tu foto de esta semana'):(en?'📸 Take your first progress photo':'📸 Hazte tu primera foto de progreso'));put($('fotoRemGo'),en?'Take it':'Hacerla');put(f.querySelector('.hint'),en?"10 seconds. In a few weeks you'll be glad you have it.":'10 segundos. En unas semanas te alegrarás de tenerla.')}
     var k=$('bkCard'),row=k&&k.querySelector(':scope>.row2');if(row){var w=$('bkMas');if(!w){w=document.createElement('button');w.type='button';w.id='bkMas';w.onclick=function(){k.classList.toggle('ver');rest()};row.insertAdjacentElement('afterend',w)}
-      put(w,en?'📂 Restore or save as a file':'📂 Recuperar o guardar como archivo');w.setAttribute('aria-expanded',k.classList.contains('ver'))}
+      put(w,en?'📂 Restore a backup and other options':'📂 Recuperar copia y otras opciones');w.setAttribute('aria-expanded',k.classList.contains('ver'))}
     var c=$('enCard');if(c){var m=$('enMore');if(!m||m.previousElementSibling!==c){if(m)m.remove();m=document.createElement('button');m.type='button';m.id='enMore';m.onclick=function(){$('enCard').classList.toggle('ver');rest()};c.insertAdjacentElement('afterend',m)}
       var o=c.classList.contains('ver');put(m,(en?'How is it worked out? ':'¿Cómo se calcula? ')+(o?'▴':'▾'));m.setAttribute('aria-expanded',o)}}
   var d0=draw;draw=function(){d0();try{rest()}catch(e){}};

@@ -1,4 +1,4 @@
-import json,os,sys,time
+import json,os,re,sys,time
 BUILD=time.strftime('%Y%m%d%H%M%S')
 from PIL import Image,ImageDraw,ImageFont
 SRC=sys.argv[1] if len(sys.argv)>1 else '.';OUT=sys.argv[2] if len(sys.argv)>2 else '.'
@@ -62,17 +62,20 @@ def head(name,short):
 (function(){{var B='{BUILD}';function chk(){{try{{fetch(location.pathname+'?chk='+Date.now(),{{cache:'no-store'}}).then(function(r){{return r.text()}}).then(function(t){{var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){{var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}}}).catch(function(){{}})}}catch(e){{}}}}
 window.addEventListener('load',function(){{setTimeout(chk,1500)}});document.addEventListener('visibilitychange',function(){{if(!document.hidden)chk()}})}})();</script>"""
-LOCK_OLD="const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);"
-LOCK_NEW="""const go=()=>{const v=document.getElementById('emaxCode').value,p=parse(v);
-    {const m=String(v).match(/EMAXCOPIA1:([A-Za-z0-9+\\/=]+)/);if(m){try{const s=atob(m[1]),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const o=JSON.parse(new TextDecoder().decode(b));
-      if(!o||!o.data)throw 0;if(o.app&&o.app!==document.title){document.getElementById('emaxErr').textContent='Esa copia es de «'+o.app+'». Ábrela en su app.';return}
-      Object.entries(o.data).forEach(([k,x])=>{try{localStorage.setItem(k,x)}catch(e){}});location.reload()}catch(e){document.getElementById('emaxErr').textContent='La copia está incompleta. Copia el mensaje entero.'}return}}"""
-HINT_OLD="'<p id=\"emaxErr\""
-HINT_NEW="'<p style=\"color:#a39d90;font-size:13px;margin:8px 0 0\">¿Vienes de la app antigua? Pega aquí tu copia (EMAXCOPIA1…) y recuperas todo.</p><p id=\"emaxErr\""
+RAIZ=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def marca(s):
+    m=re.search(r'emax-fuente (\d+)',s);return int(m.group(1)) if m else 0
+def comprueba(src,dst):
+    """La web lleva cambios que los artefactos y Drive no tienen: nunca publicar encima una fuente más vieja."""
+    pub=os.path.join(RAIZ,dst,'index.html')
+    if not os.path.exists(pub):return
+    a=marca(open(os.path.join(SRC,src),encoding='utf-8').read());b=marca(open(pub,encoding='utf-8').read())
+    if a<b:sys.exit(f"""ALTO: {src} es más vieja que la web publicada (emax-fuente {a} < {b}). No se ha cambiado nada.
+Publicarla borraría mejoras que los clientes ya tienen (dolor, peso corporal, cambio de móvil, subidas de peso...).
+Haz esto: python3 herramientas/fuente.py CARPETA   -> saca app.html y base.html de la web actual.
+Mete ahí tus mejoras de la semana, vuelve a ejecutar build.py con esa CARPETA y sube esas mismas versiones a los artefactos y a Drive.""")
 def build(src,dst,name,short,shim,label):
     s=open(os.path.join(SRC,src)).read()
-    assert s.count(LOCK_OLD)==1 and s.count(HINT_OLD)==1
-    s=s.replace(LOCK_OLD,LOCK_NEW).replace(HINT_OLD,HINT_NEW)
     # en la web los datos no se borran: recordatorio de copia solo cada 30 días y más suave
     s=s.replace("show=L>=3&&days>=7","show=L>=3&&days>=30")
     # traductor al inglés: un texto con salto de línea lo atascaba y dejaba en español todo lo que venía detrás
@@ -97,6 +100,7 @@ def icon(sz,label):
         w=sz*.045;x=sz*.40+k*sz*.0625;d.rectangle([x,sz*.43-sz*h,x+w,sz*.43],fill=G)
     d.text((sz/2,sz*.54),'EMAX',font=f,fill=(240,236,228),anchor='mm');d.text((sz/2,sz*.67),label,font=f2,fill=G,anchor='mm')
     return im
+comprueba('app.html','app');comprueba('base.html','base')
 build('app.html','app','EMAX App · Dosis Máxima','EMAX',False,'DOSIS MÁXIMA')
 build('base.html','base','EMAX Base','EMAX Base',True,'BASE')
 open(os.path.join(OUT,'.nojekyll'),'w').write('')

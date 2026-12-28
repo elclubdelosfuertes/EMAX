@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261228063215">
+<meta name="emax-build" content="20261228090350">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261228063215';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261228090350';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -1024,7 +1024,7 @@ const FL=document.createElement('div');FL.setAttribute('aria-hidden','true');FL.
 const FC={d:'#c9a24a',p:'#ffffff',u:'#3fbf6a',t:'#555555'};
 function flash(k){if(k==='off'){FL.style.opacity='0';return}FL.style.transition='none';FL.style.background=FC[k];FL.style.opacity=k==='t'?'0.15':'0.45';requestAnimationFrame(()=>{FL.style.transition='opacity .45s ease-out';FL.style.opacity='0'});}
 let AC=null;
-function beep(f,d=0.12,v=0.35,ty='sine',f2,at){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const T=AC.currentTime+(at>0?Math.min(at,2):0),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);o.type=ty||'sine';g.gain.setValueAtTime(0.0001,0);g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(0.001,T+d);o.connect(g).connect(AC.destination);o.start(T);o.stop(T+d+0.02)}catch(e){}}
+function beep(f,d=0.12,v=0.35,ty='sine',f2,at){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const T=AC.currentTime+(at>0?Math.min(at,2):0),o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.frequency.setValueAtTime(f,T);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T+d);o.type=ty||'sine';g.gain.setValueAtTime(0.0001,0);g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(0.001,T+d);o.connect(g).connect(AC.destination);o.start(T);o.stop(T+d+0.02);if(window._mCollect)window._mCollect.push(o);return o}catch(e){}}
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 // mantener la pantalla encendida mientras corre el metrónomo o el descanso
 let WL=null,WV=null,wantAwake=false;
@@ -1045,9 +1045,8 @@ function mNPc(){const k=window._mSetTok||0;if(window._mNPk!==k||!window._mNP){wi
 function mNegAt(r){const c=mNPc();if(c.n[r]==null)c.n[r]=+$('mNeg').value||4;return c.n[r]}
 function mPauAt(r){const c=mNPc();if(c.p[r]==null)c.p[r]=+$('mPause').value;return c.p[r]}
 // LEY: ajustable siempre. Si cambias la negativa o la pausa y en esta repetición aún no ha empezado esa fase, se aplica ya (no a la siguiente)
-['mNeg','mPause'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>{try{if(!mRun||mCtl)return;const t=(performance.now()-mT0)/1000;if(t<0)return;const D=mNPc(),top=1;let acc=0,rep=0;
-  while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+mNegAt(rep)+mPauAt(rep)+upDur(rep);if(t<acc+c)break;if(D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}
-  const u=t-acc,pos=mPos(),sN=pos?upDur(rep)+top:top,sP=sN+mNegAt(rep);
+['mNeg','mPause'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',()=>{try{if(!mRun||mCtl)return;const t=(performance.now()-mT0)/1000;if(t<0)return;const D=mNPc(),top=1,P=mPhase(t,false),rep=P.rep;
+  const u=P.u,pos=P.pos,sN=pos?P.up+top:top,sP=sN+mNegAt(rep);
   if(id==='mNeg'&&u<sN)D.n[rep]=+$('mNeg').value||4;if(id==='mPause'&&u<sP)D.p[rep]=+$('mPause').value}catch(e){}})});
 try{const v=localStorage.getItem('emaxPrep');if(v!==null&&$('mPrep').querySelector('option[value="'+v+'"]'))$('mPrep').value=v}catch(e){}
 try{const v=localStorage.getItem('emaxUp');if(v&&$('mUp').querySelector('option[value="'+v+'"]'))$('mUp').value=v}catch(e){}
@@ -1064,7 +1063,25 @@ function mCtlTick(){const x=Math.floor((performance.now()-mCtlT0)/1000);if(x>=3&
 function mTutFor(n){let a=0;const D=mNPc();for(let k=0;k<n;k++)a+=D.c[k]!=null?D.c[k]:1+mNegAt(k)+mPauAt(k)+upDur(k);return Math.max(0,a-1)}
 window._tutAdj=function(n,rng){const t=mTutFor(n);[$('mSum'),$('rSum')].forEach(el=>{if(!el||el.hidden)return;const p=el.innerHTML.split('<br>');if(p.length<2)return;
   p[1]=`${n} repeticiones · <b>${mFmt(t)}</b> bajo tensión${n?' · '+(Math.round(t/n*10)/10).toString().replace('.',',')+' s por repetición':''} <span class="hint">(ajustado a tus reps)</span>`;if(rng&&p.length>2){const m=String(rng).match(/\d+/g)||[],lo=+m[0],hi=+m[m.length-1];p[2]=n>=lo?`✅ <b>Válida:</b> ${n} repeticiones (rango ${rng})`:`⚠️ <b>${n} de ${hi}:</b> si no llegabas con buena técnica, hoy la carga te queda grande.`}el.innerHTML=p.join('<br>')})};
-function upDur(rep){const v=$('mUp')?$('mUp').value:'1';if(v!=='prog')return +v||1;return Math.min(3,1.5+Math.max(0,rep-2)*0.5)}
+// ⏱️ SUBIDA REALISTA según lo cerca que estés del fallo (estudios de pérdida de velocidad: la velocidad cae casi en línea recta con el % de repes hechas, R² 0,93–0,97; en el fallo se pierde ~60 % en pierna compuesta, ~75 % en empujes y tirones de tren superior, ~65 % en aislamiento; la duración de la subida es la inversa de la velocidad → se alarga cada vez más rápido al final)
+// aproximaciones: lejos del fallo (~45 % de lo posible) → casi igual de rápidas; efectivas: DM llega al fallo en la última del rango, la Base se queda a ~2 de reserva; cada efectiva siguiente sale un poco más cansada
+// carga ↔ velocidad media de la 1.ª repe (perfiles generales: sentadilla y press de banca, González-Badillo y Sánchez-Medina); la última repe antes del fallo sale a la velocidad mínima (~0,32 m/s pierna, ~0,17 m/s banca)
+const UPV={low:[[100,.32],[90,.47],[80,.63],[70,.79],[60,.95],[50,1.1]],up:[[100,.17],[90,.37],[80,.55],[70,.71],[60,.87],[50,1.0]]};
+function upV(t,pc){const T=UPV[t];pc=Math.max(50,Math.min(100,pc));for(let i=0;i<T.length-1;i++){const[a,va]=T[i],[b,vb]=T[i+1];if(pc<=a&&pc>=b)return vb+(va-vb)*(pc-b)/(a-b)}return T[T.length-1][1]}
+function upCore(rep,base){try{const n=String(($('name')&&$('name').value)||'').split('·').pop();
+  const iso=/curl|extensi[oó]n|elevaci|raise|apertura|fly|contractor|cruce|abductor|aductor|gemelo|calf|patada|face pull|pullover|crunch|kickback|cable cross/i.test(n),
+    low=!iso&&/sentadilla|squat|prensa|hack|p[eé]ndulo|zancada|b[uú]lgara|lunge|peso muerto|deadlift|rumano|hip thrust|belt|buenos d|sissy|leg press|step ?up|good morning/i.test(n);
+  const q=window._seq||[],ai=typeof AR!=='undefined'?AR.i:0,cur=q[ai]||null,eff=!cur||!!cur.e,DMx=typeof PH==='undefined';
+  let ei=0;for(let j=0;j<ai&&j<q.length;j++)if(q[j]&&q[j].e)ei++;
+  const tg=Math.max(1,(typeof mTarget==='function'?mTarget():0)||(eff?8:5));
+  // % del máximo: efectivas al fallo en la última del rango (DM) o a ~2 de reserva (Base); aproximaciones ~65 %, lejos del fallo
+  const rm=eff?(DMx?tg:tg+2):0,pc=eff?100-2.5*(rm-1):65;
+  const one=t=>{const v1=upV(t,pc),vm=UPV[t][0][1],ROM=t==='low'?0.65:0.45,VLf=Math.max(0,1-vm/v1),VLe=eff?VLf*(tg/rm):0.2;return[ROM/v1,VLe]};
+  let b0,VL;if(iso){const a=one('low'),c=one('up');b0=(a[0]+c[0])/2*1.1;VL=(a[1]+c[1])/2}else[b0,VL]=one(low?'low':'up');
+  const b=b0*(base>0?Math.max(0.6,Math.min(1.8,base)):1)*(1+0.05*Math.min(3,eff?ei:0)),p=tg>1?Math.min(1,Math.max(0,rep)/(tg-1)):0;
+  return Math.min(4.2,b/(1-VL*p))}catch(e){return null}}
+window.EMAX_upCore=upCore;
+function upDur(rep){const v=$('mUp')?$('mUp').value:'1';if(v!=='prog')return +v||1;const c=upCore(rep,null);if(c>0)return Math.min(4.5,c+0.3);return Math.min(3,1.5+Math.max(0,rep-2)*0.5)}
 // ¿el ejercicio empieza subiendo (curl, remo, dominada, press en máquina) o bajando (sentadilla, prensa, press con barra, fondos, rumano)?
 const POS_BAJA=/squat|rueda abdominal|sissy|n[oó]rdico|gemelo|buenos d[ií]as|pull through|hip thrust en (m[aá]quina|multipower)|sentadilla|hack|perfect squat|p[eé]ndulo|prensa|fondos|rumano|zancada|b[uú]lgara|lunge|flexiones|multipower|smith|banca|press (plano|inclinado|declinado|superior|de pecho)?\s*con barra/i;
 function mStartMap(){try{return (x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxStartMap')||'{}'))}catch(e){return{}}}
@@ -1072,10 +1089,10 @@ const MSTART={"curl predicador en polea":"s","press de banca agarre cerrado en m
 function mPosAuto(n){if(!n)return false;const m=mStartMap();if(m[n])return m[n]==='sube';const s=n.split('·').pop();const tb=MSTART[s.trim().toLowerCase()];if(tb)return tb==='s';if(/militar/i.test(s)&&!/multipower|smith/i.test(s))return true;return !POS_BAJA.test(s)}
 function mPos(){const v=$('mStart')?$('mStart').value:'auto';return v==='sube'?true:v==='baja'?false:mPosAuto($('name').value.trim())}
 // fase del metrónomo en el instante t (peek: solo mirar, sin fijar los tiempos de la repetición)
-function mPhase(t,peek){const top=1,D=mNPc();const nA=r=>peek?(D.n[r]!=null?D.n[r]:(+$('mNeg').value||4)):mNegAt(r),pA=r=>peek?(D.p[r]!=null?D.p[r]:+$('mPause').value):mPauAt(r);let acc=0,rep=0;
-  while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+nA(rep)+pA(rep)+upDur(rep);if(t<acc+c)break;if(!peek&&D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}
+function mPhase(t,peek){const top=1,D=mNPc();const nA=r=>peek?(D.n[r]!=null?D.n[r]:(+$('mNeg').value||4)):mNegAt(r),pA=r=>peek?(D.p[r]!=null?D.p[r]:+$('mPause').value):mPauAt(r);const LIB=$('mUp')&&$('mUp').value==='libre',uA=r=>(!LIB&&D.u&&D.u[r]!=null)?D.u[r]:upDur(r);let acc=0,rep=0;
+  while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+nA(rep)+pA(rep)+uA(rep);if(t<acc+c)break;if(!peek&&D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}
   const neg=nA(rep),pau=pA(rep);
-  const up=upDur(rep),u=t-acc,pos=mPos();
+  const up=uA(rep),u=t-acc,pos=mPos();
   let ph,num,frac,key;
   if(pos){if(u<up){ph='SUBE';num=String(rep+1);frac=u/up;key='u'+rep}else if(u<up+top){ph='Arriba · aprieta';num='';frac=1;key='top'+rep}else if(u<up+top+neg){const x=u-up-top;num=String(Math.floor(x)+1);ph='BAJA';frac=1-x/neg;key='d'+rep+'-'+num}else{ph='PAUSA';num='';frac=0;key='p'+rep}}
   else if(u<top){ph='Arriba · prepárate';num='';frac=0;key='top'+rep}
@@ -1083,24 +1100,37 @@ function mPhase(t,peek){const top=1,D=mNPc();const nA=r=>peek?(D.n[r]!=null?D.n[
   else if(u<top+neg+pau){ph='PAUSA';num='';frac=1;key='p'+rep}
   else{ph='SUBE';num='';frac=1-(u-top-neg-pau)/up;key='u'+rep}
   const T0=pos?up+top:top,pre=(u>=T0-0.8&&u<T0-0.4)?'a'+rep+'x':(u>=T0-0.4&&u<T0)?'a'+rep+'y':(pos?(pau>=0.6&&u>=up+top+neg+pau-0.35):(pau>=0.6&&u>=top+neg+pau-0.35&&u<top+neg+pau))?'b'+rep:'';
+    // LEY: la subida también queda fija en cuanto empieza (si la cambias a mitad, vale desde la siguiente subida)
+  if(!peek&&!LIB&&ph==='SUBE'){(D.u=D.u||[])[rep]=up}
   return {rep,acc,neg,pau,up,u,pos,ph,num,frac,key,pre}}
 // SINCRONÍA: el sonido va por delante lo que tarda en salir (altavoz, cable o Bluetooth) y cada pitido se programa en su milisegundo exacto, no al refrescar la pantalla
 function mReactS(){try{const r=+localStorage.getItem('emaxUiReact');return r>0?Math.min(0.3,r/1000):0}catch(e){return 0}}
 function mLatS(){return Math.min(0.7,mLatA()+mReactS())}
 function mLatA(){let v=-1;try{const x=localStorage.getItem('emaxUiLat');if(x!==null&&x!==''&&!isNaN(+x))v=+x}catch(e){}if(v>=0)return Math.min(0.5,v/1000);try{if(AC){const a=(AC.outputLatency||0)+(AC.baseLatency||0);if(a>0&&a<0.6)return Math.min(0.4,a)}}catch(e){}return 0}
-function buzzAt(p,at){if(at>0.005)setTimeout(()=>buzz(p),at*1000);else buzz(p)}
-let mSK='',mSP='',mST=null,mSTk=-1,mFGp=0,mFGx=0;
-function mSnd(t){try{if(mSTk!==(window._mSetTok||0)){mSTk=window._mSetTok||0;mSK='';mSP='';mST=null}
+function buzzAt(p,at){if(at>0.005){const id=setTimeout(()=>buzz(p),at*1000);if(window._mCollect)window._mCollect.push({tid:id})}else buzz(p)}
+function mCancel(L){(L||[]).forEach(x=>{try{if(x.tid)clearTimeout(x.tid);else x.stop(0)}catch(e){}});if(L)L.length=0}window.EMAX_mCancel=mCancel;
+let mSK='',mSP='',mST=null,mSTk=-1,mFGp=0,mFGx=0,mHR=0,mPL=[],mAll=[];
+function mSnd(t){try{if(mSTk!==(window._mSetTok||0)){mSTk=window._mSetTok||0;mSK='';mSP='';mST=null;mFGp=0;mFGx=16;mHR=0}
   /* mira más adelante cuanto más tarda el móvil en refrescar (cámara, grabación, sensor): así cada pitido ya está programado antes del hueco */
-  {const nw=performance.now(),g=mFGp?nw-mFGp:16;mFGp=nw;mFGx=Math.max(g<1500?g:16,mFGx*0.985)}
-  const LA=Math.min(0.3,Math.max(0.03,mFGx/1000*1.25)),L=mLatS(),ts=t+L+LA;if(mST!=null&&ts<mST-0.001)mST=ts-0.0005;const lo=mST==null?ts:Math.max(mST,ts-0.6),at=x=>Math.max(0,x-L-t);
+  {const nw=performance.now(),g=mFGp?nw-mFGp:16;mFGp=nw;mFGx=Math.max(g<700?g:16,mFGx*0.985)}
+  const H=window._BRH,hOn=!!(H&&H.on&&mRun);let R=0;if(hOn)R=Math.max(0,(H.cap||4)-(performance.now()-H.since)/1000);
+  if(!hOn&&mHR>0.03&&t>=0){mCancel(mPL);{const nd=mLatS()+0.03-0.1;if(nd>0.005&&mRun){mT0+=nd*1000;t-=nd}}const P1=mPhase(t,true);mSK=P1.key;mSP=P1.pre||mSP;mST=t-0.0005}
+  mHR=hOn?R:0;if(!hOn&&mPL.length)mPL.length=0;
+  let tv=t-R;const LA=Math.min(0.3,Math.max(0.03,mFGx/1000*1.25)),L=mLatS();let ts=tv+L+LA;
+  // sin cuenta atrás y con auriculares lentos: el primer «tic» necesita salir antes de empezar → se retrasa el arranque lo justo
+  if(mST==null&&!hOn&&t>=0&&t<0.3&&!mPos()){const nd=L+LA-0.2+t;if(nd>0.005&&mRun){mT0+=nd*1000;t-=nd;tv-=nd;ts-=nd}}
+  if(hOn){if(mST!=null&&ts<mST)ts=mST}
+  else{if(mST!=null&&ts<mST-0.001)mST=ts-0.0005;
+    // antes de un respiro que va a llegar, no se adelanta nada de lo que viene después
+    try{if(t>=0&&window._BRWILL){for(const Q of [mPhase(t,true),mPhase(ts,true)]){const tH=Q.acc+(Q.pos?Q.up+1:1)-0.9;if(t<tH&&ts>tH&&window._BRWILL(Q.rep)){ts=tH;break}}}}catch(e){}}
+  const lo=mST==null?ts:Math.max(mST,ts-0.6),at=x=>Math.max(0,x-L-tv);window._mCollect=[];
   if(ts<0){const n=Math.ceil(-ts),k='c'+n;if(k!==mSK){const a2=at(mST==null?ts:Math.max(lo,-n));if(mSK!==''||mST==null){if(n<=3){beep(880,0.12,0.9,'square',0,a2);buzzAt(60,a2)}else beep(660,0.07,0.5,'sine',0,a2)}mSK=k}mST=ts;return}
   const tg=mTarget(),S=mPhase(ts,true);if(tg>0&&S.rep>=tg){mST=ts;return}
   const edge=(fn,cur)=>{let a=lo,b=ts;if(fn(mPhase(a,true))===cur)return a;for(let i=0;i<14;i++){const m=(a+b)/2;if(fn(mPhase(m,true))===cur)b=m;else a=m}return b};
   if(S.pre&&S.pre!==mSP){mSP=S.pre;mSndPre(S.pre,at(edge(x=>x.pre,S.pre)))}
   if(S.key!==mSK){const b=mSK.startsWith('c')&&lo<0?Math.max(lo,0):edge(x=>x.key,S.key);mSK=S.key;mSndKey(S.key,S.pos,at(b))}
-  mST=ts}catch(e){}}
-window.EMAX_beep=beep;window._mDbg=()=>({T0:mT0,run:mRun,ph:x=>mPhase(x,true)});window.EMAX_AC=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC};window.EMAX_lat=mLatS;
+  mST=ts}catch(e){}const CX=window._mCollect||[];window._mCollect=null;if(CX.length){const hO=!!(window._BRH&&window._BRH.on&&mRun);CX.forEach(x=>{mAll.push(x);if(hO)mPL.push(x)});if(mAll.length>60)mAll.splice(0,mAll.length-60)}}
+window.EMAX_beep=beep;window._mDbg=()=>({T0:mT0,run:mRun,ph:x=>mPhase(x,true)});window._mUpDur=r=>upDur(r);window.EMAX_AC=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();return AC};window.EMAX_lat=mLatS;
 function mSndPre(pre,at){if(pre[0]==='a'){beep(pre.endsWith('y')?1250:1000,0.06,0.8,'square',0,at);buzzAt(25,at)}else beep(1000,0.04,0.5,'sine',0,at)}
 function mSndKey(key,pos,at){if(pos&&key==='u0'&&mPrepS)beep(1200,0.3,0.9,'square',0,at);
   if(key.startsWith('d'))beep(330,0.16,0.9,'square',0,at);
@@ -1144,7 +1174,7 @@ $('mGo').addEventListener('click',()=>{
       $('mSum').innerHTML=`<b>Fin de la serie</b><br>${reps} repeticiones · <b>${mFmt(tut)}</b> bajo tensión${reps?' · '+(Math.round(tut/reps*10)/10).toString().replace('.',',')+' s por repetición':''}<br>${q}`;$('mSum').hidden=false;let r=$('rSum');if(!r&&$('restBox')){$('restBox').insertAdjacentHTML('afterbegin','<div id="rSum" role="status" style="padding:12px 14px;border-radius:12px;border:1px solid var(--gold);background:var(--goldbg);line-height:1.5;margin-bottom:10px"></div>');r=$('rSum')}if(r){r.innerHTML=$('mSum').innerHTML;r.hidden=false}mCtl=false},0)}
 });
 $('mGo').addEventListener('click',()=>{
-  if(mRun){mRun=false;cancelAnimationFrame(mRaf);flash('off');awakeUpd();$('mGo').textContent='Empezar';$('mPh').textContent='Parado';$('mNum').textContent='—';setArc('mArc',0);return}
+  if(mRun){mRun=false;cancelAnimationFrame(mRaf);try{mCancel(mAll)}catch(e){}flash('off');awakeUpd();$('mGo').textContent='Empezar';$('mPh').textContent='Parado';$('mNum').textContent='—';setArc('mArc',0);return}
   beep(1,0.01,0.001);mRun=true;awake(true);mReps=0;$('mRep').textContent='0';mPrepS=+$('mPrep').value||0;mT0=performance.now()+mPrepS*1000;window._mSetTok=(window._mSetTok||0)+1;mLast='';$('mGo').textContent='Parar';mLoop();
 });
 
@@ -2758,11 +2788,17 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const lib=()=>sel.value==='libre';
   const UN=()=>{try{return window.EMAX_kx($('name').value)}catch(e){return''}};const gl=()=>{if(ST.learn!=null)return ST.learn;try{const x=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}'))[UN()];if(x>0.4&&x<4)return x;const v=+localStorage.getItem('emaxUpLearn');if(v>0.4&&v<4)return v}catch(e){}return 1.2};window._UPST=ST;
   // tiempo de subida previsto: lo que tardas tú (aprendido), y más en las últimas repes, que cuestan más
-  function auto(rep){const base=gl(),tg=(typeof mTarget==='function'?mTarget():0)||8,left=tg-rep;let x=base+0.5;if(left<=3)x+=0.6*(4-Math.max(1,left));return Math.min(4.5,Math.max(0.8,x))}
+  // ¿ya ha aprendido tu velocidad? (de tus toques arriba) → factor personal sobre el modelo; si no, el modelo tal cual
+  const glK=()=>{try{if(ST.learn!=null)return ST.learn/1.2;const x=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem('emaxUpLearnX')||'{}'))[UN()];if(x>0.4&&x<4)return x/1.2;const v=+localStorage.getItem('emaxUpLearn');if(v>0.4&&v<4)return v/1.2}catch(e){}return 0};
+  function auto(rep){const base=gl(),kk=glK();try{const c=window.EMAX_upCore&&window.EMAX_upCore(rep,kk);if(c>0){
+      // lo que has tardado de verdad en esta serie (si tocas arriba) corrige el resto: el metrónomo se pone a tu ritmo
+      const rs=[];for(let i=0;i<rep;i++){const u=ST.upd[i],m=window.EMAX_upCore(i,kk);if(u!=null&&m>0)rs.push(u/m)}let k=1;if(rs.length){rs.sort((a,b)=>a-b);k=Math.max(0.7,Math.min(1.5,rs[rs.length>>1]))}
+      return Math.min(4.5,Math.max(0.8,c*k+0.3))}}catch(e){}
+    const tg=(typeof mTarget==='function'?mTarget():0)||8,left=tg-rep;let x=base+0.5;if(left<=3)x+=0.6*(4-Math.max(1,left));return Math.min(4.5,Math.max(0.8,x))}
   const _ud=upDur;upDur=function(rep){if(!lib())return _ud.apply(this,arguments);if(ST.t0!==(window._mSetId||0)){ST.t0=(window._mSetId||0);ST.upd=[];ST.learn=null}return ST.upd[rep]!=null?ST.upd[rep]:auto(rep)};
   // fase actual (misma cuenta que mLoop)
-  function where(){let neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;{const D=mNPc();while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+mNegAt(rep)+mPauAt(rep)+upDur(rep);if(t<acc+c)break;if(D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}}neg=mNegAt(rep);pau=mPauAt(rep);
-    const u=t-acc,up=upDur(rep),pos=mPos();if(pos)return{rep,u,ph:u<up?'up':u<up+top?'top':'other',upStart:0};
+  function where(){const top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;const P=mPhase(t,false),rep=P.rep,neg=P.neg,pau=P.pau;
+    const u=P.u,up=P.up,pos=P.pos;if(pos)return{rep,u,ph:u<up?'up':u<up+top?'top':'other',upStart:0};
     const s0=top+neg+pau;return{rep,u,ph:(u>=s0)?'up':'other',upStart:s0}}
   window._UPMARK=()=>{try{return mark()}catch(e){return false}};
   function mark(){if(!mRun||!lib()||mCtl)return false;const w=where();if(!w||w.ph!=='up')return false;const el=w.u-w.upStart;if(el<0.25)return false;
@@ -2809,23 +2845,24 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
         GE[ix]=r2(GE[ix]!=null?GE[ix]*0.8+E[ix]*0.2:E[ix])});for(let x=0;x<6;x++){if(E[x]===undefined)E[x]=null;if(P[x]===undefined)P[x]=0}}
     else{const ds=ks.map(r=>au[r]?(T.a!=null?T.a:1)+0.25:d[r]),m=ds.reduce((a,b)=>a+b,0)/ds.length;T.a=r2(cl(((T.a!=null?T.a:(G.a!=null?G.a:1))+m)/2,0.5,4.5));G.a=r2(G.a!=null?G.a*0.8+T.a*0.2:T.a)}
     T.n=(T.n||0)+1;try{localStorage.setItem(TK,JSON.stringify(o))}catch(e){}}
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&mRun){try{learn()}catch(x){}}},true);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&mRun){try{learn()}catch(x){}hCan()}},true);
   window._mSetId=window._mSetId||0;
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;H.on=false;H.rel={};H.dur={};H.auto={};H.used=false;H.start=-1;H.set=window._mSetId}},true);
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){window._mSetId++;hCan();H.on=false;H.rel={};H.dur={};H.auto={};H.used=false;H.start=-1;H.set=window._mSetId}},true);
   
-  function where(){let neg=+$('mNeg').value,pau=+$('mPause').value,top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;let acc=0,rep=0;{const D=mNPc();while(rep<200){const c=D.c[rep]!=null?D.c[rep]:top+mNegAt(rep)+mPauAt(rep)+upDur(rep);if(t<acc+c)break;if(D.c[rep]==null)D.c[rep]=c;acc+=c;rep++}}neg=mNegAt(rep);pau=mPauAt(rep);
-    const u=t-acc,up=upDur(rep),pos=mPos(),hAt=pos?up+top-0.9:top-0.9;return{rep,u,hAt,inTop:pos?(u>=hAt&&u<up+top):(u>=hAt&&u<top)}}
+  // misma cuenta que el metrónomo (antes iba por su lado con la subida nueva y fijaba mal la repe cuando la cambiabas a mitad)
+  function where(){const top=1,t=(performance.now()-mT0)/1000;if(t<0)return null;const P=mPhase(t,false),rep=P.rep;
+    const u=P.u,up=P.up,pos=P.pos,hAt=pos?up+top-0.9:top-0.9;return{rep,u,hAt,inTop:pos?(u>=hAt&&u<up+top):(u>=hAt&&u<top)}}
   const _ml=mLoop;mLoop=function(){
     if(mRun&&!mCtl){try{const tg=(typeof mTarget==='function'?mTarget():0)||8,w=where(),now=performance.now();
-      if(H.on){mT0+=now-H.last;H.last=now;const el=(now-H.since)/1000,CP=H.cap||CAP;if(el>=CP){H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=CP;(H.auto=H.auto||{})[H.rep]=true;H.on=false;try{window.dispatchEvent(new Event('emax:release'))}catch(x){}try{buzz([120,60,120])}catch(x){}try{beep(880,0.12,0.7)}catch(x){}}else if(CP>=2&&el>=CP-0.7&&!H.pre){H.pre=1;try{beep(660,0.06,0.5)}catch(x){}}}
-      else if(w&&w.inTop&&w.rep>=1&&!H.rel[w.rep]&&active()){H.used=true;H.on=true;H.pre=0;H.cap=capFor(w.rep);try{window.dispatchEvent(new Event('emax:hold'))}catch(e){}H.rep=w.rep;H.last=now;H.since=now;H.bp=now;try{buzz([40,60,40])}catch(e){}}
+      if(H.on){mT0+=now-H.last;H.last=now;const el=(now-H.since)/1000,CP=H.cap||CAP;if(el>=CP){H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=CP;(H.auto=H.auto||{})[H.rep]=true;H.on=false;H.sch=[];try{window.dispatchEvent(new Event('emax:release'))}catch(x){}try{buzz([120,60,120])}catch(x){}}else if(CP>=2&&el>=CP-0.7&&!H.pre){H.pre=1}}
+      else if(w&&w.inTop&&w.rep>=1&&!H.rel[w.rep]&&active()){H.used=true;H.on=true;H.pre=0;H.cap=capFor(w.rep);try{const Lt=window.EMAX_lat?window.EMAX_lat():0,bp=window.EMAX_beep;H.sch=[];window._mCollect=H.sch;if(H.cap>=2)bp(660,0.06,0.5,'sine',0,Math.max(0,H.cap-0.7-Lt));bp(880,0.12,0.7,'sine',0,Math.max(0,H.cap-Lt))}catch(e){}window._mCollect=null;try{window.dispatchEvent(new Event('emax:hold'))}catch(e){}H.rep=w.rep;H.last=now;H.since=now;H.bp=now;try{buzz([40,60,40])}catch(e){}}
     }catch(e){}}
     const r=_ml.apply(this,arguments);
     if(H.on&&mRun&&!mCtl){try{const CP=H.cap||CAP,el2=(performance.now()-H.since)/1000,lf=Math.max(0,CP-el2);$('mPh').textContent=L('ARRIBA · RESPIRA','TOP · BREATHE');$('mNum').textContent=(Math.ceil(lf*2)/2).toString().replace('.',window.EMAX_EN?'.':',');setArc('mArc',Math.max(0,1-el2/CP))}catch(e){}}
     return r};
-  window._BRH=H;window._BRON=()=>H.on&&mRun;window._BRREL=()=>{if(!H.on)return false;try{window.dispatchEvent(new Event('emax:release'))}catch(e){}H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{buzz(30)}catch(e){}return true};
+  window._BRH=H;window._BRWILL=r=>{try{return mRun&&!mCtl&&!H.on&&r>=1&&!H.rel[r]&&active()}catch(e){return false}};const hCan=()=>{try{window.EMAX_mCancel&&window.EMAX_mCancel(H.sch)}catch(e){}};window._BRON=()=>H.on&&mRun;window._BRREL=()=>{if(!H.on)return false;hCan();try{window.dispatchEvent(new Event('emax:release'))}catch(e){}H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{buzz(30)}catch(e){}return true};
   document.addEventListener('pointerdown',e=>{if(!H.on||!mRun)return;if(e.target.closest('button,select,input,a,label,summary'))return;if(!e.target.closest('#metBox,.dial,#fsBox'))return;
-    H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{window.dispatchEvent(new Event('emax:release'))}catch(x){}H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
+    hCan();H.rel[H.rep]=true;(H.dur=H.dur||{})[H.rep]=(performance.now()-H.since)/1000;H.on=false;try{window.dispatchEvent(new Event('emax:release'))}catch(x){}H.sw=performance.now();try{buzz(30)}catch(x){}e.preventDefault()},true);
   document.addEventListener('click',e=>{if(H.sw&&performance.now()-H.sw<700){H.sw=0;e.stopPropagation();e.preventDefault()}},true);
   document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun||!H.used)return;const d=H.dur||{},au=H.auto||{},ks=Object.keys(d);if(!ks.length)return;const tp=ks.filter(k=>!au[k]),na=ks.length-tp.length,av=tp.length?tp.reduce((s,k)=>s+d[k],0)/tp.length:0,fm=x=>(Math.round(x*10)/10).toString().replace('.',window.EMAX_EN?'.':',');
     try{const n=nm().toLowerCase();if(n){const k='emaxBrLog',o=(x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{})(JSON.parse(localStorage.getItem(k)||'{}'));(o[n]=o[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),t:tp.length,a:na,s:+av.toFixed(1),r:ks.map(Number)});o[n]=o[n].slice(-40);localStorage.setItem(k,JSON.stringify(o))}}catch(x){}

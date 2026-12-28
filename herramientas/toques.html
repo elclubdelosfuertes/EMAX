@@ -10,7 +10,11 @@ label:has(>.tqH){position:relative}
 label.tqN>input[type=range]{display:none}
 #tqS button{font-size:15px}
 body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
-@media(max-width:350px){.nav button{font-size:11px!important}.nav button span{white-space:nowrap}}
+@media(max-width:350px){.nav button{font-size:11px!important}.nav button{white-space:nowrap}#qBar b{white-space:nowrap}}
+.sxB{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:600 13px/1.35 Inter,system-ui,sans-serif;cursor:pointer}
+.sxB>span{flex:1;min-width:0}.sxB b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.sxB small{font-size:13px;font-weight:400;color:var(--soft)}.sxB i{font-style:normal;color:var(--gold);white-space:nowrap}
+#sxP{border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:10px 12px}#sxP img{width:100%;height:auto;border-radius:8px}
+#saEx[hidden]{display:none}#saEx{display:grid;gap:0}#sala>#saEx{order:15}#sxP .tec2{grid-template-columns:1fr 1fr!important}#sxP figure{margin:0}#sxP figcaption{font-size:12px;color:var(--soft);text-align:center;margin-top:4px}#sxP{margin-top:-1px}.sxB[aria-expanded=true]{border-radius:12px 12px 0 0}
 </style>
 <script>
 (function(){
@@ -57,6 +61,20 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     l.addEventListener('input',function(e){if(box&&e.target===cur)[].forEach.call(box.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===cur.value)})});
     document.addEventListener('pointerdown',function(e){if(box&&!e.target.closest('.tqG')&&!isR(e.target))shut()});
     new MutationObserver(prep).observe(l,{childList:true});prep()}
+  // ---- En sala: qué ejercicio toca, cuál va después y sus fotos a un toque ----
+  var sx=null,op=false,last='';
+  function sh(n){return String(n||'').split(' · ').slice(-1)[0]}function tr(n){try{return en()&&window.EMAX_tr?EMAX_tr(n):n}catch(e){return n}}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function shows(){var P=$('sxP');if(!op||!sx){if(P)P.remove();return}if(!P){P=document.createElement('div');P.id='sxP';sx.appendChild(P)}
+    P.innerHTML='';var f=document.querySelector('#tecBody .tec2');if(f)P.appendChild(f.cloneNode(true));var k=$('mTec');if(k&&k.textContent.trim()&&!k.hidden){var c=document.createElement('p');c.style.cssText='margin:8px 0 0;font-size:14px;line-height:1.45';c.textContent=k.textContent.trim();P.appendChild(c)}
+    if(!P.children.length)P.innerHTML='<p class="note" style="margin:0">'+L('No tengo foto de este ejercicio. Si dudas, pregúntale a tu entrenador en «Dudas».','No photo for this exercise. If in doubt, ask your coach in “Help”.')+'</p>'}
+  function sala(){var m=$('metBox');if(!m)return;if(!sx){sx=document.createElement('div');sx.id='saEx';sx.setAttribute('data-notr','');sx.innerHTML='<button type="button" class="sxB"><span></span><i></i></button>';var tb=m.parentElement.querySelector('.tabs');if(!tb)return;tb.insertAdjacentElement('afterend',sx);sx.firstChild.onclick=function(){op=!op;last='';sala()}}
+    var n=($('name').value||'').trim();sx.hidden=!n;if(!n){last='';return}
+    var pos='',nx='';try{var r=rutGet(),d=r.days[window.sesDayIdx?sesDayIdx():0],i=d.ex.indexOf(n);if(i>=0){pos=L('Ejercicio ','Exercise ')+(i+1)+L(' de ',' of ')+d.ex.length;var dn=window.BT_doneSet?BT_doneSet():new Set(),q=d.ex.slice(i+1).concat(d.ex.slice(0,i)).find(function(x){return !dn.has(x)});nx=q?L(' · luego: ',' · next: ')+tr(sh(q)):L(' · es el último',' · last one')}}catch(e){}
+    var im=document.querySelector('#tecBody .tec2 img'),k=[n,pos,nx,op,en(),im&&im.dataset.f,im&&!!im.src,($('mTec')||{}).textContent].join('|');if(k===last)return;if(last&&last.split('|')[0]!==n)op=false;last=k;
+    var b=sx.firstChild;b.firstChild.innerHTML='<b>'+esc(tr(sh(n)))+'</b><small>'+esc(pos+nx)+'</small>';b.lastChild.textContent=L('📷 Ver ','📷 See ')+(op?'▴':'▾');b.setAttribute('aria-expanded',op);b.setAttribute('aria-label',tr(sh(n))+'. '+pos+nx+'. '+L('Ver cómo se hace','See how to do it'));shows()}
+  setInterval(function(){if(document.body.dataset.v==='sala')sala()},400);
+  document.querySelector('.nav').addEventListener('click',function(){setTimeout(sala,0)});
   var D=[];['ckQ','ckE','ckS','ckA'].forEach(five);['btPain','lPain'].forEach(pain);sleep();reps();
   function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();

@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261229102024">
+<meta name="emax-build" content="20261229111124">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261229102024';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261229111124';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -2266,7 +2266,7 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
       return out.join('. ')}
     setInterval(()=>{const t=$('rPh').textContent;if(t===prev)return;const was=prev;prev=t;
       if(t==='¡A por la serie!'&&was&&was!=='¡A por la serie!'){const m=msg();if(!m)return;$('rPh').textContent=m;prev=m;try{buzz([300,120,300])}catch(e){}
-        try{if(typeof VZ!=='undefined'&&VZ.on)say(m);else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(m);u.lang='es-ES';u.rate=1.15;speechSynthesis.speak(u)}}catch(e){}}},400)})();
+        window._RMSG=m;try{if(localStorage.getItem('emaxCoachV')!=='0')return;if(typeof VZ!=='undefined'&&VZ.on)say(m);else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(m);u.lang='es-ES';u.rate=1.15;speechSynthesis.speak(u)}}catch(e){}}},400)})();
   // ===== 4 · 🏆 Tu récord dentro de cada ejercicio de «Mi rutina» =====
   if(typeof drawRut==='function'){const d0=drawRut;drawRut=function(){const r=d0.apply(this,arguments);try{const x=document.querySelector('.rutI.on .rutX');if(x&&rutCur&&!x.querySelector('.recLine')){
       const b=recList().find(y=>y.ex===rutCur);if(b){const ph=x.querySelector('.rutPh');(ph||x.firstChild).insertAdjacentHTML(ph?'afterend':'beforebegin',`<div class="recLine" style="border:1px solid var(--gold);border-radius:10px;padding:6px 10px;font-size:14px">🏆 Tu récord: <b>${pTxt(b.v,b.e)} × ${esc(semReps(b.e))}</b> · ${esc(dmy(b.date))}</div>`)}}}catch(e){}return r}}
@@ -3760,14 +3760,37 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
   // ---- voz del entrenador (voz del móvil) ----
   let vv=null;function pick(){try{const v=speechSynthesis.getVoices(),lg=window.EMAX_EN?/^en/i:/^es(-|_)ES/i;vv=v.find(x=>lg.test(x.lang))||v.find(x=>(window.EMAX_EN?/^en/i:/^es/i).test(x.lang))||null}catch(e){}}
   try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
-  let lastT=0;function talk(t,force){if(!vOn()||!t)return;const now=Date.now();if(!force&&now-lastT<1200)return;lastT=now;try{const u=new SpeechSynthesisUtterance(t);u.lang=window.EMAX_EN?'en-GB':'es-ES';if(vv)u.voice=vv;u.rate=1.1;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
-  window.EMAX_talk=talk;
+  // Una sola cola para todo lo que dice. Dentro de la serie solo suena lo que cabe antes de que cambie el movimiento (si no cabe, los pitidos ya marcan el ritmo); lo largo espera al descanso, por orden y sin pisarse.
+  const VQ={q:[],cur:null,tok:0,fin:0};const enSerie=()=>{try{return mRun&&!mCtl}catch(e){return false}};
+  const cps=()=>{const v=+g('emaxVzCps','14');return v>=8&&v<=22?v:14},est=t=>0.3+String(t).length/cps(); // segundos que tarda esta voz en este móvil: lo aprende sola
+  function habla(t){t=String(t).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s*·\s*/g,', ').replace(/\s\+\s/g,L(' más ',' plus '));
+    if(window.EMAX_EN)return t.replace(/(\d)\s*[–-]\s*(\d)/g,'$1 to $2').replace(/\bkg\b/g,'kilos').replace(/\s+/g,' ').trim();
+    return t.replace(/(\d)\s*[–-]\s*(\d)/g,'$1 a $2').replace(/\bkg\b/g,'kilos').replace(/\breps?\b/g,'repeticiones').replace(/\b1 repeticiones\b/g,'1 repetición').replace(/\bAprox\.?(?=\s|$)/g,'Aproximación').replace(/(\d)\.ª/g,'$1').replace(/\s+/g,' ').trim()}
+  const corta=t=>{t=String(t).replace(/\s*\([^)]*\)/g,'').replace(/^[^\wÁÉÍÓÚáéíóú¡¿]+/,'');if(lvl()==='full')return t;const m=t.match(/^.{12,}?[.:!](?=\s|$)/);return m?m[0].replace(/:$/,'.'):t}; // «Normal»: la idea; «Mucho»: entera
+  function decir(it){const tk=++VQ.tok;VQ.cur=it;let t0=0,h=0;const fin=()=>{clearTimeout(h);if(tk!==VQ.tok)return;const s=t0?(performance.now()-t0)/1000:0;if(s>0.5&&it.t.length>=10){const v=it.t.length/s;if(v>7&&v<25)sv('emaxVzCps',(cps()*0.7+v*0.3).toFixed(1))}VQ.cur=null;VQ.fin=Date.now()};
+    try{const u=new SpeechSynthesisUtterance(it.t);u.lang=window.EMAX_EN?'en-GB':'es-ES';if(vv)u.voice=vv;u.rate=1.1;u.volume=1;u.onstart=()=>{t0=performance.now()};u.onend=fin;u.onerror=fin;h=setTimeout(fin,est(it.t)*2000+1500);speechSynthesis.speak(u)}catch(e){fin()}}
+  function calla(k){VQ.q=k?VQ.q.filter(x=>x.k!==k):[];if(!VQ.cur||(k&&VQ.cur.k!==k))return;VQ.tok++;VQ.cur=null;try{speechSynthesis.cancel()}catch(e){}}
+  // ya: aviso del momento; se da la lista de más larga a más corta y se dice la primera que cabe en «s» segundos
+  function ya(l,s){if(!vOn())return;const t=l.map(habla).find(x=>est(x)<=s);if(!t)return;calla();decir({t,ya:1})}
+  setInterval(()=>{if(VQ.cur||!VQ.q.length||Date.now()-VQ.fin<350)return;if(enSerie())return;const n=Date.now(),i=VQ.q.findIndex(x=>x.d<=n);if(i<0)return;const it=VQ.q.splice(i,1)[0];if(n>it.exp||(it.ok&&!it.ok()))return;decir(it)},120);
+  let lastT=0;function talk(t,force,o){if(!vOn()||!t)return;const now=Date.now();if(!force&&now-lastT<1200)return;lastT=now;t=habla(t);if(!t)return;o=o||{};
+    if(enSerie()&&est(t)<=1.9){calla();decir({t,ya:1});return}
+    VQ.q.push({t,k:o.k||'',p:o.p==null?1:o.p,ok:o.ok,d:now+(o.en||0),exp:now+(o.en||0)+(o.exp||(enSerie()?18e4:15e3))});VQ.q.sort((a,b)=>a.p-b.p)}
+  window.EMAX_talk=talk;window.EMAX_calla=calla;window._VQ=VQ;
   const kind=()=>{try{return window.EMAX_brKind?window.EMAX_brKind(nm()):''}catch(e){return''}};
-  let hN=0,rN=0;document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun){hN=0;rN=0}},true);
-  window.addEventListener('emax:hold',()=>{const b=kind()==='blk',sh=b?[L('Respira y bloquea.','Breathe and brace.'),L('Coge aire.','Take a breath.'),L('Aire, y bloquea.','Air, and brace.')]:[L('Respira.','Breathe.'),L('Coge aire.','Take a breath.')];talk(hN++===0?(b?L('Arriba. Respira y bloquea. Cuando quieras, baja.','Top. Breathe and brace. Lower when ready.'):L('Arriba. Respira. Cuando quieras, baja.','Top. Breathe. Lower when ready.')):sh[(hN-2)%sh.length],true)});
-  window.addEventListener('emax:release',()=>{const o=[L('Baja, controla.','Lower, control.'),L('Baja lento.','Lower slowly.'),L('Controla la bajada.','Control the descent.')];talk(o[rN++%o.length],true)});
-  window.addEventListener('emax:fast',()=>talk(L('¡Frena!','Slow down!'),true));
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun&&vOn()){try{if(!window._vzUnl){window._vzUnl=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(x){}const k=kind();setTimeout(()=>talk(k==='blk'?L('Vamos. Coge aire y bloquea.','Let\'s go. Breathe in and brace.'):L('Vamos.','Let\'s go.')),400)}},true);
+  let hN=0;const cuenta=()=>{try{return VZ.mode==='1'||VZ.mode==='2'}catch(e){return false}},abajo=()=>{try{return mPos()}catch(e){return false}},quedan=()=>{const t=(typeof mTarget==='function'?mTarget():0)||0;return t?t-mReps:99};
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')){calla();if(!mRun)hN=0}},true);
+  // pausa para respirar: dura entre 1 y 5 s según la repetición; al soltarla quedan ~0,9 s de «tic tic» antes de moverse
+  window.addEventListener('emax:hold',()=>{const k=kind()==='blk',q=quedan(),s=((window._BRH||{}).cap||1)+0.45,p=hN++===0,R=k?[L('Respira y bloquea.','Breathe and brace.'),L('Respira.','Breathe.'),L('Aire.','Air.')]:[L('Coge aire.','Take a breath.'),L('Respira.','Breathe.'),L('Aire.','Air.')];let l=R;
+    if(lvl()!=='min'||p||q===1){if(q===1)l=[L('Última. ','Last one. ')+R[0],L('Última. ','Last one. ')+R[1],L('¡Última!','Last one!')];else if(q===2&&lvl()!=='min')l=[L('Quedan dos. ','Two to go. ')+R[0],L('Quedan dos. ','Two to go. ')+R[1],L('Quedan dos.','Two to go.'),R[1],R[2]];
+      else if(p)l=[(abajo()?L('Abajo. ','Bottom. '):L('Arriba. ','Top. '))+R[0]].concat(R);else if(lvl()==='full'&&hN%3===0)l=[L('Muy bien. ','Very good. ')+R[0]].concat(R);else if(hN%2===0)l=[R[1],R[2]]}
+    ya(l,s)});
+  // al soltar: el movimiento que toca de verdad (bajar, o subir si el ejercicio empieza subiendo). Si ya cuenta la voz del metrónomo, no se habla encima
+  window.addEventListener('emax:release',()=>{if(cuenta()||lvl()==='min')return;const id=window._mSetId,n=hN,up=abajo();setTimeout(()=>{if(!enSerie()||window._mSetId!==id)return;const o=up?[L('Sube.','Up.')]:[[L('Baja lento.','Lower slowly.')],[L('Controla.','Control.')],[L('Baja.','Lower.')]][(n-1)%3];ya(o.concat(up?[]:[L('Baja.','Lower.')]),up?1.2:(+$('mNeg').value||4)-0.5)},650)});
+  window.addEventListener('emax:fast',()=>ya([L('¡Frena!','Slow down!')],9));
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mGo')&&!mRun&&vOn()){try{if(!window._vzUnl){window._vzUnl=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(x){}const k=kind();
+    setTimeout(()=>{if(!enSerie())return;const q=(window._seq||[])[AR.i],pr=+($('mPrep')||{}).value||0,B=k==='blk'?L('Coge aire y bloquea.','Breathe in and brace.'):L('Coge aire.','Take a breath.'),V=L('Vamos. ','Let\'s go. '),l=[V+B,B,V.trim()];if(q&&lvl()!=='min')l.unshift(serie()+', '+q.r+L(' repeticiones. ',' reps. ')+B);const ho=window._hola;window._hola='';if(ho)l.unshift(ho+' '+B,ho.split('. ')[0]+'. '+B);ya(l,pr>=5?pr-3.6:pr+1.1)},350)}},true);
+  const serie=()=>{const e=$('mSerT');return e?(window.EMAX_EN&&e.dataset.en)||e.textContent.split(' · ')[0]:''};
   // ---- copiloto de la serie ----
   function tip(){const S=window._SENS||{},H=window._BRH||{},U=(window._UPST&&window._UPST.upd)||[];const cur=(window._seq||[])[typeof AR!=='undefined'?AR.i:0]||{};
     const tg=(typeof mTarget==='function'?mTarget():0)||0,lo=+((String(cur.r||'').match(/\d+/)||[0])[0])||0,done=mReps,early=!mCtl&&tg&&done<tg,neg=+($('mNeg')||{}).value||4;
@@ -3784,7 +3807,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
     return t.slice(0,2)}
   document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun)return;let t;try{t=tip()}catch(x){t=[]}if(!t.length)return;
     try{const n=nm().toLowerCase(),o=gj('emaxCoachLog');(o[n]=o[n]||[]).push({d:((d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date(Date.now()-144e5))),t:t[0]});o[n]=o[n].slice(-20);sv('emaxCoachLog',JSON.stringify(o))}catch(x){}
-    setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.querySelector('.cpTip'))el.insertAdjacentHTML('beforeend',`<div class="cpTip" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.1);border-left:3px solid var(--gold,#d4af37)">🧠 <b>${L('Tu copiloto','Your copilot')}:</b> ${t.join(' ')}</div>`)});if(lvl()!=='min')talk(t[0],true)},150)},true);
+    setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.querySelector('.cpTip'))el.insertAdjacentHTML('beforeend',`<div class="cpTip" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.1);border-left:3px solid var(--gold,#d4af37)">🧠 <b>${L('Tu copiloto','Your copilot')}:</b> ${t.join(' ')}</div>`)});if(lvl()!=='min')talk(corta(t[0]),true,{p:1,en:900})},150)},true);
   // ---- resumen para el informe semanal al entrenador ----
   window.EMAX_sensWeek=(f,t)=>{const h=gj('emaxSensHist'),out=[];Object.entries(h).forEach(([n,a])=>{const w=(a||[]).filter(x=>x.d>=f&&x.d<=t);if(!w.length)return;const avg=w.reduce((s,x)=>s+x.ecc,0)/w.length,bad=w.reduce((s,x)=>s+(x.bad||0),0),sh=w.reduce((s,x)=>s+(x.short||0),0),tw=w.filter(x=>x.tut),tu=tw.length?Math.round(tw.reduce((s,x)=>s+x.tut,0)/tw.length):0;
       out.push(`• ${n.split('·').pop().trim()}: ${L('negativa media','avg eccentric')} ${fm(avg)} s${bad?` · ${bad} ${L('rápida'+(bad>1?'s':''),'fast')}`:''}${sh?` · ${sh} ${L('corta'+(sh>1?'s':''),'short')}`:''}${tu?` · ${L('tensión','TUT')} ${tu} s/${L('serie','set')}`:''} (${w.length} ${L(w.length>1?'series':'serie',w.length>1?'sets':'set')})`)});
@@ -3795,13 +3818,25 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
       const on=c.querySelector('[data-cal="on"]');if(on&&!on.dataset.v){on.dataset.v=1;on.addEventListener('click',()=>{sv('emaxCoachV','1');try{$('cvOn').checked=true}catch(x){}pick()})}}}
   // ---- nivel de voz, nombre, descansos y última repe ----
   const lvl=()=>g('emaxCoachLvl','normal');const who=()=>{try{const w=(($('who')||{}).value||'').trim().split(/\s+/)[0];return w&&w.length<15?w:''}catch(e){return''}};
-  window.addEventListener('emax:hold',()=>setTimeout(()=>{try{const H=window._BRH||{},tg=(typeof mTarget==='function'?mTarget():0)||0;if(lvl()==='full'&&tg&&H.rep===tg-1)setTimeout(()=>talk(L('¡Última! Aguanta la bajada.','Last one! Hold the descent.'),true),2200)}catch(e){}},0));
-  let rKey=0,r30=0,r10=0,r0=0;
-  setInterval(()=>{try{if(!vOn()||typeof rEnd==='undefined'||!rEnd)return;const left=(rEnd-Date.now())/1000;if(left<-3)return;
-    if(rKey!==rEnd){rKey=rEnd;r30=r10=r0=0;if(lvl()!=='min'&&rDur>=45){const q=(window._seq||[])[typeof AR!=='undefined'?AR.i:0];const kg=q&&String(q.how||'').match(/[\d.,]+\s*kg/),nx=q?(q.n+(kg?', '+kg[0]:'')):'';setTimeout(()=>talk((lvl()==='full'?L('Buen trabajo. ','Good work. '):'')+L('Descansa','Rest')+(nx?L('. Luego: ','. Next: ')+nx:'')+'.',true),1800)}}
-    if(!r30&&rDur>=60&&left<=30&&left>25&&lvl()!=='min'){r30=1;talk(L('Treinta segundos.','Thirty seconds.'),true)}
-    if(!r10&&left<=10&&left>6){r10=1;talk(L('Diez segundos. Colócate y coge aire.','Ten seconds. Get in position and breathe.'),true)}
-    if(!r0&&left<=0.3){r0=1;const w=who();talk(L('¡A por ella','Go for it')+(w?', '+w:'')+'!',true)}}catch(e){}},400);
+  // ---- el descanso, contado: cuánto, qué viene, con qué peso; y nada de esto suena si ya estás en la serie ----
+  let rId=0,rV={},rMsg='';const durT=s=>{const m=Math.floor(s/60),x=Math.round(s%60);if(!m)return x+L(' segundos',' seconds');const a=m===1?L('un minuto','one minute'):m+L(' minutos',' minutes');return x===30?a+L(' y medio',' and a half'):x?a+L(' y ',' and ')+x+L(' segundos',' seconds'):a};
+  const exS=n=>{n=String(n||'').split('·').pop().trim();try{return window.EMAX_EN&&window.EMAX_tr?EMAX_tr(n):n}catch(e){return n}};
+  function peso(){const r=$('rsN'),s=window._seq||[],i=AR.i,q=s[i];if(!q)return'';if(i>0&&s[i-1].how===q.how)return L(', mismo peso',', same weight');const t=r&&!r.hidden&&r.querySelector('b')?r.querySelector('b').textContent:String(q.how||'');if(!t||t.length>60)return'';return L(', con ',', with ')+t.replace(/\s*·?\s*(por lado|per side):\s*(.+)$/,(m,a,b)=>', '+b+' '+a)}
+  function anuncia(){const s=window._seq||[],lb=($('rPh')||{}).textContent||'';let t;
+    if(/entre lados|between sides/i.test(lb))t=L('Descansa ','Rest ')+durT(rDur)+L('. Luego, el otro lado, las mismas repeticiones.','. Then the other side, same reps.');
+    else if(rV.cam){const n=AR.i>=s.length&&window.sesNextName?sesNextName(nm()):nm();t=L('Ejercicio terminado. ','Exercise done. ')+(n?L('Ahora toca ','Next up, ')+exS(n)+'. ':'')+L('Tienes ','You have ')+durT(rDur)+'.'}
+    else t=L('Descansa ','Rest ')+durT(rDur)+(s[AR.i]?L('. Luego, ','. Next, ')+serie().replace(/^./,c=>c.toLowerCase())+peso():'')+'.';
+    talk(t,true,{k:'rest',p:2,ok:()=>!!rInt});
+    if($('efBox')&&$('efOk')&&!window._apV){window._apV=1;talk(L('Apunta la serie en la pantalla.','Log your set on the screen.'),true,{k:'rest',p:2.5,ok:()=>!!$('efOk')})}}
+  setInterval(()=>{try{if(!vOn()){rId=rInt;return}
+    if(rInt!==rId){const era=rId,left0=(rEnd-Date.now())/1000;rId=rInt;
+      if(!rInt){calla('rest');if(era&&left0<=0.3&&left0>-1.5&&!mRun)setTimeout(()=>{if(mRun||rInt)return;const w=who(),m=window.EMAX_EN&&window.EMAX_tr?EMAX_tr(window._RMSG||''):window._RMSG||'';window._RMSG='';talk((m?m+'. ':'')+L('¡A por ella','Go for it')+(w?', '+w:'')+'!',true,{p:0})},600);return}
+      window._RMSG='';rV={cam:/^(Cambio de ejercicio|Change exercise)/.test(($('rPh')||{}).textContent||'')};if(lvl()!=='min'&&rDur>=45){const id=rInt;setTimeout(()=>{if(rInt===id&&!mRun)anuncia()},1700)}}
+    if(!rInt||mRun)return;const left=(rEnd-Date.now())/1000,o={k:'rest',p:2,exp:4000,ok:()=>!!rInt};
+    if(left>66)rV.a=0;if(left>36)rV.b=0;if(left>15)rV.c=0; // si sumas tiempo, vuelve a avisar cuando toque
+    if(!rV.a&&rDur>=150&&left<=60&&left>52&&lvl()!=='min'){rV.a=1;talk(L('Un minuto.','One minute.'),true,o)}
+    if(!rV.b&&rDur>=60&&left<=30&&left>22&&lvl()!=='min'){rV.b=1;const q=(window._seq||[])[AR.i];talk(L('Treinta segundos.','Thirty seconds.')+(q&&q.r&&!rV.cam?L(' Van a ser de ',' Aim for ')+q.r+L(' repeticiones.',' reps.'):''),true,o)}
+    if(!rV.c&&left<=10&&left>5){rV.c=1;talk(L('Diez segundos. Colócate y coge aire.','Ten seconds. Get in position and breathe.'),true,o)}}catch(e){}},300);
   // ---- calidad de cada efectiva y veredicto de carga al acabar la última ----
   function verdict(){const cur=(window._seq||[])[typeof AR!=='undefined'?AR.i:0]||{};if(!cur.e)return'';const n=nm().toLowerCase();if(!n)return'';
     const m=String(cur.r||'').match(/\d+/g)||[],lo=+m[0]||0,hi=+m[m.length-1]||lo,S=window._SENS||{},neg=+($('mNeg')||{}).value||4;
@@ -3819,7 +3854,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
     if(s.some((x,i)=>i&&x.reps<(x.lo||lo)))return L('⏸️ Mantén la carga: la última se cayó por la fatiga, es normal. Si te pasa dos sesiones seguidas, descansa más entre series.','⏸️ Keep the load: the last set dropped from fatigue, that is normal. If it happens two sessions in a row, rest longer between sets.');
     return L('⏸️ Mantén la carga y busca una repe más en cada efectiva.','⏸️ Keep the load and look for one more rep in each set.')}
   document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||!mRun)return;let v='';try{v=verdict()}catch(x){}if(!v)return;
-    setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.querySelector('.cpVer'))el.insertAdjacentHTML('beforeend',`<div class="cpVer" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(61,220,132,.08);border-left:3px solid #3ddc84">🧠 <b>${L('Para la próxima','For next time')}:</b> ${v}</div>`)});setTimeout(()=>talk(v.replace(/^[^\wÁÉÍÓÚáéíóú¡]+/,''),true),3200)},200)},true);
+    setTimeout(()=>{['mSum','rSum'].forEach(id=>{const el=$(id);if(el&&!el.hidden&&!el.querySelector('.cpVer'))el.insertAdjacentHTML('beforeend',`<div class="cpVer" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(61,220,132,.08);border-left:3px solid #3ddc84">🧠 <b>${L('Para la próxima','For next time')}:</b> ${v}</div>`)});talk(L('Para la próxima: ','For next time: ')+corta(v),true,{p:3,en:3000,exp:45e3})},200)},true);
   // ---- opciones de voz ----
   function ui2(){const c=$('cvOn');if(!c||$('cvLvl'))return;c.closest('label').insertAdjacentHTML('afterend',`<label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-left:28px">${L('Cuánto habla','How much it talks')}<select id="cvLvl" style="flex:1"><option value="min">${L('Poco (respira, frena, últimos segundos)','Little (breathe, slow down, last seconds)')}</option><option value="normal">${L('Normal','Normal')}</option><option value="full">${L('Mucho (te acompaña en todo)','A lot (with you all the way)')}</option></select></label>
       <span class="hint" style="margin-left:28px">${L('Funciona con tu música: en la mayoría de móviles baja el volumen un momento mientras habla y vuelve. Pon tu nombre en «Historial» para que te llame por tu nombre.','Works with your music: on most phones it lowers the volume briefly while it talks and then restores it. Add your name in «History» so it calls you by name.')}</span>`);
@@ -3846,7 +3881,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
       if(/⬆️/.test(t)){if(id==='mSum'){const n=+g('emaxUpCount','0')+1;sv('emaxUpCount',String(n));v.dataset.n=n}const n=+(v.dataset.n||g('emaxUpCount','1'));x=n>=2?L(`🔥 ¡Estás en racha! Ya llevas ${n} subidas de carga con la técnica limpia.`,`🔥 You're on a roll! ${n} load increases with clean technique.`):L('🔥 ¡Primera subida de carga! Así se progresa.','🔥 First load increase! That\'s how you progress.')}
       else if(/⬇️/.test(t))x=L('💛 Ánimo: vuelve a intentarlo. Lo importante es mantener la calidad del entrenamiento; la subida de carga llegará con más sesiones.','💛 Keep going: try again. What matters is keeping the quality of your training; the load increase will come with more sessions.');
       else if(/⏸️/.test(t))x=L('💪 Mantener también es progresar: cada sesión limpia te acerca a la siguiente subida.','💪 Holding is progress too: every clean session gets you closer to the next increase.');
-      if(x){v.insertAdjacentHTML('beforeend',`<br><span style="font-weight:600">${x}</span>`);if(id==='mSum')setTimeout(()=>{try{window.EMAX_talk&&window.EMAX_talk(x.replace(/^[^\wÁÉÍÓÚáéíóú¡]+/,''),true)}catch(e){}},5200)}})},700)},true);
+      if(x){v.insertAdjacentHTML('beforeend',`<br><span style="font-weight:600">${x}</span>`);if(id==='mSum')setTimeout(()=>{try{if(g('emaxCoachLvl','normal')==='full')window.EMAX_talk(x.replace(/^[^\wÁÉÍÓÚáéíóú¡]+/,''),true,{p:4,exp:45e3})}catch(e){}},5200)}})},700)},true);
   // ---- comida libre: semana completa de sesiones intensas + gasto estimado ----
   function week(){const t=TD(),f=new Date(new Date(t+'T12:00:00')-6*864e5),fi=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');
     let l=[];try{l=logs().filter(e=>e.date>=fi&&e.date<=t)}catch(e){}const days=[...new Set(l.map(e=>e.date))];
@@ -4121,7 +4156,7 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
   document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#mGo'))||mRun)return;const t=D4();if(localStorage.getItem('emaxHelloD')===t)return;localStorage.setItem('emaxHelloD',t);
     let n=0,w='';try{const f=new Date(Date.now()-144e5-6*864e5),fi=f.getFullYear()+'-'+String(f.getMonth()+1).padStart(2,'0')+'-'+String(f.getDate()).padStart(2,'0');n=new Set(logs().filter(x=>x.date>=fi).map(x=>x.date)).size}catch(x){}try{w=(($('who')||{}).value||'').trim().split(/\s+/)[0]}catch(x){}
     const g=get().cur;const msg=(w?L(`Hola, ${w}. `,`Hi, ${w}. `):L('Hola. ','Hi. '))+(n?L(`Esta semana llevas ${n} sesi${n>1?'ones':'ón'}: vas fenomenal.`,`${n} session${n>1?'s':''} this week: great job.`):L('Primera sesión de la semana: a por ella.','First session of the week: let\'s go.'))+(Object.keys(get().list).length>1?L(` Hoy en ${g}.`,` Today at ${g}.`):'');
-    setTimeout(()=>{try{window.EMAX_talk&&window.EMAX_talk(msg,true)}catch(x){}const el=$('snDial')||$('brCue');if(el){el.textContent='👋 '+msg;setTimeout(()=>{if(el.textContent==='👋 '+msg)el.textContent=''},6000)}},150)},true);
+    window._hola=msg;setTimeout(()=>{const el=$('snDial')||$('brCue');if(el){el.textContent='👋 '+msg;setTimeout(()=>{if(el.textContent==='👋 '+msg)el.textContent=''},6000)}},150)},true);
 })();
 // ---------- 🔢 DOSIS MÁXIMA: solo el PRIMER ejercicio del día lleva 4 aproximaciones; el resto, 2 ----------
 (function(){if(typeof PH!=='undefined'||typeof load!=='function')return;
@@ -7951,8 +7986,12 @@ body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
 <style id="sgCss">
 #sgB{position:fixed;left:0;right:0;z-index:5;padding:8px 12px;background:var(--bg,#0d0d0d);background:linear-gradient(transparent,var(--bg,#0d0d0d) 14px)}
 #sgB[hidden]{display:none}
+#sgR{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:8px;max-width:680px;margin:0 auto}#sgR.s1{grid-template-columns:62px minmax(0,1fr)}#sgR.s0{grid-template-columns:minmax(0,1fr)}#sgR.s2{grid-template-columns:minmax(0,1fr) 62px}#sgR [hidden]{display:none!important}
 #sgB button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;max-width:680px;margin:0 auto;min-height:62px;padding:8px 14px;border:0;border-radius:14px;background:var(--gold);color:#121212;font:700 19px/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 #sgB small{font-size:14px;font-weight:600;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sgB small:empty{display:none}
+/* flechas y estado: discretos; el dorado es solo para el paso que toca */
+#sgB .sgA,#sgB .q{background:var(--card,#1b1b1b);color:var(--ink);border:1px solid var(--line);box-shadow:none}#sgB .sgA{padding:6px 2px;font-size:20px;border-color:var(--gold)}#sgB .sgA small{font-size:12.5px;color:var(--soft,#a39d90)}#sgB .sgA:disabled{opacity:.35}#sgB .q{font-size:16px}#sgB .q small{color:var(--soft,#a39d90)}
+body.sgN #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgN #mSerP,body.sgN #mSerN{display:none!important}
 #sala{margin-bottom:96px}
 body.sgR #rQuick [data-q=go]{display:none}body.sgR #rQuick:not([hidden]){grid-template-columns:1fr 1fr!important}
 /* ejercicio terminado: solo brilla el paso siguiente */
@@ -7963,9 +8002,10 @@ body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
 <script>
 (function(){'use strict';var $=function(i){return document.getElementById(i)};if($('sgB')||!$('sala')||!window._SALA||!$('restBox')||!$('mGo'))return;
   var L=function(a,b){return window.EMAX_EN?b:a},sh=function(n){return String(n||'').split('·').pop().trim()},tr=function(t){try{return window.EMAX_EN&&window.EMAX_tr?EMAX_tr(t):t}catch(e){return t}};
-  var B=document.createElement('div');B.id='sgB';B.hidden=true;B.setAttribute('data-notr','');B.innerHTML='<button type="button"><b></b><small></small></button>';document.body.appendChild(B);
-  var b=B.firstChild,act=null,nav=document.querySelector('.nav');
+  var B=document.createElement('div');B.id='sgB';B.hidden=true;B.setAttribute('data-notr','');B.innerHTML='<div id="sgR"><button type="button" class="sgA" id="sgP"><b aria-hidden="true">◀</b><small></small></button><button type="button" id="sgM"><b></b><small></small></button><button type="button" class="sgA" id="sgS"><b aria-hidden="true">▶</b><small></small></button></div>';document.body.appendChild(B);
+  var b=$('sgM'),bP=$('sgP'),bS=$('sgS'),act=null,nav=document.querySelector('.nav');
   var hay=function(e){return !!(e&&!e.hidden&&e.getClientRects().length)};
+  var set=function(e,t){if(e.textContent!==t)e.textContent=t};
   // ¿se ve entero el botón de verdad? (con margen, para que la barra no aparezca y desaparezca en el borde)
   function ve(e){var r=e.getBoundingClientRect(),h=nav?nav.getBoundingClientRect().top:innerHeight;return r.top>=0&&r.bottom<=h-(B.hidden?0:2)}
   function sube(){var t=$('tabMet').closest('.tabs')||$('tabMet'),y=t.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:'auto'})}
@@ -7987,8 +8027,22 @@ body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
     if(hay(R)){var d=$('seqDone');return d&&!d.hidden&&s.length&&o.ari<s.length&&hay(d)&&!ve(d)?{t:d.textContent,s:'',a:function(){d.click()}}:null}
     var m=$('mGo');if(!hay(m)||ve(m)||!(window._seq||[]).length)return null;
     return{t:(o.mRun?'⏹ ':'▶ ')+tr(m.textContent.trim()),s:o.mRun?'':luego().replace(/^(Luego|Next): /,''),a:function(){sube();m.click()}}}
-  function pinta(){var p=null;try{p=paso()}catch(e){}
-    var on=!!(p&&p.t);if(on){act=p.a;if(b.firstChild.textContent!==p.t)b.firstChild.textContent=p.t;if(b.lastChild.textContent!==(p.s||''))b.lastChild.textContent=p.s||'';if(nav){var h=nav.offsetHeight+'px';if(B.style.bottom!==h)B.style.bottom=h}}else act=null;
+  // ---- atrás y adelante por las series, sin perder nada: el descanso sigue contando y lo apuntado se queda ----
+  var pul=function(i){var e=$(i);if(e)e.click()};
+  function previo(){try{var d=rutGet().days[window.sesDayIdx()],i=d.ex.indexOf($('name').value.trim());return i>0?d.ex[i-1]:null}catch(e){return null}}
+  function atras(){var o=_SALA();if(o.mRun)return;if(o.ari>0)pul('seqPrev');else{var x=previo();if(!x||!window.EMAX_pick)return;EMAX_pick(sesDayIdx(),x);for(var n=(window._seq||[]).length;n>1;n--)pul('seqNext')}
+    pul('tabMet');setTimeout(sube,60)}
+  function alante(){var o=_SALA();if(o.mRun)return;if(o.ari>=(window._seq||[]).length){if(act)b.click();return}pul('seqNext');if(o.rInt)pul('tabRest');setTimeout(sube,60)}
+  bP.addEventListener('click',function(){atras();setTimeout(pinta,80)});bS.addEventListener('click',function(){alante();setTimeout(pinta,80)});
+  // lo que va en el centro cuando el botón de verdad ya se ve: por dónde vas
+  function donde(){var o=_SALA(),s=window._seq||[];if(!hay($('sala'))||o.mRun)return null;if(!s.length)return $('name')&&$('name').value.trim()&&previo()?{q:1,t:L('Pon el peso','Set your load'),s:L('y te salen las series','and your sets appear'),a:function(){var e=$('salaLoad');pul('tabMet');if(e){try{EMAX_abreEl(e)}catch(x){}e.scrollIntoView({block:'center'})}}}:null;var i=Math.min(o.ari,s.length-1),e=$('mSerT');
+    if(hay($('efOk')||$('efSave')))return{q:1,t:L('✍️ Apunta tu serie','✍️ Log your set'),s:o.rInt?L('Descanso ','Rest ')+$('rNum').textContent:'',r:1};
+    return{q:1,t:((window.EMAX_EN&&e.dataset.en)||e.textContent).split(' · ')[0],s:o.rInt?L('Sigue tu descanso: ','Rest still on: ')+$('rNum').textContent:L('Serie '+(i+1)+' de '+s.length,'Set '+(i+1)+' of '+s.length)}}
+  function pinta(){var p=null,w=null;try{p=paso();if(!p||!p.t){w=donde();if(w)p=w}}catch(e){}
+    var o={};try{o=_SALA()}catch(e){}var sq=(window._seq||[]).length,rs=hay($('restBox')),fA=!!(p&&!o.mRun&&(sq||p.q)),fS=fA&&sq>0&&!rs&&!p.f;
+    bP.hidden=!fA;bS.hidden=!fS;if(fA){bP.disabled=!(o.ari>0||previo());set(bP.lastChild,L('Atrás','Back'));bP.setAttribute('aria-label',L('Volver a la serie anterior','Back to the previous set'));set(bS.lastChild,o.rInt?L('Volver','Return'):L('Saltar','Skip'));bS.setAttribute('aria-label',o.rInt?L('Volver al descanso','Back to your rest'):L('Saltar a la serie siguiente','Skip to the next set'))}
+    $('sgR').className=fA?(fS?'':'s1'):'s0';b.classList.toggle('q',!!(p&&p.q));document.body.classList.toggle('sgN',fA&&!rs);
+    var on=!!(p&&p.t);if(on){act=p.a||sube;if(b.firstChild.textContent!==p.t)b.firstChild.textContent=p.t;if(b.lastChild.textContent!==(p.s||''))b.lastChild.textContent=p.s||'';if(nav){var h=nav.offsetHeight+'px';if(B.style.bottom!==h)B.style.bottom=h}}else act=null;
     if(B.hidden===on)B.hidden=!on;document.body.classList.toggle('sgOn',on);document.body.classList.toggle('sgR',on&&!!p.go);document.body.classList.toggle('sgF',on&&!!p.f);
     // dentro del círculo solo cabe el qué: el nombre del ejercicio va en el botón
     var r=$('rPh');if(r&&/^(Cambio de ejercicio|Change exercise) · /.test(r.textContent))r.textContent=r.textContent.split(' · ')[0]}

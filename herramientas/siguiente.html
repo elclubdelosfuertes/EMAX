@@ -2,8 +2,12 @@
 <style id="sgCss">
 #sgB{position:fixed;left:0;right:0;z-index:5;padding:8px 12px;background:var(--bg,#0d0d0d);background:linear-gradient(transparent,var(--bg,#0d0d0d) 14px)}
 #sgB[hidden]{display:none}
+#sgR{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;gap:8px;max-width:680px;margin:0 auto}#sgR.s1{grid-template-columns:62px minmax(0,1fr)}#sgR.s0{grid-template-columns:minmax(0,1fr)}#sgR.s2{grid-template-columns:minmax(0,1fr) 62px}#sgR [hidden]{display:none!important}
 #sgB button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;max-width:680px;margin:0 auto;min-height:62px;padding:8px 14px;border:0;border-radius:14px;background:var(--gold);color:#121212;font:700 19px/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 #sgB small{font-size:14px;font-weight:600;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sgB small:empty{display:none}
+/* flechas y estado: discretos; el dorado es solo para el paso que toca */
+#sgB .sgA,#sgB .q{background:var(--card,#1b1b1b);color:var(--ink);border:1px solid var(--line);box-shadow:none}#sgB .sgA{padding:6px 2px;font-size:20px;border-color:var(--gold)}#sgB .sgA small{font-size:12.5px;color:var(--soft,#a39d90)}#sgB .sgA:disabled{opacity:.35}#sgB .q{font-size:16px}#sgB .q small{color:var(--soft,#a39d90)}
+body.sgN #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgN #mSerP,body.sgN #mSerN{display:none!important}
 #sala{margin-bottom:96px}
 body.sgR #rQuick [data-q=go]{display:none}body.sgR #rQuick:not([hidden]){grid-template-columns:1fr 1fr!important}
 /* ejercicio terminado: solo brilla el paso siguiente */
@@ -14,9 +18,10 @@ body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
 <script>
 (function(){'use strict';var $=function(i){return document.getElementById(i)};if($('sgB')||!$('sala')||!window._SALA||!$('restBox')||!$('mGo'))return;
   var L=function(a,b){return window.EMAX_EN?b:a},sh=function(n){return String(n||'').split('·').pop().trim()},tr=function(t){try{return window.EMAX_EN&&window.EMAX_tr?EMAX_tr(t):t}catch(e){return t}};
-  var B=document.createElement('div');B.id='sgB';B.hidden=true;B.setAttribute('data-notr','');B.innerHTML='<button type="button"><b></b><small></small></button>';document.body.appendChild(B);
-  var b=B.firstChild,act=null,nav=document.querySelector('.nav');
+  var B=document.createElement('div');B.id='sgB';B.hidden=true;B.setAttribute('data-notr','');B.innerHTML='<div id="sgR"><button type="button" class="sgA" id="sgP"><b aria-hidden="true">◀</b><small></small></button><button type="button" id="sgM"><b></b><small></small></button><button type="button" class="sgA" id="sgS"><b aria-hidden="true">▶</b><small></small></button></div>';document.body.appendChild(B);
+  var b=$('sgM'),bP=$('sgP'),bS=$('sgS'),act=null,nav=document.querySelector('.nav');
   var hay=function(e){return !!(e&&!e.hidden&&e.getClientRects().length)};
+  var set=function(e,t){if(e.textContent!==t)e.textContent=t};
   // ¿se ve entero el botón de verdad? (con margen, para que la barra no aparezca y desaparezca en el borde)
   function ve(e){var r=e.getBoundingClientRect(),h=nav?nav.getBoundingClientRect().top:innerHeight;return r.top>=0&&r.bottom<=h-(B.hidden?0:2)}
   function sube(){var t=$('tabMet').closest('.tabs')||$('tabMet'),y=t.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:'auto'})}
@@ -38,8 +43,22 @@ body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
     if(hay(R)){var d=$('seqDone');return d&&!d.hidden&&s.length&&o.ari<s.length&&hay(d)&&!ve(d)?{t:d.textContent,s:'',a:function(){d.click()}}:null}
     var m=$('mGo');if(!hay(m)||ve(m)||!(window._seq||[]).length)return null;
     return{t:(o.mRun?'⏹ ':'▶ ')+tr(m.textContent.trim()),s:o.mRun?'':luego().replace(/^(Luego|Next): /,''),a:function(){sube();m.click()}}}
-  function pinta(){var p=null;try{p=paso()}catch(e){}
-    var on=!!(p&&p.t);if(on){act=p.a;if(b.firstChild.textContent!==p.t)b.firstChild.textContent=p.t;if(b.lastChild.textContent!==(p.s||''))b.lastChild.textContent=p.s||'';if(nav){var h=nav.offsetHeight+'px';if(B.style.bottom!==h)B.style.bottom=h}}else act=null;
+  // ---- atrás y adelante por las series, sin perder nada: el descanso sigue contando y lo apuntado se queda ----
+  var pul=function(i){var e=$(i);if(e)e.click()};
+  function previo(){try{var d=rutGet().days[window.sesDayIdx()],i=d.ex.indexOf($('name').value.trim());return i>0?d.ex[i-1]:null}catch(e){return null}}
+  function atras(){var o=_SALA();if(o.mRun)return;if(o.ari>0)pul('seqPrev');else{var x=previo();if(!x||!window.EMAX_pick)return;EMAX_pick(sesDayIdx(),x);for(var n=(window._seq||[]).length;n>1;n--)pul('seqNext')}
+    pul('tabMet');setTimeout(sube,60)}
+  function alante(){var o=_SALA();if(o.mRun)return;if(o.ari>=(window._seq||[]).length){if(act)b.click();return}pul('seqNext');if(o.rInt)pul('tabRest');setTimeout(sube,60)}
+  bP.addEventListener('click',function(){atras();setTimeout(pinta,80)});bS.addEventListener('click',function(){alante();setTimeout(pinta,80)});
+  // lo que va en el centro cuando el botón de verdad ya se ve: por dónde vas
+  function donde(){var o=_SALA(),s=window._seq||[];if(!hay($('sala'))||o.mRun)return null;if(!s.length)return $('name')&&$('name').value.trim()&&previo()?{q:1,t:L('Pon el peso','Set your load'),s:L('y te salen las series','and your sets appear'),a:function(){var e=$('salaLoad');pul('tabMet');if(e){try{EMAX_abreEl(e)}catch(x){}e.scrollIntoView({block:'center'})}}}:null;var i=Math.min(o.ari,s.length-1),e=$('mSerT');
+    if(hay($('efOk')||$('efSave')))return{q:1,t:L('✍️ Apunta tu serie','✍️ Log your set'),s:o.rInt?L('Descanso ','Rest ')+$('rNum').textContent:'',r:1};
+    return{q:1,t:((window.EMAX_EN&&e.dataset.en)||e.textContent).split(' · ')[0],s:o.rInt?L('Sigue tu descanso: ','Rest still on: ')+$('rNum').textContent:L('Serie '+(i+1)+' de '+s.length,'Set '+(i+1)+' of '+s.length)}}
+  function pinta(){var p=null,w=null;try{p=paso();if(!p||!p.t){w=donde();if(w)p=w}}catch(e){}
+    var o={};try{o=_SALA()}catch(e){}var sq=(window._seq||[]).length,rs=hay($('restBox')),fA=!!(p&&!o.mRun&&(sq||p.q)),fS=fA&&sq>0&&!rs&&!p.f;
+    bP.hidden=!fA;bS.hidden=!fS;if(fA){bP.disabled=!(o.ari>0||previo());set(bP.lastChild,L('Atrás','Back'));bP.setAttribute('aria-label',L('Volver a la serie anterior','Back to the previous set'));set(bS.lastChild,o.rInt?L('Volver','Return'):L('Saltar','Skip'));bS.setAttribute('aria-label',o.rInt?L('Volver al descanso','Back to your rest'):L('Saltar a la serie siguiente','Skip to the next set'))}
+    $('sgR').className=fA?(fS?'':'s1'):'s0';b.classList.toggle('q',!!(p&&p.q));document.body.classList.toggle('sgN',fA&&!rs);
+    var on=!!(p&&p.t);if(on){act=p.a||sube;if(b.firstChild.textContent!==p.t)b.firstChild.textContent=p.t;if(b.lastChild.textContent!==(p.s||''))b.lastChild.textContent=p.s||'';if(nav){var h=nav.offsetHeight+'px';if(B.style.bottom!==h)B.style.bottom=h}}else act=null;
     if(B.hidden===on)B.hidden=!on;document.body.classList.toggle('sgOn',on);document.body.classList.toggle('sgR',on&&!!p.go);document.body.classList.toggle('sgF',on&&!!p.f);
     // dentro del círculo solo cabe el qué: el nombre del ejercicio va en el botón
     var r=$('rPh');if(r&&/^(Cambio de ejercicio|Change exercise) · /.test(r.textContent))r.textContent=r.textContent.split(' · ')[0]}

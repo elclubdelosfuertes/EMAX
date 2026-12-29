@@ -82,8 +82,7 @@ def steps(app):
     s('EN SALA', 'Así va una serie', 'Sigue la bola: es tu peso. Baja cuando ella baja y sube cuando ella sube. Debajo te dice siempre lo que viene.', ['@clip'], '', False)
     s('EN SALA', 'Llegas a tus repeticiones', 'Te avisa «controla hasta soltar el peso» y la serie termina sola.', ['@adelanta', '@fase CONTROLA'], '', False)
     s('EN SALA', 'Descanso automático', 'Al terminar la serie el descanso se pone solo y te avisa a falta de 10 segundos. Respétalo: si lo acortas, la siguiente serie sale peor.', ['@fin', 2500], '#rNum', False)
-    s('EN SALA', 'Atrás y adelante': ('Back and forward', 'The bottom bar always shows what comes next. Tap ◀ to go back to the previous set and ▶ to return to your rest, which keeps counting.'),
- 'Qué peso preparar', 'Mientras descansas te dice el peso de la serie que viene y los discos por lado. Si acabas antes, pulsa «Ya estoy listo».', [], '#rsN', False)
+    s('EN SALA', 'Qué peso preparar', 'Mientras descansas te dice el peso de la serie que viene y los discos por lado. Si acabas antes, pulsa «Ya estoy listo».', [], '#rsN', False)
     s('EN SALA', 'Atrás y adelante', 'Abajo tienes siempre lo que toca. Con ◀ vuelves a la serie anterior y con ▶ regresas a tu descanso, que sigue contando.', ["document.getElementById('sgP').click()", 900], '#sgB', False)
     s('EN SALA', 'Ejercicios a una mano', 'En unilaterales: primero el lado débil, descanso, y el otro lado arranca solo con las mismas repeticiones.', ["document.getElementById('tabMet').click()", 500, "document.getElementById('fo_uni').getAttribute('aria-expanded')!=='true'&&document.getElementById('fo_uni').click()", 900], '#uniTg', False)
     s('AL ACABAR', 'Registrar toda la sesión', 'Todos los ejercicios del día juntos. Lo que hiciste con el metrónomo ya sale relleno.', [nav('reg'), 1300], '#btCard', False)
@@ -138,6 +137,7 @@ EN = {
  'Llegas a tus repeticiones': ('You reach your reps', 'It tells you to control the weight to the end, and the set finishes by itself.'),
  'Descanso automático': ('Automatic rest', 'When the set ends the rest timer starts by itself and warns you with 10 seconds left. Respect it: cut it short and the next set suffers.'),
  'Ejercicios a una mano': ('One-arm exercises', 'For unilateral exercises: weak side first, rest, and the other side starts by itself with the same reps.'),
+ 'Atrás y adelante': ('Back and forward', 'The bottom bar always shows what comes next. Tap ◀ to go back to the previous set and ▶ to return to your rest, which keeps counting.'),
  'Qué peso preparar': ('Which weight to set up', 'While you rest it tells you the weight for the next set and the plates per side. If you are ready early, tap “I\'m ready”.'),
  'Registrar toda la sesión': ('Log the whole session', 'All the exercises of the day together. What you did with the metronome is already filled in.'),
  'Revisa repeticiones y peso': ('Check reps and weight', 'Enter how many reps you got in each effective set and tap whether you had more left. When one is done, the next opens. From that the app works out your next session.', 'Enter how many reps you got in each set and tap whether you had more left. When one is done, the next opens. From that the app works out your next session.'),

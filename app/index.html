@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261229003812">
+<meta name="emax-build" content="20261229005530">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261229003812';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261229005530';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -1017,7 +1017,7 @@ function progDraw(){
   $('pgStuck').innerHTML=st.length?`<b>⏸️ Llevas 3 semanas sin subir en: ${st.map(esc).join(', ')}.</b><br>Revisa sueño, comida, descanso entre series y técnica. Si la semana que viene sigue igual, coméntaselo a tu entrenador.`:'';
   if(!names.length){sel.hidden=true;$('pgChart').innerHTML='<div class="empty">Cuando registres sesiones verás aquí cómo suben tus cargas.</div>';$('pgTxt').textContent='';return}
   sel.hidden=false;const cur=names.includes(sel.value)?sel.value:names[0];
-  sel.innerHTML=names.map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('');
+  sel.innerHTML=names.map(n=>`<option value="${esc(n)}"${n===cur?' selected':''}>${esc(n)}</option>`).join('');
   const day={};by[cur].forEach(e=>{const v=pLoad(e);day[e.date]=Math.max(day[e.date]??-Infinity,v)});
   const pts=Object.entries(day).sort((a,b)=>a[0]<b[0]?-1:1);
   const W=320,H=170,L=34,R=12,T=16,B=26,vs=pts.map(p=>p[1]);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi-lo<5){const m=(hi+lo)/2;lo=m-2.5;hi=m+2.5}
@@ -5213,7 +5213,7 @@ drawSaved();ui();syncLogDefaults();drawHist();drawRpes();
 }
 </script>
 <script>
-/* emax-fuente 9 · súbelo al cambiar este archivo a mano: build.py no deja publicar encima una fuente más vieja */
+/* emax-fuente 10 · súbelo al cambiar este archivo a mano: build.py no deja publicar encima una fuente más vieja */
 /* ---------- acceso por código · El Club de los Fuertes ---------- */
 (function(){
 const K='CdlF-EMAX-2026-k7',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',GRACE='2026-12-16',KEY='emaxAccess';
@@ -6898,7 +6898,7 @@ body[data-v=sala] #instBox{display:none!important}
   ['v','¿Puedo cambiar una comida de la dieta?','Sí, por otra de las opciones que te da tu plan para esa misma comida. Si quieres algo que no sale, pregúntalo antes. Con alergias, no cambies nada por tu cuenta.','Can I swap a meal in my diet?','Yes, for another of the options your plan gives for that same meal. If you want something that isn\'t there, ask first. With allergies, don\'t change anything on your own.','dieta comida comer cambiar alimento sustituir pizza diet food swap meal',null],
   ['v','Me he saltado la dieta un día','No pasa nada y no lo compenses comiendo menos mañana. Vuelve a tu plan en la siguiente comida y márcalo sincero en el check-in.','I broke my diet one day','It\'s fine, and don\'t make up for it by eating less tomorrow. Go back to your plan at the next meal and be honest in the check-in.','saltado dieta fin de semana cena fuera pizza capricho hamburguesa cheat diet broke',null],
   ['v','¿Cuándo me peso?','En ayunas, después de ir al baño y siempre en las mismas condiciones. El peso sube y baja cada día: lo que cuenta es la media de la semana.','When do I weigh myself?','Fasted, after the toilet and always in the same conditions. Weight goes up and down daily: what counts is the weekly average.','pesarme bascula peso corporal weigh scale',['reg','#ckW']],
-  ['a','Cambio de móvil. ¿Pierdo mis datos?','No, si haces antes una copia: en «Historial», pulsa «💾 Hacer copia» y mándate el archivo por WhatsApp. En el móvil nuevo abre la app, pulsa «📂 Elegir mi copia» y vuelve todo. Las fotos de progreso van en otro archivo: en «Mis fotos de progreso», «💾 Guardar mis fotos» y, en el móvil nuevo, «📂 Recuperar mis fotos».','I\'m changing phone. Do I lose my data?','Not if you make a backup first: in “History”, tap “💾 Make a backup” and send yourself the file on WhatsApp. On the new phone open the app, tap “📂 Choose my backup” and everything is back. Progress photos go in a separate file: in “My progress photos”, tap “💾 Save my photos” and, on the new phone, “📂 Restore my photos”.','copia seguridad movil nuevo perder datos fotos progreso backup phone lose photos',['hist','#bkCard']],
+  ['a','Cambio de móvil. ¿Pierdo mis datos?','No, si haces antes una copia: en «Historial», abre «Copia de seguridad», pulsa «💾 Hacer copia» y mándate el archivo por WhatsApp. En el móvil nuevo abre la app, pulsa «📂 Elegir mi copia» y vuelve todo. Las fotos de progreso van en otro archivo: en «Mis fotos de progreso», «💾 Guardar mis fotos» y, en el móvil nuevo, «📂 Recuperar mis fotos».','I\'m changing phone. Do I lose my data?','Not if you make a backup first: in “History”, open “Backup”, tap “💾 Make a backup” and send yourself the file on WhatsApp. On the new phone open the app, tap “📂 Choose my backup” and everything is back. Progress photos go in a separate file: in “My progress photos”, tap “💾 Save my photos” and, on the new phone, “📂 Restore my photos”.','copia seguridad movil nuevo perder datos fotos progreso backup phone lose photos',['hist','#bkCard']],
   ['a','¿Cómo pongo la app en mi pantalla de inicio?','iPhone: abre tu enlace en Safari, pulsa Compartir ⬆︎ y «Añadir a pantalla de inicio». Android: ábrelo en Chrome, pulsa ⋮ y «Instalar app». Después entra siempre desde el icono.','How do I add the app to my home screen?','iPhone: open your link in Safari, tap Share ⬆︎ and “Add to Home Screen”. Android: open it in Chrome, tap ⋮ and “Install app”. Then always open it from the icon.','instalar instalo descargar icono safari chrome iphone android install download icon',null],
   ['a','El icono me pide un código. ¿Qué pongo?','Copia entero el mensaje de tu entrenador y pulsa «📋 Pegar el mensaje de mi entrenador». La app saca el código sola y, si trae tu rutina, también la carga.','The icon asks me for a code. What do I enter?','Copy your coach\'s whole message and tap “📋 Paste my coach’s message”. The app finds the code by itself and, if your routine is in it, loads it too.','codigo acceso clave entrar bloqueada code access login',null],
   ['r','Paso de EMAX Base a Dosis Máxima. ¿Pierdo mis pesos?','No. Abre EMAX App y pega el mensaje de tu entrenador: te ofrece traer tus pesos, tu historial y tus fotos. Si no te lo ofrece (pasa en iPhone), pega ese mensaje en EMAX Base, pulsa «🎓 Llevarme mis pesos y mi historial», guarda el archivo y elígelo en EMAX App. Las fotos se llevan aparte, con «💾 Guardar mis fotos».','I’m moving from EMAX Base to Dosis Máxima. Do I lose my weights?','No. Open EMAX App and paste your coach’s message: it offers to bring your weights, history and photos. If it doesn’t (this happens on iPhone), paste that message in EMAX Base, tap “🎓 Take my weights and history”, save the file and choose it in EMAX App. Photos go separately, with “💾 Save my photos”.','base dosis maxima cambio app nueva pesos historial graduacion pasar move new app weights',null],
@@ -7846,6 +7846,61 @@ tobillo:{p:'El equilibrio baja el riesgo de volver a torcértelo. Y en el Aquile
   ['sesCard','rutBody','rutList','rutDays'].forEach(function(i){var e=$(i);if(e)ob.observe(e,{childList:true})});
   var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&e.closest){if(e.closest('#wuBox'))fo.wu=true;if(e.closest('.scM,#icsRow'))fo.mas=true;if(e.closest('#gymBox,#rutNew'))fo.cg=true;todo()}if(a0)a0(e)};
   setInterval(function(){if(document.body.dataset.v==='calc'||!document.body.dataset.v)todo()},700);todo();
+})();
+</script>
+<!-- Historial: mandar la semana y tus días a la vista; el resto de tarjetas, en una línea con su dato, y se abren al tocar. Compartir y copiar, en cajones. -->
+<style>
+body[data-v=hist] .out>:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#dbCard,#bkCard,#hqCard){order:1}body[data-v=hist] .out>#recCard{order:2}body[data-v=hist] .out>#fzCard{order:3}body[data-v=hist] .out>#mgCard{order:4}body[data-v=hist] .out>#achCard{order:5}body[data-v=hist] .out>#fotoCard{order:6}body[data-v=hist] .out>:is(#dbCard,#bkCard){order:7}body[data-v=hist] .out>#hqCard{order:8}
+:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#bkCard,#hqCard){position:relative}
+:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#bkCard,#hqCard):not(.hiO)>:not(h2,.hiS,.hiT),:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#bkCard,#hqCard):not(.hiO) .cpgB{display:none!important}
+:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#bkCard,#hqCard):not(.hiO){gap:2px;padding-block:12px;padding-right:44px;margin-top:-8px}
+:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#bkCard,#hqCard):not(.hiO)>h2{font-size:21px;margin:0!important}
+.hiO>.hiS{display:none}.hiS{margin:0!important;font-size:14px;line-height:1.35;color:var(--soft)}.hiS.av{color:var(--gold)}
+.hiT{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;cursor:pointer}
+:not(.hiO)>.hiT{position:absolute;inset:0;width:100%;height:100%;text-align:right;padding:0 16px;color:var(--gold);border-radius:inherit}
+.hiO>.hiT{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:10px}.hiO>h2{cursor:pointer}
+.hcH.hiz>.hcS{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}.hcH.hiz>.hcS>:is(#semGo,#monGo){flex:1 1 calc(100% - 52px);width:auto;margin:0!important}.hcH.hiz>.hcS>.hq{flex:none;margin:0!important}.hcH.hiz>.hcS>.note{flex:1 1 100%;margin:0}
+#bkCard.hiO>.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#bkCard.hiO>.row2>button:not(.hq){flex:1 1 calc(50% - 4px);width:auto;margin:0}#bkCard.hiO>.row2>button:has(+.hq){flex-basis:calc(100% - 52px)}#bkCard.hiO>.row2>.hq{flex:none;margin:0}
+.hcH>.foB{margin:0}.hcH>#hiAll{order:6;margin:0}.hcH>#fo_hsh{order:7}.hcH>:is(#wkGo,#shGo,#shMsg){order:8;margin:0!important}.hcH>#fo_hre{order:9}.hcH>.hiR{order:10}
+.hcH.hiz:not(.f_hsh)>:is(#wkGo,#shGo),.hcH.hiz:not(.f_hre)>.hiR,.hcH>#shMsg:empty{display:none!important}
+.hcH.hiz:not(.f_all)>#hist>.hD:nth-child(n+5):not(.pain):not(.open){display:none}
+#hiAll{min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}#hiAll[hidden]{display:none}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},ab={},fo={};
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function tx(s){var e=typeof s==='string'?document.querySelector(s):s;return e?e.textContent.replace(/\s+/g,' ').trim():''}
+  function hay(i){var e=$(i);return !!(e&&!e.hidden&&tx(e))}
+  function busca(c,re){return [].map.call(c.querySelectorAll('div,p,b,span'),function(e){return tx(e)}).filter(function(t){return re.test(t)&&t.length<90}).sort(function(a,b){return a.length-b.length})[0]||''}
+  // [tarjeta, su dato en una línea, ¿es un aviso?]
+  var C={
+    pgCard:function(){return hay('fatHist')||hay('pgStuck')?['⚠️ '+L('Hay un aviso: ábrelo','There’s a notice: open it'),1]:[L('La gráfica de peso de cada ejercicio','The weight chart of each exercise')]},
+    recCard:function(c){return[busca(c,/^🏆 \d+/)||L('Tu mejor marca en cada ejercicio','Your best mark on each exercise')]},
+    fzCard:function(){var t=tx('#fzB>div');return $('fzB')&&$('fzB').querySelector('[data-fzs="f"],#fzWGo')?[$('fzB').querySelector('[data-fzs="f"]')?L('Dime si eres mujer u hombre y tu peso, y lo calculo','Tell me your sex and weight and I’ll work it out'):L('Dime tu peso y lo calculo','Tell me your weight and I’ll work it out')]:[/^(Tu nivel global|Overall level)/.test(t)?t.split(' · ')[0]:L('Registra ejercicios básicos y lo calculo','Log the main lifts and I’ll work it out')]},
+    mgCard:function(c){return[busca(c,/^(⏳|✅)/)||L('Qué has trabajado esta semana','What you trained this week')]},
+    achCard:function(c){return[busca(c,/^\d+ (de|of) \d+ \S/)||L('Tus medallas','Your badges')]},
+    fotoCard:function(){return[$('fotoList')&&$('fotoList').querySelector('img')?L('Compara tu antes y tu ahora','Compare your before and now'):L('Una por semana. Aún no tienes ninguna','One a week. You don’t have any yet')]},
+    bkCard:function(){var t=tx('#bkLast');return[t||L('Para no perder tus datos','So you don’t lose your data'),/^(Aún no|You haven)/.test(t)]},
+    hqCard:function(){return[L('Vídeo guía, privacidad y cómo respirar','Video guide, privacy and how to breathe')]}};
+  function tarjetas(){Object.keys(C).forEach(function(i){var c=$(i);if(!c)return;var h=c.querySelector('h2');if(!h)return;var t=c.querySelector(':scope>.hiT'),s=c.querySelector(':scope>.hiS'),o=!!ab[i];
+    if(!t){s=document.createElement('p');s.className='hiS';s.setAttribute('data-notr','');h.insertAdjacentElement('afterend',s);t=document.createElement('button');t.type='button';t.className='hiT';t.setAttribute('data-notr','');t.onclick=function(){pon(i,!ab[i],true)};h.addEventListener('click',function(e){if(ab[i]&&!e.target.closest('button'))pon(i,false)})}
+    if(c.lastElementChild!==t)c.appendChild(t);c.classList.toggle('hiO',o);t.setAttribute('aria-expanded',o);put(t,o?L('Cerrar ▴','Close ▴'):'▾');
+    var n=h.cloneNode(true),b=n.querySelector('.cpgB');if(b)b.remove();var a=(o?L('Cerrar: ','Close: '):L('Abrir: ','Open: '))+tx(n);if(t.getAttribute('aria-label')!==a)t.setAttribute('aria-label',a);
+    if(!o){var r=C[i](c);put(s,r[0]);s.classList.toggle('av',!!r[1])}})}
+  function pon(i,v,mira){ab[i]=v;todo();var c=$(i);if(!c)return;var y=c.getBoundingClientRect().top;if(!v&&y<0||mira&&v&&y>innerHeight*.5)c.scrollIntoView({block:'start',behavior:'smooth'})}
+  var D=[['hsh',function(){return L('📸 Imagen para Instagram','📸 Image for Instagram')}],['hre',function(){return L('📋 Mi nombre, periodo y copiar resumen','📋 My name, period and copy summary')}]];
+  function hist(){var h=$('hist'),c=h&&h.closest('.card');if(!c||!c.classList.contains('hcH')||!$('wkGo')||!$('shGo'))return;
+    [].forEach.call(c.children,function(e){if(e.matches('.row2')||e.compareDocumentPosition(h)&2&&!e.matches('.foB,#hiAll,#wkGo,#shGo,#shMsg,.hcS,.cpgBox,.hqB'))e.classList.add('hiR')});
+    var a=$('hiAll');if(!a){a=document.createElement('button');a.type='button';a.id='hiAll';a.setAttribute('data-notr','');a.onclick=function(){fo.all=!fo.all;todo()};c.appendChild(a)}
+    var n=h.querySelectorAll('.hD').length;a.hidden=n<6;if(n===5)fo.all=true;put(a,fo.all?L('Ver menos ▴','Show less ▴'):L('Ver los '+n+' días ▾','See all '+n+' days ▾'));
+    D.forEach(function(x){var b=$('fo_'+x[0]);if(!b){b=document.createElement('button');b.type='button';b.id='fo_'+x[0];b.className='foB';b.setAttribute('data-notr','');b.onclick=function(){fo[x[0]]=!fo[x[0]];todo()};c.appendChild(b)}put(b,x[1]());b.setAttribute('aria-expanded',!!fo[x[0]]);c.classList.toggle('f_'+x[0],!!fo[x[0]])});
+    c.classList.toggle('f_all',!!fo.all);c.classList.add('hiz')}
+  function todo(){try{tarjetas()}catch(e){}try{hist()}catch(e){}}
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&e.closest){Object.keys(C).forEach(function(i){if(e.closest('#'+i))ab[i]=true});if(e.closest('#wkGo,#shGo'))fo.hsh=true;if(e.closest('.hiR'))fo.hre=true;todo()}if(a0)a0(e)};
+  // los avisos que llevan a la copia o a las fotos abren su tarjeta
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#bkRemGo,#fotoRemGo');if(t){ab[t.id==='bkRemGo'?'bkCard':'fotoCard']=true;todo()}},true);
+  setInterval(function(){if(document.body.dataset.v==='hist')todo()},700);todo();
 })();
 </script>
 </body></html>

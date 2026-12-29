@@ -31,7 +31,7 @@ CLEAN = "document.querySelectorAll('#tourBox,#emaxLock,#cnsBox,#bkRem,#dsWarn,.h
 HILITE = """(sel)=>{document.querySelectorAll('.vgHi').forEach(e=>{e.classList.remove('vgHi');e.style.outline=''});const e=document.querySelector(sel);if(!e)return false;
 e.scrollIntoView({block:e.offsetHeight>420?'start':'center'});if(e.offsetHeight>420)window.scrollBy(0,-70);e.classList.add('vgHi');e.style.outline='4px solid #d4a72c';e.style.outlineOffset='3px';return true}"""
 
-EN=['Open the link your coach sends you in Safari (iPhone) or Chrome (Android) and add it to your home screen. Always open it from that icon.', "Tap “Paste program” and paste your coach's whole message. The app sorts the days for you.", 'Every day, “Today” tells you what to train. Tap “▶ Start session” when you get to the gym.', 'Tap an exercise and enter your working load once: the app remembers it and works out the plates.', 'In the gym: machine taken or missing? Tap “🔁 Swap”: do another of today’s first or pick a similar one.', 'In the gym: tap “Start”. Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.', "When the set ends tap again and mark “✔ Set done”: the app starts your rest and tells you what's next.", 'Every morning, the check-in: sleep, energy and stress in 20 seconds.', 'When you finish training, log your sets and tap “💾 Save the whole session”.', 'Every Sunday: “📤 Send my week to my coach”. And now and then, “💾 Make a backup”.', "Any questions? Tap “Help” at the bottom right: type it and get your answer. Let's go! 💪"]
+EN=['Open the link your coach sends you in Safari (iPhone) or Chrome (Android) and add it to your home screen. Always open it from that icon.', "Tap “Paste program” and paste your coach's whole message. The app sorts the days for you.", 'Every day, “Today” tells you what to train. Tap “▶ Start session” when you get to the gym.', 'Tap an exercise and enter your working load once: the app remembers it and works out the plates.', 'In the gym: machine taken or missing? Tap “🔁 Swap”: do another of today’s first or pick a similar one.', 'In the gym: tap “Start”. Follow the ball: it is your weight. Lower when it lowers, lift when it lifts.', "When the set ends tap again: the rest starts by itself and tells you which weight to get ready. All set? Tap “I'm ready”.", 'Every morning, the check-in: sleep, energy and stress in 20 seconds.', 'When you finish training, log your sets and tap “💾 Save the whole session”.', 'Every Sunday: “📤 Send my week to my coach”. And now and then, “💾 Make a backup”.', "Any questions? Tap “Help” at the bottom right: type it and get your answer. Let's go! 💪"]
 LANG='es'
 def steps_for(app):
     nav = lambda v: f"document.querySelector('.nav [data-go={v}]').click()"
@@ -43,7 +43,7 @@ def steps_for(app):
         ('Toca un ejercicio y escribe tu carga de trabajo una sola vez: la app la recuerda y calcula los discos.', [nav('calc')], '.rutI.on .rutX'),
         ('En sala: ¿máquina ocupada o no la hay? Pulsa «🔁 Cambiar»: haz antes otro de hoy o elige uno parecido.', [nav('sala')], '#saSw'),
         ('En sala: pulsa «Empezar». Sigue la bola: es tu peso. Baja cuando ella baja y sube cuando ella sube.', [nav('sala')], '#mGo'),
-        ('Al acabar la serie vuelve a pulsar y marca «✔ Serie hecha»: la app te pone el descanso y te dice qué viene después.', [nav('sala')], '#seqBox'),
+        ('Al acabar la serie vuelve a pulsar: el descanso empieza solo y te dice qué peso preparar. ¿Ya estás? Pulsa «Ya estoy listo».', [nav('sala')], '#rQuick'),
         ('Cada mañana, el check-in: sueño, energía y estrés en 20 segundos.', [nav('reg')], '#ckSave'),
         ('Al terminar de entrenar, apunta tus series y pulsa «💾 Guardar toda la sesión».', [nav('reg')], '#btSave'),
         ('Cada domingo: «📤 Mandar mi semana a mi entrenador». Y de vez en cuando, «💾 Hacer copia».', [nav('hist')], '#semGo'),
@@ -87,6 +87,7 @@ def record(app, port, work):
                 try:
                     pg.evaluate("document.getElementById('mGo').click()"); pg.wait_for_timeout(600)
                     pg.evaluate("document.getElementById('seqDone')&&document.getElementById('seqDone').click()"); pg.wait_for_timeout(1500)
+                    pg.evaluate("(e=>{if(e)e.hidden=true})(document.getElementById('rSum'))")  # la demo para sin repeticiones
                 except Exception: pass
             pg.evaluate(HILITE, sel); pg.wait_for_timeout(350)
             pg.evaluate(CAP, [i, len(S), txt]); pg.wait_for_timeout(250)

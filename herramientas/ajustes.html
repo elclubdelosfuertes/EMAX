@@ -15,6 +15,15 @@
 #sala>#musCard{margin:4px 0 6px!important}#sala>#gymQ{margin-top:4px!important}
 #metBox>#slMore{margin:0 0 6px;min-height:46px}
 #metBox.fo:not(.f_peso):not(.noKg)>#salaLoad,#metBox.fo:not(.f_peso)>#qBar,#metBox.fo:not(.f_col)>#mCol,#metBox.fo:not(.f_col)>#mTec,#metBox.fo:not(.f_uni)>#uniBox,#metBox.fo:not(.f_uni)>#duoBox{display:none!important}
+/* Descanso: lo de ahora a la vista; lo demás, en cajones */
+#restBox:not([hidden]){display:flex;flex-direction:column}
+#restBox.de>#seqBox{order:2;margin:0 0 8px!important}#restBox.de>#fo_dser{order:3}#restBox.de.run:not(.fin)>#seqBox{order:4}#restBox.de>#fo_dcu{order:5}#restBox.de>#deC{order:6}#restBox.de>#fo_dcr{order:7}#restBox.de>#deR{order:8}#restBox.de>#apHelpS{order:9;margin:0 0 6px!important}
+#restBox.de>#tipBox{order:10;margin:4px 0 8px!important}#restBox.de.run>#tipBox{order:1}
+#restBox.de>#deT{order:1;margin:0 0 8px;text-align:center;font-size:15px;line-height:1.4}
+#restBox.de.run:not(.fin):not(.f_dser)>#seqBox,#restBox.de:not(.f_dcu)>#deC,#restBox.de.sq:not(.f_dcr)>#deR,#deT[hidden]{display:none!important}
+#deC,#deR{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;display:grid;gap:8px}#deC p,#deR p{margin:0;font-size:15px;line-height:1.45}#deC p b,#deR p b{color:var(--gold)}
+#deC #seqEff,#deR #restBtns{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}#deC #seqEff button,#deR #restBtns button{width:100%;min-height:46px;margin:0}#deC label{min-height:44px;font-size:15px!important}#deC #seqAuto{width:22px!important;height:22px;flex:none}
+#seqBox #seqPrev,#seqBox #seqNext{flex:1;min-height:44px;white-space:nowrap}
 #ajTop{font-size:14px;line-height:1.4;margin:2px 0 8px}
 .ajG{border:1px solid var(--line);border-radius:10px;margin:0 0 6px;overflow:hidden}
 .ajG>button{width:100%;min-height:50px;display:grid;grid-template-columns:28px minmax(0,1fr) auto 14px;gap:8px;align-items:center;text-align:left;background:transparent;border:0;color:var(--ink);padding:5px 12px;font:inherit;cursor:pointer}
@@ -143,12 +152,31 @@
     set($('usBt'),L('❓ Cómo se usa','❓ How to use it'));$('usBt').setAttribute('aria-expanded',!$('usP').hidden);set($('usP'),pasos());
     m.classList.add('fo');F.forEach(function(x){var b=$('fo_'+x[0]);if(!b){b=document.createElement('button');b.type='button';b.id='fo_'+x[0];b.className='foB';b.setAttribute('data-notr','');b.innerHTML='<span></span><small></small>';b.onclick=function(){fo[x[0]]=!fo[x[0]];marco()};m.appendChild(b)}
       var on=!!fo[x[0]],s=x[4]();b.hidden=x[3].every(function(i){var e=$(i);return !e||e.hidden});m.classList.toggle('f_'+x[0],on);b.setAttribute('aria-expanded',on);set(b.firstChild,x[1]+' '+x[2]());if(b.lastChild.textContent!==s)b.lastChild.textContent=s})}
+  // la pestaña Descanso, con el mismo orden: qué toca, y cajones para lo que se cambia de vez en cuando
+  var D=[['dser','✔️',function(){return L('Mi serie: volver o saltar','My set: go back or skip')},function(q,o){return o.ari<q.length?(o.ari+1)+L(' de ',' of ')+q.length:''}],
+    ['dcu','⏱️',function(){return L('Cuánto descanso','How long I rest')},function(){var b=document.querySelector('#seqEff [aria-pressed=true]');return(b?b.textContent:'')+($('seqAuto')&&$('seqAuto').checked?L(' · empieza solo',' · starts by itself'):'')}],
+    ['dcr','⏲️',function(){return L('Cronómetro suelto','Just a timer')},function(){return ''}]];
+  function descanso(){var r=$('restBox'),sb=$('seqBox'),ef=$('seqEff'),au=lab('seqAuto'),rb=$('restBtns');if(!r||!sb||!ef||!au||!rb||!window._SALA)return;var C=$('deC');
+    if(!C){C=document.createElement('div');C.id='deC';C.innerHTML='<p data-notr></p>';var w=ef.parentNode;C.appendChild(ef);if(w!==sb&&w.parentNode===sb)w.style.display='none';C.appendChild(au);r.appendChild(C);
+      var K=document.createElement('div');K.id='deR';K.innerHTML='<p data-notr></p>';var h=[].filter.call(r.children,function(x){return x.tagName==='P'&&x.classList.contains('hint')})[0];K.appendChild(rb);if(h)K.appendChild(h);r.appendChild(K);
+      r.insertAdjacentHTML('beforeend','<p id="deT" data-notr></p>');
+      D.forEach(function(x){var b=document.createElement('button');b.type='button';b.id='fo_'+x[0];b.className='foB';b.setAttribute('data-notr','');b.innerHTML='<span></span><small></small>';b.onclick=function(){fo[x[0]]=!fo[x[0]];descanso()};r.appendChild(b)});
+      r.addEventListener('click',function(){setTimeout(function(){try{descanso()}catch(e){}},60)});r.classList.add('de')}
+    var q=window._seq||[],o=_SALA(),run=!!o.rInt,sq=q.length>0,fin=sq&&o.ari>=q.length,duo=$('duoTg')&&$('duoTg').getAttribute('aria-pressed')==='true';
+    if(run&&!r.classList.contains('run'))fo.dser=false;r.classList.toggle('run',run);r.classList.toggle('sq',sq);r.classList.toggle('fin',fin);
+    D.forEach(function(x){var b=$('fo_'+x[0]),on=!!fo[x[0]],s=x[3](q,o);b.hidden=!sq||(x[0]==='dser'&&(!run||fin));r.classList.toggle('f_'+x[0],on);b.setAttribute('aria-expanded',on);set(b.firstChild,x[1]+' '+x[2]());if(b.lastChild.textContent!==s)b.lastChild.textContent=s});
+    C.hidden=!sq;if(!sq)r.classList.remove('f_dcu');
+    var uni=window.UNI&&UNI.on()?L('<br><b>A una mano:</b> el descanso entre lados se cambia en Metrónomo, «A una mano o en pareja».','<br><b>One side at a time:</b> change the rest between sides in Metronome, “One side or with a partner”.'):'';
+    set(C.firstChild,L('<b>Para qué sirve:</b> el descanso antes de cada serie efectiva de este ejercicio. Ya viene puesto el recomendado: cámbialo solo si lo necesitas. El del calentamiento lo pone la app.'+uni,'<b>What it’s for:</b> the rest before each working set of this exercise. The recommended one is already set: change it only if you need to. The app sets the warm-up rests.'+uni));
+    set($('deR').firstChild,L('<b>Para qué sirve:</b> toca un tiempo y empieza a contar ya. No marca ninguna serie como hecha.','<b>What it’s for:</b> tap a time and it starts right away. It doesn’t mark any set as done.'));
+    var T=$('deT');T.hidden=run||!sq||fin||duo;set(T,$('seqAuto').checked?L('El descanso <b>empieza solo</b> al parar el metrónomo. Si entrenas sin él, pulsa «Serie hecha».','The rest <b>starts by itself</b> when the metronome stops. If you train without it, tap “Set done”.'):L('Al acabar tu serie, pulsa «Serie hecha» y empieza el descanso.','When you finish your set, tap “Set done” and the rest starts.'));
+    var p=$('rPh');if(sq&&!run&&/^(Elige un descanso|Choose a rest)$/.test(p.textContent.trim()))p.textContent=L('Sin descanso ahora','Not resting now')}
   // si otra parte de la app lleva a algo guardado en un cajón, se abre
   window.EMAX_abreEl=function(e){F.forEach(function(x){if(x[3].some(function(i){var y=$(i);return y&&y.contains(e)}))fo[x[0]]=true});var g0=e.closest&&e.closest('.ajG');if(g0){ab=g0.id.slice(3);var m=$('metBox');if(m&&!m.classList.contains('more'))$('slMore').click()}try{draw();marco()}catch(x){}};
   $('mGo').addEventListener('click',function(){setTimeout(function(){try{marco()}catch(e){}},30)});
   $('metBox').addEventListener('click',function(){setTimeout(function(){try{marco()}catch(e){}},60)});
   window.EMAX_ajAbre=function(k){var m=$('metBox'),b=$('slMore');if(m&&b&&!m.classList.contains('more'))b.click();ab=k;draw();var d=$('aj_'+k);if(d)d.scrollIntoView({block:'center'})};
-  setInterval(function(){try{draw();marco()}catch(e){}},700);
+  setInterval(function(){try{draw();marco()}catch(e){}try{descanso()}catch(e){}},700);
   document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
 })();

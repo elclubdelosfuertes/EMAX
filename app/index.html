@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261229011738">
+<meta name="emax-build" content="20261229102024">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261229011738';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261229102024';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -7945,6 +7945,60 @@ body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
   if(h&&h.parentElement)new MutationObserver(later).observe(h.parentElement,{childList:true});
   new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['data-v','class']});
   setInterval(draw,900);
+})();
+</script>
+<!-- «Lo siguiente»: en sala, un único botón fijo abajo con el paso que toca. No decide nada: pulsa el botón de siempre. -->
+<style id="sgCss">
+#sgB{position:fixed;left:0;right:0;z-index:5;padding:8px 12px;background:var(--bg,#0d0d0d);background:linear-gradient(transparent,var(--bg,#0d0d0d) 14px)}
+#sgB[hidden]{display:none}
+#sgB button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;max-width:680px;margin:0 auto;min-height:62px;padding:8px 14px;border:0;border-radius:14px;background:var(--gold);color:#121212;font:700 19px/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#sgB small{font-size:14px;font-weight:600;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#sgB small:empty{display:none}
+#sala{margin-bottom:96px}
+body.sgR #rQuick [data-q=go]{display:none}body.sgR #rQuick:not([hidden]){grid-template-columns:1fr 1fr!important}
+/* ejercicio terminado: solo brilla el paso siguiente */
+body.sgF #mGo{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
+@media print{#sgB{display:none}}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)};if($('sgB')||!$('sala')||!window._SALA||!$('restBox')||!$('mGo'))return;
+  var L=function(a,b){return window.EMAX_EN?b:a},sh=function(n){return String(n||'').split('·').pop().trim()},tr=function(t){try{return window.EMAX_EN&&window.EMAX_tr?EMAX_tr(t):t}catch(e){return t}};
+  var B=document.createElement('div');B.id='sgB';B.hidden=true;B.setAttribute('data-notr','');B.innerHTML='<button type="button"><b></b><small></small></button>';document.body.appendChild(B);
+  var b=B.firstChild,act=null,nav=document.querySelector('.nav');
+  var hay=function(e){return !!(e&&!e.hidden&&e.getClientRects().length)};
+  // ¿se ve entero el botón de verdad? (con margen, para que la barra no aparezca y desaparezca en el borde)
+  function ve(e){var r=e.getBoundingClientRect(),h=nav?nav.getBoundingClientRect().top:innerHeight;return r.top>=0&&r.bottom<=h-(B.hidden?0:2)}
+  function sube(){var t=$('tabMet').closest('.tabs')||$('tabMet'),y=t.getBoundingClientRect().top+scrollY-8;if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:'auto'})}
+  function luego(){var s=window._seq||[],i=_SALA().ari,n=$('name')?$('name').value.trim():'';if(!s.length)return n?L('Ahora: ','Now: ')+tr(sh(n)):'';
+    if(i>=s.length){var x=window.sesNextName?sesNextName(n):null;return x?L('Siguiente ejercicio: ','Next exercise: ')+tr(sh(x)):''}
+    if(i===0)return L('Ahora: ','Now: ')+tr(sh(n));
+    var q=String(s[i].n),pr=$('rsN'),kg=((pr&&!pr.hidden&&pr.textContent.match(/[\d.,]+ ?(?:kg|lb)(?![a-z])/))||[''])[0];if(!window._CM.dm)q=q.replace(/^Efectiva/,'Serie');if(window.EMAX_EN)q=q.replace(/^Aprox(imación)?\.?/,'Warm-up').replace(/^Efectiva/,'Work set').replace(/^Serie suave/,'Easy set').replace(/^Serie/,'Set');else q=q.replace(/^Aprox\.?(?= |$)/,'Aproximación');
+    return L('Luego: ','Next: ')+q+(kg?' · '+kg:'')}
+  function paso(){var S=$('sala');if(!hay(S))return null;var o=_SALA(),R=$('restBox'),f=$('efOk')||$('efSave');
+    // 1) una serie sin apuntar: lleva a ella (nunca la guarda a ciegas)
+    if(!o.mRun&&hay(f))return ve(f)?{r:o.rInt}:{t:L('✍️ Apunta tu serie','✍️ Log your set'),s:L('Falta guardarla','Not saved yet'),r:o.rInt,a:function(){f.parentNode.scrollIntoView({block:'center'})}};
+    if(hay(R)){var q=$('rQuick'),g=q&&q.querySelector('[data-q=go]');
+      if(o.rInt&&g&&!q.hidden)return{t:L('▶ Ya estoy listo','▶ I’m ready'),s:luego(),go:1,a:function(){g.click();setTimeout(sube,60)}}}
+    var n=$('btNext');if(hay(n)||(n&&hay(R)))return hay(n)&&ve(n)?null:{f:1,t:n.textContent,s:'',a:function(){n.click()}};
+    // ejercicio terminado (también en la pestaña Descanso, donde no había nada que tocar): al siguiente, o a apuntar
+    var s=window._seq||[],ex=$('name')?$('name').value.trim():'';
+    if(s.length&&o.ari>=s.length&&!$('efBox')&&window.rutGet&&rutGet()&&window.BT_markDone){var x=window.sesNextName?sesNextName(ex):null;
+      return{f:1,t:x?L('✅ Hecho · Siguiente','✅ Done · Next'):L('📝 Terminar y apuntar el entreno','📝 Finish and log the workout'),s:x?tr(sh(x)):'',a:function(){if(ex)BT_markDone(ex);if(x&&window.sesAfter)sesAfter(ex,0);else go('reg',true)}}}
+    if(hay(R)){var d=$('seqDone');return d&&!d.hidden&&s.length&&o.ari<s.length&&hay(d)&&!ve(d)?{t:d.textContent,s:'',a:function(){d.click()}}:null}
+    var m=$('mGo');if(!hay(m)||ve(m)||!(window._seq||[]).length)return null;
+    return{t:(o.mRun?'⏹ ':'▶ ')+tr(m.textContent.trim()),s:o.mRun?'':luego().replace(/^(Luego|Next): /,''),a:function(){sube();m.click()}}}
+  function pinta(){var p=null;try{p=paso()}catch(e){}
+    var on=!!(p&&p.t);if(on){act=p.a;if(b.firstChild.textContent!==p.t)b.firstChild.textContent=p.t;if(b.lastChild.textContent!==(p.s||''))b.lastChild.textContent=p.s||'';if(nav){var h=nav.offsetHeight+'px';if(B.style.bottom!==h)B.style.bottom=h}}else act=null;
+    if(B.hidden===on)B.hidden=!on;document.body.classList.toggle('sgOn',on);document.body.classList.toggle('sgR',on&&!!p.go);document.body.classList.toggle('sgF',on&&!!p.f);
+    // dentro del círculo solo cabe el qué: el nombre del ejercicio va en el botón
+    var r=$('rPh');if(r&&/^(Cambio de ejercicio|Change exercise) · /.test(r.textContent))r.textContent=r.textContent.split(' · ')[0]}
+  b.addEventListener('click',function(){var a=act;if(!a)return;act=null;a();setTimeout(pinta,80)});
+  // el «Ya estoy listo» de siempre, si se usa bajando la pantalla, también deja «Empezar» a la vista
+  $('restBox').addEventListener('click',function(e){if(e.target.closest('[data-q=go]'))setTimeout(sube,60)});
+  // los avisos de abajo se ponen por encima del botón, no detrás
+  function alza(e){if(e.nodeType===1&&e!==B&&/^calc\(8[46]px/.test(e.style&&e.style.bottom||''))e.classList.add('sgUp')}
+  [].forEach.call(document.body.children,alza);new MutationObserver(function(M){M.forEach(function(m){[].forEach.call(m.addedNodes,alza)})}).observe(document.body,{childList:true});
+  document.addEventListener('click',function(){setTimeout(pinta,70)});addEventListener('scroll',pinta,{passive:true});setInterval(pinta,300);pinta();
 })();
 </script>
 </body></html>

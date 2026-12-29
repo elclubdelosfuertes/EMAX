@@ -24,13 +24,17 @@ así que su nota no cuenta. Sí sirven `beats.py` (tiempos) y `caption.py` (cort
 
 ## Mis posiciones (Dosis Máxima)
 
-1. Dos series efectivas bien hechas bastan: 5-6 repeticiones hasta el fallo técnico.
-2. La bajada dura de 3 a 5 segundos y abajo hay una pausa. Nada de rebote ni inercia.
+1. Pocas series, bien hechas y hasta el fallo técnico. Todas cuentan.
+2. La bajada se frena siempre y abajo hay una pausa. Nada de rebote ni inercia.
 3. Si te cabía otra repetición, te falta peso, no otra serie.
-4. Se calienta con aproximaciones (50, 70, 85 y 95 %), ninguna cerca del fallo.
+4. Se calienta subiendo poco a poco, sin cansarse y lejos del fallo.
 
 ## Límites
 
+- **El sistema no se regala.** En redes se enseña la técnica y la idea, lo justo para
+  enganchar. Las cifras exactas son solo para clientes: cuántas series efectivas,
+  repeticiones objetivo, porcentajes de las aproximaciones, minutos de descanso, regla
+  para subir el peso y reparto de la semana. Tampoco dar datos de los que se deduzcan.
 - Nada de nombres, datos de salud ni imágenes de clientes sin su permiso.
 - Sin cifras, resultados ni testimonios inventados. Si falta un dato: `{{dato}}`.
 - Sin promesas médicas ni afirmaciones científicas absolutas.

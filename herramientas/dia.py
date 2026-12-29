@@ -82,7 +82,9 @@ def steps(app):
     s('EN SALA', 'Así va una serie', 'Sigue la bola: es tu peso. Baja cuando ella baja y sube cuando ella sube. Debajo te dice siempre lo que viene.', ['@clip'], '', False)
     s('EN SALA', 'Llegas a tus repeticiones', 'Te avisa «controla hasta soltar el peso» y la serie termina sola.', ['@adelanta', '@fase CONTROLA'], '', False)
     s('EN SALA', 'Descanso automático', 'Al terminar la serie el descanso se pone solo y te avisa a falta de 10 segundos. Respétalo: si lo acortas, la siguiente serie sale peor.', ['@fin', 2500], '#rNum', False)
-    s('EN SALA', 'Qué peso preparar', 'Mientras descansas te dice el peso de la serie que viene y los discos por lado. Si acabas antes, pulsa «Ya estoy listo».', [], '#rsN', False)
+    s('EN SALA', 'Atrás y adelante': ('Back and forward', 'The bottom bar always shows what comes next. Tap ◀ to go back to the previous set and ▶ to return to your rest, which keeps counting.'),
+ 'Qué peso preparar', 'Mientras descansas te dice el peso de la serie que viene y los discos por lado. Si acabas antes, pulsa «Ya estoy listo».', [], '#rsN', False)
+    s('EN SALA', 'Atrás y adelante', 'Abajo tienes siempre lo que toca. Con ◀ vuelves a la serie anterior y con ▶ regresas a tu descanso, que sigue contando.', ["document.getElementById('sgP').click()", 900], '#sgB', False)
     s('EN SALA', 'Ejercicios a una mano', 'En unilaterales: primero el lado débil, descanso, y el otro lado arranca solo con las mismas repeticiones.', ["document.getElementById('tabMet').click()", 500, "document.getElementById('fo_uni').getAttribute('aria-expanded')!=='true'&&document.getElementById('fo_uni').click()", 900], '#uniTg', False)
     s('AL ACABAR', 'Registrar toda la sesión', 'Todos los ejercicios del día juntos. Lo que hiciste con el metrónomo ya sale relleno.', [nav('reg'), 1300], '#btCard', False)
     s('AL ACABAR', 'Revisa repeticiones y peso', 'Pon cuántas repeticiones sacaste en cada ' + ('efectiva' if A else 'serie') + ' y toca si te cabía alguna más. Al completar un ejercicio se abre el siguiente. Con eso la app calcula sola tu próxima sesión.', ['@rellena', 700], '#btList .btR', False)

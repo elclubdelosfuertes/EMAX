@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261229000612">
+<meta name="emax-build" content="20261229001814">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261229000612';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261229001814';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -6216,6 +6216,7 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     "Queda apuntado. Al terminar la rutina, en":"It’s noted. When you finish the workout,",
     "te sale todo relleno y lo guardas de una vez.":"has everything filled in and you save it in one go.",
     "✅ Ya guardado":"✅ Already saved",
+    "↩️ Desmarcar":"↩️ Unmark",
     "✅ Hecho en sala":"✅ Done in the gym",
     "⏳ Hecho · falta apuntar":"⏳ Done · not logged yet",
     "Apunta al menos un ejercicio: carga, repeticiones y si te cabía alguna más.":"Log at least one exercise: load, reps and whether you had any left.",
@@ -7743,6 +7744,64 @@ tobillo:{p:'El equilibrio baja el riesgo de volver a torcértelo. Y en el Aquile
   setInterval(function(){try{draw();marco()}catch(e){}try{descanso()}catch(e){}},700);
   document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#brRow'))setTimeout(draw,60)});
+})();
+</script>
+<!-- Registrar toda la sesión: un ejercicio abierto cada vez, el resto en una línea con lo apuntado; «¿cabía más?» con botones. Los campos de siempre siguen debajo y son los que se guardan. -->
+<style>
+#btPr{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}#btPr[hidden]{display:none}#btPr b{color:var(--gold)}#btPr button{min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;white-space:nowrap}
+#btList .btR.cer>:not(.btH,.btS){display:none!important}#btList .btR.cer{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;cursor:pointer}#btList .btR.cer>.btH{flex:1 1 auto;min-width:0;max-width:100%}#btList .btR.cer>.btS{white-space:nowrap}#btList .btR.cer.med>.btH,#btList .btR.cer.med>.btS{flex-basis:100%;white-space:normal}#btList .btR.cer:not(.med)>.btH>.hint{display:none}
+#btList.aco .btR[data-n]>.btH{cursor:pointer;min-height:28px;align-items:center}#btList.aco .btR[data-n]>.btH>b{flex:1;min-width:0;overflow-wrap:anywhere}#btList.aco .btR[data-n]>.btH>b::after{content:' ▾';color:var(--gold);font-weight:400}#btList.aco .btR[data-n]:not(.cer)>.btH>b::after{content:' ▴'}
+#btList.aco .btR.med>.btH,#btList .btH:has(.btUn){flex-wrap:wrap}#btList.aco .btR.med>.btH>b,#btList .btR .btH:has(.btUn)>b{flex:1 1 100%!important}#btList .btR.cer .btUn{display:none}
+.btS{margin:0;font-size:14px;line-height:1.4;color:var(--soft)}.btS:empty{display:none}
+#btList .btG:has([data-k^=rir]){grid-template-columns:1fr!important}
+@media(max-width:350px){#btList .btG:has([data-k=r1]):not(:has([data-k=r2])){grid-template-columns:1fr 1fr 1fr!important;gap:6px}#btList .btG:has([data-k=r1]) label{font-size:12.5px;white-space:nowrap}#btList .btG:has([data-k=r1]):not(:has([data-k=r2])) input{padding-left:8px;padding-right:4px}}
+#btList .rgO{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}#btList .rgO button{font-size:15px}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},l=$('btList');if(!l||typeof window.btDraw!=='function')return;
+  var K='emaxRegTodo',ab=null,all=false,tm=0;try{all=localStorage.getItem(K)==='1'}catch(e){}
+  function rows(){return [].slice.call(l.querySelectorAll('.btR[data-n]'))}
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function val(r,k){var e=r.querySelector('[data-k="'+k+'"]');return e?String(e.value).trim():''}
+  function reps(r){return [].map.call(r.querySelectorAll('input[data-k^="r"]'),function(e){return e.value})}
+  function resumen(r){var ld=val(r,'load'),R=reps(r),h=R.filter(function(x){return x!==''}),rr=[].slice.call(r.querySelectorAll('select[data-k^="rir"]')),fr=rr.some(function(s){return s.value===''});
+    if(r.classList.contains('ok'))return (r.classList.contains('cer')?'✅ ':'')+ld+' · '+h.join(' + ');
+    if(!h.length&&!rr.some(function(s){return s.value!==''}))return r.classList.contains('cer')?ld||L('Sin apuntar','Not logged'):'';
+    var f=[];if(!ld)f.push(L('la carga','the load'));if(R.some(function(x,i){return x===''&&!r.querySelector('[data-k="r'+i+'"]').placeholder}))f.push(L('repeticiones','reps'));if(fr)f.push(L('si te cabía alguna más','whether you had more in you'));
+    return f.length?L('Te falta: ','Still missing: ')+f.join(L(' y ',' and ')):''}
+  function botones(r){[].forEach.call(r.querySelectorAll('select[data-k^="rir"]'),function(s){var g=s.nextElementSibling,O=[].filter.call(s.options,function(o){return o.value!==''});
+    if(!g||!g.classList.contains('rgO')){g=document.createElement('div');g.className='tqG rgO';g.setAttribute('data-notr','');g.setAttribute('role','group');g.style.setProperty('--n',O.length);
+      g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'"></button>'}).join('');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;s.setAttribute('aria-hidden','true');
+      g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();s.value=b.dataset.v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))})}
+    var W=O.length>4?['0','1','2','3','4+']:L('No|Una|Dos|3 o +','No|One|Two|3+').split('|');
+    [].forEach.call(g.children,function(b,i){put(b,W[i]);b.setAttribute('aria-label',O[i].textContent);b.setAttribute('aria-pressed',b.dataset.v===s.value)})})}
+  var pr=document.createElement('div');pr.id='btPr';pr.setAttribute('data-notr','');pr.innerHTML='<span role="status"></span><button type="button"></button>';l.insertAdjacentElement('beforebegin',pr);
+  pr.lastChild.onclick=function(){all=!all;try{localStorage.setItem(K,all?'1':'0')}catch(e){}pinta()};
+  function pinta(){var R=rows(),aco=!all&&R.length>1,n=R.filter(function(r){return r.classList.contains('ok')}).length;
+    if(ab!==null&&ab!==''&&!R.some(function(r){return r.dataset.n===ab}))ab=null
+    if(ab===null){var f=R.find(function(r){return !r.classList.contains('ok')});ab=f?f.dataset.n:''}
+    l.classList.toggle('aco',aco);pr.hidden=R.length<2;put(pr.firstChild,n===R.length?L('✅ Todo apuntado: guarda abajo','✅ All logged: save below'):n+L(' de ',' of ')+R.length+L(' apuntados',' logged'));put(pr.lastChild,all?L('Ver uno a uno','One at a time'):L('Abrir todos','Open all'));
+    R.forEach(function(r){var c=aco&&r.dataset.n!==ab,b=r.querySelector('.btH>b'),s=r.querySelector('.btS');r.classList.toggle('cer',c);botones(r);
+      if(aco){b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-expanded',!c)}else{b.removeAttribute('role');b.removeAttribute('tabindex');b.removeAttribute('aria-expanded')}
+      if(!s){s=document.createElement('p');s.className='btS';s.setAttribute('data-notr','');r.querySelector('.btH').insertAdjacentElement('afterend',s)}var x=resumen(r);put(s,x);r.classList.toggle('med',!r.classList.contains('ok')&&(/^(Te falta|Still)/.test(x)||/^⏳/.test(r.querySelector('.btH .hint').textContent)))})}
+  function ver(r){if(!r)return;var t=r.getBoundingClientRect();if(t.top<70||t.bottom>innerHeight-90)window.scrollTo({top:Math.max(0,t.top+scrollY-90),behavior:'smooth'})}
+  function abre(n){clearTimeout(tm);ab=n;pinta();ver(rows().find(function(r){return r.dataset.n===n}))}
+  l.addEventListener('click',function(e){var r=e.target.closest('.btR[data-n]');if(!r||!l.classList.contains('aco')||e.target.closest('.btUn'))return;var c=r.classList.contains('cer');if(c)abre(r.dataset.n);else if(e.target.closest('.btH')){clearTimeout(tm);ab='';pinta()}});
+  l.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.btH>b[role=button]')){e.preventDefault();e.target.click()}});
+  // al completar un ejercicio se pliega y se abre el siguiente que falte; si estás corrigiendo uno ya completo, no se mueve nada
+  var antes={};
+  l.addEventListener('focusin',foto);l.addEventListener('pointerdown',foto,true);
+  function foto(e){var r=e.target.closest&&e.target.closest('.btR[data-n]');if(r)antes[r.dataset.n]=r.classList.contains('ok')}
+  ['input','change'].forEach(function(t){l.addEventListener(t,function(e){var r=e.target.closest('.btR[data-n]');if(!r)return;clearTimeout(tm);pinta();var m=$('btMsg');if(m&&m.textContent&&!/✅/.test(m.textContent))m.textContent='';
+    if(t!=='change'||all||r.dataset.n!==ab||!r.classList.contains('ok')||antes[r.dataset.n]!==false)return;
+    tm=setTimeout(function(){var R=rows(),i=R.indexOf(r);if(i<0||ab!==r.dataset.n||!r.classList.contains('ok')||r.contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName))return;
+      var x=R.slice(i+1).concat(R.slice(0,i)).find(function(q){return !q.classList.contains('ok')});if(x)abre(x.dataset.n);else{ab='';pinta();var c=$('btCom');if(c)ver(c)}},700)})});
+  // al guardar, si uno está a medias, se abre ese
+  $('btSave').addEventListener('click',function(){setTimeout(function(){var h=rows().find(function(r){return !r.classList.contains('ok')&&reps(r).some(function(x){return x!==''})});if(h&&!all&&h.classList.contains('cer'))abre(h.dataset.n)},30)});
+  ['btDay','btDate'].forEach(function(i){$(i).addEventListener('change',function(){ab=null;pinta()})});
+  new MutationObserver(function(){var a=rows().find(function(r){return r.dataset.n===ab});if(!a||a.classList.contains('ok'))ab=null;pinta()}).observe(l,{childList:true});
+  new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});pinta();
 })();
 </script>
 </body></html>

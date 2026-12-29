@@ -38,7 +38,7 @@ def steps_for(app):
     first_ex = "document.querySelector('#rutCard .rutH').click()"
     S = [
         ('Abre el enlace que te manda tu entrenador en Safari (iPhone) o Chrome (Android) y añádela a la pantalla de inicio. Entra siempre desde ese icono.', [nav('calc')], 'header'),
-        ('Pulsa «Pegar rutina» y pega el mensaje entero de tu entrenador. La app te ordena los días solos.', [nav('calc')], '#rutNew'),
+        ('Pulsa «Pegar rutina» y pega el mensaje entero de tu entrenador. La app te ordena los días solos.', [nav('calc'), "EMAX_abreEl(document.getElementById('rutNew'))"], '#rutNew'),
         ('Cada día, «Hoy toca» te dice qué entrenar. Pulsa «▶ Empezar sesión» al llegar al gimnasio.', [nav('calc')], '#sesGo'),
         ('Toca un ejercicio y escribe tu carga de trabajo una sola vez: la app la recuerda y calcula los discos.', [nav('calc')], '.rutI.on .rutX'),
         ('En sala: ¿máquina ocupada o no la hay? Pulsa «🔁 Cambiar»: haz antes otro de hoy o elige uno parecido.', [nav('sala')], '#saSw'),

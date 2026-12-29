@@ -239,3 +239,43 @@
   new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});pinta();
 })();
 </script>
+<!-- Cargas: lo de hoy y el botón de empezar primero; calentar, cardio, calendario, gimnasio y otra rutina en cajones. Solo coloca lo que crean los otros módulos. -->
+<style>
+#sesCard.sc:not(.f_wu):not(.wuOn)>#wuBox,#sesCard.sc:not(.f_mas)>.scM,#sesCard.sc:not(.f_mas)+#icsRow{display:none!important}
+#sesCard.sc>.foB{margin:0}#sesCard.sc>#wuBox{margin:0!important}#sesCard.sc+#icsRow{margin:-4px 0 14px!important}
+#rutBody>#fo_cg{margin:0 0 10px}#rutBody:not(.f_cg)>#rutNew,#rutBody:not(.f_cg)>#rutNew~.hq,#rutBody:not(.f_cg)>#gymBox,#rutBody:not(.f_cg)>.hqB{display:none!important}
+#rutName.igual{display:none}
+#rutCard .rutX .layBox,#rutCard .rutX .rutCfg{border:0;padding:0;margin:0 0 6px}
+#rutCard .rutX .layBox>summary,#rutCard .rutX .rutCfg>summary,#rutCard .rutX #apHelpC>summary{min-height:46px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:600 14px/1.25 Inter,system-ui,sans-serif;padding:6px 12px;display:flex;align-items:center;list-style:none}
+#rutCard .rutX #apHelpC>summary::-webkit-details-marker{display:none}#rutCard .rutX #apHelpC>summary::after{content:'▾';color:var(--gold);margin-left:auto}#rutCard .rutX #apHelpC[open]>summary::after{content:'▴'}
+#rutCard .rutX #apHelpC{border:0!important;padding:0!important;margin:8px 0 6px!important}#rutCard .rutX details[open]>summary{border-color:var(--gold)!important;margin-bottom:8px}
+#carBt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#carBt>#toSala{grid-column:1/-1}#carBt>.btn{width:100%;margin:0}#carBt>#toReg,#carBt>#copy{font-size:14px;padding:6px 4px;line-height:1.2}#fo_cg small{white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}#stairs:not(:has(>:nth-child(2))){display:none!important}#carBt>#copied{grid-column:1/-1}#carBt>#copied:empty{display:none}
+.rutX:has(#res:not([hidden])) .row2:has(>[data-go2=sala]){display:none}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},fo={};
+  function txt(e,t){if(e.textContent!==t)e.textContent=t}
+  function bot(id,k){var b=$(id);if(!b){b=document.createElement('button');b.type='button';b.id=id;b.className='foB';b.setAttribute('data-notr','');b.innerHTML='<span></span><small></small>';b.onclick=function(){fo[k]=!fo[k];todo()}}return b}
+  function pon(b,on,t,s){b.setAttribute('aria-expanded',!!on);txt(b.firstChild,t);txt(b.lastChild,s||'')}
+  function tras(a,n){if(a.nextSibling!==n)a.parentNode.insertBefore(n,a.nextSibling);return n}
+  // el «?» y su ayuda van siempre detrás de su botón
+  function fin(e){while(e.nextElementSibling&&/(^| )hq(B)?( |$)/.test(e.nextElementSibling.className))e=e.nextElementSibling;return e}
+  function hoy(){var c=$('sesCard');if(!c)return;var g=$('sesGo')||$('sesReg')||$('sesSum');if(c.hidden||!g||!c.contains(g)){c.classList.remove('sc');return}
+    var last=fin(g),s2=$('sesSum');if(s2&&s2!==g)last=fin(s2);
+    var w=$('wuBox'),on=false;if(w&&c.contains(w)){on=!$('wuGo');var b=tras(last,bot('fo_wu','wu'));b.hidden=on;pon(b,fo.wu,L('🔥 Calentar 5 min','🔥 Warm up 5 min'),L('opcional','optional'));last=tras(b,w)}else{var o=$('fo_wu');if(o)o.remove()}
+    var m=tras(last,bot('fo_mas','mas')),cd=$('cdSes'),cb=cd&&cd.querySelector('[data-cdgo]'),fijo=!!cb&&(cb.classList.contains('btn')||/en marcha|running/.test(cb.textContent)),h=[].filter.call(c.children,function(x){return x.tagName==='SPAN'&&x.classList.contains('hint')})[0];
+    if(h)h.classList.add('scM');if(cd){cd.classList.toggle('scM',!fijo);var q=cd.nextElementSibling;if(q&&q.classList.contains('hq'))q.classList.toggle('scM',!fijo)}
+    pon(m,fo.mas,fijo?L('📅 Cambiar de día o ponerme avisos','📅 Change day or set reminders'):L('➕ Cardio, cambiar de día o avisos','➕ Cardio, change day or reminders'));
+    c.classList.toggle('wuOn',on);c.classList.toggle('f_wu',!!fo.wu);c.classList.toggle('f_mas',!!fo.mas);c.classList.add('sc')}
+  function rut(){var r=$('rutBody'),n=$('rutNew');if(!r||!n)return;var b=bot('fo_cg','cg');if(b.parentNode!==r)r.insertBefore(b,r.firstChild);
+    var g=r.querySelector('#gymBox [data-gym][aria-pressed=true]');pon(b,fo.cg,L('⚙️ Rutina y gimnasio','⚙️ Program and gym'),g?g.textContent:'');r.classList.toggle('f_cg',!!fo.cg);
+    var h=$('rutName'),d=r.querySelector('#rutDays [aria-pressed=true]');if(h)h.classList.toggle('igual',!!d&&d.textContent.trim()===h.textContent.trim());
+    var p=$('carNt');if(p)p.hidden=!document.querySelector('#list .it:not(.eff)')}
+  function todo(){try{hoy()}catch(e){}try{rut()}catch(e){}}
+  var ob=new MutationObserver(function(){todo();ob.takeRecords()});
+  ['sesCard','rutBody','rutList','rutDays'].forEach(function(i){var e=$(i);if(e)ob.observe(e,{childList:true})});
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&e.closest){if(e.closest('#wuBox'))fo.wu=true;if(e.closest('.scM,#icsRow'))fo.mas=true;if(e.closest('#gymBox,#rutNew'))fo.cg=true;todo()}if(a0)a0(e)};
+  setInterval(function(){if(document.body.dataset.v==='calc'||!document.body.dataset.v)todo()},700);todo();
+})();
+</script>

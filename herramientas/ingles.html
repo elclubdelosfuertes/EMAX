@@ -8,6 +8,7 @@
   var mus=function(s){return s.split(', ').map(function(x){return M[x.trim().toLowerCase()]||x}).join(', ')};
   var R=[
     [/^Trabaja ([^·]+?)(?: · (?:ayuda|assists) (.+))?$/,function(a,b,c){return 'Works '+mus(b)+(c?' · assists '+mus(c):'')}],
+    [/^▶ Seguir: /,'▶ Continue: '],[/· descanso (?=\d)/,'· rest '],
     [/^FINAL$/,'FINISH'],[/^INICIO$/,'START'],
     [/^2 (?:series|sets), pero de verdad\.$/,'2 sets, but for real.'],[/^Hoy se controla cada (?:negativa|eccentric)\.$/,'Today every eccentric is controlled.'],
     [/^kilos (?:movidos|lifted)$/,'kg lifted'],[/^Socio nº /,'Member no. '],[/^🏆 (\d+) récord(s?) hoy$/,function(a,n){return '🏆 '+n+' record'+(n==='1'?'':'s')+' today'}],
@@ -245,6 +246,9 @@
     "te sale todo relleno y lo guardas de una vez.":"has everything filled in and you save it in one go.",
     "✅ Ya guardado":"✅ Already saved",
     "↩️ Desmarcar":"↩️ Unmark",
+    "▶ Ir a En sala":"▶ Open “In the gym”",
+    "📋 Copiar cargas":"📋 Copy loads",
+    "Las series de calentamiento, siempre lejos del fallo: solo preparan.":"Warm-up sets, always well short of failure: they only get you ready.",
     "✅ Hecho en sala":"✅ Done in the gym",
     "⏳ Hecho · falta apuntar":"⏳ Done · not logged yet",
     "Apunta al menos un ejercicio: carga, repeticiones y si te cabía alguna más.":"Log at least one exercise: load, reps and whether you had any left.",

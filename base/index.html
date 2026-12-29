@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261229001814">
+<meta name="emax-build" content="20261229003812">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261229001814';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261229003812';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -305,8 +305,8 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--gold);background:
         <div id="res" hidden>
           <div class="stairs" id="stairs"></div>
           <div class="list" id="list" style="margin-top:14px"></div>
-          <p class="note" style="margin-top:12px">Ninguna aproximación cerca del fallo. Test del día: si la última aproximación pesa demasiado, haz las efectivas con esa carga.</p>
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn" type="button" id="copy">Copiar</button><button class="btn" type="button" id="toSala" style="background:transparent;color:var(--ink)">Ir a En sala</button><button class="btn" type="button" id="toReg" style="background:transparent;color:var(--ink)">Registrar sesión</button><span class="note" id="copied" role="status"></span></div>
+          <p class="note" id="carNt" style="margin-top:12px">Las series de calentamiento, siempre lejos del fallo: solo preparan.</p>
+          <div id="carBt"><button class="btn" type="button" id="toSala">▶ Ir a En sala</button><button class="btn" type="button" id="toReg" style="background:transparent;color:var(--ink)">Registrar sesión</button><button class="btn" type="button" id="copy" style="background:transparent;color:var(--ink)">📋 Copiar cargas</button><span class="note" id="copied" role="status"></span></div>
         </div>
       </div>
 
@@ -2628,7 +2628,7 @@ function minsOf(t){t=String(t||'');if(!t||/^descanso absoluto/i.test(t)&&!/\d+\s
   const ints=t.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*min (fuerte|suave)/gi);if(ints)ints.forEach(x=>{tot-=+x.match(/\d+/)[0]});return tot>0?Math.min(120,tot):30}
 function intOf(t){t=String(t||'');if(!/intervalos/i.test(t))return null;const h=t.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*min fuerte/i),e=t.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*min suave/i);return{h:(h?+h[1]:3)*60,e:(e?+e[1]:2)*60}}
 function bpmOf(t){t=String(t||'');let m=t.match(/(\d{2,3})\s*[–-]\s*(\d{2,3})\s*ppm/i);if(m&&!/fuerte \(/.test(t))return T(`${m[1]}–${m[2]} pulsaciones`,`${m[1]}–${m[2]} bpm`);m=t.match(/sin pasar de (\d{2,3})\s*ppm/i);if(m)return T(`por debajo de ${m[1]} pulsaciones`,`under ${m[1]} bpm`);if(/intervalos/i.test(t)){const a=t.match(/fuerte \((\d+)[–-](\d+) ppm\)/),b=t.match(/suave \((\d+)[–-](\d+) ppm\)/);if(a&&b)return T(`fuerte ${a[1]}–${a[2]} · suave ${b[1]}–${b[2]} pulsaciones`,`hard ${a[1]}–${a[2]} · easy ${b[1]}–${b[2]} bpm`)}return T('suave: tienes que poder hablar','easy: you should be able to talk')}
-function dayNow(){try{const R=rutGet();if(!R||!R.days)return null;const c=$('sesCard'),nm=c&&c.querySelector('b')?c.querySelector('b').textContent.trim():'';let d=R.days.find(x=>x.n===nm);if(!d){const i=dayToday();d=i!=null?R.days[i]:null}return d}catch(e){return null}}
+function dayNow(){try{const R=rutGet();if(!R||!R.days)return null;const c=$('sesCard'),nm=c&&c.querySelector('b')?c.querySelector('b').textContent.trim():'';let d=R.days.find(x=>x.n===nm);if(!d){const i=window.sesDayIdx?sesDayIdx():null;d=i!=null?R.days[i]:null}if(!d&&window.EMAX_tr)d=R.days.find(x=>EMAX_tr(x.n)===nm)||null;return d}catch(e){return null}}
 function rxOf(d){if(!d)return'';return d.rest?(d.note||''):(d.cardio||'')}
 // --- estado (sobrevive a recargas: se guarda la hora de inicio) ---
 const SK='emaxCdRun';let endArm=0;let st=LG(SK,null),tk=0,lastTip=-1,lastMark=-1,lastPh='';
@@ -2823,7 +2823,7 @@ window._FZ={state,dmReady,best,patOf,STD};
     return d}
   function upd(){const s=window._seq||[],has=s.some(x=>!x.e);
     [[document.getElementById('seqBox'),'apHelpS'],[document.getElementById('stairs'),'apHelpC']].forEach(([a,id])=>{const d=put(a,id);if(!d)return;d.hidden=!has;if(!has)return;
-      const h=body(),b=d.querySelector('.apB');if(b.innerHTML!==h)b.innerHTML=h;if(id!=='apHelpS'&&!seen()&&!d.dataset.auto){d.dataset.auto='1';d.open=true}})}
+      const h=body(),b=d.querySelector('.apB');if(b.innerHTML!==h)b.innerHTML=h;})}
   const _s=arSync;arSync=function(){const r=_s.apply(this,arguments);try{upd()}catch(e){}return r};
   try{upd()}catch(e){}
 })();
@@ -5245,7 +5245,7 @@ drawSaved();ui();syncLogDefaults();drawHist();drawRpes();
 }
 </script>
 <script>
-/* emax-fuente 8 · súbelo al cambiar este archivo a mano: build.py no deja publicar encima una fuente más vieja */
+/* emax-fuente 9 · súbelo al cambiar este archivo a mano: build.py no deja publicar encima una fuente más vieja */
 /* ---------- acceso por código · El Club de los Fuertes ---------- */
 (function(){
 const K='CdlF-EMAX-2026-k7',A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',GRACE='2026-12-16',KEY='emaxAccess';
@@ -6012,6 +6012,7 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
   var mus=function(s){return s.split(', ').map(function(x){return M[x.trim().toLowerCase()]||x}).join(', ')};
   var R=[
     [/^Trabaja ([^·]+?)(?: · (?:ayuda|assists) (.+))?$/,function(a,b,c){return 'Works '+mus(b)+(c?' · assists '+mus(c):'')}],
+    [/^▶ Seguir: /,'▶ Continue: '],[/· descanso (?=\d)/,'· rest '],
     [/^FINAL$/,'FINISH'],[/^INICIO$/,'START'],
     [/^2 (?:series|sets), pero de verdad\.$/,'2 sets, but for real.'],[/^Hoy se controla cada (?:negativa|eccentric)\.$/,'Today every eccentric is controlled.'],
     [/^kilos (?:movidos|lifted)$/,'kg lifted'],[/^Socio nº /,'Member no. '],[/^🏆 (\d+) récord(s?) hoy$/,function(a,n){return '🏆 '+n+' record'+(n==='1'?'':'s')+' today'}],
@@ -6249,6 +6250,9 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     "te sale todo relleno y lo guardas de una vez.":"has everything filled in and you save it in one go.",
     "✅ Ya guardado":"✅ Already saved",
     "↩️ Desmarcar":"↩️ Unmark",
+    "▶ Ir a En sala":"▶ Open “In the gym”",
+    "📋 Copiar cargas":"📋 Copy loads",
+    "Las series de calentamiento, siempre lejos del fallo: solo preparan.":"Warm-up sets, always well short of failure: they only get you ready.",
     "✅ Hecho en sala":"✅ Done in the gym",
     "⏳ Hecho · falta apuntar":"⏳ Done · not logged yet",
     "Apunta al menos un ejercicio: carga, repeticiones y si te cabía alguna más.":"Log at least one exercise: load, reps and whether you had any left.",
@@ -7834,6 +7838,46 @@ tobillo:{p:'El equilibrio baja el riesgo de volver a torcértelo. Y en el Aquile
   ['btDay','btDate'].forEach(function(i){$(i).addEventListener('change',function(){ab=null;pinta()})});
   new MutationObserver(function(){var a=rows().find(function(r){return r.dataset.n===ab});if(!a||a.classList.contains('ok'))ab=null;pinta()}).observe(l,{childList:true});
   new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});pinta();
+})();
+</script>
+<!-- Cargas: lo de hoy y el botón de empezar primero; calentar, cardio, calendario, gimnasio y otra rutina en cajones. Solo coloca lo que crean los otros módulos. -->
+<style>
+#sesCard.sc:not(.f_wu):not(.wuOn)>#wuBox,#sesCard.sc:not(.f_mas)>.scM,#sesCard.sc:not(.f_mas)+#icsRow{display:none!important}
+#sesCard.sc>.foB{margin:0}#sesCard.sc>#wuBox{margin:0!important}#sesCard.sc+#icsRow{margin:-4px 0 14px!important}
+#rutBody>#fo_cg{margin:0 0 10px}#rutBody:not(.f_cg)>#rutNew,#rutBody:not(.f_cg)>#rutNew~.hq,#rutBody:not(.f_cg)>#gymBox,#rutBody:not(.f_cg)>.hqB{display:none!important}
+#rutName.igual{display:none}
+#rutCard .rutX .layBox,#rutCard .rutX .rutCfg{border:0;padding:0;margin:0 0 6px}
+#rutCard .rutX .layBox>summary,#rutCard .rutX .rutCfg>summary,#rutCard .rutX #apHelpC>summary{min-height:46px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:600 14px/1.25 Inter,system-ui,sans-serif;padding:6px 12px;display:flex;align-items:center;list-style:none}
+#rutCard .rutX #apHelpC>summary::-webkit-details-marker{display:none}#rutCard .rutX #apHelpC>summary::after{content:'▾';color:var(--gold);margin-left:auto}#rutCard .rutX #apHelpC[open]>summary::after{content:'▴'}
+#rutCard .rutX #apHelpC{border:0!important;padding:0!important;margin:8px 0 6px!important}#rutCard .rutX details[open]>summary{border-color:var(--gold)!important;margin-bottom:8px}
+#carBt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#carBt>#toSala{grid-column:1/-1}#carBt>.btn{width:100%;margin:0}#carBt>#toReg,#carBt>#copy{font-size:14px;padding:6px 4px;line-height:1.2}#fo_cg small{white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}#stairs:not(:has(>:nth-child(2))){display:none!important}#carBt>#copied{grid-column:1/-1}#carBt>#copied:empty{display:none}
+.rutX:has(#res:not([hidden])) .row2:has(>[data-go2=sala]){display:none}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},fo={};
+  function txt(e,t){if(e.textContent!==t)e.textContent=t}
+  function bot(id,k){var b=$(id);if(!b){b=document.createElement('button');b.type='button';b.id=id;b.className='foB';b.setAttribute('data-notr','');b.innerHTML='<span></span><small></small>';b.onclick=function(){fo[k]=!fo[k];todo()}}return b}
+  function pon(b,on,t,s){b.setAttribute('aria-expanded',!!on);txt(b.firstChild,t);txt(b.lastChild,s||'')}
+  function tras(a,n){if(a.nextSibling!==n)a.parentNode.insertBefore(n,a.nextSibling);return n}
+  // el «?» y su ayuda van siempre detrás de su botón
+  function fin(e){while(e.nextElementSibling&&/(^| )hq(B)?( |$)/.test(e.nextElementSibling.className))e=e.nextElementSibling;return e}
+  function hoy(){var c=$('sesCard');if(!c)return;var g=$('sesGo')||$('sesReg')||$('sesSum');if(c.hidden||!g||!c.contains(g)){c.classList.remove('sc');return}
+    var last=fin(g),s2=$('sesSum');if(s2&&s2!==g)last=fin(s2);
+    var w=$('wuBox'),on=false;if(w&&c.contains(w)){on=!$('wuGo');var b=tras(last,bot('fo_wu','wu'));b.hidden=on;pon(b,fo.wu,L('🔥 Calentar 5 min','🔥 Warm up 5 min'),L('opcional','optional'));last=tras(b,w)}else{var o=$('fo_wu');if(o)o.remove()}
+    var m=tras(last,bot('fo_mas','mas')),cd=$('cdSes'),cb=cd&&cd.querySelector('[data-cdgo]'),fijo=!!cb&&(cb.classList.contains('btn')||/en marcha|running/.test(cb.textContent)),h=[].filter.call(c.children,function(x){return x.tagName==='SPAN'&&x.classList.contains('hint')})[0];
+    if(h)h.classList.add('scM');if(cd){cd.classList.toggle('scM',!fijo);var q=cd.nextElementSibling;if(q&&q.classList.contains('hq'))q.classList.toggle('scM',!fijo)}
+    pon(m,fo.mas,fijo?L('📅 Cambiar de día o ponerme avisos','📅 Change day or set reminders'):L('➕ Cardio, cambiar de día o avisos','➕ Cardio, change day or reminders'));
+    c.classList.toggle('wuOn',on);c.classList.toggle('f_wu',!!fo.wu);c.classList.toggle('f_mas',!!fo.mas);c.classList.add('sc')}
+  function rut(){var r=$('rutBody'),n=$('rutNew');if(!r||!n)return;var b=bot('fo_cg','cg');if(b.parentNode!==r)r.insertBefore(b,r.firstChild);
+    var g=r.querySelector('#gymBox [data-gym][aria-pressed=true]');pon(b,fo.cg,L('⚙️ Rutina y gimnasio','⚙️ Program and gym'),g?g.textContent:'');r.classList.toggle('f_cg',!!fo.cg);
+    var h=$('rutName'),d=r.querySelector('#rutDays [aria-pressed=true]');if(h)h.classList.toggle('igual',!!d&&d.textContent.trim()===h.textContent.trim());
+    var p=$('carNt');if(p)p.hidden=!document.querySelector('#list .it:not(.eff)')}
+  function todo(){try{hoy()}catch(e){}try{rut()}catch(e){}}
+  var ob=new MutationObserver(function(){todo();ob.takeRecords()});
+  ['sesCard','rutBody','rutList','rutDays'].forEach(function(i){var e=$(i);if(e)ob.observe(e,{childList:true})});
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&e.closest){if(e.closest('#wuBox'))fo.wu=true;if(e.closest('.scM,#icsRow'))fo.mas=true;if(e.closest('#gymBox,#rutNew'))fo.cg=true;todo()}if(a0)a0(e)};
+  setInterval(function(){if(document.body.dataset.v==='calc'||!document.body.dataset.v)todo()},700);todo();
 })();
 </script>
 </body></html>

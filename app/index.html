@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261229005530">
+<meta name="emax-build" content="20261229011738">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261229005530';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261229011738';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -7901,6 +7901,50 @@ body[data-v=hist] .out>:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#
   // los avisos que llevan a la copia o a las fotos abren su tarjeta
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#bkRemGo,#fotoRemGo');if(t){ab[t.id==='bkRemGo'?'bkCard':'fotoCard']=true;todo()}},true);
   setInterval(function(){if(document.body.dataset.v==='hist')todo()},700);todo();
+})();
+</script>
+<!-- Arriba: una sola franja. Lo pendiente (check-in, mandar la semana, copia) va en dorado junto al copiloto y el vídeo; ▾ abre los avisos completos. -->
+<style>
+body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
+#hcRow.hcP{gap:6px}
+#hcRow.hcP button{flex:1 1 0!important;min-width:0;min-height:60px;padding:6px 2px;font-size:0;white-space:normal;overflow-wrap:anywhere}
+#hcRow.hcP button::before{content:attr(data-t);display:block;white-space:pre;font:600 12.5px/1.25 Inter,system-ui,sans-serif;overflow-wrap:normal}
+#hcRow .hcG{background:var(--gold);border-color:var(--gold);color:#17130a}
+#hcRow.hcP #hcMas{flex:0 0 30px!important}#hcRow:not(.hcP) :is(.hcG,#hcMas),#hcRow button[hidden]{display:none}
+#hcRow.hcP #hcMas::before{font-size:14px;color:var(--gold)}
+#hcRow.hc3{flex-wrap:wrap}#hcRow.hc3 .hcG{flex-basis:24%!important}#hcRow.hc3 :is(#hcCop,#hcVid){order:2;flex-basis:40%!important;min-height:44px}#hcRow.hc3 :is(#hcCop,#hcVid)::before{white-space:normal}
+#hcMsg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;padding:8px 12px;border:1px solid var(--gold);border-radius:12px;font-size:14px;line-height:1.35}#hcMsg>span{flex:1 1 100%}#hcMsg>*:not(span){flex:1;min-height:44px;margin:0;display:flex;align-items:center;justify-content:center;text-decoration:none}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},ab=false;
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function T(e,t){if(e&&e.getAttribute('data-t')!==t)e.setAttribute('data-t',t)}
+  var P=[
+    ['hcCk','ckNag','ckGo',function(){return L('📝\nHacer\ncheck-in','📝\nCheck\nin')},function(){return !document.body.classList.contains('sinRut')&&!(document.body.dataset.v==='reg'&&!document.querySelector('#ckCard.plg'))}],
+    ['hcWk','remind','remCopy',function(){return L('📤\nMandar\nsemana','📤\nSend\nweek')}],
+    ['hcBk','bkRem','bkRemGo',function(){return L('💾\nHacer\ncopia','💾\nMake\nbackup')}]];
+  function draw(){var r=$('hcRow');if(!r)return;
+    var a=$('wkBar')||document.querySelector('header.top');if(a&&a.nextElementSibling!==r)a.insertAdjacentElement('afterend',r);
+    var n=0;for(var i=0;i<P.length;i++){var x=P[i],b=$(x[0]),av=$(x[1]);if(!b){b=document.createElement('button');b.type='button';b.id=x[0];b.className='hcG';b.onclick=(function(id){return function(){var g=$(id);if(g)g.click();setTimeout(draw,60)}})(x[2]);r.insertBefore(b,$('hcCop'))}
+      var on=!!av&&!av.hidden&&(!x[4]||x[4]());if(b.hidden===on)b.hidden=!on;if(on)n++;T(b,x[3]());put(b,x[3]().replace(/\n/g,' '))}
+    var m=$('hcMas');if(!m){m=document.createElement('button');m.type='button';m.id='hcMas';m.onclick=function(){ab=!ab;draw()};r.appendChild(m)}
+    // si al mandar la semana sale un mensaje o el enlace de WhatsApp, el aviso se abre para que se vea
+    var g=$('remMsg'),w=$('remWa');if(g&&g.textContent.trim()&&g.dataset.v!==g.textContent){g.dataset.v=g.textContent;if(!$('remind').hidden)ab=true}
+    if(!n)ab=false;T(m,ab?'▴':'▾');put(m,ab?L('Cerrar los avisos','Close notices'):L('Ver los avisos completos','See the full notices'));m.setAttribute('aria-expanded',ab);
+    T($('hcCop'),($('hcCop').textContent||'').replace(/ /g,'\n'));T($('hcVid'),L('🎬\nUn día\nentero','🎬\nA full\nday'));
+    r.classList.toggle('hcP',n>0);r.classList.toggle('hc3',n>2);document.body.classList.toggle('frP',n>0);document.body.classList.toggle('frA',ab)}
+  // si el móvil no deja compartir directamente, el mensaje se copia: hay que enseñar cómo seguir aunque el aviso ya se haya ido
+  function sigue(){var g=$('remMsg'),w=$('remWa'),r=$('hcRow'),m=$('hcMsg');if(m||!g||!w||!r||!g.textContent.trim()||w.hidden||!$('remind').hidden||/^(Enviado|Sent)/.test(g.textContent.trim()))return;
+    m=document.createElement('div');m.id='hcMsg';m.setAttribute('role','status');m.setAttribute('data-notr','');var s=document.createElement('span'),l=document.createElement('a'),x=document.createElement('button');s.textContent=g.textContent.trim();l.className='btn';l.href=w.href;l.target='_blank';l.rel='noopener';l.textContent=L('Abrir WhatsApp','Open WhatsApp');x.type='button';x.className='chipb';x.textContent=L('Cerrar','Close');x.onclick=function(){m.remove()};m.append(s,l,x);r.insertAdjacentElement('afterend',m);g.textContent=''}
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#remCopy')){var o=$('hcMsg');if(o)o.remove();var g=$('remMsg');if(g)g.textContent='';setTimeout(sigue,500);setTimeout(sigue,1800)}},true);
+  var q=false;function later(){if(!q){q=true;requestAnimationFrame(function(){q=false;draw()})}}
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&e.closest&&e.closest('#ckNag,#remind,#bkRem')){ab=true;draw()}if(a0)a0(e)};
+  draw();var band=document.querySelector('.band'),h=document.querySelector('header.top');
+  P.forEach(function(x){var e=$(x[1]);if(e)new MutationObserver(later).observe(e,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true})});
+  if(h&&h.parentElement)new MutationObserver(later).observe(h.parentElement,{childList:true});
+  new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['data-v','class']});
+  setInterval(draw,900);
 })();
 </script>
 </body></html>

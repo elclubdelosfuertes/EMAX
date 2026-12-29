@@ -29,3 +29,5 @@ Cuando se añadan ejercicios con foto nueva:
 - Necesita Playwright, Pillow y ffmpeg.
 
 **Historial (`ajustes.html`, último bloque):** cada tarjeta se ve en una línea con su dato y se abre al tocarla. Para llevar a alguien a algo que está dentro, llama antes a `EMAX_abreEl(elemento)`.
+
+**Franja de arriba (`ajustes.html`, último bloque):** `#hcRow` enseña lo pendiente en dorado (`hcCk`, `hcWk`, `hcBk`) y pulsa los botones de siempre; los avisos completos se abren con ▾. Un aviso nuevo se añade a la lista `P`.

@@ -57,7 +57,7 @@ body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
   function pinta(){var p=null,w=null;try{p=paso();if(!p||!p.t){w=donde();if(w)p=w}}catch(e){}
     var o={};try{o=_SALA()}catch(e){}var sq=(window._seq||[]).length,rs=hay($('restBox')),fA=!!(p&&!o.mRun&&(sq||p.q)),fS=fA&&sq>0&&!rs&&!p.f;
     bP.hidden=!fA;bS.hidden=!fS;if(fA){bP.disabled=!(o.ari>0||previo());set(bP.lastChild,L('Atrás','Back'));bP.setAttribute('aria-label',L('Volver a la serie anterior','Back to the previous set'));set(bS.lastChild,o.rInt?L('Volver','Return'):L('Saltar','Skip'));bS.setAttribute('aria-label',o.rInt?L('Volver al descanso','Back to your rest'):L('Saltar a la serie siguiente','Skip to the next set'))}
-    $('sgR').className=fA?(fS?'':'s1'):'s0';b.classList.toggle('q',!!(p&&p.q));document.body.classList.toggle('sgN',fA&&!rs);
+    $('sgR').className=fA?(fS?'':'s1'):'s0';b.classList.toggle('q',!!(p&&p.q));document.body.classList.toggle('sgN',!!o.mRun||(fA&&!rs));
     var on=!!(p&&p.t);if(on){act=p.a||sube;if(b.firstChild.textContent!==p.t)b.firstChild.textContent=p.t;if(b.lastChild.textContent!==(p.s||''))b.lastChild.textContent=p.s||'';if(nav){var h=nav.offsetHeight+'px';if(B.style.bottom!==h)B.style.bottom=h}}else act=null;
     if(B.hidden===on)B.hidden=!on;document.body.classList.toggle('sgOn',on);document.body.classList.toggle('sgR',on&&!!p.go);document.body.classList.toggle('sgF',on&&!!p.f);
     // dentro del círculo solo cabe el qué: el nombre del ejercicio va en el botón

@@ -15,6 +15,9 @@ body.sgF #mGo{background:transparent!important;color:var(--ink)!important;border
 body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
 /* ejercicio sin peso: la casilla manda, «Empezar» espera, y el último peso va a un toque */
 #metBox.noKg #mGo{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* sin ejercicio elegido: el metrónomo suelto es aparte y no compite con «Empezar la sesión de hoy» */
+body.sgL #mGo{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-size:15px!important;padding-left:6px!important;padding-right:6px!important}
+body.sgL #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgL #mSerP,body.sgL #mSerN{display:none!important}
 #slLast{display:grid;gap:8px;margin:0 0 10px}#slLast[hidden]{display:none}#slLast span{font-size:15px;line-height:1.35}#slLast button{min-height:52px;border:0;border-radius:12px;background:var(--gold);color:#121212;font:700 18px/1.2 Inter,system-ui,sans-serif;cursor:pointer}#slLast small{font-size:14px;color:var(--soft,#a39d90)}
 #slLast:not([hidden]).ok~div #salaTmGo{background:transparent;color:var(--ink);border:1px solid var(--gold)}
 @media(max-width:375px){#salaLoad #slApL{flex-basis:100%}}
@@ -87,6 +90,8 @@ body.sgOn .sgUp{bottom:calc(166px + env(safe-area-inset-bottom))!important}
     var o={};try{o=_SALA()}catch(e){}var sq=(window._seq||[]).length,rs=hay($('restBox')),fA=!!(p&&!o.mRun&&(sq||p.q||sinPeso())),fS=fA&&sq>0&&!rs&&!p.f;
     bP.hidden=!fA;bS.hidden=!fS;if(fA){bP.disabled=!(o.ari>0||previo());set(bP.lastChild,L('Atrás','Back'));bP.setAttribute('aria-label',L('Volver a la serie anterior','Back to the previous set'));set(bS.lastChild,o.rInt?L('Volver','Return'):L('Saltar','Skip'));bS.setAttribute('aria-label',o.rInt?L('Volver al descanso','Back to your rest'):L('Saltar a la serie siguiente','Skip to the next set'))}
     $('sgR').className=fA?(fS?'':'s1'):'s0';b.classList.toggle('q',!!(p&&p.q));document.body.classList.toggle('sgN',!!o.mRun||(fA&&!rs));
+    var lb=!o.mRun&&!sq&&!rs&&!($('name')&&$('name').value.trim()),mg=$('mGo'),FT=L('Metrónomo libre','Free metronome');document.body.classList.toggle('sgL',lb);
+    if(lb){if(mg.textContent!==FT)mg.textContent=FT}else if(/^(Metrónomo libre|Free metronome)$/.test(mg.textContent))mg.textContent='Empezar';
     var on=!!(p&&p.t);if(on){act=p.a||sube;if(b.firstChild.textContent!==p.t)b.firstChild.textContent=p.t;if(b.lastChild.textContent!==(p.s||''))b.lastChild.textContent=p.s||'';if(nav){var h=nav.offsetHeight+'px';if(B.style.bottom!==h)B.style.bottom=h}}else act=null;
     if(B.hidden===on)B.hidden=!on;document.body.classList.toggle('sgOn',on);document.body.classList.toggle('sgR',on&&!!p.go);document.body.classList.toggle('sgF',on&&!!p.f);
     // dentro del círculo solo cabe el qué: el nombre del ejercicio va en el botón

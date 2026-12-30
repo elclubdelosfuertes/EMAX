@@ -37,6 +37,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
 /* falta el peso: la casilla para ponerlo, pegada al aviso que la pide */
 #metBox.noKg>#salaLoad{order:2}#metBox.noKg #slHint,#metBox.noKg:not(.kgC) #slTop{display:none!important}
 .tqG.tqF{outline:2px solid var(--gold);outline-offset:4px;border-radius:10px}
+#ckCard .row2:has(#ckW){align-items:end}
 </style>
 <script>
 (function(){
@@ -228,13 +229,13 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     b[1].onclick=function(){pNo=_CM.today();ya()};o.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){I.focus({preventScroll:true})},350)}catch(x){}},true);
   // ---- negativa, técnica y test del día: un toque en vez de abrir la lista ----
   function opt(id){var s=$(id);if(!s)return;var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
-    function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}
+    function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=id==='ckD'?'1fr 1.25fr 1fr':O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}
       [].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===s.value)})}
-    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();s.value=b.dataset.v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));draw()});
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();s.value=id==='ckD'&&s.value===b.dataset.v?'':b.dataset.v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));draw()});
     s.addEventListener('change',draw);setInterval(function(){if(document.body.dataset.v==='reg')draw()},500);draw();D.push(draw)}
   // ---- check-in guardado con el entreno ya hecho: baja solo a guardarlo ----
   $('ckSave').addEventListener('click',function(){var n0=0;try{n0=checks().some(function(c){return c.date===_CM.today()})}catch(e){}if(n0)return;setTimeout(function(){try{var b=$('btSave'),c=$('btCard');if(document.body.dataset.v!=='reg'||!b||!c||!/\d/.test(b.textContent)||!checks().some(function(x){return x.date===_CM.today()}))return;window.scrollTo({top:c.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})}catch(e){}},1100)},true);
-  var D=[];['btNeg','btTec','btTest','lNeg','lTest'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);completo();['btPain','lPain'].forEach(pain);sleep();reps();
+  var D=[];['btNeg','btTec','btTest','lNeg','lTest','ckD'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);completo();['btPain','lPain'].forEach(pain);sleep();reps();
   function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>

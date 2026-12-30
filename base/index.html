@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261230210749">
+<meta name="emax-build" content="20261230211939">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261230210749';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261230211939';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -774,7 +774,7 @@ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#l
 $('lPain').addEventListener('input',()=>{$('lPainV').textContent=$('lPain').value;$('lZoneL').hidden=+$('lPain').value===0});
 const PHN={m1:'mes 1',m2:'mes 2',m3:'mes 3',m45:'meses 4–5',m68:'meses 6–8'};
 $('logSave').addEventListener('click',()=>{
-  {const d=$('lDate').value||today();if(!checks().some(c=>c.date===d)){$('logMsg').textContent='Antes de guardar la sesión haz el check-in de '+(d===today()?'hoy':'ese día')+' (arriba). Son 20 segundos.';$('ckDate').value=d;$('ckCard').scrollIntoView({behavior:'smooth'});$('ckCard').style.outline='2px solid var(--gold)';setTimeout(()=>$('ckCard').style.outline='',3000);return}}
+  {const d=$('lDate').value||today();if(!checks().some(c=>c.date===d)){$('logMsg').textContent='Antes de guardar la sesión haz el check-in de '+(d===today()?'hoy':'ese día')+' (arriba). Son 20 segundos.';$('ckDate').value=d;$('ckDate').dispatchEvent(new Event('change',{bubbles:true}));$('ckCard').scrollIntoView({behavior:'smooth'});$('ckCard').style.outline='2px solid var(--gold)';setTimeout(()=>$('ckCard').style.outline='',3000);return}}
   const P=phase(),reps=['lR1','lR2','lR3'].slice(0,P.n).map(k=>parseInt($(k).value)).filter((x,i)=>!(i===2&&P.sets==='2–3'&&!(x>=0)));
   if(reps.some(x=>!(x>=0))){$('logMsg').textContent=`Pon las repeticiones de tus ${P.n} series.`;return}
   if(!$('lLoad').value.trim()){$('logMsg').textContent='Pon tu peso de trabajo.';return}
@@ -1995,7 +1995,7 @@ function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage
   $('btPain').addEventListener('input',()=>{$('btPainV').textContent=$('btPain').value;$('btZoneL').hidden=+$('btPain').value===0});
   // ---- guardar todo: cada ejercicio pasa por el mismo guardado de siempre (récords, subida de TM, avisos…) ----
   $('btSave').addEventListener('click',()=>{const m=$('btMsg'),date=$('btDate').value||today(),it=dAll(),r=rutGet(),d=r&&r.days[dayI];if(!d)return;
-    if(!checks().some(c=>c.date===date)){m.textContent='Antes de guardar haz el check-in de '+(date===today()?'hoy':'ese día')+' (arriba). Son 20 segundos.';$('ckDate').value=date;$('ckCard').scrollIntoView({behavior:'smooth'});$('ckCard').style.outline='2px solid var(--gold)';setTimeout(()=>$('ckCard').style.outline='',3000);return}
+    if(!checks().some(c=>c.date===date)){m.textContent='Antes de guardar haz el check-in de '+(date===today()?'hoy':'ese día')+' (arriba). Son 20 segundos.';$('ckDate').value=date;$('ckDate').dispatchEvent(new Event('change',{bubbles:true}));$('ckCard').scrollIntoView({behavior:'smooth'});$('ckCard').style.outline='2px solid var(--gold)';setTimeout(()=>$('ckCard').style.outline='',3000);return}
     const dn=new Set(logs().filter(e=>e.date===date).map(e=>e.ex));
     const rows=d.ex.filter(nm=>!dn.has(nm)&&it[nm]),todo=rows.filter(nm=>it[nm].ok),half=rows.filter(nm=>!it[nm].ok&&(String(it[nm].load||'').trim()&&(it[nm].sets||[]).some(s=>s&&s.r!==''&&s.r!=null)));
     if(!todo.length){m.textContent='Apunta al menos un ejercicio: carga, repeticiones y si te cabía alguna más.';return}
@@ -7046,6 +7046,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
 #metBox>#efBox{order:0}
 /* falta el peso: la casilla para ponerlo, pegada al aviso que la pide */
 #metBox.noKg>#salaLoad{order:2}#metBox.noKg #slHint,#metBox.noKg:not(.kgC) #slTop{display:none!important}
+.tqG.tqF{outline:2px solid var(--gold);outline-offset:4px;border-radius:10px}
 </style>
 <script>
 (function(){
@@ -7059,9 +7060,26 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     for(var i=1;i<6;i++){var b=document.createElement('button');b.type='button';b.dataset.v=i;b.textContent=i;g.appendChild(b)}
     var w=document.createElement('span');w.className='tqW';w.setAttribute('data-notr','');v.parentElement.appendChild(w);
     r.classList.add('tqH');r.tabIndex=-1;r.setAttribute('aria-hidden','true');r.closest('label').insertAdjacentElement('beforeend',g);
-    function draw(){var T=W[id][en()?1:0];txt(w,' · '+T[r.value-1]);[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===r.value);b.setAttribute('aria-label',b.dataset.v+' · '+T[b.dataset.v-1])})}
+    function draw(){var T=W[id][en()?1:0];var ok=r.dataset.ok==='1';if(!ok)txt(v,'–');txt(w,ok?' · '+T[r.value-1]:L(' · sin contestar',' · not answered'));if(ok)g.classList.remove('tqF');[].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',ok&&b.dataset.v===r.value);b.setAttribute('aria-label',b.dataset.v+' · '+T[b.dataset.v-1])})}
     g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();fire(r,b.dataset.v);draw()});
-    r.addEventListener('input',draw);new MutationObserver(draw).observe(v,{childList:true,characterData:true,subtree:true});draw();D.push(draw)}
+    // solo cuenta como contestado lo que se toca (o lo que ya estaba guardado): nada viene marcado
+    r.addEventListener('input',function(){r.dataset.ok='1';txt(v,r.value);draw()});r._no=function(){delete r.dataset.ok;draw()};new MutationObserver(draw).observe(v,{childList:true,characterData:true,subtree:true});draw();D.push(draw)}
+  // ---- check-in: al guardar dice qué falta y te lleva; al cambiar de día no se arrastran las respuestas del otro ----
+  var Q=[['ckQ','la calidad del sueño','sleep quality'],['ckE','la energía','energy'],['ckS','el estrés','stress'],['ckA','las agujetas','soreness']];
+  function lista(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+L(' y ',' and ')+a[a.length-1]}
+  function completo(){var b=$('ckSave'),s=$('ckSleep'),d=$('ckDate');if(!b||!s||!d)return;var dia=function(){return d.value||_CM.today()},antes=dia(),hay=function(f){try{return checks().filter(function(x){return x.date===f}).pop()}catch(x){return null}};
+    b.addEventListener('click',function(e){var F=[],at=null;if(!(parseFloat(String(s.value).replace(',','.'))>=0)){F.push(L('las horas de sueño','hours of sleep'));at=$('tqS');if(at)at.classList.add('tqF')}
+      Q.forEach(function(q){var r=$(q[0]);if(r.dataset.ok==='1')return;F.push(L(q[1],q[2]));var g=r.closest('label').querySelector('.tqG');g.classList.add('tqF');at=at||g});
+      if(!F.length){antes=dia();return}
+      e.stopImmediatePropagation();e.preventDefault();var m=$('ckMsg');m.textContent=L('Te falta contestar: ','Still to answer: ')+lista(F)+'.';if(at)at.scrollIntoView({block:'center',behavior:'smooth'})},true);
+    s.addEventListener('input',function(){var g=$('tqS');if(g)g.classList.remove('tqF')});
+    $('ckCard').addEventListener('input',function(e){if(e.target!==d&&/^Te falta|^Still to/.test($('ckMsg').textContent))$('ckMsg').textContent=''});
+    function dial(){if(!d.value)return;var f=dia();if(f===antes)return;var c=hay(f),v=hay(antes);antes=f;
+      if(!v&&!c)return; // aún sin guardar: lo que ya ha escrito es suyo, solo cambia la fecha
+      Q.forEach(function(q){$(q[0])._no()});s.value='';['ckW','ckD','ckC'].forEach(function(i){$(i).value=''});
+      if(c)[['ckSleep',c.sleep],['ckQ',c.q],['ckE',c.en],['ckS',c.st],['ckA',c.so],['ckW',c.w==null?'':c.w],['ckD',c.diet||''],['ckC',c.cardio||'']].forEach(function(x){if(x[1]!==undefined)fire($(x[0]),x[1])});else fire(s,'')}
+    // la fecha también la cambia la propia app (al pasar de día o al llevarte aquí)
+    d.addEventListener('change',dial);b.addEventListener('pointerdown',dial);setInterval(dial,400)}
   // ---- dolor: casi siempre es «nada»; la barra solo sale si algo molesta ----
   function pain(id){var r=$(id),v=$(id+'V');if(!r||!v)return;var l=r.closest('label'),g=document.createElement('div'),yes=false;g.className='tqG tqP';g.setAttribute('data-notr','');g.innerHTML='<button type="button"></button><button type="button"></button>';l.insertBefore(g,r);
     function draw(){var o=yes||+r.value>0;txt(g.children[0],L('👍 Nada','👍 None'));txt(g.children[1],L('Sí, algo me molesta','Yes, something hurts'));g.children[0].setAttribute('aria-pressed',!o);g.children[1].setAttribute('aria-pressed',o);l.classList.toggle('tqN',!o)}
@@ -7226,7 +7244,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     s.addEventListener('change',draw);setInterval(function(){if(document.body.dataset.v==='reg')draw()},500);draw();D.push(draw)}
   // ---- check-in guardado con el entreno ya hecho: baja solo a guardarlo ----
   $('ckSave').addEventListener('click',function(){var n0=0;try{n0=checks().some(function(c){return c.date===_CM.today()})}catch(e){}if(n0)return;setTimeout(function(){try{var b=$('btSave'),c=$('btCard');if(document.body.dataset.v!=='reg'||!b||!c||!/\d/.test(b.textContent)||!checks().some(function(x){return x.date===_CM.today()}))return;window.scrollTo({top:c.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})}catch(e){}},1100)},true);
-  var D=[];['btNeg','btTec','btTest','lNeg','lTest'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);['btPain','lPain'].forEach(pain);sleep();reps();
+  var D=[];['btNeg','btTec','btTest','lNeg','lTest'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);completo();['btPain','lPain'].forEach(pain);sleep();reps();
   function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>

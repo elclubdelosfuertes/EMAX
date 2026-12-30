@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261230230101">
+<meta name="emax-build" content="20261231000455">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261230230101';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261231000455';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -1145,7 +1145,7 @@ function mSnd(t){try{if(mSTk!==(window._mSetTok||0)){mSTk=window._mSetTok||0;mSK
   if(!hOn&&mHR>0.03&&t>=0){mCancel(mPL);{const nd=mLatS()+0.03-0.1;if(nd>0.005&&mRun&&!mPos()){mT0+=nd*1000;t-=nd}}const P1=mPhase(t,true);mSK=P1.key;mSP=P1.pre||mSP;mST=t-0.0005}
   if(hOn&&mHC!=null&&H.cap!==mHC&&mPL.length){mCancel(mPL);const P2=mPhase(t,true);mSK=P2.key;mSP=P2.pre||'';mST=t-0.0005}mHC=hOn?H.cap:null;
   mHR=hOn?R:0;if(!hOn&&mPL.length)mPL.length=0;
-  let tv=t-R;const LA=Math.min(0.3,Math.max(0.03,mFGx/1000*1.25)),L=mLatS();let ts=tv+L+LA;
+  let tv=t-R;const LA=Math.min(0.3,Math.max(0.1,mFGx/1000*1.25)),L=mLatS();let ts=tv+L+LA;
   // sin cuenta atrás y con auriculares lentos: el primer «tic» necesita salir antes de empezar → se retrasa el arranque lo justo
   if(mST==null&&!hOn&&t>=0&&t<0.3&&!mPos()){const nd=L+LA-0.2+t;if(nd>0.005&&mRun){mT0+=nd*1000;t-=nd;tv-=nd;ts-=nd}}
   if(hOn){if(mST!=null&&ts<mST)ts=mST}
@@ -1153,7 +1153,7 @@ function mSnd(t){try{if(mSTk!==(window._mSetTok||0)){mSTk=window._mSetTok||0;mSK
     // antes de un respiro que va a llegar, no se adelanta nada de lo que viene después
     try{if(t>=0&&window._BRWILL){for(const Q of [mPhase(t,true),mPhase(ts,true)]){const tH=Q.pos?Q.acc+Q.up+1+Q.neg+0.05:Q.acc+1-0.9,rr=Q.pos?Q.rep+1:Q.rep;if(t<tH&&ts>tH&&window._BRWILL(rr)){ts=tH;break}}}}catch(e){}}
   const lo=mST==null?ts:Math.max(mST,ts-0.6),at=x=>Math.max(0,x-L-tv);window._mCollect=[];
-  if(ts<0){const n=Math.ceil(-ts),k='c'+n;if(k!==mSK){const a2=at(mST==null?ts:Math.max(lo,-n));if(mSK!==''||mST==null){if(n<=3){beep(880,0.12,0.9,'square',0,a2);buzzAt(60,a2)}else beep(660,0.07,0.5,'sine',0,a2)}mSK=k}mST=ts;return}
+  if(ts<0){const n=Math.ceil(-ts),k='c'+n;if(k!==mSK){const a2=at(mST==null?ts:Math.max(lo,-n));if(mSK!==''||mST==null){if(n<=3){beep(880,0.12,0.9,'square',0,a2);buzzAt(60,a2);try{if(vcTL())vcAt(VCN[n],a2)}catch(e){}}else beep(660,0.07,0.5,'sine',0,a2)}mSK=k}mST=ts;return}
   const tg=mTarget(),S=mPhase(ts,true);if(tg>0&&S.rep>=tg){mST=ts;return}
   const edge=(fn,cur)=>{let a=lo,b=ts;if(fn(mPhase(a,true))===cur)return a;for(let i=0;i<14;i++){const m=(a+b)/2;if(fn(mPhase(m,true))===cur)b=m;else a=m}return b};
   if(S.pre&&S.pre!==mSP){mSP=S.pre;mSndPre(S.pre,at(edge(x=>x.pre,S.pre)))}
@@ -1165,7 +1165,8 @@ function mSndKey(key,pos,at){if(pos&&key==='u0'&&mPrepS)beep(1200,0.3,0.9,'squar
   if(key.startsWith('d'))beep(330,0.16,0.9,'square',0,at);
   if(key.startsWith('p')){beep(1320,0.12,0.8,'square',0,at);beep(1320,0.12,0.8,'square',0,at+0.15);buzzAt(80,at)}
   if(key.startsWith('u'))beep(500,0.35,0.9,'sawtooth',1400,at);
-  if(key==='top0'&&mPrepS)beep(1200,0.3,0.9,'square',0,at)}
+  if(key==='top0'&&mPrepS)beep(1200,0.3,0.9,'square',0,at);
+  try{if(vcTL()){let n='';if(!pos&&/^d\d+-\d+$/.test(key))n=VCN[+key.split('-')[1]]||'';else if(pos&&/^u\d+$/.test(key))n=VCN[+key.slice(1)+1]||'';if(n)vcAt(n,at)}}catch(e){}}
 function mLoop(){
   if(!mRun)return;
   if(document.hidden&&window._mHid){mRaf=requestAnimationFrame(mLoop);return}
@@ -1216,6 +1217,10 @@ const VCN=['','uno','dos','tres','cuatro','cinco'],VCF=['uno','dos','tres','cuat
 VCF.forEach(n=>{fetch('voz/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)VCR[n]=b}).catch(()=>{})});
 async function vcDecode(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();for(const n of VCF){if(!VCB[n]&&VCR[n]){try{VCB[n]=await AC.decodeAudioData(VCR[n].slice(0))}catch(e){}}}}catch(e){}}
 function vcPlay(n){const b=VCB[n];if(!n||!b||!AC)return;try{const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=1.3;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}}
+// la cuenta con voz grabada va con los pitidos: a su hora exacta, con el retraso de los auriculares y adelantada lo que tarda cada grabación en «sonar» (silencio inicial hasta el golpe de voz)
+const VLEAD={uno:.03,dos:.04,tres:.04,cuatro:.07,cinco:.07,controla:.10,nosueltes:.23,fin:.07};
+function vcAt(n,at){const b=VCB[n];if(!n||!b||!AC)return false;try{const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=1.3;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start(AC.currentTime+Math.max(0,Math.min(2,at-(VLEAD[n]||0))));if(window._mCollect)window._mCollect.push(s);return true}catch(e){return false}}
+function vcTL(){try{return VZ.mode==='2'&&Date.now()-(window._vcLive||0)<600}catch(e){return false}}
 
 const VZ={on:false,last:'',lastT:0,voice:null};
 function vzPick(){try{const v=speechSynthesis.getVoices();VZ.voice=v.find(x=>/^es(-|_)ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){}}
@@ -1225,19 +1230,19 @@ const NUMW=['','baja','dos','tres','cuatro','cinco','seis','siete'];
 const FSC={BAJA:['#c9a24a','#151515'],PAUSA:['#f0ece4','#151515'],SUBE:['#3fbf6a','#0d1f12'],CONTROLA:['#b2412f','#ffffff'],FIN:['#151515','#c9a24a'],DEF:['#1b1b1b','#f0ece4']};
 function fsKind(ph){ph=String(ph);if(ph==='BAJA')return'BAJA';if(ph==='PAUSA')return'PAUSA';if(ph==='SUBE')return'SUBE';if(/CONTROLA/.test(ph))return'CONTROLA';if(/FIN/.test(ph))return'FIN';return'DEF'}
 let wLast='',wInt=0,wStopT=0;
-function watch(){const ph=$('mPh').textContent,num=$('mNum').textContent,k=ph+'|'+num;
+function watch(){window._vcLive=Date.now();const ph0=$('mPh').textContent,ph=ph0.split(' · ')[0],num=$('mNum').textContent,k=ph0+'|'+num;
   if(k!==wLast){wLast=k;
     const C2=VZ.mode==='2';
     const PZ=(()=>{try{return mPos()}catch(e){return false}})();
-    if(ph==='BAJA'){if(!PZ){const n=+num;C2?vcPlay(VCN[n]):say(NUMW[n]||String(n))}}
+    if(ph==='BAJA'){if(!PZ){const n=+num;C2?(vcTL()?0:vcPlay(VCN[n])):say(NUMW[n]||String(n))}}
     else if(ph==='PAUSA'){if(!C2&&!PZ)say('pausa')}
-    else if(ph==='SUBE'){const n=+num;if(PZ&&n>0){if(C2&&VCN[n])vcPlay(VCN[n]);else if(C2){try{const u=new SpeechSynthesisUtterance(String(n));u.lang='es-ES';u.rate=1.25;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}else say(String(n))}else if(!C2)say('sube')}
-    else if(ph==='Prepárate'&&+num<=3){C2?vcPlay(VCN[+num]):say(String(num))}
+    else if(ph==='SUBE'){const n=+num;if(PZ&&n>0){if(C2&&VCN[n]){if(!vcTL())vcPlay(VCN[n])}else if(C2){try{const u=new SpeechSynthesisUtterance(String(n));u.lang='es-ES';u.rate=1.25;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}else say(String(n))}else if(!C2)say('sube')}
+    else if(ph==='Prepárate'&&+num<=3){C2?(vcTL()?0:vcPlay(VCN[+num])):say(String(num))}
     else if(/FIN DE LA SERIE/.test(ph)){C2?vcPlay('fin'):say('fin de la serie')}
     }
   if(/CONTROLA/.test(ph)&&Date.now()-VZ.lastT>2200){VZ.lastT=Date.now();if(VZ.mode==='2'){vcPlay(VZ.alt?'nosueltes':'controla');VZ.alt=!VZ.alt}else say('controla')}
   const o=$('fsBox');if(o&&!o.hidden&&tipResting()){tipFs(o)}else if(o&&!o.hidden){const c=FSC[fsKind(ph)];o.style.background=c[0];o.style.color=c[1];
-    $('fsPh').textContent=/CONTROLA/.test(ph)?'CONTROLA HASTA SOLTAR':ph;$('fsNum').textContent=num==='✋'?'':num;
+    $('fsPh').textContent=/CONTROLA/.test(ph)?'CONTROLA HASTA SOLTAR':ph0;$('fsNum').textContent=num==='✋'?'':num;
     $('fsRep').textContent='Rep. '+$('mRep').textContent+' · '+$('mTutV').textContent+' bajo tensión';$('fsTap').textContent=mRun?($('mGo').textContent==='Fin de la serie'?'Toca para terminar la serie':'Toca para parar'):'Toca para empezar'}
   if(!mRun&&Date.now()-wStopT>1800&&!($('fsBox')&&!$('fsBox').hidden)){clearInterval(wInt);wInt=0}}
 function watchOn(){if(!wInt)wInt=setInterval(watch,40)}
@@ -2897,7 +2902,7 @@ window.EMAX_kx=n=>{n=String(n||'').trim().toLowerCase();try{const gg=JSON.parse(
   const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),r2=x=>Math.round(x*20)/20;
   // rango propio del cliente: si 3 series seguidas apura el borde, se abre 0,5 s más (nunca por debajo de 0,75 s ni por encima de 5 s)
   const rng=(T,ix)=>{let[lo,hi]=RG[ix];const p=(T.p||[])[ix]||0;if(p<=-3)lo=Math.max(0.75,lo-0.5);if(p>=3)hi=Math.min(5,hi+0.5);return[lo,hi]};
-  function capFor(rep){const all=gt(),k=window.EMAX_kx(nm()),T=all[k]||{},G=all._all||{},o=off()*0.25;if(isEff()){const tg0=(typeof mTarget==='function'?mTarget():0)||0,tg=window.EMAX_tgEff?window.EMAX_tgEff(tg0):tg0,left=tg>0?tg-1-rep:9,ix=Math.max(0,Math.min(5,Math.max(rep-1,5-left))),[lo,hi]=rng(T,ix),base=(T.e||[])[ix]!=null?T.e[ix]:((G.e||[])[ix]!=null?G.e[ix]:(left<3?hi:RG[ix][0]));return cl(base+o,lo,hi)}return cl((T.a!=null?T.a:(G.a!=null?G.a:1))+o,0.5,4.5)}
+  function capFor(rep){const all=gt(),k=window.EMAX_kx(nm()),T=all[k]||{},G=all._all||{},o=off()*0.25;if(isEff()){const tg0=(typeof mTarget==='function'?mTarget():0)||0,tg=window.EMAX_tgEff?window.EMAX_tgEff(tg0):tg0,left=tg>0?tg-1-rep:9,eiB=(()=>{try{const q=window._seq||[],ai=typeof AR!=='undefined'?AR.i:0;for(let j=0;j<ai&&j<q.length;j++)if(q[j]&&q[j].e)return 1}catch(e){}return 0})(),ix=Math.max(0,Math.min(5,Math.max(rep-1,5-left)+eiB)),[lo,hi]=rng(T,ix),base=(T.e||[])[ix]!=null?T.e[ix]:((G.e||[])[ix]!=null?G.e[ix]:(left<3?hi:RG[ix][0]));return cl(base+o,lo,hi)}return cl((T.a!=null?T.a:(G.a!=null?G.a:1))+o,0.5,4.5)}
   window.EMAX_brCapFor=capFor;window.EMAX_brRG=RG;
   function learn(){const n=window.EMAX_kx(nm());if(!n||!H.used)return;if(window.EMAX_metLocked&&window.EMAX_metLocked(nm()))return;const d=H.dur||{},au=H.auto||{},ks=Object.keys(d).map(Number);if(!ks.length)return;
     const S=window._UPST,u=(S&&S.upd)||[],b0=(u[0]!=null&&u[1]!=null)?(u[0]+u[1])/2:null,o=gt(),T=o[n]=o[n]||{},G=o._all=o._all||{},eff=isEff();

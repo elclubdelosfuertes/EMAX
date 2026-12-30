@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261231000455">
+<meta name="emax-build" content="20261231003002">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261231000455';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261231003002';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -1268,6 +1268,8 @@ function rStart(sec,label){beep(1,0.01,0.001);rDur=sec;rEnd=Date.now()+sec*1000;
   let n=0,rdy=0;const t0=setInterval(()=>{n++;if(restore()||n>40){clearInterval(t0);rdy=1;setInterval(save,500)}},250);
   const now=()=>{if(rdy)save()};document.addEventListener('visibilitychange',()=>{if(document.hidden)now()});window.addEventListener('pagehide',now);document.addEventListener('click',()=>setTimeout(now,50),true);
 })();
+// serie apuntada a mano (el metrónomo no llegó a contar): avanza y descansa como las demás
+function efAdv(n,c){const s=window._seq||[];if(mRun||!arAuto()||s[AR.i]!==n)return;if(window.SES_mas)SES_mas();arDone();const h=$('restBox');if(h&&!h.hidden)h.insertBefore(c,h.firstChild)}
 function arDone(){const s=window._seq||[];if(AR.i>=s.length)return;const nx=s[AR.i+1];AR.i++;arDraw();
   if(!nx){$('rPh').textContent='¡Ejercicio terminado!';beep(880,0.2);return}
   tab(false);rStart(arRestFor(nx),window.EMAX_EN?`Rest · then ${String(nx.n).replace(/^Aprox(imación)?\.?/,'Warm-up').replace(/^Efectiva/,'Work set')}`:`Descansa · luego ${String(nx.n).replace(/^Efectiva/,'Serie')}`)}
@@ -1572,26 +1574,29 @@ function tecFor(n){if(!n)return '';const m=tecMap();if(m[n])return m[n];const s=
   const RP={0:'9',1:'8.5',2:'8',3:'7.5',4:'7'};
   $('mGo').addEventListener('click',()=>{if(mRun){const s=window._seq||[],i=Math.min(AR.i,s.length),n=s[i],es=s.filter(x=>x.e);pend=n&&n.e?{n,k:s.slice(0,i).filter(x=>x.e).length,nE:es.length}:null}else pend=null},true);
   $('mGo').addEventListener('click',()=>{if(mRun||!pend)return;const p=pend;pend=null;const reps=mReps;setTimeout(()=>show(p,reps),120)});
-  function show(p,reps){let c=$('efBox');if(c)c.remove();const host=!$('restBox').hidden?$('restBox'):$('metBox');const P=phase(),last=p.k===p.nE-1,tg=tgtFor(last);
-    c=document.createElement('div');c.id='efBox';c.style.cssText='border:2px solid var(--gold);border-radius:14px;padding:12px;margin:0 0 10px;display:grid;gap:10px';
+  function show(p,reps,fix){let c=$('efBox');if(c)c.remove();if(!fix){p.ex=$('name').value.trim();p.key=key();p.z=!(reps>0)}const host=!$('restBox').hidden?$('restBox'):$('metBox');const P=phase(),last=p.k===p.nE-1,tg=tgtFor(last);
+    c=document.createElement('div');c.id='efBox';c.dataset.ex=p.ex;c.style.cssText='border:2px solid var(--gold);border-radius:14px;padding:12px;margin:0 0 10px;display:grid;gap:10px';
     c.innerHTML=`<b style="font-size:16px">✍️ Serie de trabajo ${p.k+1} de ${p.nE}</b><span class="hint" style="margin:0">${esc(p.n.how)} · objetivo ${P.lo===P.hi?P.lo:P.lo+'–'+P.hi} reps · deja ${tgtTxt(tg)}</span>
       <div style="display:flex;align-items:center;gap:10px"><span style="flex:1">Repeticiones hechas</span><button type="button" class="chipb" data-d="-1" style="min-width:48px">−</button><b id="efR" style="font:400 34px/1 Anton,Impact,sans-serif;min-width:40px;text-align:center">${reps}</b><button type="button" class="chipb" data-d="1" style="min-width:48px">+</button></div>
       <div><span style="display:block;margin-bottom:6px">¿Cuántas más te cabían con buena técnica?</span><div class="plates" id="efRir">${[0,1,2,3,4].map(v=>`<button type="button" data-v="${v}">${v===0?'Ninguna':v===4?'4 o más':v}</button>`).join('')}</div></div>
-      <button type="button" class="btn" id="efOk" disabled>Guardar serie</button>`;
-    host.insertBefore(c,host.firstChild);let r=reps,rir=null;
+      <span class="hint" id="efAut" style="margin:0">Corrige las repeticiones si hace falta. Al contestar se guarda sola.</span><button type="button" class="btn" id="efOk" style="display:none" disabled>Guardar serie</button>`;
+    host.insertBefore(c,host.firstChild);let r=reps,rir=fix?fix.rir:null;const t0=Date.now();
+    if(fix)c.querySelectorAll('#efRir button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===rir)));
     c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
       if(b.dataset.d){r=Math.max(0,Math.min(40,r+(+b.dataset.d)));c.querySelector('#efR').textContent=r;try{window._tutAdj(r,`${P.lo===P.hi?P.lo:P.lo+'–'+P.hi}`)}catch(x){}}
-      else if(b.dataset.v!=null&&!b.dataset.f&&!b.dataset.n&&!b.dataset.t){rir=+b.dataset.v;c.querySelectorAll('#efRir button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));c.querySelector('#efOk').disabled=false}
-      else if(b.id==='efOk'){const k=key();EF[k]=EF[k]||{sets:[]};EF[k].sets[p.k]={r,rir};fill(EF[k],p.nE);
+      else if(b.dataset.v!=null&&!b.dataset.f&&!b.dataset.n&&!b.dataset.t){rir=+b.dataset.v;c.querySelectorAll('#efRir button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(r>0){c.querySelector('#efOk').disabled=false;c.querySelector('#efOk').click()}}
+      else if(b.dataset.fix){if(Date.now()-c._ts>400)show(p,r,{rir})}
+      else if(b.id==='efOk'){const k=p.key;c._ts=Date.now();if(p.fin){BT_fix(p.ex,p.k,{r,rir})}else{EF[k]=EF[k]||{sets:[]};EF[k].sets[p.k]={r,rir};fill(EF[k],p.nE);if(p.z){p.z=false;efAdv(p.n,c)}}
         let fb='';if(rir<tg[0])fb=`⚠️ Te has pasado: en esta fase deja ${tgtTxt(tg)}. Aún estás construyendo la técnica; no hace falta llegar al fallo.`;
         else if(rir>tg[1])fb=tg[1]===0?'🔥 Esta última serie iba al fallo técnico: apriétala hasta que no quepa ni una más con buena técnica.':`Te has quedado lejos: deja solo ${tgtTxt(tg)}. Si te sobra, la próxima vez sube un poco la carga.`;
         else fb=tg[1]===0?'🔥 Al fallo técnico, como tocaba.':'✅ Justo en el objetivo de la fase.';if(!last&&r<P.lo)fb='';
         c.innerHTML=`<b>✅ Serie ${p.k+1}: ${r} reps · ${rir===0?'sin ninguna en recámara':rir===4?'4 o más en recámara':rir+' en recámara'}</b><span>${fb}</span>`;
-        if(!last&&r<P.lo){drop(c,r);return}
-        if(last){if(window.BT_draft){BT_draft(c,EF[k]);delete EF[k];return}c.insertAdjacentHTML('beforeend',endHTML());endWire(c,k);return}
-        c.insertAdjacentHTML('beforeend','<span class="hint" style="margin:0">Apuntada. A por la siguiente.</span>');setTimeout(()=>{if(c.isConnected)c.remove()},6000)}})}
-  function drop(c,r){c.insertAdjacentHTML('beforeend',`<div id="efFat" style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><b>⬇️ Te has quedado por debajo del rango: bajamos un poco.</b><span>¿Cómo de fatigado estás?</span><div class="plates"><button type="button" data-f="baja" data-v="x">Poco</button><button type="button" data-f="media" data-v="x">Normal</button><button type="button" data-f="alta" data-v="x">Mucho</button></div></div>`);
-    c.querySelector('#efFat').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;e.stopPropagation();
+        const FX=`<button type="button" class="chipb" data-fix="1" style="justify-self:start;min-height:44px">✏️ Corregir</button>`;if(p.fin){c.insertAdjacentHTML('beforeend',FX);setTimeout(()=>{if(c.isConnected)c.remove()},6000);return}
+        if(!last&&r<P.lo&&!p.baj){drop(c,r,p);c.insertAdjacentHTML('beforeend',FX);return}
+        if(last){if(window.BT_draft){BT_draft(c,EF[k]);delete EF[k];p.fin=true;c.insertAdjacentHTML('beforeend',FX);return}c.insertAdjacentHTML('beforeend',endHTML());endWire(c,k);return}
+        c.insertAdjacentHTML('beforeend','<span class="hint" style="margin:0">Apuntada. A por la siguiente.</span>'+FX);setTimeout(()=>{if(c.isConnected)c.remove()},8000)}})}
+  function drop(c,r,p){c.insertAdjacentHTML('beforeend',`<div id="efFat" style="border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px"><b>⬇️ Te has quedado por debajo del rango: bajamos un poco.</b><span>¿Cómo de fatigado estás?</span><div class="plates"><button type="button" data-f="baja" data-v="x">Poco</button><button type="button" data-f="media" data-v="x">Normal</button><button type="button" data-f="alta" data-v="x">Mucho</button></div></div>`);
+    c.querySelector('#efFat').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;e.stopPropagation();if(Date.now()-c._ts<400)return;if(p)p.baj=true;
       const f=b.dataset.f,P=phase(),dropK=(r<=P.lo-2||f==='alta')?5:2.5,s=window._seq||[],cur=s.slice(AR.i).find(x=>x.e)||s.find(x=>x.e);if(!cur)return;
       const lim=Math.max(dropK/2,Math.min(dropK,cur.v*0.1));let nc=null;try{const o=options(cur.v*1.25+20);nc=fit(o,cur.v-lim,'near');if(!(nc.v<cur.v))nc=fit(o,cur.v-1e-3,'floor')}catch(x){}
       const box=c.querySelector('#efFat');if(!nc||!(nc.v<cur.v)){box.innerHTML='<b>Con tu equipo no hay un escalón menor: mantén la carga y cuida la técnica.</b>';return}
@@ -1813,6 +1818,7 @@ function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage
   const SK=RUT.key+'Ses';// {date, tut, sets, t0}
   const sesGet=()=>{try{const o=JSON.parse(localStorage.getItem(SK)||'null');return o&&o.date===today()?o:{date:today(),tut:0,sets:0,t0:0}}catch(e){return{date:today(),tut:0,sets:0,t0:0}}};
   const sesSet=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
+  window.SES_mas=()=>{const o=sesGet();o.sets++;sesSet(o)};
   const baseOf=n=>{const m=String(n).match(/^d[ií]a\s*(\d+)/i);return m?m[1]:n};
   // tiempo bajo tensión y series de hoy, desde el metrónomo
   $('mGo').addEventListener('click',()=>{const o=sesGet();if(mRun){if(!o.t0)o.t0=Date.now();sesSet(o);return}
@@ -1944,6 +1950,7 @@ function learned(){try{return (x=>Array.isArray(x)?x:[])(JSON.parse(localStorage
     return S[0].rir!==''&&S[0].rir!=null&&S[1].rir!==''&&S[1].rir!=null}
   function lastIdx(S,p){let li=0;for(let i=0;i<p.n;i++)if(S[i]&&S[i].r!==''&&S[i].r!=null)li=i;return li}
   // ---- desde En sala: al apuntar la última serie, el ejercicio queda hecho y se pasa al siguiente ----
+  window.BT_fix=function(ex,i,s){const it=dAll(),d=it[ex];if(!d)return;d.sets=d.sets||[];d.sets[i]={r:s.r,rir:String(s.rir)};d.ok=complete(ex,d);it[ex]=d;dSave(it);try{btDraw()}catch(x){}};
   window.BT_draft=function(c,E){const ex=$('name').value.trim();if(!ex)return;const it=dAll();
     const d={load:($('lLoad').value.trim()||window._effTxt||lastLoad(ex)),sets:(E.sets||[]).map(s=>s?{r:s.r,rir:String(s.rir)}:null),test:E.test||'',notes:$('lNotes').value.trim(),sala:1};
     d.ok=complete(ex,d);it[ex]=d;dSave(it);
@@ -5945,7 +5952,7 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
 <!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones y la calculadora de discos. Además: «Mi rutina» se abre en el día que toca, el peso del check-in sale al momento y aviso de Registrar sin rutina. No quita nada: todo sale al tocar. -->
 <style>
 #logCard.plg>*:not(h2):not(#lcMore){display:none!important}
-#ckCard.plg>*:not(h2):not(#ckMore):not(#ckAdv):not(#ckMsg){display:none!important}
+#ckCard.plg>*:not(h2):not(#ckMore):not(#ckIr):not(#ckAdv):not(#ckMsg){display:none!important}
 #ckCard.plg>#ckMsg:empty{display:none}
 #kcCard.plg>*:not(h2):not(#kcMore){display:none!important}
 #btList.plg>.sv{display:none!important}
@@ -6003,6 +6010,10 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     // el consejo va detrás del «?», para que el «?» siga junto a «Guardar check-in»
     if(a){var q=a.nextElementSibling;if(q&&q.classList.contains('hq')){q.insertAdjacentElement('afterend',a);a.classList.remove('hqW')}}
     b.hidden=!has;C.classList.toggle('plg',has&&!ck);
+    // hecho el check-in, el entreno de hoy empieza desde aquí mismo (mismo botón que en Cargas)
+    var g=$('sesGo'),ir=$('ckIr'),si=has&&!ck&&!!g&&!g.disabled;
+    if(si&&!ir){ir=document.createElement('button');ir.type='button';ir.id='ckIr';ir.className='btn';ir.style.cssText='margin-top:10px;line-height:1.25;padding:8px 14px';ir.setAttribute('data-notr','');ir.onclick=function(){var x=$('sesGo');if(x)x.click()};b.insertAdjacentElement('afterend',ir)}
+    if(ir){ir.style.display=si?'':'none';if(si)text(ir,g.textContent)}
     put(b,en()?'✅ Today\'s check-in saved':'✅ Check-in de hoy guardado',ck);text(b.lastChild,ck?(en()?'Hide ▴':'Ocultar ▴'):(en()?'Change ▾':'Cambiar ▾'))}
   // ---- Registrar toda la sesión: los ya guardados, juntos (desde 2) ----
   var sv=false;
@@ -6546,6 +6557,9 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     "¿Cuántas más te cabían con buena técnica?":"How many more did you have left with good technique?",
     "Ninguna":"None",
     "Guardar serie":"Save set",
+    "✏️ Corregir":"✏️ Fix it",
+    "Check-in guardado":"Check-in saved",
+    "Corrige las repeticiones si hace falta. Al contestar se guarda sola.":"Fix the reps if needed. It saves itself when you answer.",
     "⚠️ Te has pasado: en esta fase deja @. Aún estás construyendo la técnica; no hace falta llegar al fallo.":"⚠️ You went too far: in this phase leave @. You’re still building technique; there’s no need to reach failure.",
     "🔥 Esta última serie iba al fallo técnico: apriétala hasta que no quepa ni una más con buena técnica.":"🔥 This last set was meant to go to technical failure: push until you can’t do one more with good technique.",
     "Te has quedado lejos: deja solo @. Si te sobra, la próxima vez sube un poco la carga.":"You stopped too early: leave only @. If you had plenty left, raise the load a little next time.",
@@ -6753,7 +6767,7 @@ body[data-v=sala] #instBox{display:none!important}
   var KE='emaxEfHoy';
   function hoy(){var o=safe(function(){return JSON.parse(localStorage.getItem(KE)||'{}')},{});return o&&o.d===today()&&o.e||{}}
   document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('#efOk')))return;safe(function(){var r=+g('efR').textContent,b=document.querySelector('#efRir [aria-pressed=true]'),m=g('efBox').querySelector('b').textContent.match(/\d+/);if(!b)return;
-    var o=hoy(),n=C.ex();(o[n]=o[n]||{})[m?+m[0]-1:0]={r:r,q:+b.dataset.v};localStorage.setItem(KE,JSON.stringify({d:today(),e:o}))})},true);
+    var o=hoy(),n=g('efBox').dataset.ex||C.ex();(o[n]=o[n]||{})[m?+m[0]-1:0]={r:r,q:+b.dataset.v};localStorage.setItem(KE,JSON.stringify({d:today(),e:o}))})},true);
   function mem(){var n=C.cur();if(!n)return[];var s=window._seq||[],i=s.indexOf(n),nA=s.filter(function(x){return !x.e}).length,k=i-nA,e=past(),o=[],rg=nums(n.r),lo=rg[0],hi=rg[rg.length-1];
     if(!e)return n.e&&k===0||i===0?[L('📒 Primera vez que registras este ejercicio: hoy pones tu marca. Prioriza la técnica.','📒 First time you log this exercise: today you set your mark. Technique first.')]:[];
     var days=Math.round((new Date(today()+'T12:00:00')-new Date(e.date+'T12:00:00'))/864e5),rr=R(e),c=cmp(e),pain=+e.pain>=5,gap=days>=14;
@@ -7188,7 +7202,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
   setInterval(function(){if(document.body.dataset.v==='sala'){sala();try{prepa()}catch(x){}}},400);
   document.querySelector('.nav').addEventListener('click',function(){setTimeout(sala,0)});
   // ---- al acabar una serie, la ficha para apuntarla siempre a la vista; y sin repeticiones no se guarda ----
-  function efChk(){var o=$('efOk'),c=$('efBox');if(!o||!c)return;var r=+($('efR')||{}).textContent,z=!(r>0),h=$('efZ');o.disabled=z||!c.querySelector('#efRir [aria-pressed=true]');
+  function efChk(){var o=$('efOk'),c=$('efBox');if(!o||!c)return;var r=+($('efR')||{}).textContent,z=!(r>0),h=$('efZ');var pr=!!c.querySelector('#efRir [aria-pressed=true]');o.disabled=z||!pr;o.style.display=pr?'':'none';
     if(!h){h=document.createElement('span');h.id='efZ';h.className='hint';h.style.margin='0';h.setAttribute('data-notr','');o.insertAdjacentElement('beforebegin',h)}h.hidden=!z;txt(h,L('Pon con el + cuántas repeticiones has hecho.','Use + to enter how many reps you did.'))}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#efBox'))efChk()});
   ['metBox','restBox'].forEach(function(i){var b=$(i);if(b)new MutationObserver(function(m){m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){if(n.id!=='efBox')return;efChk();setTimeout(function(){if(!n.isConnected||document.body.dataset.v!=='sala')return;var q=n.getBoundingClientRect();if(q.top<8||q.bottom>innerHeight-90)n.scrollIntoView({block:q.height>innerHeight-180?'start':'center'})},180)})})}).observe(b,{childList:true})});
@@ -8093,7 +8107,7 @@ body.sgL #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgL #mSerP,bod
     if(i===0)return L('Ahora: ','Now: ')+tr(sh(n));
     var q=String(s[i].n),pr=$('rsN'),kg=((pr&&!pr.hidden&&pr.textContent.match(/[\d.,]+ ?(?:kg|lb)(?![a-z])/))||[''])[0];if(!window._CM.dm)q=q.replace(/^Efectiva/,'Serie');if(window.EMAX_EN)q=q.replace(/^Aprox(imación)?\.?/,'Warm-up').replace(/^Efectiva/,'Work set').replace(/^Serie suave/,'Easy set').replace(/^Serie/,'Set');else q=q.replace(/^Aprox\.?(?= |$)/,'Aproximación');
     return L('Luego: ','Next: ')+q+(kg?' · '+kg:'')}
-  function paso(){var S=$('sala');if(!hay(S))return null;var o=_SALA(),R=$('restBox'),f=$('efOk')||$('efSave');
+  function paso(){var S=$('sala');if(!hay(S))return null;var o=_SALA(),R=$('restBox'),f=$('efRir')||$('efSave');
     // 1) una serie sin apuntar: lleva a ella (nunca la guarda a ciegas)
     if(!o.mRun&&hay(f))return ve(f)?{r:o.rInt}:{t:L('✍️ Apunta tu serie','✍️ Log your set'),s:L('Falta guardarla','Not saved yet'),r:o.rInt,a:function(){f.parentNode.scrollIntoView({block:'center'})}};
     if(hay(R)){var q=$('rQuick'),g=q&&q.querySelector('[data-q=go]');
@@ -8139,7 +8153,7 @@ body.sgL #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgL #mSerP,bod
   if(TM)TM.addEventListener('input',function(){pinta()});
   // lo que va en el centro cuando el botón de verdad ya se ve: por dónde vas
   function donde(){var o=_SALA(),s=window._seq||[];if(!hay($('sala'))||o.mRun)return null;if(!s.length)return falta();var i=Math.min(o.ari,s.length-1),e=$('mSerT');
-    if(hay($('efOk')||$('efSave')))return{q:1,t:L('✍️ Apunta tu serie','✍️ Log your set'),s:o.rInt?L('Descanso ','Rest ')+$('rNum').textContent:'',r:1};
+    if(hay($('efRir')||$('efSave')))return{q:1,t:L('✍️ Apunta tu serie','✍️ Log your set'),s:o.rInt?L('Descanso ','Rest ')+$('rNum').textContent:'',r:1};
     return{q:1,t:((window.EMAX_EN&&e.dataset.en)||e.textContent).split(' · ')[0],s:o.rInt?L('Sigue tu descanso: ','Rest still on: ')+$('rNum').textContent:L('Serie '+(i+1)+' de '+s.length,'Set '+(i+1)+' of '+s.length)}}
   function pinta(){var p=null,w=null;try{caja()}catch(e){}try{p=paso();if(!p||!p.t){w=donde();if(w)p=w}}catch(e){}
     var o={};try{o=_SALA()}catch(e){}var sq=(window._seq||[]).length,rs=hay($('restBox')),fA=!!(p&&!o.mRun&&(sq||p.q||sinPeso())),fS=fA&&sq>0&&!rs&&!p.f;

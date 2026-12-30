@@ -38,7 +38,7 @@ body.sgL #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgL #mSerP,bod
     if(i===0)return L('Ahora: ','Now: ')+tr(sh(n));
     var q=String(s[i].n),pr=$('rsN'),kg=((pr&&!pr.hidden&&pr.textContent.match(/[\d.,]+ ?(?:kg|lb)(?![a-z])/))||[''])[0];if(!window._CM.dm)q=q.replace(/^Efectiva/,'Serie');if(window.EMAX_EN)q=q.replace(/^Aprox(imación)?\.?/,'Warm-up').replace(/^Efectiva/,'Work set').replace(/^Serie suave/,'Easy set').replace(/^Serie/,'Set');else q=q.replace(/^Aprox\.?(?= |$)/,'Aproximación');
     return L('Luego: ','Next: ')+q+(kg?' · '+kg:'')}
-  function paso(){var S=$('sala');if(!hay(S))return null;var o=_SALA(),R=$('restBox'),f=$('efOk')||$('efSave');
+  function paso(){var S=$('sala');if(!hay(S))return null;var o=_SALA(),R=$('restBox'),f=$('efRir')||$('efSave');
     // 1) una serie sin apuntar: lleva a ella (nunca la guarda a ciegas)
     if(!o.mRun&&hay(f))return ve(f)?{r:o.rInt}:{t:L('✍️ Apunta tu serie','✍️ Log your set'),s:L('Falta guardarla','Not saved yet'),r:o.rInt,a:function(){f.parentNode.scrollIntoView({block:'center'})}};
     if(hay(R)){var q=$('rQuick'),g=q&&q.querySelector('[data-q=go]');
@@ -84,7 +84,7 @@ body.sgL #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgL #mSerP,bod
   if(TM)TM.addEventListener('input',function(){pinta()});
   // lo que va en el centro cuando el botón de verdad ya se ve: por dónde vas
   function donde(){var o=_SALA(),s=window._seq||[];if(!hay($('sala'))||o.mRun)return null;if(!s.length)return falta();var i=Math.min(o.ari,s.length-1),e=$('mSerT');
-    if(hay($('efOk')||$('efSave')))return{q:1,t:L('✍️ Apunta tu serie','✍️ Log your set'),s:o.rInt?L('Descanso ','Rest ')+$('rNum').textContent:'',r:1};
+    if(hay($('efRir')||$('efSave')))return{q:1,t:L('✍️ Apunta tu serie','✍️ Log your set'),s:o.rInt?L('Descanso ','Rest ')+$('rNum').textContent:'',r:1};
     return{q:1,t:((window.EMAX_EN&&e.dataset.en)||e.textContent).split(' · ')[0],s:o.rInt?L('Sigue tu descanso: ','Rest still on: ')+$('rNum').textContent:L('Serie '+(i+1)+' de '+s.length,'Set '+(i+1)+' of '+s.length)}}
   function pinta(){var p=null,w=null;try{caja()}catch(e){}try{p=paso();if(!p||!p.t){w=donde();if(w)p=w}}catch(e){}
     var o={};try{o=_SALA()}catch(e){}var sq=(window._seq||[]).length,rs=hay($('restBox')),fA=!!(p&&!o.mRun&&(sq||p.q||sinPeso())),fS=fA&&sq>0&&!rs&&!p.f;

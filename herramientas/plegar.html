@@ -1,7 +1,7 @@
 <!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones y la calculadora de discos. Además: «Mi rutina» se abre en el día que toca, el peso del check-in sale al momento y aviso de Registrar sin rutina. No quita nada: todo sale al tocar. -->
 <style>
 #logCard.plg>*:not(h2):not(#lcMore){display:none!important}
-#ckCard.plg>*:not(h2):not(#ckMore):not(#ckAdv):not(#ckMsg){display:none!important}
+#ckCard.plg>*:not(h2):not(#ckMore):not(#ckIr):not(#ckAdv):not(#ckMsg){display:none!important}
 #ckCard.plg>#ckMsg:empty{display:none}
 #kcCard.plg>*:not(h2):not(#kcMore){display:none!important}
 #btList.plg>.sv{display:none!important}
@@ -59,6 +59,10 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     // el consejo va detrás del «?», para que el «?» siga junto a «Guardar check-in»
     if(a){var q=a.nextElementSibling;if(q&&q.classList.contains('hq')){q.insertAdjacentElement('afterend',a);a.classList.remove('hqW')}}
     b.hidden=!has;C.classList.toggle('plg',has&&!ck);
+    // hecho el check-in, el entreno de hoy empieza desde aquí mismo (mismo botón que en Cargas)
+    var g=$('sesGo'),ir=$('ckIr'),si=has&&!ck&&!!g&&!g.disabled;
+    if(si&&!ir){ir=document.createElement('button');ir.type='button';ir.id='ckIr';ir.className='btn';ir.style.cssText='margin-top:10px;line-height:1.25;padding:8px 14px';ir.setAttribute('data-notr','');ir.onclick=function(){var x=$('sesGo');if(x)x.click()};b.insertAdjacentElement('afterend',ir)}
+    if(ir){ir.style.display=si?'':'none';if(si)text(ir,g.textContent)}
     put(b,en()?'✅ Today\'s check-in saved':'✅ Check-in de hoy guardado',ck);text(b.lastChild,ck?(en()?'Hide ▴':'Ocultar ▴'):(en()?'Change ▾':'Cambiar ▾'))}
   // ---- Registrar toda la sesión: los ya guardados, juntos (desde 2) ----
   var sv=false;

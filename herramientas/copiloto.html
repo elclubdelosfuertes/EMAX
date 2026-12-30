@@ -37,7 +37,7 @@ body[data-v=sala] #instBox{display:none!important}
   var KE='emaxEfHoy';
   function hoy(){var o=safe(function(){return JSON.parse(localStorage.getItem(KE)||'{}')},{});return o&&o.d===today()&&o.e||{}}
   document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('#efOk')))return;safe(function(){var r=+g('efR').textContent,b=document.querySelector('#efRir [aria-pressed=true]'),m=g('efBox').querySelector('b').textContent.match(/\d+/);if(!b)return;
-    var o=hoy(),n=C.ex();(o[n]=o[n]||{})[m?+m[0]-1:0]={r:r,q:+b.dataset.v};localStorage.setItem(KE,JSON.stringify({d:today(),e:o}))})},true);
+    var o=hoy(),n=g('efBox').dataset.ex||C.ex();(o[n]=o[n]||{})[m?+m[0]-1:0]={r:r,q:+b.dataset.v};localStorage.setItem(KE,JSON.stringify({d:today(),e:o}))})},true);
   function mem(){var n=C.cur();if(!n)return[];var s=window._seq||[],i=s.indexOf(n),nA=s.filter(function(x){return !x.e}).length,k=i-nA,e=past(),o=[],rg=nums(n.r),lo=rg[0],hi=rg[rg.length-1];
     if(!e)return n.e&&k===0||i===0?[L('📒 Primera vez que registras este ejercicio: hoy pones tu marca. Prioriza la técnica.','📒 First time you log this exercise: today you set your mark. Technique first.')]:[];
     var days=Math.round((new Date(today()+'T12:00:00')-new Date(e.date+'T12:00:00'))/864e5),rr=R(e),c=cmp(e),pain=+e.pain>=5,gap=days>=14;

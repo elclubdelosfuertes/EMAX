@@ -166,7 +166,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
   setInterval(function(){if(document.body.dataset.v==='sala'){sala();try{prepa()}catch(x){}}},400);
   document.querySelector('.nav').addEventListener('click',function(){setTimeout(sala,0)});
   // ---- al acabar una serie, la ficha para apuntarla siempre a la vista; y sin repeticiones no se guarda ----
-  function efChk(){var o=$('efOk'),c=$('efBox');if(!o||!c)return;var r=+($('efR')||{}).textContent,z=!(r>0),h=$('efZ');o.disabled=z||!c.querySelector('#efRir [aria-pressed=true]');
+  function efChk(){var o=$('efOk'),c=$('efBox');if(!o||!c)return;var r=+($('efR')||{}).textContent,z=!(r>0),h=$('efZ');var pr=!!c.querySelector('#efRir [aria-pressed=true]');o.disabled=z||!pr;o.style.display=pr?'':'none';
     if(!h){h=document.createElement('span');h.id='efZ';h.className='hint';h.style.margin='0';h.setAttribute('data-notr','');o.insertAdjacentElement('beforebegin',h)}h.hidden=!z;txt(h,L('Pon con el + cuántas repeticiones has hecho.','Use + to enter how many reps you did.'))}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#efBox'))efChk()});
   ['metBox','restBox'].forEach(function(i){var b=$(i);if(b)new MutationObserver(function(m){m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){if(n.id!=='efBox')return;efChk();setTimeout(function(){if(!n.isConnected||document.body.dataset.v!=='sala')return;var q=n.getBoundingClientRect();if(q.top<8||q.bottom>innerHeight-90)n.scrollIntoView({block:q.height>innerHeight-180?'start':'center'})},180)})})}).observe(b,{childList:true})});

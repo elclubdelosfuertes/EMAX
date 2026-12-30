@@ -334,13 +334,14 @@ body[data-v=hist] .out>:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#
   setInterval(function(){if(document.body.dataset.v==='hist')todo()},700);todo();
 })();
 </script>
-<!-- Arriba: una sola franja. Lo pendiente (check-in, mandar la semana, copia) va en dorado junto al copiloto y el vídeo; ▾ abre los avisos completos. -->
+<!-- Arriba: una sola franja. Lo pendiente (check-in, mandar la semana, copia; en ese orden, el primero en dorado) va junto al copiloto y el vídeo; ▾ abre los avisos completos. -->
 <style>
 body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
 #hcRow.hcP{gap:6px}
 #hcRow.hcP button{flex:1 1 0!important;min-width:0;min-height:60px;padding:6px 2px;font-size:0;white-space:normal;overflow-wrap:anywhere}
 #hcRow.hcP button::before{content:attr(data-t);display:block;white-space:pre;font:600 12.5px/1.25 Inter,system-ui,sans-serif;overflow-wrap:normal}
-#hcRow .hcG{background:var(--gold);border-color:var(--gold);color:#17130a}
+/* dorado solo lo más urgente; el resto de lo pendiente, con el borde dorado */
+#hcRow .hcG{border-color:var(--gold)}#hcRow .hcG.hcU{background:var(--gold);color:#17130a}
 #hcRow.hcP #hcMas{flex:0 0 30px!important}#hcRow:not(.hcP) :is(.hcG,#hcMas),#hcRow button[hidden]{display:none}
 #hcRow.hcP #hcMas::before{font-size:14px;color:var(--gold)}
 #hcRow.hc3{flex-wrap:wrap}#hcRow.hc3 .hcG{flex-basis:24%!important}#hcRow.hc3 :is(#hcCop,#hcVid){order:2;flex-basis:40%!important;min-height:44px}#hcRow.hc3 :is(#hcCop,#hcVid)::before{white-space:normal}
@@ -358,7 +359,7 @@ body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
   function draw(){var r=$('hcRow');if(!r)return;
     var a=$('wkBar')||document.querySelector('header.top');if(a&&a.nextElementSibling!==r)a.insertAdjacentElement('afterend',r);
     var n=0;for(var i=0;i<P.length;i++){var x=P[i],b=$(x[0]),av=$(x[1]);if(!b){b=document.createElement('button');b.type='button';b.id=x[0];b.className='hcG';b.onclick=(function(id){return function(){var g=$(id);if(g)g.click();setTimeout(draw,60)}})(x[2]);r.insertBefore(b,$('hcCop'))}
-      var on=!!av&&!av.hidden&&(!x[4]||x[4]());if(b.hidden===on)b.hidden=!on;if(on)n++;T(b,x[3]());put(b,x[3]().replace(/\n/g,' '))}
+      var on=!!av&&!av.hidden&&(!x[4]||x[4]());if(b.hidden===on)b.hidden=!on;if(on)n++;b.classList.toggle('hcU',on&&n===1);T(b,x[3]());put(b,x[3]().replace(/\n/g,' '))}
     var m=$('hcMas');if(!m){m=document.createElement('button');m.type='button';m.id='hcMas';m.onclick=function(){ab=!ab;draw()};r.appendChild(m)}
     // si al mandar la semana sale un mensaje o el enlace de WhatsApp, el aviso se abre para que se vea
     var g=$('remMsg'),w=$('remWa');if(g&&g.textContent.trim()&&g.dataset.v!==g.textContent){g.dataset.v=g.textContent;if(!$('remind').hidden)ab=true}

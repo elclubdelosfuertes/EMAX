@@ -79,6 +79,16 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
   window.EMAX_dolNo=function(id){var r=$(id);if(r&&r._no)r._no()};
   // ¿falta contestar el dolor? lo rodea y te lleva
   window.EMAX_dolSin=function(id){var r=$(id);if(!r||!r._no||r.dataset.ok==='1'||+r.value>0)return false;var g=r.closest('label').querySelector('.tqG');g.classList.add('tqF');g.scrollIntoView({block:'center',behavior:'smooth'});return true};
+  // ---- Registrar: al guardar dice de una vez todo lo que falta por contestar, y te lleva a lo primero ----
+  (function(){var b=$('btSave'),C=$('btCom'),m=$('btMsg');if(!b||!C||!m)return;
+    var P=[['btNeg','la negativa','the eccentric'],['btTec','la técnica','technique'],['btTest','el test del día',"the day's test"]];
+    b.addEventListener('click',function(e){if(window._batch)return;var f=$('btDate').value||_CM.today(),l=$('btList');
+      // sin check-in, sin nada apuntado o con un ejercicio a medias, el aviso es el de siempre
+      if(!checks().some(function(c){return c.date===f})||!l.querySelector('.btR.ok:not(.sv)')||[].some.call(l.querySelectorAll('.btR[data-n]:not(.ok) input[data-k^="r"]'),function(i){return i.value!==''}))return;
+      var F=[],at=null;P.forEach(function(q){var s=$(q[0]);if(!s||s.value)return;var g=s.closest('label');if(g.style.display==='none')return;F.push(L(q[1],q[2]));g=g.querySelector('.tqG')||g;g.classList.add('tqF');at=at||g});
+      if(EMAX_dolSin('btPain')){F.push(L('el dolor','pain'));at=at||$('btPain').closest('label')}
+      if(!F.length)return;e.stopImmediatePropagation();e.preventDefault();m.textContent=L('Te falta contestar: ','Still to answer: ')+lista(F)+'.';at.scrollIntoView({block:'center',behavior:'smooth'})},true);
+    ['input','change'].forEach(function(t){C.addEventListener(t,function(e){var g=e.target.closest('label');g=g&&g.querySelector('.tqG');if(g)g.classList.remove('tqF');if(/^Te falta contestar|^Still to answer/.test(m.textContent))m.textContent=''})})})();
   // ---- horas de sueño: un toque, o escribirlas si no son justas ----
   function sleep(){var s=$('ckSleep');if(!s)return;var g=document.createElement('div');g.id='tqS';g.className='tqG';g.setAttribute('data-notr','');g.setAttribute('role','group');g.style.marginTop='0';
     g.innerHTML=[5,6,7,8,9].map(function(h){return '<button type="button" data-v="'+h+'">'+h+' h</button>'}).join('');(s.closest('.row2')||s.closest('label')).insertAdjacentElement('afterend',g);
@@ -253,7 +263,7 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
 #iniB button{font:700 16px Inter,system-ui,sans-serif;min-height:52px;border-radius:12px;border:0;background:#c9a24a;color:#121212;cursor:pointer;width:100%}
 #iniB button.b{background:transparent;border:1px solid #3a352c;color:#f0ece4;min-height:46px;font-size:15px}#iniB button.l{width:auto;min-height:44px;min-width:52px;border-radius:99px;font-size:13px;padding:0 14px}
 #iniB textarea{width:100%;box-sizing:border-box;min-height:110px;border-radius:12px;border:1px solid #c9a24a;background:#1b1b1b;color:#f0ece4;font:16px Inter,system-ui,sans-serif;padding:12px}#iniM:empty{display:none}#iniM{color:#e8c56a;font-weight:600}
-body.iniOn{overflow:hidden}body.iniOn #instBox,body.iniNo #instBox,body.sinRut #ckNag{display:none!important}
+/* el aviso de instalar espera a que se cierre el resumen del entreno */body:has(#sumX) #instBox{display:none!important}body.iniOn{overflow:hidden}body.iniOn #instBox,body.iniNo #instBox,body.sinRut #ckNag{display:none!important}
 #pqP{margin-top:8px;border:0}#pqP summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold,#c9a24a);font-weight:700;font-size:15px;list-style:none}#pqP summary::-webkit-details-marker{display:none}#pqP ol{margin:0 0 4px;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.4}
 </style>
 <script>

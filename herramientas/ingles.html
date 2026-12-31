@@ -44,7 +44,7 @@
     [/^Las efectivas van .* Si te cabía, la app sube tu peso/,'Effective sets go to technical failure: not even one more rep possible. If you had one left, the app raises your weight. Every week, tap “Send my week” for your coach.'],
     [/^Apunta tus series y cuántas repeticiones más te cabían/,'Log your sets and how many more reps you had left. That\u2019s how the app knows when to go up. Every week, tap “Send my week” for your coach.'],
     [/^¿Vienes de la app antigua\?/,'Coming from the old app? Paste your backup here (EMAXCOPIA1…) and get everything back.']];
-  var F={'BAJA':'DOWN','PAUSA':'PAUSE','SUBE':'UP','SUBE · toca al llegar arriba':'UP · tap when at the top','BAJA · frena 🛑':'DOWN · brake 🛑','Arriba · aprieta':'Top · squeeze','Arriba · prepárate':'Top · get ready','ARRIBA · RESPIRA':'TOP · BREATHE','Prepárate':'Get ready','CONTROLA HASTA SOLTAR EL PESO':'CONTROL THE WEIGHT TO THE END','CONTROLA HASTA SOLTAR':'CONTROL IT TO THE END','FIN DE LA SERIE':'SET FINISHED'};
+  var F={'BAJA':'DOWN','PAUSA':'PAUSE','SUBE':'UP','SUBE · toca al llegar arriba':'UP · tap when at the top','BAJA · frena 🛑':'DOWN · brake 🛑','Arriba · aprieta':'Top · squeeze','Arriba · prepárate':'Top · get ready','ARRIBA · RESPIRA':'TOP · BREATHE','ABAJO · RESPIRA':'BOTTOM · BREATHE','Abajo · prepárate':'Bottom · get ready','Listo':'Ready','Parado':'Stopped','Prepárate':'Get ready','CONTROLA HASTA SOLTAR EL PESO':'CONTROL THE WEIGHT TO THE END','CONTROLA HASTA SOLTAR':'CONTROL IT TO THE END','FIN DE LA SERIE':'SET FINISHED'};
   // claves de técnica (EMAX Base); las que escriba el entrenador con «tec:» se dejan como están
   var K={"Pies firmes y rodillas siguiendo la punta":"Feet planted, knees tracking your toes","Espalda pegada al respaldo":"Back against the pad","Baja en 3 s":"Lower in 3 s","Zona lumbar pegada al respaldo":"Lower back against the pad","Rodillas hacia fuera, sin bloquear arriba":"Knees out, don’t lock at the top","Espalda pegada":"Back against the pad","Sube y aprieta 1 s arriba":"Lift and squeeze 1 s at the top","Cadera pegada al banco":"Hips against the bench","Sin balanceo":"No swinging","Barbilla al pecho":"Chin to chest","Empuja con los talones":"Push through your heels","Aprieta el glúteo arriba":"Squeeze your glutes at the top","Cadera atrás y espalda neutra":"Hips back, neutral spine","Barra pegada a las piernas":"Bar close to your legs","Siente el femoral estirarse":"Feel your hamstrings stretch","Codos un poco flexionados y fijos":"Elbows slightly bent and fixed","Abre hasta notar estiramiento":"Open until you feel a stretch","Junta y aprieta":"Bring together and squeeze","Hombros abajo, lejos de las orejas":"Shoulders down, away from your ears","Sin rebote abajo":"No bouncing at the bottom","Core firme, sin arquear la espalda":"Core tight, don’t arch your back","Baja hasta la barbilla":"Lower to your chin","Sube sin bloquear del todo":"Press up without fully locking out","Escápulas atrás y abajo":"Shoulder blades back and down","Codos a unos 45°":"Elbows at about 45°","Pecho arriba":"Chest up","Lleva los codos hacia los bolsillos":"Drive your elbows to your pockets","Baja en 3 s hasta estirar":"Lower in 3 s to a full stretch","Espalda neutra":"Neutral spine","Tira con el codo, no con la mano":"Pull with your elbow, not your hand","Aprieta la escápula 1 s":"Squeeze your shoulder blade 1 s","Codo un poco flexionado":"Elbow slightly bent","Sube hasta la altura del hombro":"Raise to shoulder height","Abre con los codos":"Open with your elbows","Sin encoger los hombros":"Don’t shrug","Pausa 1 s atrás":"Pause 1 s at the back","Codos quietos pegados al cuerpo":"Elbows still, close to your body","Codos fijos":"Elbows fixed","Estira del todo abajo":"Extend fully at the bottom","Estira abajo 1 s":"Stretch 1 s at the bottom","Sube hasta la punta":"Rise up onto your toes","Sin rebote":"No bouncing","Exhala al subir":"Breathe out as you come up","Sin tirar del cuello":"Don’t pull on your neck"};
   // avisos y consejos poco frecuentes: «@» es cualquier texto (ejercicio, fecha, peso) y «#» un número
@@ -553,6 +553,39 @@
     "Apunta tu efectiva #":"Log your effective set #",
     "Guardar efectiva #":"Save effective set #",
     "Efectiva # de #":"Effective set # of #",
+    "Te cabían dos repeticiones o más: ya es señal de subir.":"You had two or more reps left: that’s your sign to go up.",
+    "te cabían más repeticiones en varias series.":"you had more reps left in several sets.",
+    "te cabían más repeticiones en varias series. Nuevo peso de trabajo:":"you had more reps left in several sets. New working weight:",
+    "Te cabían dos repeticiones o más: ya es señal de subir. Nuevo peso de trabajo:":"You had two or more reps left: that’s your sign to go up. New working weight:",
+    "En la 3.ª serie te cabía la #.ª con el cansancio acumulado: el peso está dominado. Nuevo peso de trabajo:":"In the 3rd set you had rep # left even while tired: you own this weight. New working weight:",
+    "Segunda sesión seguida cerrando # + # + # o más: peso dominado. Nuevo peso de trabajo:":"Second session in a row getting # + # + # or more: you own this weight. New working weight:",
+    "Mismo peso. Suma 1–2 repeticiones limpias por sesión hasta cerrar # + # + # o más (la tercera ya llega cansada: con el mínimo vale). Subes cuando lo cierres dos sesiones seguidas, o cuando además te quepan dos o más.":"Same weight. Add 1–2 clean reps per session until you get # + # + # or more (you reach the third one tired: the minimum is enough). You go up when you get it two sessions in a row, or when you also have two or more left.",
+    "Mismo peso. Suma 1–2 repeticiones limpias por sesión hasta cerrar # + # + # o más (la tercera ya llega cansada: con el mínimo vale). Subes cuando lo cierres dos sesiones seguidas, o cuando además te quepa alguna más en una serie.":"Same weight. Add 1–2 clean reps per session until you get # + # + # or more (you reach the third one tired: the minimum is enough). You go up when you get it two sessions in a row, or when you also had a rep left in a set.",
+    "Has apuntado dolor: repite esta misma carga.":"You logged pain: repeat this same load.",
+    "Copia del @ con @ sesiones guardadas (@). Al recuperarla se sustituye lo que tienes ahora en esta app.":"Backup from @ with @ saved sessions (@). Restoring it replaces what you have in this app now.",
+    "Socio Nº # · El Club de los Fuertes":"Member No. # · El Club de los Fuertes",
+    "antes @ kg":"before: @ kg",
+    "antes @ rep":"before: @ reps",
+    "Mantén pulsado aquí y elige «Pegar» (el mensaje que empieza por EMAXCOPIA)":"Press and hold here and choose “Paste” (the message that starts with EMAXCOPIA)",
+    "Mira el ejercicio y el peso de cada serie y pulsa «▶ Empezar sesión».":"Check the exercise and the weight for each set, then tap “▶ Start session”.",
+    "Barra (kg)":"Bar (kg)",
+    "Claves:":"Key points:",
+    "Barra del multipower (kg)":"Smith machine bar (kg)",
+    "Otros · máquina":"Other · machine",
+    "@ · máquina":"@ · machine",
+    "Otros · balón medicinal":"Other · medicine ball",
+    "@ · balón medicinal":"@ · medicine ball",
+    "Otros · peso corporal":"Other · bodyweight",
+    "@ · peso corporal":"@ · bodyweight",
+    "Otros · disco":"Other · plate",
+    "@ · disco":"@ · plate",
+    "Otros · trineo":"Other · sled",
+    "@ · trineo":"@ · sled",
+    "Otros · barra":"Other · barbell",
+    "@ · barra":"@ · barbell",
+    "Otros · @":"Other · @",
+    "Voz de César":"César’s voice (in Spanish)",
+    "Voz del móvil":"Phone voice (in English)",
     "✍️ Serie de trabajo # de #":"✍️ Working set # of #"};
   var E1={},P1=[],mem=new Map(),q=function(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/Qzq/g,'(.+?)').replace(/90807/g,'(\\d[\\d.,–-]*)').replace(/80706/g,'(.+?)')};
   Object.keys(N).forEach(function(k){var s=k.replace(/@/g,'Qzq').replace(/#/g,'90807'),m=window.EMAX_tr?EMAX_tr(s):s;
@@ -564,12 +597,21 @@
       var i=w?s.indexOf(' '+w+', '):-1;if(i>0&&i<9){var h=s.slice(0,i+1),z=s.slice(i+w.length+3),g=z.replace(/^(¡?)(.)/,function(a,b,c){return b+c.toUpperCase()});var y=h+g;g=N1(y)||N1(h+z)||(window.EMAX_tr&&EMAX_tr(y)!==y?EMAX_tr(y):null);if(g){g=g.slice(h.length);r=h+w+', '+(/^(You|One|First|More|Same|Today|Holding|New|Going|Sleep|Not|Starting|Your|Very|That)/.test(g)?g.charAt(0).toLowerCase()+g.slice(1):g)}}}
     if(r===null&&window.EMAX_tr&&/^[A-ZÁ-Ú][a-zá-ú]+(, [A-ZÁ-Ú][a-zá-ú]+)*\.$/.test(s)){var l=s.slice(0,-1).split(', '),l2=l.map(function(x){return EMAX_tr(x)});if(l2.every(function(x,i){return x!==l[i]||x==='Core'}))r=l2.join(', ')+'.'} // «te falta: Femoral, Gemelo.»
     if(r===null)r=window.EMAX_tr?EMAX_tr(s):s;if(r===s&&/[^.:][.:]$/.test(s)&&/[a-zá-ú]{2}/i.test(s)){var b0=s.slice(0,-1),b1=N1(b0)||(window.EMAX_tr?EMAX_tr(b0):b0);if(b1!==b0)r=b1+s.slice(-1)}if(mem.size>800)mem.clear();mem.set(s,r);return r}
+  // último repaso, sea cual sea la frase: nombres de ejercicios entre comillas, cargas y decimales
+  function C(s){if(!s||!/\d[.,]\d|«|barra|[Mm]ancuerna de|astre|yuda|\(pila\)|peso corporal|trabaja|Works |última serie|empieza/.test(s))return s;
+    var y=s.replace(/«([^«»]{3,})»/g,function(a,b){var c=N2(b);return c!==b?'«'+c+'»':a});
+    if(/barra|ancuerna de|astre|yuda|\(pila\)|peso corporal|trabaja|Works |última serie|empieza/.test(y))y=y.replace(/\bkg barra\b/g,'kg bar').replace(/\b[Mm]ancuerna de ([\d.,]+) (kg|kilos)\b/g,'$1 $2 dumbbell').replace(/\b[Ll]astre de ([\d.,]+) (kg|kilos)\b/g,'$1 $2 added').replace(/\b[Aa]yuda de ([\d.,]+) (kg|kilos)\b/g,'$1 $2 assist').replace(/\bkg (?:de )?lastre\b/g,'kg added').replace(/\bkg (?:de )?ayuda\b/g,'kg assist').replace(/\(pila\)/g,'(stack)').replace(/\bSolo (?:tu )?peso corporal\b/g,'Bodyweight only').replace(/última serie to\b/g,'last set to').replace(/ · última serie(?= ·|$)/g,' · last set')
+      .replace(/ · (ayuda|assists) ([^·]+)$/,function(a,b,c){return ' · assists '+mus(c)}).replace(/^Works ([^·]+?)(?= · |$)/,function(a,b){return 'Works '+mus(b)}).replace(/ · (?:trabaja|Works) ([^·]+)$/,function(a,b){return ' · works '+mus(b)}).replace(/^empieza subiendo$/,'starts lifting').replace(/^empieza bajando$/,'starts lowering');
+    return y.replace(/(^|[^\d.,])(\d{1,3})\.(\d{3})(?![\d.,])/g,'$1$2,$3').replace(/(^|[^\d.,])(\d+),(\d{1,2})(?![\d,])/g,'$1$2.$3')}
+  window.EMAX_K=function(s){return s.replace('Claves:','Key points:').replace('Keys:','Key points:').split(/( · |: )/).map(function(x){return K[x]||x}).join('')};
+  window.EMAX_t2=function(s){return C(N2(s))};
   // imagen para compartir y avisos del navegador
-  var cx=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(cx)['fillText','strokeText','measureText'].forEach(function(k){var f=cx[k];cx[k]=function(s){if(typeof s==='string'&&/[a-zA-ZÁ-ú]{3}/.test(s))arguments[0]=N2(s);return f.apply(this,arguments)}});
-  ['alert','confirm'].forEach(function(k){var f=window[k];if(f)window[k]=function(s){return f.call(window,typeof s==='string'?N2(s):s)}});
+  var cx=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(cx)['fillText','strokeText','measureText'].forEach(function(k){var f=cx[k];cx[k]=function(s){if(typeof s==='string'&&/[a-zA-ZÁ-ú]{3}/.test(s))arguments[0]=C(N2(s));return f.apply(this,arguments)}});
+  ['alert','confirm'].forEach(function(k){var f=window[k];if(f)window[k]=function(s){return f.call(window,typeof s==='string'?C(N2(s)):s)}});
   if(navigator.share){var sh=navigator.share.bind(navigator);try{navigator.share=function(o){if(o&&o.text&&E1.hasOwnProperty(o.text))o=Object.assign({},o,{text:E1[o.text]});return sh(o)}}catch(e){}}
   // fin de los avisos
   var ph=document.getElementById('mPh'),go=document.getElementById('mGo');
+  window.EMAX_F=F;var fp=document.getElementById('fsPh');if(fp)fp.setAttribute('data-notr',''); // pantalla completa: la app ya la escribe en inglés
   if(ph){var st=document.createElement('style');st.textContent='#mPh[data-en]{font-size:0!important}#mPh[data-en]::after{content:attr(data-en);font-size:'+getComputedStyle(ph).fontSize+'}';document.head.appendChild(st);
     if(go){st.textContent+='#mGo[data-en]{font-size:0!important}#mGo[data-en]::after{content:attr(data-en);font-size:'+getComputedStyle(go).fontSize+'}';var sg=function(){var f=go.textContent.trim()==='Fin de la serie';if(f!==go.hasAttribute('data-en'))f?go.setAttribute('data-en','Set finished'):go.removeAttribute('data-en')};new MutationObserver(sg).observe(go,{childList:true,characterData:true,subtree:true})}
     ph.setAttribute('data-notr','');
@@ -577,18 +619,21 @@
     show();new MutationObserver(show).observe(ph,{childList:true,characterData:true,subtree:true})}
   // la app lee estos tres textos: se quedan como están y el inglés se enseña encima (data-en)
   var LEE={mSerT:1,rPh:1,logMsg:1};Object.keys(LEE).forEach(function(id){var e=document.getElementById(id);if(!e)return;var c=document.createElement('style');c.textContent='#'+id+'[data-en]{font-size:0!important}#'+id+'[data-en]::after{content:attr(data-en);font-size:'+getComputedStyle(e).fontSize+'}';document.head.appendChild(c);
-    var f=function(){var s=e.textContent.trim(),u=s&&!e.children.length?(id==='mSerT'?(s==='Ejercicio terminado'?'Exercise done':s):N2(s)):s;if(u===s&&s&&id!=='mSerT'&&!e.children.length)R.forEach(function(r){u=u.replace(r[0],r[1])});if(u!==s){if(e.getAttribute('data-en')!==u)e.setAttribute('data-en',u)}else if(e.hasAttribute('data-en'))e.removeAttribute('data-en')};f();new MutationObserver(f).observe(e,{childList:true,characterData:true,subtree:true})});
+    var f=function(){var s=e.textContent.trim(),u=s&&!e.children.length?(id==='mSerT'?(s==='Ejercicio terminado'?'Exercise done':s):N2(s)):s;if(u===s&&s&&id!=='mSerT'&&!e.children.length)R.forEach(function(r){u=u.replace(r[0],r[1])});u=C(u);if(u!==s){if(e.getAttribute('data-en')!==u)e.setAttribute('data-en',u)}else if(e.hasAttribute('data-en'))e.removeAttribute('data-en')};f();new MutationObserver(f).observe(e,{childList:true,characterData:true,subtree:true})});
   function video(e){if(e.getAttribute('src')!=='tutorial.mp4')return;e.addEventListener('error',function(){if(e.getAttribute('src')!=='tutorial.mp4'){e.setAttribute('data-es','1');e.src='tutorial.mp4'}},{once:true});e.src='tutorial_en.mp4'}
-  function fix(n){var p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.id==='mGo'||LEE[p.id]&&!p.children.length&&(p.id!=='mSerT'||n.nodeValue.trim()==='Ejercicio terminado')||p.closest('[contenteditable],[data-notr],a[href*="wa.me"]'))return;
-    if(p.id==='fsPh'){var f=F[n.nodeValue];if(f)n.nodeValue=f;return}
+  function no(n){var p=n.parentElement;return !p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.id==='mGo'||LEE[p.id]&&!p.children.length&&(p.id!=='mSerT'||n.nodeValue.trim()==='Ejercicio terminado')||p.closest('[contenteditable],[data-notr],a[href*="wa.me"]')}
+  function fix(n){if(no(n))return;fix0(n);var v=n.nodeValue,c=C(v);if(c!==v)n.nodeValue=c}
+  function fix0(n){var p=n.parentElement;
     if(p.id==='mTec'){var c=n.nodeValue,q=c.trim().split(' · ').map(function(x){return K[x]||x}).join(' · ');if(c.trim()&&q!==c.trim())n.nodeValue=c.replace(c.trim(),function(){return q});return}
     var v=n.nodeValue,v1=v.trim();if(v1.length>3&&!/[a-záéíóú]{2}/.test(v1)&&/[A-ZÁÉÍÓÚÑ]{4}/.test(v1)){var v2=N2(v1);if(v2!==v1){n.nodeValue=v.replace(v1,function(){return v2});return}}if(!/[a-záéíóú]{2}|INICIO|FINAL|EL CLUB TE|SESIÓN/.test(v))return;var a=v.match(/^\s*/)[0],z=v.slice(a.length).match(/\s*$/)[0],s=v.slice(a.length,v.length-z.length),t=s;if(!s)return;
     var u=N2(s);if(u!==s){n.nodeValue=a+u+z;return}
     if(T.hasOwnProperty(s))t=T[s];X.forEach(function(x){if(x[0].test(t))t=x[1]});
     R.forEach(function(r){t=t.replace(r[0],r[1])});if(t!==s)n.nodeValue=a+t+z}
   function walk(e){if(e.nodeType===3)return fix(e);if(e.nodeType!==1)return;var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),c;while(c=w.nextNode())fix(c);
-    if(e.querySelectorAll){var at=function(x){['placeholder','aria-label','title'].forEach(function(k){var v=x.getAttribute(k),u=v&&!x.closest('[data-notr]')&&N2(v);if(u&&u!==v)x.setAttribute(k,u)})};at(e);e.querySelectorAll('[placeholder],[aria-label],[title]').forEach(at)}
+    if(e.querySelectorAll){var at=function(x){['placeholder','aria-label','title'].forEach(function(k){var v=x.getAttribute(k),u=v&&!x.closest('[data-notr]')&&C(N2(v));if(u&&u!==v)x.setAttribute(k,u)})};at(e);e.querySelectorAll('[placeholder],[aria-label],[title]').forEach(at)}
     if(e.querySelector){var i=e.querySelector('#welIn');if(i)i.placeholder='What\u2019s your name?';e.querySelectorAll('[placeholder=ppm]').forEach(function(x){x.placeholder='bpm'});i=e.querySelector('#vidEl');if(i)video(i)}}
+  // claves de colocación de cada ejercicio (llegan en español en el mensaje del entrenador): solo se bajan en inglés
+  fetch('pos-en.json').then(function(r){return r.ok?r.json():null}).then(function(P){if(!P)return;Object.keys(P).forEach(function(k){[k,k.replace(/\.$/,''),window.EMAX_tr?EMAX_tr(k):k].forEach(function(x,i){if(!E1.hasOwnProperty(x))E1[x]=i===1?P[k].replace(/\.$/,''):P[k]})});mem.clear();walk(document.body)}).catch(function(){});
   walk(document.body);
   new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')fix(m.target);else Array.prototype.forEach.call(m.addedNodes,walk)})}).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();

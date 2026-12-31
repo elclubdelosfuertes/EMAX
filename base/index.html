@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261231113842">
+<meta name="emax-build" content="20261231120409">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261231113842';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261231120409';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -859,6 +859,7 @@ function semVer0(e){
   return '= mantener';
 }
 function semReps(e){return e.reps?e.reps.join('+'):`${e.r1}+${e.r2}`}
+function semPeso(e){const p=String(e.load||'').replace(/(\d)\.(\d)/g,'$1,$2');return /^\+?0\s*kg$/i.test(p)&&/dominada|fondos|flexion/i.test(e.ex)&&!/m[aá]quina|asist/i.test(e.ex)?'peso corporal':p}
 function semText(){
   const now=new Date(today()+'T12:00:00'),from=new Date(now-6*864e5);
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -873,10 +874,11 @@ function semText(){
     const dd=new Date(d+'T12:00:00');txt+=`\n\n*${DSEM[dd.getDay()]} ${dmy(d)}*`;
     l.filter(e=>e.date===d).forEach(e=>{
       const rp=e.rpes&&e.rpes.length?e.rpes.join('/'):e.rpe;
-      txt+=`\n• ${e.ex}${e.load?' · '+e.load:''} · ${semReps(e)}${rp!=null&&rp!==''?' · esf. '+String(rp).replace(/\./g,','):''} → ${semVer(e)}`+
+      txt+=`\n• ${e.ex}${e.load?' · '+semPeso(e):''} · ${semReps(e)}${rp!=null&&rp!==''?' · esf. '+String(rp).replace(/\./g,','):''} → ${semVer(e)}`+
         (e.pain>=3?` · dolor ${e.pain}/10${e.zone?' ('+e.zone+')':''}`:'')+(e.neg==='no'?' · negativa ✗':'')+(e.notes?' · '+e.notes:'');
     });
   });
+  txt+='\u0001';// aquí acaba el día a día: herramientas/ajustes.html pone el resumen delante
   const ups=l.filter(e=>/^(✅|⬆️)/.test(semVer(e))).length,pains=l.filter(e=>e.pain>=5);
   if(ups)txt+=`\n\n✅ ${ups} ejercicio${ups>1?'s':''} en el tope o para subir`;
   {const ap=l.filter(e=>!e.reps&&!e.sv);if(ap.length){const tot=ap.length*2,nf=ap.reduce((t,e)=>t+(e.rir1!==''&&e.rir1!=null&&+e.rir1>=1)+(e.rir2!==''&&e.rir2!=null&&+e.rir2>=1),0);txt+=`\n🎯 Efectivas al fallo técnico: ${tot-nf} de ${tot}${nf?' · ⚠️ '+nf+' sin llegar al fallo':''}`}}
@@ -890,10 +892,11 @@ function semText(){
   return txt;
 }
 async function semSend(msgEl){
-  const txt=semText();setWa(txt);
-  if(navigator.share){try{await navigator.share({text:txt});markSent();msgEl.textContent='Enviado. ¡Buena semana!';return}catch(e){if(e&&e.name==='AbortError'){msgEl.textContent='';return}}}
-  try{await navigator.clipboard.writeText(txt);markSent();msgEl.textContent='Copiado. Pulsa «Abrir WhatsApp», elige a tu entrenador y pega.'}
-  catch(e){msgEl.textContent='No se pudo copiar. Pulsa «Abrir WhatsApp».'}
+  const txt=semText().replace('\u0001','');setWa(txt,'s');if(msgEl!==$('semMsg'))$('semWa').hidden=true;
+  if(navigator.share){try{await navigator.share({text:txt});markSent();$('semWa').hidden=true;msgEl.textContent='Enviado. ¡Buena semana!';return}catch(e){if(e&&e.name==='AbortError'){msgEl.textContent='';return}}}
+  // aquí aún no se ha enviado: cuenta como enviada al abrir WhatsApp
+  try{await navigator.clipboard.writeText(txt);msgEl.textContent='Último paso: pulsa «Abrir WhatsApp», elige a tu entrenador y envía. Si el mensaje sale vacío, pégalo: ya está copiado.'}
+  catch(e){msgEl.textContent='Último paso: pulsa «Abrir WhatsApp», elige a tu entrenador y envía.'}
 }
 // copia de seguridad: todo lo de la app en este móvil (claves emax…)
 function bkData(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('emax'))d[k]=localStorage.getItem(k)}return d}
@@ -920,7 +923,7 @@ function bkShow(o){const m=$('bkMsg');if(!o){m.textContent='Eso no parece una co
 (function(){
   const h=$('hist');if(!h)return;const card=h.closest('.card');
   // botón grande de la semana arriba del historial
-  card.querySelector('h2').insertAdjacentHTML('afterend',`<div style="display:grid;gap:8px;margin:4px 0 14px"><button class="btn" type="button" id="semGo">📤 Mandar mi semana a mi entrenador</button><span class="note" id="semMsg" role="status"></span></div>`);
+  card.querySelector('h2').insertAdjacentHTML('afterend',`<div style="display:grid;gap:8px;margin:4px 0 14px"><button class="btn" type="button" id="semGo">📤 Mandar mi semana a mi entrenador</button><span class="note" id="semMsg" role="status"></span><a class="btn" id="semWa" href="#" target="_blank" rel="noopener" hidden>Abrir WhatsApp</a></div>`);
   $('semGo').addEventListener('click',()=>semSend($('semMsg')));
   // copia de seguridad
   card.insertAdjacentHTML('afterend',`<div class="card" data-view="hist" id="bkCard">
@@ -1324,8 +1327,10 @@ function ckSummary(days){
   const fl=[];if(av('sleep')<6.5||low>=l.length/3)fl.push('⚠️ Poco sueño');if(av('st')>=4)fl.push('⚠️ Estrés alto');if(av('en')<=2)fl.push('⚠️ Energía baja');if(av('so')>=4)fl.push('⚠️ Mucha fatiga acumulada');
   return cons+t+(fl.length?'\n'+fl.join(' · ')+': revisar recuperación':'');
 }
-function setWa(txt){const u='https://wa.me/?text='+encodeURIComponent(txt);['waLink','remWa'].forEach(id=>{$(id).href=u;$(id).hidden=false})}
-function markSent(){try{localStorage.setItem(SENT,today())}catch(e){}$('remind').hidden=true}
+let waQue='';// qué lleva el enlace de WhatsApp: 's' la semana, 'm' el mes, '' un periodo
+function setWa(txt,q){waQue=q||'';const u='https://wa.me/?text='+encodeURIComponent(txt);['waLink','remWa'].concat(q?['semWa']:[]).forEach(id=>{const e=$(id);if(e){e.href=u;e.hidden=false}})}
+document.addEventListener('click',e=>{if(waQue==='s'&&e.target.closest&&e.target.closest('#semWa,#remWa,#waLink,#hcMsg a'))markSent()},true);
+function markSent(){try{localStorage.setItem(SENT,today())}catch(e){}$('remind').hidden=true;document.dispatchEvent(new Event('emax-enviada'))}
 function remind(){
   let last=null;try{last=localStorage.getItem(SENT)}catch(e){}
   const dates=[...logs().map(e=>e.date),...checks().map(c=>c.date)].sort();
@@ -1368,7 +1373,7 @@ function engDraw(){
   const st=streak(),w=wTrend(),f1=v=>(Math.round(v*10)/10).toString().replace('.',',');
   const box=$('engBox');if(!box)return;
   let h=`<div style="display:flex;gap:10px;flex-wrap:wrap">`;
-  h+=`<div style="flex:1;min-width:140px;padding:12px;border-radius:12px;background:var(--goldbg);border:1px solid var(--gold)"><b style="font-size:20px">🔥 ${st}</b><br><span class="note">${st===1?'semana':'semanas'} seguidas mandando tu semana</span></div>`;
+  h+=`<div style="flex:1;min-width:140px;padding:12px;border-radius:12px;background:var(--goldbg);border:1px solid var(--gold)"><b style="font-size:20px">🔥 ${st}</b><br><span class="note">${st===1?'semana seguida':'semanas seguidas'} mandando tu semana</span></div>`;
   h+=`<div style="flex:1;min-width:140px;padding:12px;border-radius:12px;border:1px solid var(--line,#333)"><b style="font-size:20px">⚖️ ${w?f1(w.now)+' kg':'—'}</b><br><span class="note">${w?(w.dif===null?'media de esta semana':'media semanal · '+(w.dif>=0?'+':'')+f1(w.dif)+' kg vs la anterior'):'apunta tu peso en el check-in'}</span></div></div>`;
   box.innerHTML=h;
   const sb=$('socioTag');if(sb){const n=socio();sb.hidden=!n;sb.textContent=n?`Socio Nº ${n} · El Club de los Fuertes`:''}
@@ -1451,7 +1456,7 @@ function fatDraw(){const s=fatState();['fatReg','fatHist'].forEach(id=>{const b=
   $('ckSave').addEventListener('click',()=>{try{fatDraw()}catch(e){}});
   const dh=drawHist;drawHist=function(){dh.apply(this,arguments);try{recDraw();fatDraw()}catch(e){}};
   const st=semText;semText=function(){let t=st.apply(this,arguments);
-    try{const f=new Date(new Date(today()+'T12:00:00')-6*864e5).toISOString().slice(0,10),r=recWeek(f);if(r.length)t+=`\n🏆 Récords esta semana: ${r.join(' · ').replace(/kg assist/g,'kg de ayuda')}`}catch(e){}
+    try{const f=new Date(new Date(today()+'T12:00:00')-6*864e5).toISOString().slice(0,10),r=recWeek(f);if(r.length)t+=`\n🏆 Récords esta semana: ${r.map(x=>x.replace(/^[^\d·]+ · /,'')).join(' · ').replace(/kg assist/g,'kg de ayuda')}`}catch(e){}
     try{const age=d=>Math.round((new Date(today()+'T12:00:00')-new Date(d+'T12:00:00'))/864e5),cl=checks().filter(c=>age(c.date)<7&&age(c.date)>=0),cd=cl.filter(c=>c.cardio>0),tot=cd.reduce((a,c)=>a+c.cardio,0);t=t.replace(/ · cardio \d+ min en \d+ días?/,'');if(cl.some(c=>'cardio' in c))t+=`\n🫀 Cardio: ${tot} min en ${cd.length} día${cd.length===1?'':'s'}`}catch(e){}
     try{const s=fatState();if(s.lv)t+=`\n${s.lv===2?'🛑 AVISO DE DESCARGA':'⚠️ Recuperación justa'}: ${s.bad} de ${s.n} check-ins con fatiga alta${s.perf?' · '+s.perf+' señales de bajón':''}`}catch(e){}
     return t};
@@ -2264,9 +2269,9 @@ pre={ex,n:logs().length,tm:num(s.tm!=null&&s.tm!==''?s.tm:$('tm').value)};
     try{tx+=ckSummary(28)}catch(e){}
     return tx};
   (function(){const g=$('semGo');if(!g)return;g.insertAdjacentHTML('afterend','<button class="chipb" type="button" id="monGo" style="min-height:44px">📅 Mandar mi mes (para revisar tu dieta y tus cargas)</button>');
-    $('monGo').addEventListener('click',async()=>{const m=$('semMsg'),txt=monthText();try{setWa(txt)}catch(e){}
-      if(navigator.share){try{await navigator.share({text:txt});m.textContent='Enviado. ¡Gran mes!';return}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}}
-      try{await navigator.clipboard.writeText(txt);m.textContent='Copiado. Pulsa «Abrir WhatsApp», elige a tu entrenador y pega.'}catch(e){m.textContent='No se pudo copiar. Pulsa «Abrir WhatsApp».'}})})();
+    $('monGo').addEventListener('click',async()=>{const m=$('semMsg'),txt=monthText().replace(/^• (.*): 0 → 0 kg · /gm,(t,n)=>/dominada|fondos|flexion/i.test(n)&&!/m[aá]quina|asist/i.test(n)?'• '+n+': peso corporal · ':t);try{setWa(txt,'m')}catch(e){}
+      if(navigator.share){try{await navigator.share({text:txt});$('semWa').hidden=true;m.textContent='Enviado. ¡Gran mes!';return}catch(e){if(e&&e.name==='AbortError'){m.textContent='';return}}}
+      try{await navigator.clipboard.writeText(txt);m.textContent='Último paso: pulsa «Abrir WhatsApp», elige a tu entrenador y envía. Si el mensaje sale vacío, pégalo: ya está copiado.'}catch(e){m.textContent='Último paso: pulsa «Abrir WhatsApp», elige a tu entrenador y envía.'}})})();
   // ===== 2 · 📸 Fotos de progreso (solo en este móvil) =====
   (function(){const hc=$('hist')&&$('hist').closest('.card');if(!hc||!window.indexedDB)return;const DB='emaxFotos_'+RUT.key,SN=RUT.key+'FotoSnz';
     const open=()=>new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
@@ -4085,8 +4090,8 @@ if($('vaEx'))$('vaEx').onchange=run;run()}
   try{const _ad=achDraw;achDraw=function(){const r=_ad.apply(this,arguments);try{eCard()}catch(e){}return r}}catch(e){}
   // ---- informe semanal ----
   try{const _st=semText;semText=function(){let t=_st.apply(this,arguments);try{const [f,tt]=wk(),E=window.EMAX_energy(f,tt),w=cGet().filter(c=>c.date>=f&&c.date<=tt);
-      if(w.length)t+=`\n🏃 ${L('Cardio','Cardio')}: ${w.length} ${L(w.length>1?'sesiones':'sesión',w.length>1?'sessions':'session')} · ${w.reduce((a,c)=>a+c.min+5,0)} min${w.some(c=>c.hr)?' · '+L('pulso medio','avg pulse')+' '+Math.round(w.filter(c=>c.hr).reduce((a,c)=>a+c.hr,0)/w.filter(c=>c.hr).length)+' ppm':''}`;
-      if(E.total)t+=`\n🔥 ${L('Gasto estimado entrenando','Estimated training burn')}: ≈ ${loc(E.total)} kcal (${L('fuerza','strength')} ${loc(E.str)} + cardio ${loc(E.car)})`}catch(e){}return t}}catch(e){}
+      if(w.length)t+=`\n🏃 Cardio: ${w.length} ${w.length>1?'sesiones':'sesión'} · ${w.reduce((a,c)=>a+c.min+5,0)} min${w.some(c=>c.hr)?' · pulso medio '+Math.round(w.filter(c=>c.hr).reduce((a,c)=>a+c.hr,0)/w.filter(c=>c.hr).length)+' ppm':''}`;
+      if(E.total)t+=`\n🔥 Gasto estimado entrenando: ≈ ${loc(E.total)} kcal (fuerza ${loc(E.str)} + cardio ${loc(E.car)})`}catch(e){}return t}}catch(e){}
   setInterval(()=>{try{card();list()}catch(e){}},1500);setTimeout(()=>{try{card()}catch(e){}},600);
 })();
 // ---------- 📳 VIBRACIÓN + 🛑 PRIMER SEGUNDO + 🌡️ CÓMO VIENES HOY + 🔁 RECALIBRAR SOLO ----------
@@ -6215,6 +6220,9 @@ body.noRut [data-view=reg]>.stepBar:not(#rgNo),body:not(.noRut) #rgNo{display:no
     "Enviado. ¡Buena semana!":"Sent. Have a great week!",
     "Enviado. ¡Gran mes!":"Sent. Great month!",
     "Copiado. Pulsa «Abrir WhatsApp», elige a tu entrenador y pega.":"Copied. Tap “Open WhatsApp”, choose your coach and paste.",
+    "Último paso: pulsa «Abrir WhatsApp», elige a tu entrenador y envía. Si el mensaje sale vacío, pégalo: ya está copiado.":"Last step: tap “Open WhatsApp”, choose your coach and send. If the message is empty, paste it: it’s already copied.",
+    "Último paso: pulsa «Abrir WhatsApp», elige a tu entrenador y envía.":"Last step: tap “Open WhatsApp”, choose your coach and send.",
+    "semana seguida mandando tu semana":"week in a row sending your week",
     "No se pudo copiar. Pulsa «Abrir WhatsApp».":"Couldn’t copy. Tap “Open WhatsApp”.",
     "Copia del @ con @ sesiones guardadas (es de @). Al recuperarla se sustituye lo que tienes ahora en esta app.":"Backup from @ with @ saved sessions (it’s from @). Restoring it replaces what you have in this app now.",
     "Copia del @ con @ sesiones guardadas. Al recuperarla se sustituye lo que tienes ahora en esta app.":"Backup from @ with @ saved sessions. Restoring it replaces what you have in this app now.",
@@ -6995,7 +7003,7 @@ body[data-v=sala] #instBox{display:none!important}
   ['r','¿Cómo guardo el entreno?','Al terminar, ve a «Registrar»: lo que hiciste con el metrónomo ya sale relleno. Contesta las preguntas del final y pulsa «Guardar». ¿Quieres revisar peso o repeticiones? Toca «Ver».','How do I save my workout?','When you finish go to “Log”: what you did with the metronome is already filled in. Answer the questions at the end and tap “Save”. Want to check weight or reps? Tap “View”.','guardar registrar apuntar save log',['reg','#btCard']],
   ['r','No me deja guardar','Casi siempre falta el check-in de hoy, está arriba en «Registrar». Si ya lo hiciste, lee el aviso que sale debajo del botón: te dice qué dato falta.','It won\'t let me save','Usually today\'s check-in is missing: it is at the top of “Log”. If you did it, read the message under the button: it says what is missing.','error guardar no deja check-in falta save wont',['reg','#ckCard']],
   ['r','Me he equivocado al apuntar','Si acabas de apuntar la serie, pulsa «✏️ Corregir». Si aún no has guardado el entreno, ve a «Registrar», toca «Ver» y cámbialo en ese ejercicio. Si ya lo guardaste, ve a «Historial», borra ese ejercicio con la ✕ y apúntalo otra vez en «Registrar» con su fecha.','I logged something wrong','If you have just logged the set, tap “✏️ Fix it”. If you haven’t saved the workout yet, go to “Log”, tap “View” and change it in that exercise. If you already saved it, go to “History”, delete that exercise with the ✕ and log it again in “Log” with its date.','corregir borrar error editar fecha mistake edit delete wrong',['hist','#hist']],
-  ['r','¿Cómo mando la semana a mi entrenador?','En «Historial» pulsa «📤 Mandar mi semana a mi entrenador». Hazlo cada domingo: con eso te ajusta el entreno y la dieta.','How do I send my week to my coach?','In “History” tap “📤 Send my week to my coach”. Do it every Sunday: that is how your training and diet get adjusted.','enviar resumen whatsapp domingo send week report',['hist','#semGo']],
+  ['r','¿Cómo mando la semana a mi entrenador?','En «Historial» pulsa «📤 Mandar mi semana a mi entrenador». Hazlo cada domingo: con eso te ajusta el entreno y la dieta. Si quieres contarle algo (un viaje, una molestia…), escríbelo en la casilla de encima.','How do I send my week to my coach?','In “History” tap “📤 Send my week to my coach”. Do it every Sunday: that is how your training and diet get adjusted. To tell them something (a trip, a niggle…), write it in the box above.','enviar resumen whatsapp domingo send week report',['hist','#semGo']],
   ['r','¿Para qué es el check-in?','Sueño, energía, estrés y agujetas. Con eso se ve si te recuperas bien. Sé sincero: no es un examen. Sin check-in no se puede guardar la sesión.','What is the check-in for?','Sleep, energy, stress and soreness. It shows if you are recovering well. Be honest: it is not an exam. You can\'t save the session without it.','sueño energia check in checkin sleep',['reg','#ckCard']],
   ['r','Tengo una rutina nueva. ¿Dónde la pongo?','Copia entero el mensaje de tu entrenador. En «Mi rutina» pulsa «📋 Pegar otra rutina» y pégalo. Verás qué cambia y qué pesos ya tienes: tus cargas y tu historial no se pierden.','I have a new routine. Where do I put it?','Copy your coach\'s whole message. In “My routine” tap “📋 Paste another routine” and paste it. You will see what changes and which weights you already have: your loads and history are kept.','pegar rutina nueva codigo importar paste new routine',['calc','#rutNew']],
   ['v','¿Cuánta agua bebo?','Guíate por la orina: amarillo claro va bien, oscura es que falta. Bebe durante el día y da sorbos entre series. Si tu plan pone una cantidad, manda tu plan.','How much water do I drink?','Go by your urine: light yellow is fine, dark means drink more. Drink through the day and sip between sets. If your plan gives an amount, follow your plan.','agua beber hidratacion water drink',null],
@@ -8056,6 +8064,36 @@ body[data-v=hist] .out>:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#
   setInterval(function(){if(document.body.dataset.v==='hist')todo()},700);todo();
 })();
 </script>
+<style>
+#smNt{flex:1 1 100%;width:100%;box-sizing:border-box;min-height:46px;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:500 16px/1.35 Inter,system-ui,sans-serif;resize:none;overflow:hidden}
+.hcH.hiz>.hcS>#semWa:not([hidden]){flex:1 1 100%;margin:0;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+body:has(#semMsg:not(:empty)) #instBox,body:has(#hcMsg) #instBox{display:none!important}
+</style>
+<script>
+// ---- mandar la semana: algo que contar al entrenador, y lo importante delante ----
+(function(){
+  var W=window._RC,g=document.getElementById('semGo'),K='emaxSemNota';if(!W||!g)return;
+  function L(a,b){return window.EMAX_EN?b:a}
+  function get(){try{var n=JSON.parse(localStorage.getItem(K)||'{}')||{};return n.s&&n.s<_CM.today()?{}:n}catch(e){return{}}}
+  function put(n){try{localStorage.setItem(K,JSON.stringify(n))}catch(e){}}
+  var t=document.createElement('textarea');t.id='smNt';t.rows=1;t.maxLength=300;t.setAttribute('data-notr','');
+  function alto(){t.style.height='auto';if(t.scrollHeight)t.style.height=Math.max(46,t.scrollHeight+2)+'px'}
+  function pinta(){var p=L('💬 ¿Algo que contarle? (opcional)','💬 Anything to tell them? (optional)'),v=get().t||'';if(t.placeholder!==p){t.placeholder=p;t.setAttribute('aria-label',L('Algo que contarle a tu entrenador (opcional)','Anything to tell your coach (optional)'))}
+    if(document.activeElement!==t&&t.value!==v){t.value=v;alto()}}
+  t.addEventListener('input',function(){alto();put({t:t.value})});g.insertAdjacentElement('beforebegin',t);pinta();setInterval(pinta,900);
+  // se manda una vez: enviada la semana, al día siguiente la casilla vuelve a estar vacía
+  document.addEventListener('emax-enviada',function(){var n=get();if(n.t){n.s=_CM.today();put(n)}});
+  var R=[/^💬/,/^🛑/,/^⚠️ Dolor/,/^🩹/,/^⚠️/,/^✅/,/^⏸️/,/^🎯/,/^🔁/,/^⚖️/,/^Recuperación/,/^Constancia/];
+  function orden(x){var i=x.indexOf('\u0001');if(i<0)return x;var a=x.slice(0,i),G=[];
+    x.slice(i+1).split('\n').forEach(function(l){if(!l.trim())return;if(/^•/.test(l)&&G.length)G[G.length-1]+='\n'+l;else G.push(l)});
+    var n=(get().t||'').replace(/→/g,'-').replace(/\s+/g,' ').trim();if(n)G.unshift('💬 Te cuento: '+n);
+    var fin=G.filter(function(l){return /^(🔥|🏆|🫀|🏃|💪|📱)/u.test(l)}),pos=function(l){for(var j=0;j<R.length;j++)if(R[j].test(l))return j;return 8.5},
+      top=G.filter(function(l){return fin.indexOf(l)<0}).map(function(l,j){return[pos(l),j,l]}).sort(function(p,q){return p[0]-q[0]||p[1]-q[1]}).map(function(p){return p[2]});
+    var k=a.search(/\n\n\*[^*\n]+ \d{1,2}\/\d{1,2}\*/),cab=k<0?a:a.slice(0,k),dia=k<0?'':a.slice(k).trim();
+    return cab.trim()+(top.length?'\n\n*En resumen*\n'+top.join('\n'):'')+(dia?'\n\n*Día a día*\n\n'+dia:'')+(fin.length?'\n\n*Más datos*\n'+fin.join('\n'):'')}
+  var s0=W.semText;W.semText=function(){var x=s0.apply(this,arguments);try{return orden(x)}catch(e){return x}};
+})();
+</script>
 <!-- Arriba: una sola franja. Lo pendiente (check-in, mandar la semana, copia; en ese orden, el primero en dorado) va junto al copiloto y el vídeo; ▾ abre los avisos completos. -->
 <style>
 body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
@@ -8083,13 +8121,11 @@ body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
     var n=0;for(var i=0;i<P.length;i++){var x=P[i],b=$(x[0]),av=$(x[1]);if(!b){b=document.createElement('button');b.type='button';b.id=x[0];b.className='hcG';b.onclick=(function(id){return function(){var g=$(id);if(g)g.click();setTimeout(draw,60)}})(x[2]);r.insertBefore(b,$('hcCop'))}
       var on=!!av&&!av.hidden&&(!x[4]||x[4]());if(b.hidden===on)b.hidden=!on;if(on)n++;b.classList.toggle('hcU',on&&n===1);T(b,x[3]());put(b,x[3]().replace(/\n/g,' '))}
     var m=$('hcMas');if(!m){m=document.createElement('button');m.type='button';m.id='hcMas';m.onclick=function(){ab=!ab;draw()};r.appendChild(m)}
-    // si al mandar la semana sale un mensaje o el enlace de WhatsApp, el aviso se abre para que se vea
-    var g=$('remMsg'),w=$('remWa');if(g&&g.textContent.trim()&&g.dataset.v!==g.textContent){g.dataset.v=g.textContent;if(!$('remind').hidden)ab=true}
     if(!n)ab=false;T(m,ab?'▴':'▾');put(m,ab?L('Cerrar los avisos','Close notices'):L('Ver los avisos completos','See the full notices'));m.setAttribute('aria-expanded',ab);
     T($('hcCop'),($('hcCop').textContent||'').replace(/ /g,'\n'));T($('hcVid'),L('🎬\nUn día\nentero','🎬\nA full\nday'));
     r.classList.toggle('hcP',n>0);r.classList.toggle('hc3',n>2);document.body.classList.toggle('frP',n>0);document.body.classList.toggle('frA',ab)}
-  // si el móvil no deja compartir directamente, el mensaje se copia: hay que enseñar cómo seguir aunque el aviso ya se haya ido
-  function sigue(){var g=$('remMsg'),w=$('remWa'),r=$('hcRow'),m=$('hcMsg');if(m||!g||!w||!r||!g.textContent.trim()||w.hidden||!$('remind').hidden||/^(Enviado|Sent)/.test(g.textContent.trim()))return;
+  // si el móvil no deja compartir directamente, el mensaje se copia: se enseña cómo seguir debajo de los botones, sin abrir los demás avisos
+  function sigue(){var g=$('remMsg'),w=$('remWa'),r=$('hcRow'),m=$('hcMsg');if(m||!g||!w||!r||!g.textContent.trim()||w.hidden||ab&&!$('remind').hidden||/^(Enviado|Sent)/.test(g.textContent.trim()))return;
     m=document.createElement('div');m.id='hcMsg';m.setAttribute('role','status');m.setAttribute('data-notr','');var s=document.createElement('span'),l=document.createElement('a'),x=document.createElement('button');s.textContent=g.textContent.trim();l.className='btn';l.href=w.href;l.target='_blank';l.rel='noopener';l.textContent=L('Abrir WhatsApp','Open WhatsApp');x.type='button';x.className='chipb';x.textContent=L('Cerrar','Close');x.onclick=function(){m.remove()};m.append(s,l,x);r.insertAdjacentElement('afterend',m);g.textContent=''}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#remCopy')){var o=$('hcMsg');if(o)o.remove();var g=$('remMsg');if(g)g.textContent='';setTimeout(sigue,500);setTimeout(sigue,1800)}},true);
   var q=false;function later(){if(!q){q=true;requestAnimationFrame(function(){q=false;draw()})}}

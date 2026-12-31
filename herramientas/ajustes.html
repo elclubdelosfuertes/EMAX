@@ -348,6 +348,36 @@ body[data-v=hist] .out>:is(#pgCard,#recCard,#fzCard,#mgCard,#achCard,#fotoCard,#
   setInterval(function(){if(document.body.dataset.v==='hist')todo()},700);todo();
 })();
 </script>
+<style>
+#smNt{flex:1 1 100%;width:100%;box-sizing:border-box;min-height:46px;margin:0;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:500 16px/1.35 Inter,system-ui,sans-serif;resize:none;overflow:hidden}
+.hcH.hiz>.hcS>#semWa:not([hidden]){flex:1 1 100%;margin:0;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+body:has(#semMsg:not(:empty)) #instBox,body:has(#hcMsg) #instBox{display:none!important}
+</style>
+<script>
+// ---- mandar la semana: algo que contar al entrenador, y lo importante delante ----
+(function(){
+  var W=window._RC,g=document.getElementById('semGo'),K='emaxSemNota';if(!W||!g)return;
+  function L(a,b){return window.EMAX_EN?b:a}
+  function get(){try{var n=JSON.parse(localStorage.getItem(K)||'{}')||{};return n.s&&n.s<_CM.today()?{}:n}catch(e){return{}}}
+  function put(n){try{localStorage.setItem(K,JSON.stringify(n))}catch(e){}}
+  var t=document.createElement('textarea');t.id='smNt';t.rows=1;t.maxLength=300;t.setAttribute('data-notr','');
+  function alto(){t.style.height='auto';if(t.scrollHeight)t.style.height=Math.max(46,t.scrollHeight+2)+'px'}
+  function pinta(){var p=L('💬 ¿Algo que contarle? (opcional)','💬 Anything to tell them? (optional)'),v=get().t||'';if(t.placeholder!==p){t.placeholder=p;t.setAttribute('aria-label',L('Algo que contarle a tu entrenador (opcional)','Anything to tell your coach (optional)'))}
+    if(document.activeElement!==t&&t.value!==v){t.value=v;alto()}}
+  t.addEventListener('input',function(){alto();put({t:t.value})});g.insertAdjacentElement('beforebegin',t);pinta();setInterval(pinta,900);
+  // se manda una vez: enviada la semana, al día siguiente la casilla vuelve a estar vacía
+  document.addEventListener('emax-enviada',function(){var n=get();if(n.t){n.s=_CM.today();put(n)}});
+  var R=[/^💬/,/^🛑/,/^⚠️ Dolor/,/^🩹/,/^⚠️/,/^✅/,/^⏸️/,/^🎯/,/^🔁/,/^⚖️/,/^Recuperación/,/^Constancia/];
+  function orden(x){var i=x.indexOf('\u0001');if(i<0)return x;var a=x.slice(0,i),G=[];
+    x.slice(i+1).split('\n').forEach(function(l){if(!l.trim())return;if(/^•/.test(l)&&G.length)G[G.length-1]+='\n'+l;else G.push(l)});
+    var n=(get().t||'').replace(/→/g,'-').replace(/\s+/g,' ').trim();if(n)G.unshift('💬 Te cuento: '+n);
+    var fin=G.filter(function(l){return /^(🔥|🏆|🫀|🏃|💪|📱)/u.test(l)}),pos=function(l){for(var j=0;j<R.length;j++)if(R[j].test(l))return j;return 8.5},
+      top=G.filter(function(l){return fin.indexOf(l)<0}).map(function(l,j){return[pos(l),j,l]}).sort(function(p,q){return p[0]-q[0]||p[1]-q[1]}).map(function(p){return p[2]});
+    var k=a.search(/\n\n\*[^*\n]+ \d{1,2}\/\d{1,2}\*/),cab=k<0?a:a.slice(0,k),dia=k<0?'':a.slice(k).trim();
+    return cab.trim()+(top.length?'\n\n*En resumen*\n'+top.join('\n'):'')+(dia?'\n\n*Día a día*\n\n'+dia:'')+(fin.length?'\n\n*Más datos*\n'+fin.join('\n'):'')}
+  var s0=W.semText;W.semText=function(){var x=s0.apply(this,arguments);try{return orden(x)}catch(e){return x}};
+})();
+</script>
 <!-- Arriba: una sola franja. Lo pendiente (check-in, mandar la semana, copia; en ese orden, el primero en dorado) va junto al copiloto y el vídeo; ▾ abre los avisos completos. -->
 <style>
 body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
@@ -375,13 +405,11 @@ body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
     var n=0;for(var i=0;i<P.length;i++){var x=P[i],b=$(x[0]),av=$(x[1]);if(!b){b=document.createElement('button');b.type='button';b.id=x[0];b.className='hcG';b.onclick=(function(id){return function(){var g=$(id);if(g)g.click();setTimeout(draw,60)}})(x[2]);r.insertBefore(b,$('hcCop'))}
       var on=!!av&&!av.hidden&&(!x[4]||x[4]());if(b.hidden===on)b.hidden=!on;if(on)n++;b.classList.toggle('hcU',on&&n===1);T(b,x[3]());put(b,x[3]().replace(/\n/g,' '))}
     var m=$('hcMas');if(!m){m=document.createElement('button');m.type='button';m.id='hcMas';m.onclick=function(){ab=!ab;draw()};r.appendChild(m)}
-    // si al mandar la semana sale un mensaje o el enlace de WhatsApp, el aviso se abre para que se vea
-    var g=$('remMsg'),w=$('remWa');if(g&&g.textContent.trim()&&g.dataset.v!==g.textContent){g.dataset.v=g.textContent;if(!$('remind').hidden)ab=true}
     if(!n)ab=false;T(m,ab?'▴':'▾');put(m,ab?L('Cerrar los avisos','Close notices'):L('Ver los avisos completos','See the full notices'));m.setAttribute('aria-expanded',ab);
     T($('hcCop'),($('hcCop').textContent||'').replace(/ /g,'\n'));T($('hcVid'),L('🎬\nUn día\nentero','🎬\nA full\nday'));
     r.classList.toggle('hcP',n>0);r.classList.toggle('hc3',n>2);document.body.classList.toggle('frP',n>0);document.body.classList.toggle('frA',ab)}
-  // si el móvil no deja compartir directamente, el mensaje se copia: hay que enseñar cómo seguir aunque el aviso ya se haya ido
-  function sigue(){var g=$('remMsg'),w=$('remWa'),r=$('hcRow'),m=$('hcMsg');if(m||!g||!w||!r||!g.textContent.trim()||w.hidden||!$('remind').hidden||/^(Enviado|Sent)/.test(g.textContent.trim()))return;
+  // si el móvil no deja compartir directamente, el mensaje se copia: se enseña cómo seguir debajo de los botones, sin abrir los demás avisos
+  function sigue(){var g=$('remMsg'),w=$('remWa'),r=$('hcRow'),m=$('hcMsg');if(m||!g||!w||!r||!g.textContent.trim()||w.hidden||ab&&!$('remind').hidden||/^(Enviado|Sent)/.test(g.textContent.trim()))return;
     m=document.createElement('div');m.id='hcMsg';m.setAttribute('role','status');m.setAttribute('data-notr','');var s=document.createElement('span'),l=document.createElement('a'),x=document.createElement('button');s.textContent=g.textContent.trim();l.className='btn';l.href=w.href;l.target='_blank';l.rel='noopener';l.textContent=L('Abrir WhatsApp','Open WhatsApp');x.type='button';x.className='chipb';x.textContent=L('Cerrar','Close');x.onclick=function(){m.remove()};m.append(s,l,x);r.insertAdjacentElement('afterend',m);g.textContent=''}
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#remCopy')){var o=$('hcMsg');if(o)o.remove();var g=$('remMsg');if(g)g.textContent='';setTimeout(sigue,500);setTimeout(sigue,1800)}},true);
   var q=false;function later(){if(!q){q=true;requestAnimationFrame(function(){q=false;draw()})}}

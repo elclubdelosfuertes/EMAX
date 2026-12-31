@@ -9,7 +9,7 @@
 label:has(>.tqH){position:relative}
 /* avisos generales, solo donde tocan: la copia en Cargas e Historial, y la pregunta de la semana en Cargas */
 body:is([data-v=sala],[data-v=reg]) #bkRem,body:not([data-v=calc]) #wkBar:has(#wkOk){display:none!important}
-.stepBar.rgH{display:none}
+.stepBar.rgH{display:none}body.vet [data-view=calc] .stepBar{display:none}
 #dlB,.dlB{border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45;text-align:left}.dlB p{margin:4px 0 8px}.dlB a,.dlB button{min-height:44px;margin:0 6px 0 0}.dlB a{display:inline-flex;align-items:center;text-decoration:none}#btDolE{display:grid;gap:6px;font-size:14px}#btDolE .tqG{margin:0;display:grid;grid-template-columns:1fr}#btDolE .tqG button{text-align:left;padding:8px 12px}#btDolE[hidden]{display:none}
 #pcB{border:1px solid var(--gold);background:var(--goldbg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;display:grid;gap:8px;margin:0 0 10px}#pcB div{display:flex;gap:8px;align-items:center}#pcB input{flex:1;min-width:0;min-height:48px;font-size:18px}#pcB button{min-height:44px}
 #vuB{border:1px solid var(--gold);background:var(--goldbg);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.45}#vuB b{font-size:15px}#vuB p{margin:4px 0 0}#vuB>div:last-child{display:flex;gap:8px;margin-top:8px}#vuB button{min-height:44px;margin:0;flex:1}#vuB:not(.ab) .vuM{display:none}/* al volver de un parón, «Empezar sesión» va antes de la lista: siempre a la vista */#sesCard:has(>#vuB)>:has(~ol),#sesCard:has(>#vuB)>#sesGo,#sesCard:has(>#vuB)>#sesGo+.hq{order:-1}
@@ -187,8 +187,8 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     if(o){o.hidden=!k;txt(o.firstChild,L('✅ Entreno de hoy guardado.','✅ Today’s workout is saved.'));txt(o.lastChild,L('No tienes que apuntar nada más. Lo ves en Historial.','Nothing else to log. You can see it in History.'))}s.classList.toggle('rgH',k)}
   setInterval(function(){if(document.body.dataset.v==='reg')try{regOk()}catch(e){}},400);
   // ---- «Paso 1 · Qué toca hoy» es para quien empieza: con 5 entrenos guardados ya no sale (sigue explicado en Dudas) ----
-  function novato(){var S=document.querySelectorAll('[data-view="calc"] .stepBar');if(!S.length)return;var D={},n=0;logs().forEach(function(e){if(!D[e.date]){D[e.date]=1;n++}});var x=n>=5;[].forEach.call(S,function(s){if(s.hidden!==x)s.hidden=x})}
-  setInterval(function(){if(document.body.dataset.v==='calc')try{novato()}catch(e){}},700);setTimeout(function(){try{novato()}catch(e){}},0);
+  function novato(){var D={},n=0;logs().forEach(function(e){if(!D[e.date]){D[e.date]=1;n++}});document.body.classList.toggle('vet',n>=5)}
+  setInterval(function(){if(document.body.dataset.v==='calc')try{novato()}catch(e){}},700);try{novato()}catch(e){}
   // ---- 👋 vuelve tras 6 días o más sin entrenar: por dónde sigue y con qué peso ----
   function vuelve(){var c=$('sesCard'),o=$('vuB'),K='emaxVuNo',L0=logs(),td=_CM.today(),last='';L0.forEach(function(e){if(e.date>last)last=e.date});
     var n=last?Math.round((new Date(td+'T12:00:00')-new Date(last+'T12:00:00'))/864e5):0,no='';try{no=localStorage.getItem(K)}catch(e){}

@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20261231222549">
+<meta name="emax-build" content="20261231224339">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20261231222549';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20261231224339';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -7055,7 +7055,7 @@ body[data-v=sala] #instBox{display:none!important}
   ['r','¿Cómo guardo el entreno?','Al terminar, ve a «Registrar»: lo que hiciste con el metrónomo ya sale relleno. Contesta las preguntas del final y pulsa «Guardar». ¿Quieres revisar peso o repeticiones? Toca «Ver».','How do I save my workout?','When you finish go to “Log”: what you did with the metronome is already filled in. Answer the questions at the end and tap “Save”. Want to check weight or reps? Tap “View”.','guardar registrar apuntar save log',['reg','#btCard']],
   ['r','No me deja guardar','Casi siempre falta el check-in de hoy, está arriba en «Registrar». Si ya lo hiciste, lee el aviso que sale debajo del botón: te dice qué dato falta.','It won\'t let me save','Usually today\'s check-in is missing: it is at the top of “Log”. If you did it, read the message under the button: it says what is missing.','error guardar no deja check-in falta save wont',['reg','#ckCard']],
   ['r','Me he equivocado al apuntar','Si acabas de apuntar la serie, pulsa «✏️ Corregir». Si aún no has guardado el entreno, ve a «Registrar», toca «Ver» y cámbialo en ese ejercicio. Si ya lo guardaste, ve a «Historial», borra ese ejercicio con la ✕ y apúntalo otra vez en «Registrar» con su fecha.','I logged something wrong','If you have just logged the set, tap “✏️ Fix it”. If you haven’t saved the workout yet, go to “Log”, tap “View” and change it in that exercise. If you already saved it, go to “History”, delete that exercise with the ✕ and log it again in “Log” with its date.','corregir borrar error editar fecha mistake edit delete wrong',['hist','#hist']],
-  ['r','¿Cómo mando la semana a mi entrenador?','En «Historial» pulsa «📤 Mandar mi semana a mi entrenador». Hazlo cada domingo: con eso te ajusta el entreno y la dieta. Si quieres contarle algo (un viaje, una molestia…), escríbelo en la casilla de encima.','How do I send my week to my coach?','In “History” tap “📤 Send my week to my coach”. Do it every Sunday: that is how your training and diet get adjusted. To tell them something (a trip, a niggle…), write it in the box above.','enviar resumen whatsapp domingo send week report',['hist','#semGo']],
+  ['r','¿Cómo mando la semana a mi entrenador?','En «Historial» pulsa «📤 Mandar mi semana a mi entrenador». Hazlo cada domingo: con eso te ajusta el entreno y la dieta. Si quieres contarle algo (un viaje, una molestia…), escríbelo en la casilla de encima.','How do I send my week to my coach?','In “History” tap “📤 Send my week to my coach”. Do it every Sunday: that is how your training and diet get adjusted. To tell them something (a trip, a niggle…), write it in the box above. Just above you can choose whether the message goes in English or Spanish.','enviar resumen whatsapp domingo send week report',['hist','#semGo']],
   ['r','¿Para qué es el check-in?','Sueño, energía, estrés y agujetas. Con eso se ve si te recuperas bien. Sé sincero: no es un examen. Sin check-in no se puede guardar la sesión.','What is the check-in for?','Sleep, energy, stress and soreness. It shows if you are recovering well. Be honest: it is not an exam. You can\'t save the session without it.','sueño energia check in checkin sleep',['reg','#ckCard']],
   ['r','Tengo una rutina nueva. ¿Dónde la pongo?','Copia entero el mensaje de tu entrenador. En «Mi rutina» pulsa «📋 Pegar otra rutina» y pégalo. Verás qué cambia y qué pesos ya tienes: tus cargas y tu historial no se pierden.','I have a new routine. Where do I put it?','Copy your coach\'s whole message. In “My routine” tap “📋 Paste another routine” and paste it. You will see what changes and which weights you already have: your loads and history are kept.','pegar rutina nueva codigo importar paste new routine',['calc','#rutNew']],
   ['v','¿Cuánta agua bebo?','Guíate por la orina: amarillo claro va bien, oscura es que falta. Bebe durante el día y da sorbos entre series. Si tu plan pone una cantidad, manda tu plan.','How much water do I drink?','Go by your urine: light yellow is fine, dark means drink more. Drink through the day and sip between sets. If your plan gives an amount, follow your plan.','agua beber hidratacion water drink',null],
@@ -8295,6 +8295,104 @@ body.sgL #mSer{grid-template-columns:minmax(0,1fr)!important}body.sgL #mSerP,bod
   function alza(e){if(e.nodeType===1&&e!==B&&/^calc\(8[46]px/.test(e.style&&e.style.bottom||''))e.classList.add('sgUp')}
   [].forEach.call(document.body.children,alza);new MutationObserver(function(M){M.forEach(function(m){[].forEach.call(m.addedNodes,alza)})}).observe(document.body,{childList:true});
   document.addEventListener('click',function(){setTimeout(pinta,70)});addEventListener('scroll',pinta,{passive:true});setInterval(pinta,300);pinta();
+})();
+</script>
+<!-- El cliente en inglés elige en qué idioma manda su semana y su mes. El mensaje se escribe siempre en español y, si pide inglés, se pasa aquí;
+     el panel usa esta misma pieza (entre SEM> y <SEM) al revés para leerlo en español. Los nombres de los ejercicios están en sem-en.json. -->
+<style>
+#smL{flex:1 1 100%;display:flex;gap:6px 8px;align-items:center;font-size:14px;color:var(--soft)}#smL[hidden]{display:none!important}#smL>span{flex:1 1 0;min-width:0;line-height:1.3}
+#smL button{flex:none;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}#smL button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+</style>
+<script>
+/*SEM>*/
+window.EMAX_SEM=(function(){
+  // # número · ~ fecha · & ejercicio · % lista de ejercicios · $ carga o esfuerzo · @ texto tal cual
+  var R=['~ al ~|~ to ~','Esta semana no he registrado sesiones.|I haven’t logged any sessions this week.','Este mes no he registrado sesiones.|I haven’t logged any sessions this month.',
+    '*En resumen*|*Summary*','*Día a día*|*Day by day*','*Más datos*|*More data*','*Cargas del mes (primera → última)*|*Loads this month (first → last)*',
+    '💬 Te cuento: @|💬 A note for you: @','⚠️ # sin llegar al fallo|⚠️ # short of failure','🎯 Efectivas al fallo técnico: # de #|🎯 Effective sets to technical failure: # of #',
+    '⏸️ 3 semanas sin subir: %|⏸️ 3 weeks without going up: %','⚠️ Dolor #/10 en & el ~|⚠️ Pain #/10 in & on ~',
+    '⚖️ Peso medio: # kg|⚖️ Average weight: # kg','⚖️ Peso medio: # kg (# kg vs semana anterior)|⚖️ Average weight: # kg (# kg vs last week)','⚖️ Peso medio: # kg (# kg vs hace un mes)|⚖️ Average weight: # kg (# kg vs a month ago)',
+    '⚠️ registra poco|⚠️ logs too little','Constancia: check-in # de # días|Consistency: check-in # of # days',
+    'calidad #/5|quality #/5','energía #/5|energy #/5','estrés #/5|stress #/5','agujetas #/5|soreness #/5','peso # → # kg|weight # → # kg','dieta sin contestar|diet not answered','dieta cumplida #/# días|diet followed #/# days','dieta cumplida #/# días (# a medias)|diet followed #/# days (# halfway)','dieta cumplida #/# días (# sin contestar)|diet followed #/# days (# not answered)','dieta cumplida #/# días (# a medias, # sin contestar)|diet followed #/# days (# halfway, # not answered)',
+    '🔥 Gasto estimado entrenando: ≈ # kcal (fuerza # + cardio #)|🔥 Estimated training burn: ≈ # kcal (strength # + cardio #)',
+    '🎯 Dosis Máxima: ✅ cumple los mínimos|🎯 Dosis Máxima: ✅ meets the minimums','🎯 Dosis Máxima: aún no|🎯 Dosis Máxima: not yet','fuerza #/4|strength #/4','constancia #/26 semanas|consistency #/26 weeks','dolor reciente|recent pain',
+    'fase # de 4|phase # of 4','dolor máx. #/10|max pain #/10','mañanas: bien|mornings: fine','mañanas: # peor|mornings: # worse','parado|stopped','listo para la siguiente|ready for the next one',
+    '🔁 Toca rutina nueva: ya está en el Mes # (semana #)|🔁 New routine needed: now in Month # (week #)','📱 Medido con el sensor:|📱 Measured with the sensor:','última: $|last: $','esf. $|effort $','sesión|session'];
+  function pl(es1,esN,en1,enN){R.push(es1.replace('#','1')+'|'+en1.replace('#','1'),esN+'|'+enN)}
+  ['Entrené # día| de los # de mi rutina|Trained # day| of the # in my routine','Entrené # día||Trained # day|'].forEach(function(x){x=x.split('|');pl(x[0]+x[1],x[0]+'s'+x[1],x[2]+x[3],x[2]+'s'+x[3])});
+  R.push('mi rutina pide #|my routine asks for #');
+  pl('# ejercicio','# ejercicios','# exercise','# exercises');pl('✅ # ejercicio en el tope o para subir','✅ # ejercicios en el tope o para subir','✅ # exercise at the top or ready to go up','✅ # exercises at the top or ready to go up');
+  pl('🔥 Racha: # semana seguida mandando mi semana','🔥 Racha: # semanas seguidas mandando mi semana','🔥 Streak: # week in a row sending my week','🔥 Streak: # weeks in a row sending my week');
+  pl('cardio # min en 1 día','cardio # min en # días','cardio # min on 1 day','cardio # min on # days');R.push('cardio # min en 1 día|cardio # min on 1 day','🫀 Cardio: # min en 1 día|🫀 Cardio: # min on 1 day','🫀 Cardio: # min en # días|🫀 Cardio: # min on # days');
+  pl('# sesión','# sesiones','# session','# sessions');pl('# rápida','# rápidas','# fast rep','# fast reps');pl('# corta','# cortas','# short rep','# short reps');pl('# señales de bajón','# señales de bajón','# sign of a slump','# signs of a slump');
+  ['Recuperación (# check-ins): sueño medio # h|Recovery (# check-ins): average sleep # h'].forEach(function(x){R.push(x);x=x.split('|');R.push(x[0]+' (1 noche por debajo de 6 h)|'+x[1]+' (1 night under 6 h)',x[0]+' (# noches por debajo de 6 h)|'+x[1]+' (# nights under 6 h)')});
+  ['🛑 AVISO DE DESCARGA|🛑 DELOAD ALERT','⚠️ Recuperación justa|⚠️ Low recovery'].forEach(function(x){x=x.split('|');R.push(x[0]+': # de # check-ins con fatiga alta|'+x[1]+': # of # check-ins with high fatigue')});
+  ['Poco sueño|Low sleep','Estrés alto|High stress','Energía baja|Low energy','Mucha fatiga acumulada|High built-up fatigue'].forEach(function(x){x=x.split('|');R.push('⚠️ '+x[0]+'|⚠️ '+x[1],'⚠️ '+x[0]+': revisar recuperación|⚠️ '+x[1]+': check recovery')});
+  [['negativa media # s','avg eccentric # s'],['# rápida','# fast rep'],['# rápidas','# fast reps'],['# corta','# short rep'],['# cortas','# short reps'],['tensión # s/serie','under tension # s/set']].forEach(function(x){R.push(x[0]+'|'+x[1],x[0]+' (1 serie)|'+x[1]+' (1 set)',x[0]+' (# series)|'+x[1]+' (# sets)')});
+  ['Pierna|Legs','Glúteo|Glutes','Empuje|Push','Tracción|Pull'].forEach(function(g){g=g.split('|');['','💪 Fuerza: |💪 Strength: '].forEach(function(p){p=p?p.split('|'):['',''];R.push(p[0]+g[0]+' —|'+p[1]+g[1]+' —');
+    ['Empezando|Starting','Principiante|Beginner','Novato|Novice','Intermedio|Intermediate','Avanzado|Advanced','Élite|Elite'].forEach(function(l){l=l.split('|');R.push(p[0]+g[0]+' '+l[0]+' #×|'+p[1]+g[1]+' '+l[1]+' #×')})})});
+  var Z=['cadera o ingle|hip or groin','codo|elbow','cuello|neck','hombro|shoulder','muñeca|wrist','rodilla|knee','tobillo o Aquiles|ankle or Achilles','zona lumbar|lower back'];
+  Z.forEach(function(z){z=z.split('|');R.push('🩹 Recuperación de '+z[0]+'|🩹 Recovery: '+z[1])});
+  // lo que propone la app para la próxima vez
+  var V=['✅ tope del rango|✅ top of the range','= mantener|= keep','⬆️ sube (pasó del tope)|⬆️ go up (beat the top)','⬆️ sube (le cabía una más)|⬆️ go up (had one more)','⬆️ sube (le cabían dos o más)|⬆️ go up (had two or more)','⬆️ sube (2.ª sesión seguida en el tope)|⬆️ go up (2nd session in a row at the top)','✅ tope con 1 en recámara · consolidar|✅ top with 1 in reserve · consolidate','✅ tope al límite · consolidar|✅ top at the limit · consolidate','⬇️ baja (no llegó al mínimo)|⬇️ go down (missed the minimum)','⬇️ back-off|⬇️ back-off','✅ tope 6+6|✅ top 6+6','⬆️ subida obligada (le cabían más en las dos)|⬆️ must go up (had more in both)','⬆️ sube (le cabía la 7.ª)|⬆️ go up (had a 7th)','✅ 6+6 al límite · consolidar|✅ 6+6 at the limit · consolidate','⚠️ no llegó al fallo (le cabían más)|⚠️ short of failure (had more)','🩹 con dolor: no sube|🩹 with pain: no increase','🪶 en suave|🪶 easy'].map(function(x){return x.split('|')}).sort(function(a,b){return b[0].length-a[0].length});
+  var G=['Pecho|Chest','Espalda|Back','Hombro|Shoulders','Bíceps|Biceps','Tríceps|Triceps','Cuádriceps|Quads','Femoral y glúteo|Hamstrings and glutes','Femoral|Hamstrings','Glúteo|Glutes','Gemelo|Calves','Abdomen|Abs','Otros|Other'].map(function(x){return x.split('|')});
+  var D=['Lun|Mon','Mar|Tue','Mié|Wed','Jue|Thu','Vie|Fri','Sáb|Sat','Dom|Sun'].map(function(x){return x.split('|')}),MS='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+  var U=[['kg de ayuda','kg of assistance'],['ay. kg','kg assisted'],['kg de lastre','kg of added weight'],['por lado','per side'],['peso corporal','bodyweight']];
+  var NM=[{},{}],H=['📊 Mi semana EMAX|📊 My EMAX week','📊 Mi mes EMAX|📊 My EMAX month','Socio Nº |Member no. '].map(function(x){return x.split('|')});
+  G.forEach(function(x){NM[0][x[0]]=x[1];NM[1][x[1]]=x[0]});
+  var PT={'#':'([+\\-−]?\\d+(?:[.,]\\d+)*)','~':['(\\d{1,2}\\/\\d{1,2})','(\\d{1,2} (?:'+MS.join('|')+'))'],'%':'(.+)','&':'(.+)','$':'(.+)','@':'(.+)'},C=[[],[]];
+  function esc(s){return s.replace(/[.*+?^()|[\]\\\/]/g,'\\$&')}
+  R.forEach(function(x){x=x.split('|');[0,1].forEach(function(d){var k=[],a=x[d].split(/([#~%&$@])/).map(function(p){if(p.length===1&&PT[p]){k.push(p);return p==='~'?PT[p][d]:PT[p]}return esc(p)}).join('');C[d].push([new RegExp('^'+a+'$'),k,x[1-d].split(/[#~%&$@]/)])})});
+  function sw(s){return s.replace(/\d+(?:[.,]\d+)+/g,function(n){return n.replace(/[.,]/g,function(c){return c==='.'?',':'.'})})}
+  function fe(s,d){if(d){var m=s.split(' ');return ('0'+m[0]).slice(-2)+'/'+('0'+(MS.indexOf(m[1])+1)).slice(-2)}var p=s.split('/');return +p[0]+' '+MS[p[1]-1]}
+  function uni(s,d){s=sw(s);U.forEach(function(u){s=s.replace(u[d],u[1-d])});return s}
+  // nombre de ejercicio (con o sin «Músculo · » delante y con la zona entre paréntesis detrás)
+  function nom(s,d){var N=NM[d],v=N[s];if(v)return v;var i=s.indexOf(' · ');if(i>0&&N[s.slice(0,i)])return N[s.slice(0,i)]+' · '+nom(s.slice(i+3),d);var m=s.match(/^(.+) (\([^()]*\))$/);return m&&(v=nom(m[1],d))!==m[1]?v+' '+m[2]:s}
+  // lista separada por comas: hay nombres que llevan comas dentro, así que se prueba primero el trozo más largo que exista entero
+  function sab(s,d){var N=NM[d],i=s.indexOf(' · ');return !!(N[s]||i>0&&N[s.slice(0,i)]&&N[s.slice(i+3)])}
+  function lis(s,d){var p=s.split(', '),o=[];for(var i=0;i<p.length;){for(var j=p.length;j>i;j--){var t=p.slice(i,j).join(', ');if(sab(t,d)||j===i+1){o.push(nom(t,d));i=j;break}}}return o.join(', ')}
+  function reg(s,d){for(var i=0;i<C[d].length;i++){var c=C[d][i],m=s.match(c[0]);if(!m)continue;var o=c[2][0];c[1].forEach(function(k,j){var v=m[j+1];o+=(k==='#'?sw(v):k==='~'?fe(v,d):k==='%'?lis(v,d):k==='&'?nom(v,d):k==='$'?uni(v,d):v)+c[2][j+1]});return o}return null}
+  // un trozo entre « · »: frase conocida, ejercicio, «ejercicio 60 kg» o una carga
+  function tro(s,d){var v=reg(s,d);if(v!=null)return v;v=nom(s,d);if(v!==s)return v;var m=s.match(/^(.+?) ([+\-−]?\d[\d.,]* (?:kg|lb|ay\.|assist\.).*|peso corporal|bodyweight)$/);if(m&&(v=nom(m[1],d))!==m[1])return v+' '+uni(m[2],d);return /^[+\-−]?\d[\d.,]* ?(?:kg|lb|ay\.|assist\.)|^(?:peso corporal|bodyweight)$/.test(s)?uni(s,d):m&&m[1].length<90?m[1]+' '+uni(m[2],d):s}
+  function seg(s,d){return s.split(' · ').map(function(x){return tro(x,d)}).join(' · ')}
+  var RC=['🏆 Récords esta semana: |🏆 Records this week: ','🏆 Récords del mes: |🏆 Records this month: '].map(function(x){return x.split('|')}),ML=['🩹 Molestia leve: ','🩹 Mild discomfort: '];
+  function lin(l,d){var i,m,v,e=1-d;
+    if(!l)return l;
+    for(i=0;i<2;i++)if((v=l.indexOf(H[i][d]))>=0)return l.slice(0,v)+H[i][e]+l.slice(v+H[i][d].length).replace(' · '+H[2][d],' · '+H[2][e]);
+    if(m=l.match(/^\*(\S+) ([^*]+)\*$/)){for(i=0;i<7;i++)if(D[i][d]===m[1]&&new RegExp('^'+PT['~'][d]+'$').test(m[2]))return '*'+D[i][e]+' '+fe(m[2],d)+'*'}
+    for(i=0;i<2;i++)if(l.indexOf(RC[i][d])===0)return RC[i][e]+seg(l.slice(RC[i][d].length),d);
+    if(l.indexOf(ML[d])===0)return ML[e]+l.slice(ML[d].length).split('; ').map(function(x){return d?x.replace(/, 1 time$/,', 1 vez').replace(/, (\d+) times$/,', $1 veces'):x.replace(/, 1 vez$/,', 1 time').replace(/, (\d+) veces$/,', $1 times')}).join('; ');
+    if(l.indexOf('• ')===0){var k=l.indexOf(' → '),r=k<0?'':l.slice(k+3);
+      for(i=0;i<V.length&&k>0;i++)if(r.indexOf(V[i][d])===0&&/^(?: · |$)/.test(r.slice(V[i][d].length))){var q=r.slice(V[i][d].length);
+        // detrás del veredicto: dolor, negativa y la nota del cliente, que no se toca
+        q=q.replace(d?/^ · pain (\d+\/10)/:/^ · dolor (\d+\/10)/,d?' · dolor $1':' · pain $1');var z=q.match(/^ · (?:dolor|pain) \d+\/10(?: \([^)]*\))?/),y=z?z[0]:'';q=y+q.slice(y.length).replace(d?/^ · eccentric ✗/:/^ · negativa ✗/,d?' · negativa ✗':' · eccentric ✗');
+        return '• '+izq(l.slice(2,k),d)+' → '+V[i][e]+q}
+      if(m=l.match(/^• (.+?): (.+)$/)){var N=NM[d],a=m[1],b=m[2];var p=b.split(' → ');return '• '+nom(a,d)+': '+(p.length===2&&!/^(?:negativa|avg)/.test(b)?uni(p[0],d)+' → '+p[1].split(' · ').map(function(x,n){return n?tro(x,d):uni(x,d)}).join(' · '):seg(b,d))}
+      return l}
+    v=reg(l,d);return v!=null?v:/^(?:Entrené|Trained|⚖️|Constancia|Consistency|Recuperación|Recovery|🎯|💪|🛑|⚠️|🩹|🔥|🫀)/u.test(l)?seg(l,d):l}
+  // «Músculo · Ejercicio · carga · reps · esf.»
+  function izq(s,d){var p=s.split(' · '),o=[],i=0;if(NM[d][p[0]]&&p.length>2){o.push(NM[d][p[0]]);i=1}o.push(nom(p[i],d));for(i++;i<p.length;i++)o.push(tro(p[i],d));return o.join(' · ')}
+  function todo(t,d){return t.split('\n').map(function(l){var s=l.replace(/\s+$/,'');return lin(s,d)+l.slice(s.length)}).join('\n')}
+  return{nombres:function(o){Object.keys(o).forEach(function(k){NM[0][k]=o[k];NM[1][o[k]]=k})},en:function(t){return todo(t,0)},
+    // pasa a español solo los mensajes que vengan en inglés; lo demás del pegado queda igual
+    es:function(t){t=String(t||'');return /My EMAX (?:week|month)/.test(t)?t.split(/(?=📊\s*(?:My EMAX (?:week|month)|Mi (?:semana|mes) EMAX))/).map(function(b){return /^📊\s*My EMAX/.test(b)?todo(b.replace(/^📊\s*/,'📊 '),1):b}).join(''):t}}
+})();
+/*<SEM*/
+(function(){
+  var W=window._RC,M=window.EMAX_SEM,g=document.getElementById('semGo'),K='emaxSemLang';if(!W||!M||!g)return;
+  function en(){try{return !!window.EMAX_EN&&localStorage.getItem(K)==='en'}catch(e){return false}}
+  // el texto se escribe en español (también los números) y se traduce al final
+  function pasa(f,x){var o=window.EMAX_EN,t;if(!o)return f();try{window.EMAX_EN=false;t=f()}finally{window.EMAX_EN=o}if(x)t=x(t);try{return en()?M.en(t):t}catch(e){return t}}
+  var s0=W.semText,m0=window.monthText;W.semText=function(){return pasa(function(){return s0()})};
+  if(m0)window.monthText=function(){return pasa(function(){return m0()},function(t){return t.replace(/^• (.*): 0 → 0 kg · /gm,function(a,n){return /dominada|fondos|flexion/i.test(n)&&!/m[aá]quina|asist/i.test(n)?'• '+n+': peso corporal · ':a})})};
+  var b=document.createElement('div');b.id='smL';b.hidden=true;b.setAttribute('data-notr','');b.setAttribute('role','group');b.setAttribute('aria-label','Language of the message to your coach');
+  b.innerHTML='<span>Message in:</span><button type="button" data-l="es">Spanish</button><button type="button" data-l="en">English</button>';
+  var ya=false;function pinta(){var v=!!window.EMAX_EN;if(b.hidden===v)b.hidden=!v;if(!v)return;[].forEach.call(b.querySelectorAll('button'),function(x){var p=String((x.dataset.l==='en')===en());if(x.getAttribute('aria-pressed')!==p)x.setAttribute('aria-pressed',p)});
+    if(!ya){ya=true;fetch('sem-en.json').then(function(r){return r.json()}).then(M.nombres).catch(function(){ya=false})}}
+  b.addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;try{localStorage.setItem(K,x.dataset.l)}catch(z){}
+    // lo que ya estuviera preparado iba en el otro idioma: hay que volver a pulsar
+    ['semWa','hcMsg'].forEach(function(i){var a=document.getElementById(i);if(a)a.hidden=true});var m=document.getElementById('semMsg');if(m)m.textContent='';pinta()});
+  g.insertAdjacentElement('beforebegin',b);pinta();setInterval(pinta,900);
 })();
 </script>
 </body></html>

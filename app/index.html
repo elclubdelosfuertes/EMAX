@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20270102164029">
+<meta name="emax-build" content="20270102164734">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20270102164029';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20270102164734';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -7338,7 +7338,7 @@ body[data-v=sala] #instBox{display:none!important}
 .tqG button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
 .tqP{grid-template-columns:1fr 1fr}.tqP button{font-size:14px;font-weight:600}
 .tqW{color:var(--soft);font-weight:400}
-.tqH{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;margin:0!important}
+.tqV{display:none}label:not(.tqN)>.tqQ~.tqV:has(#btPainV,#lPainV){display:block}label:has(.tqF)>.tqQ{color:var(--gold)}label:has(.tqF)>.tqQ::after{content:" 👈 te falta"}html[lang=en] label:has(.tqF)>.tqQ::after{content:" 👈 missing"}.tqH{position:absolute!important;opacity:0;pointer-events:none;width:1px!important;height:1px!important;min-height:0!important;margin:0!important}
 label:has(>.tqH){position:relative}
 /* avisos generales, solo donde tocan: la copia en Cargas e Historial, y la pregunta de la semana en Cargas */
 body:is([data-v=sala],[data-v=reg]) #bkRem,body:not([data-v=calc]) #wkBar:has(#wkOk){display:none!important}
@@ -7404,9 +7404,10 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
       if(c)[['ckSleep',c.sleep],['ckQ',c.q],['ckE',c.en],['ckS',c.st],['ckA',c.so],['ckW',c.w==null?'':c.w],['ckD',c.diet||''],['ckC',c.cardio||'']].forEach(function(x){if(x[1]!==undefined)fire($(x[0]),x[1])});else fire(s,'')}
     // la fecha también la cambia la propia app (al pasar de día o al llevarte aquí)
     d.addEventListener('change',dial);b.addEventListener('pointerdown',dial);setInterval(dial,400)}
+  var D=[];
   // ---- dolor: nada viene marcado; la barra solo sale si algo molesta ----
-  function pain(id){var r=$(id),v=$(id+'V');if(!r||!v)return;var l=r.closest('label'),g=document.createElement('div'),yes=false;g.className='tqG tqP';g.setAttribute('data-notr','');g.innerHTML='<button type="button"></button><button type="button"></button>';l.insertBefore(g,r);
-    function draw(){var ok=r.dataset.ok==='1'||+r.value>0,o=ok&&(yes||+r.value>0);if(!ok)txt(v,'–');txt(g.children[0],L('👍 Nada','👍 None'));txt(g.children[1],L('Sí, algo me molesta','Yes, something hurts'));g.children[0].setAttribute('aria-pressed',ok&&!o);g.children[1].setAttribute('aria-pressed',o);l.classList.toggle('tqN',!o);if(ok)g.classList.remove('tqF')}
+  function pain(id){var r=$(id),v=$(id+'V');if(!r||!v)return;var l=r.closest('label'),g=document.createElement('div'),yes=false;g.className='tqG tqP';g.setAttribute('data-notr','');g.innerHTML='<button type="button"></button><button type="button"></button>';l.insertBefore(g,r);preg(l,function(){return L('¿Te duele algo?','Does anything hurt?')});
+    function draw(){var ok=r.dataset.ok==='1'||+r.value>0,o=ok&&(yes||+r.value>0);if(!ok)txt(v,'–');txt(g.children[0],L('👍 No, nada','👍 No, nothing'));txt(g.children[1],L('Sí, algo me molesta','Yes, something hurts'));g.children[0].setAttribute('aria-pressed',ok&&!o);g.children[1].setAttribute('aria-pressed',o);l.classList.toggle('tqN',!o);if(ok)g.classList.remove('tqF')}
     g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();yes=b===g.children[1];r.dataset.ok='1';if(yes?+r.value===0:true)fire(r,yes?3:0);draw()});
     r.addEventListener('input',draw);r._no=function(){yes=false;delete r.dataset.ok;draw()};new MutationObserver(draw).observe(v,{childList:true,characterData:true,subtree:true});draw();D.push(draw)}
   window.EMAX_dolNo=function(id){var r=$(id);if(r&&r._no)r._no()};
@@ -7414,12 +7415,12 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
   window.EMAX_dolSin=function(id){var r=$(id);if(!r||!r._no||r.dataset.ok==='1'||+r.value>0)return false;var g=r.closest('label').querySelector('.tqG');g.classList.add('tqF');g.scrollIntoView({block:'center',behavior:'smooth'});return true};
   // ---- Registrar: al guardar dice de una vez todo lo que falta por contestar, y te lleva a lo primero ----
   (function(){var b=$('btSave'),C=$('btCom'),m=$('btMsg');if(!b||!C||!m)return;
-    var P=[['btNeg','la negativa','the eccentric'],['btTec','la técnica','technique'],['btTest','el test del día',"the day's test"]];
+    var P=[['btNeg','si bajaste despacio','if you lowered slowly'],['btTec','si te salió bien','if your form was good'],['btTest','cómo fue la última aproximación','how the last warm-up set was']];
     b.addEventListener('click',function(e){if(window._batch)return;var f=$('btDate').value||_CM.today(),l=$('btList');
       // sin check-in, sin nada apuntado o con un ejercicio a medias, el aviso es el de siempre
       if(!checks().some(function(c){return c.date===f})||!l.querySelector('.btR.ok:not(.sv)')||[].some.call(l.querySelectorAll('.btR[data-n]:not(.ok) input[data-k^="r"]'),function(i){return i.value!==''}))return;
       var F=[],at=null;P.forEach(function(q){var s=$(q[0]);if(!s||s.value)return;var g=s.closest('label');if(g.style.display==='none')return;F.push(L(q[1],q[2]));g=g.querySelector('.tqG')||g;g.classList.add('tqF');at=at||g});
-      if(EMAX_dolSin('btPain')){F.push(L('el dolor','pain'));at=at||$('btPain').closest('label')}
+      if(EMAX_dolSin('btPain')){F.push(L('si te duele algo','if anything hurts'));at=at||$('btPain').closest('label')}
       if(!F.length)return;e.stopImmediatePropagation();e.preventDefault();m.textContent=L('Te falta contestar: ','Still to answer: ')+lista(F)+'.';at.scrollIntoView({block:'center',behavior:'smooth'})},true);
     ['input','change'].forEach(function(t){C.addEventListener(t,function(e){var g=e.target.closest('label');g=g&&g.querySelector('.tqG');if(g)g.classList.remove('tqF');if(/^Te falta contestar|^Still to answer/.test(m.textContent))m.textContent=''})})})();
   // ---- horas de sueño: un toque, o escribirlas si no son justas ----
@@ -7577,14 +7578,21 @@ body[data-v=reg]:not(:has(#ckCard.plg)) #ckNag{display:none!important}
     b[0].onclick=function(){var v=pn(I.value);if(!v){o.querySelector('.hint').textContent=L('Escribe tu peso en kilos, por ejemplo 75.','Enter your weight in kilos, for example 75.');I.focus();return}try{localStorage.setItem('emaxPesoRef',JSON.stringify(v))}catch(x){}ya()};
     b[1].onclick=function(){pNo=_CM.today();ya()};o.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){I.focus({preventScroll:true})},350)}catch(x){}},true);
   // ---- negativa, técnica y test del día: un toque en vez de abrir la lista ----
-  function opt(id){var s=$(id);if(!s)return;var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
-    function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(function(o){return tr(o.textContent)}).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=id==='ckD'?'1fr 1.25fr 1fr':O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(tr(o.textContent))+'</button>'}).join('')}
+  // las mismas respuestas de siempre, preguntadas con palabras de la calle (lo que se guarda no cambia)
+  var BA=!$('btTest'),LL={btNeg:[['¿Bajaste despacio en todas?','Did you lower slowly every time?'],BA?'3\u00a0s':'3–5\u00a0s',{si:['Sí','Yes'],no:['No, se me escapó','No, it got away']}],
+    btTec:[['¿Te salió bien el movimiento?','Was your form good?'],'',{si:['Sí, en todas','Yes, on all'],no:['Me costó en alguna','I struggled on some']}],
+    btTest:[['¿Cómo fue la última aproximación?','How was the last warm-up set?'],'',{subi:['🪶 Fácil: subí el peso','🪶 Easy: I went up'],mantuve:['👍 Normal: mismo peso','👍 Normal: same weight'],quede:['🧱 Pesada: me quedé ahí','🧱 Heavy: I stayed there']}]};
+  LL.lNeg=LL.btNeg;LL.lTest=BA?LL.btTec:LL.btTest;
+  function preg(l,f){var n=[].filter.call(l.childNodes,function(x){return x.nodeType===3&&x.data.trim()})[0]||l.querySelector('span'),h=document.createElement('span'),q=document.createElement('span');if(!n)return;
+    h.className='tqV';l.insertBefore(h,n);h.appendChild(n);q.className='tqQ';q.setAttribute('data-notr','');l.insertBefore(q,h);function d(){txt(q,f())}d();D.push(d)}
+  function opt(id){var s=$(id);if(!s)return;var Y=LL[id],W=function(o){return Y&&Y[2][o.value]?L(Y[2][o.value][0],Y[2][o.value][1]):tr(o.textContent)};if(Y)preg(s.closest('label'),function(){return L(Y[0][0],Y[0][1])+(Y[1]?' ('+Y[1]+')':'')});var g=document.createElement('div'),k='';g.className='tqG tqO';g.setAttribute('data-notr','');g.setAttribute('role','group');s.insertAdjacentElement('afterend',g);s.classList.add('tqH');s.tabIndex=-1;
+    function draw(){var O=[].slice.call(s.options).filter(function(o){return o.value}),q=O.map(W).join('|');if(q!==k){k=q;g.style.gridTemplateColumns=id==='ckD'?'1fr 1.25fr 1fr':O.length>2?'1fr 1fr 1.25fr':'1fr 1.4fr';g.innerHTML=O.map(function(o){return '<button type="button" data-v="'+o.value+'">'+esc(W(o))+'</button>'}).join('')}
       [].forEach.call(g.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===s.value)})}
     g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.preventDefault();s.value=id==='ckD'&&s.value===b.dataset.v?'':b.dataset.v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));draw()});
     s.addEventListener('change',draw);setInterval(function(){if(document.body.dataset.v==='reg')draw()},500);draw();D.push(draw)}
   // ---- check-in guardado con el entreno ya hecho: baja solo a guardarlo ----
   $('ckSave').addEventListener('click',function(){var n0=0;try{n0=checks().some(function(c){return c.date===_CM.today()})}catch(e){}if(n0)return;setTimeout(function(){try{var b=$('btSave'),c=$('btCard');if(document.body.dataset.v!=='reg'||!b||!c||!/\d/.test(b.textContent)||!checks().some(function(x){return x.date===_CM.today()}))return;window.scrollTo({top:c.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})}catch(e){}},1100)},true);
-  var D=[];['btNeg','btTec','btTest','lNeg','lTest','ckD'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);completo();['btPain','lPain'].forEach(pain);sleep();reps();
+  ['btNeg','btTec','btTest','lNeg','lTest','ckD'].forEach(opt);['ckQ','ckE','ckS','ckA'].forEach(five);completo();['btPain','lPain'].forEach(pain);sleep();reps();
   function all(){D.forEach(function(f){f()})}setTimeout(all,1200);new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>

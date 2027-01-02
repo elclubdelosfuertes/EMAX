@@ -168,4 +168,47 @@ body.avOn #instBox{display:none!important}#finE{min-height:60px;font-size:18px}#
       setTimeout(function(){var b=$('mGo').getBoundingClientRect();if(_SALA().mRun&&b.height&&b.top<0&&b.top>-160)scrollBy({top:b.top-8,behavior:'smooth'})},750)}setTimeout(pinta,30)}},true);setInterval(pinta,300);pinta();
 })();
 </script>
+<style>
+/* «Historial» de un vistazo: lo plegado va de dos en dos; lo que se abre ocupa todo el ancho. La franja de botones de arriba ya está en «Cargas» */
+body:is([data-v=hist],[data-v=reg]):not(.sinRut):has(#mfC) #hcRow{display:none!important}
+body[data-v=hist] .hiG{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense;align-items:stretch}
+body[data-v=hist] .hiG>*{grid-column:1/-1;min-width:0}
+body[data-v=hist] .hiG>.hiK:not(.hiO){grid-column:auto;margin:0!important;padding:12px 10px!important;text-align:center;align-content:center;min-height:100px}
+body[data-v=hist] .hiG>.hiK:not(.hiO)>h2{font-size:19px;justify-content:center;line-height:1.15}body[data-v=hist] .hiG>.hiK:not(.hiO)>.hiS{font-size:13px}
+body[data-v=hist] .hiG>.hiK:not(.hiO)>.hiT{font-size:0}body[data-v=hist] .hiG>.hiK:not(.hiO)>h2{display:block}#pgCard.hiK:not(.hiO)>h2::before{content:'📈 '}#recCard.hiK:not(.hiO)>h2::before{content:'🏆 '}#bkCard.hiK:not(.hiO)>h2::before{content:'💾 '}
+</style>
+<script>
+(function(){function f(){['pgCard','recCard','fzCard','mgCard','achCard','fotoCard','bkCard','hqCard'].forEach(function(i){var c=document.getElementById(i);if(c&&!c.classList.contains('hiK')){c.classList.add('hiK');c.parentElement.classList.add('hiG')}})}
+  f();setInterval(f,1500);new MutationObserver(f).observe(document.body,{attributes:true,attributeFilter:['data-v']})})();
+</script>
+<style>
+/* «Registrar» sin nada apuntado hoy: el formulario del entreno espera plegado, se rellena solo al entrenar */
+#btPl{display:none;gap:10px}#btCard.pl{border:1px solid var(--line)!important}#btCard.pl>:not(h2,#btPl){display:none!important}#btCard.pl>#btPl{display:grid}#btCard.pl>h2 :is(button,.cpgB){display:none!important}
+#btPl p{margin:0;font-size:15px;line-height:1.4;color:var(--soft,#a39d90)}#btPl button{min-height:50px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 16px/1.3 Inter,system-ui,sans-serif;cursor:pointer;padding:8px 12px}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},B=$('btCard'),L=function(a,b){return window.EMAX_EN?b:a};if(!B||$('btPl')||!window.BT_doneSet||!window._CM)return;
+  var ab=false,P=document.createElement('div');P.id='btPl';P.setAttribute('data-notr','');P.innerHTML='<p></p><button type="button"></button>';var h=B.querySelector(':scope>h2');if(!h)return;h.insertAdjacentElement('afterend',P);
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  // plegado solo si no hay nada que perder de vista: ni ejercicios hechos, ni números escritos, ni otro día a medias
+  function vacio(){if(BT_doneSet().size)return false;var d=$('btDate');if(d&&d.value&&d.value!==_CM.today())return false;var a=$('cgAy');if(a&&!a.hidden)return false;
+    return ![].some.call(document.querySelectorAll('#btList [data-k]'),function(e){return e.dataset.k!=='load'&&/^(r\d|rir\d?)$/.test(e.dataset.k)&&e.value!==''})}
+  function f(){var on=false;try{on=!ab&&!!(window.rutGet&&rutGet())&&vacio()}catch(e){}B.classList.toggle('pl',on);if(on){put(P.firstChild,L('Si entrenas con la app, esto se rellena solo. No tienes que hacer nada ahora.','If you train with the app, this fills itself in. Nothing to do here now.'));put(P.lastChild,L('✍️ Apuntarlo a mano','✍️ Enter it by hand'))}}
+  function abre(){if(!ab){ab=true;f()}}
+  P.lastChild.onclick=abre;
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&B.contains(e)&&!P.contains(e))abre();if(a0)a0(e)};
+  var v=document.body.dataset.v;new MutationObserver(function(){if(document.body.dataset.v!==v){v=document.body.dataset.v;if(v!=='reg')ab=false;f()}}).observe(document.body,{attributes:true,attributeFilter:['data-v']});
+  new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});setInterval(function(){if(document.body.dataset.v==='reg')f()},600);f();
+})();
+</script>
+<style>
+/* tras el check-in, el consejo principal; los demás, a un toque */
+#ckAdv.co:not(.ab)>div~div{display:none}#ckAdvM{display:block;width:100%;min-height:44px;margin:4px 0 -8px;border:0;background:none;color:var(--gold);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+</style>
+<script>
+(function(){'use strict';var L=function(a,b){return window.EMAX_EN?b:a};function f(){var a=document.getElementById('ckAdv');if(!a)return;var n=a.querySelectorAll(':scope>div').length-1,m=document.getElementById('ckAdvM');a.classList.toggle('co',n>0);if(n<1){if(m)m.remove();return}
+    if(!m||m.parentElement!==a){m=document.createElement('button');m.type='button';m.id='ckAdvM';m.setAttribute('data-notr','');m.onclick=function(){a.classList.toggle('ab');f()};a.appendChild(m);a.classList.remove('ab')}
+    var o=a.classList.contains('ab'),x=o?L('Ver menos ▴','Show less ▴'):L(n===1?'Ver otro consejo ▾':'Ver '+n+' consejos más ▾',n===1?'See one more tip ▾':'See '+n+' more tips ▾');if(m.textContent!==x)m.textContent=x;m.setAttribute('aria-expanded',o)}
+  setInterval(function(){if(document.body.dataset.v==='reg')f()},300);var c=document.getElementById('ckCard');if(c)new MutationObserver(f).observe(c,{childList:true,subtree:true})})();
+</script>
 <!-- fin de Modo fácil -->

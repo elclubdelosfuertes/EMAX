@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20270102184434">
+<meta name="emax-build" content="20270102185338">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20270102184434';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20270102185338';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -9089,6 +9089,41 @@ body[data-v=hist] .hiG>.hiK:not(.hiO)>.hiT{font-size:0}body[data-v=hist] .hiG>.h
   // un enlace de «Dudas» a un campo concreto lo enseña
   var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&C.contains(e)&&e!==C&&C.classList.contains('p1')&&!C.classList.contains('plg')&&!e.getClientRects().length){var i=[[fila,T],[lab[0]],[lab[1]],[lab[2]],[lab[3]],extra].findIndex(function(x){return x.some(function(y){return y.contains(e)})});if(i<0||i>falta())todo=true;else n=i;pinta()}if(a0)a0(e)};
   setInterval(function(){if(document.body.dataset.v==='reg')pinta()},500);pinta();
+})();
+</script>
+<style>
+/* guardar el entreno de una en una: lo mismo que el check-in, con las preguntas del final */
+#guP{display:none}.g1>#guP{display:grid;gap:10px}#guP i{display:flex;gap:6px}#guP i b{flex:1;height:5px;border-radius:3px;background:var(--line)}#guP i b.y{background:var(--gold)}#guP p{margin:0;font-size:15px;line-height:1.4;color:var(--soft,#a39d90)}#guP strong{font-size:22px;line-height:1.25;color:var(--ink)}#guP.f p{order:1}
+#guN{display:none;justify-content:space-between;gap:8px;grid-column:1/-1}#btCard.td>#guN{display:flex}#guN button{min-height:48px;padding:4px 8px;border:0;background:none;color:var(--soft,#a39d90);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}#guN #guNx{color:var(--gold)}#guN #guTo{margin-left:auto}#guN button[hidden]{display:none}
+#btCard.g1 #btSave.guO~.hq,#btCard.g1 .guO{display:none!important}#btCom.g1>b:first-of-type{display:none}#btCom.g1 .row2{grid-template-columns:1fr!important}#btCom.g1 label.guQ :is(.tqQ,.hq){display:none!important}#btCom.g1 label.guQ>.tqG{grid-template-columns:1fr!important;gap:8px!important}#btCom.g1 label.guQ>.tqG button{min-height:60px;font-size:18px}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},B=$('btCard'),C=$('btCom'),L=function(a,b){return window.EMAX_EN?b:a},G=$('btSave'),Z=$('btZoneL'),Y=$('btDolE');if(!B||!C||!G||!$('btPain')||$('guP'))return;
+  var K='emaxGuTodo',n=0,todo=false,vez=0,on=false;try{todo=localStorage.getItem(K)==='1'}catch(e){}
+  var T=[['btNeg','¿Bajaste despacio en todas?','Did you lower slowly on all of them?'],['btTest','¿Cómo fue la última aproximación?','How was the last warm-up set?'],['btTec','¿Te salió bien el movimiento?','Was your form good?'],['btPain','¿Te duele algo?','Does anything hurt?']].filter(function(t){return $(t[0])}).map(function(t){return {e:$(t[0]),l:$(t[0]).closest('label'),es:t[1],en:t[2]}});
+  T.forEach(function(t){t.l.classList.add('guQ')});var nota=$('btNotes').closest('label');
+  var P=document.createElement('div');P.id='guP';P.setAttribute('data-notr','');P.innerHTML='<i></i><p></p><strong></strong>';C.insertBefore(P,C.firstChild);
+  var N=document.createElement('div');N.id='guN';N.setAttribute('data-notr','');N.innerHTML='<button type="button" id="guAt"></button><button type="button" id="guTo"></button><button type="button" id="guNx"></button>';$('btMsg').insertAdjacentElement('afterend',N);
+  function Q(){return T.filter(function(t){return t.l.style.display!=='none'})}
+  function hecho(t){return t.e.id==='btPain'?(t.e.dataset.ok==='1'||+t.e.value>0)&&!sinEj():!!t.e.value}
+  function sinEj(){return +$('btPain').value>0&&!!window.EMAX_dolFalta&&!!EMAX_dolFalta()}
+  function falta(q){for(var k=0;k<q.length;k++)if(!hecho(q[k]))return k;return q.length}
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function ve(e,si){if(e)e.classList.toggle('guO',!si)}
+  // solo con el entreno entero apuntado (formulario plegado): si falta algún ejercicio, sale todo como siempre
+  function pinta(){var q=Q(),f=falta(q),si=!todo&&B.classList.contains('td');if(si&&!on)n=f;on=si;if(n>f)n=f;var fin=n===q.length,t=q[n],I=P.firstChild;C.classList.toggle('g1',si);B.classList.toggle('g1',si);
+    if(I.children.length!==q.length)I.innerHTML=q.map(function(){return '<b></b>'}).join('');[].forEach.call(I.children,function(b,k){b.classList.toggle('y',k<n)});P.classList.toggle('f',fin);
+    put(P.children[1],fin?L('¿Algo que contar a tu entrenador? Escríbelo, o déjalo vacío.','Anything to tell your coach? Write it, or leave it empty.'):L('Pregunta '+(n+1)+' de '+q.length,'Question '+(n+1)+' of '+q.length));put(P.children[2],fin?L('¡Ya está! Solo falta guardar','All done! Just save it'):(t.l.querySelector('.tqQ')||{}).textContent||L(t.es,t.en));
+    T.forEach(function(x){ve(x.l,!si||x===t)});var d=!si||(!!t&&t.e.id==='btPain');ve(Z,d);ve(Y,d);[nota,G].forEach(function(e){ve(e,!si||fin)});
+    put($('guAt'),L('◀ Atrás','◀ Back'));$('guAt').hidden=!si||n===0;put($('guNx'),L('Siguiente ▶','Next ▶'));$('guNx').hidden=!si||fin||!(hecho(t)||t.e.id==='btPain'&&sinEj());put($('guTo'),todo?L('Una a una','One at a time'):L('Ver todas','See all'))}
+  function arriba(){var y=B.getBoundingClientRect().top;if(y<0)scrollBy(0,y-8)}
+  C.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.guQ>.tqG button');if(!b||!on)return;clearTimeout(vez);vez=setTimeout(function(){var t=Q()[n];if(!t||!t.l.contains(b))return;
+    // «Sí, algo me molesta» abre dónde y en qué ejercicio: ahí se pasa con «Siguiente»
+    if(hecho(t)&&!(t.e.id==='btPain'&&+t.e.value>0))n++;pinta();arriba()},240)});
+  $('guAt').onclick=function(){if(n>0)n--;pinta()};$('guNx').onclick=function(){var t=Q()[n];if(t&&t.e.id==='btPain'&&sinEj()){$('btMsg').textContent=L('Dime en qué ejercicio te molesta.','Tell me which exercise hurts.');Y.scrollIntoView({behavior:'smooth',block:'center'});return}$('btMsg').textContent='';if(t&&hecho(t))n++;pinta();arriba()};
+  $('guTo').onclick=function(){todo=!todo;try{if(todo)localStorage.setItem(K,'1');else localStorage.removeItem(K)}catch(e){}pinta();arriba()};
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&on){var c=e.closest('.guO');if(c&&B.contains(c)){var i=Q().findIndex(function(t){return t.l===c});if(i<0||i>falta(Q()))todo=true;else n=i;pinta()}}if(a0)a0(e)};
+  new MutationObserver(pinta).observe(B,{attributes:true,attributeFilter:['class']});setInterval(function(){if(document.body.dataset.v==='reg')pinta()},400);pinta();
 })();
 </script>
 <!-- fin de Modo fácil -->

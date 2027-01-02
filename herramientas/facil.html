@@ -170,7 +170,7 @@ body.avOn #instBox{display:none!important}#finE{min-height:60px;font-size:18px}#
 </script>
 <style>
 /* «Historial» de un vistazo: lo plegado va de dos en dos; lo que se abre ocupa todo el ancho. La franja de botones de arriba ya está en «Cargas» */
-body:is([data-v=hist],[data-v=reg]):not(.sinRut):has(#mfC) #hcRow{display:none!important}
+body:is([data-v=hist],[data-v=reg],[data-v=sala]):not(.sinRut):has(#mfC) #hcRow{display:none!important}
 body[data-v=hist] .hiG{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense;align-items:stretch}
 body[data-v=hist] .hiG>*{grid-column:1/-1;min-width:0}
 body[data-v=hist] .hiG>.hiK:not(.hiO){grid-column:auto;margin:0!important;padding:12px 10px!important;text-align:center;align-content:center;min-height:100px}
@@ -210,5 +210,23 @@ body[data-v=hist] .hiG>.hiK:not(.hiO)>.hiT{font-size:0}body[data-v=hist] .hiG>.h
     if(!m||m.parentElement!==a){m=document.createElement('button');m.type='button';m.id='ckAdvM';m.setAttribute('data-notr','');m.onclick=function(){a.classList.toggle('ab');f()};a.appendChild(m);a.classList.remove('ab')}
     var o=a.classList.contains('ab'),x=o?L('Ver menos ▴','Show less ▴'):L(n===1?'Ver otro consejo ▾':'Ver '+n+' consejos más ▾',n===1?'See one more tip ▾':'See '+n+' more tips ▾');if(m.textContent!==x)m.textContent=x;m.setAttribute('aria-expanded',o)}
   setInterval(function(){if(document.body.dataset.v==='reg')f()},300);var c=document.getElementById('ckCard');if(c)new MutationObserver(f).observe(c,{childList:true,subtree:true})})();
+</script>
+<style>
+/* «En sala»: a la vista, la serie; los cajones, la música y el gimnasio, en «Más opciones» */
+.saM{display:block;width:100%;min-height:48px;margin:4px 0 6px;border:0;background:none;color:var(--soft,#a39d90);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.saM::after{content:' ▾';color:var(--gold)}.saM[aria-expanded=true]::after{content:' ▴'}
+#metBox>.saM{order:6}#restBox>.saM{order:4}
+#sala.saC :is(#fo_peso,#fo_col,#fo_uni,#slMore,#fo_dcu,#fo_dcr,#apHelpS),#sala.saC>:is(#musCard:not(.saV),#gymQ){display:none!important}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},S=$('sala'),L=function(a,b){return window.EMAX_EN?b:a};if(!S||!$('metBox')||!$('restBox')||document.querySelector('.saM'))return;
+  var ab=false,CJ=['fo_peso','fo_col','fo_uni','slMore','fo_dcu','fo_dcr'],B=['metBox','restBox'].map(function(i){var b=document.createElement('button');b.type='button';b.className='saM';b.setAttribute('data-notr','');b.onclick=function(){var y=b.getBoundingClientRect().top;ab=!ab;if(!ab)cierra();pinta();scrollBy(0,b.getBoundingClientRect().top-y)};$(i).appendChild(b);return b});
+  function abiertos(){return CJ.map($).filter(function(e){return e&&e.getAttribute('aria-expanded')==='true'})}
+  function cierra(){abiertos().forEach(function(e){e.click()})}
+  function pinta(){if(!ab&&abiertos().length)ab=true;S.classList.toggle('saC',!ab);var m=$('musPl'),c=$('musCard');if(c&&m)c.classList.toggle('saV',c.open&&!!m.querySelector('iframe'));
+    B.forEach(function(b){var x=ab?L('Menos opciones','Fewer options'):L('Más opciones','More options');if(b.textContent!==x)b.textContent=x;b.setAttribute('aria-expanded',ab)})}
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&S.contains(e)&&!(e.closest&&e.closest('.saM'))){ab=true;pinta()}if(a0)a0(e)};
+  var v=document.body.dataset.v;new MutationObserver(function(){if(document.body.dataset.v!==v){if(v==='sala'&&ab){cierra();ab=false}v=document.body.dataset.v;pinta()}}).observe(document.body,{attributes:true,attributeFilter:['data-v']});
+  setInterval(function(){if(document.body.dataset.v==='sala')pinta()},500);pinta();
+})();
 </script>
 <!-- fin de Modo fácil -->

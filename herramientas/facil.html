@@ -61,12 +61,12 @@ body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(
     var ws=$('remind')&&!$('remind').hidden&&e.a!=='semana';W.hidden=!ws;put(W,L('📤 Mandar mi semana','📤 Send my week'));
     var R=rutGet().days,i=sesDayIdx(),vd=e.dia&&R.length>1;if(!vd)dias=false;O.hidden=!vd;put(O,L('🔄 Hoy hago otro día','🔄 I\'m doing another day today')+(dias?' ▴':' ▾'));O.setAttribute('aria-expanded',dias);D.hidden=!dias;
     if(dias){var k=i+'|'+!!window.EMAX_EN+R.map(function(d){return d.n}).join();if(D.dataset.k!==k){D.dataset.k=k;D.textContent='';R.forEach(function(d,j){var b=document.createElement('button');b.type='button';b.className='mfL'+(j===i?' on':'');b.textContent=(d.rest?'😴 ':'')+tr(d.n);b.onclick=function(){dias=false;cl('#rutDays [data-d="'+j+'"]');try{sesDraw()}catch(e){}pinta()};D.appendChild(b)})}}
-    V.hidden=document.body.classList.contains('vet')||!$('hcVid');put(V,L('🎬 Mira cómo va (5 min)','🎬 See how it works (5 min)'))}
-  B.onclick=function(){if(A[act])A[act]();setTimeout(pinta,80)};X.onclick=function(){if(A[act2])A[act2]();setTimeout(pinta,80)};W.onclick=A.semana;V.onclick=function(){cl('#hcVid')};O.onclick=function(){dias=!dias;pinta()};
+    V.hidden=document.body.classList.contains('vet')||!$('hcVid');put(V,L('🎬 Mira cómo va (1 minuto)','🎬 See how it works (1 minute)'))}
+  B.onclick=function(){if(A[act])A[act]();setTimeout(pinta,80)};X.onclick=function(){if(A[act2])A[act2]();setTimeout(pinta,80)};W.onclick=A.semana;V.onclick=function(){cl($('vgGo')?'#vgGo':'#hcVid')};O.onclick=function(){dias=!dias;pinta()};
   T.onclick=function(){todo=!todo;if(!todo&&siempre){siempre=false;try{localStorage.removeItem(K)}catch(e){}}pinta();scrollTo(0,0)};
   ck.onchange=function(){siempre=ck.checked;try{siempre?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(e){}};
   // quien llega por un enlace («Ver el peso», «Dudas»…) ve la pantalla entera; quien toca «Cargas» en el menú, solo lo que toca
-  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(!todo&&e&&C.parentElement.contains(e)&&!c.contains(e)&&!(e.closest&&e.closest('#rcvCard,#dbTrae'))||e&&e.closest&&e.closest('#ckNag,#remind,#bkRem,#hcRow')){todo=true;pinta()}if(a0)a0(e)};
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(!todo&&e&&C.parentElement.contains(e)&&!c.contains(e)&&!(e.closest&&e.closest('#rcvCard,#dbTrae'))||e&&e.closest&&e.closest('#ckNag,#remind,#bkRem,#hcRow,#wkBar')){todo=true;pinta()}if(a0)a0(e)};
   var ult='',uv=document.body.dataset.v;document.addEventListener('click',function(e){if(e.isTrusted)ult=e.target.closest&&e.target.closest('.nav')?'nav':'otro'},true);
   new MutationObserver(function(){var v=document.body.dataset.v;if(v!==uv){if(v==='calc'){todo=siempre||ult==='otro';dias=false}uv=v}pinta()}).observe(document.body,{attributes:true,attributeFilter:['data-v']});
   new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

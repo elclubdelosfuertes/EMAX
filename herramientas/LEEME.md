@@ -18,7 +18,7 @@ Cuando se añadan ejercicios con foto nueva:
 3. Cópialos a `app/` y `base/` con la misma ruta.
 
 ## Vídeos guía (se regraban cada lunes)
-`python3 herramientas/videos.py . guias` graba `guias/app.mp4` y `guias/base.mp4` con la web real (rutinas de demo en `herramientas/demo/`). Hazlo después de `build.py` y súbelo en el mismo commit. Las apps los abren desde Historial → ❓ Ayuda → «▶ Ver el vídeo guía». Si cambian los botones, revisa los selectores de `steps_for()`.
+`python3 herramientas/videos.py . guias` graba `guias/app.mp4` y `guias/base.mp4` con la web real (rutinas de demo en `herramientas/demo/`). Hazlo después de `build.py` y súbelo en el mismo commit. Es el vídeo de un minuto, con letra grande. Las apps lo abren con «🎬 Mira cómo va (1 minuto)», en el modo fácil, y desde Historial → ❓ Ayuda. Los pasos están en `steps_mini()`, dentro de `dia.py`. Necesita Playwright, Pillow y ffmpeg.
 
 ## Vídeo «Un día entero» (`tutorial.mp4` y `tutorial_en.mp4`, en `app/` y en `base/`)
 `python3 herramientas/dia.py . CARPETA` graba los cuatro (dos apps, español e inglés) con la web real y datos inventados y los deja en `CARPETA/app/` y `CARPETA/base/`. Para grabar uno solo añade la app y el idioma: `... CARPETA app en`. Tarda unos 2 minutos cada uno. Míralos y cópialos encima de los del repo.

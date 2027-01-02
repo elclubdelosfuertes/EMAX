@@ -16,6 +16,7 @@ body.mf[data-v=calc] .grid{grid-template-columns:minmax(0,1fr);max-width:560px;m
 #mfC #mfT{border:0;color:var(--soft);font-weight:700}#mfC label{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14.5px;min-height:44px}#mfC label input{width:22px;height:22px;min-height:0;margin:0;flex:none}
 body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(.mf) #mfC>:not(#mfT,label){display:none!important}
 /* que el aviso de instalar no tape «Ver todo» */body.mf:has(#instBox) #mfC{margin-bottom:190px}
+/* mientras trae sus datos de Base, el aviso de instalar no tapa el botón */body:has(#dbP1:not([hidden])) #instBox{display:none!important}
 /* ejercicio terminado: solo queda «Hecho · Siguiente»; con «Atrás» vuelve todo */body.exFin #metBox>:is(#mGoRow,#brRow,#pzGo,#camArm){display:none!important}
 #mfR{border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:4px;line-height:1.4;font-size:16px}#mfR[hidden],body:not([data-v=reg]) #mfR{display:none}#mfR button{min-height:56px;border:0;border-radius:12px;background:var(--gold);color:#121212;font:700 18px/1.25 Inter,system-ui,sans-serif;cursor:pointer;margin:4px 0 0}#mfR button[hidden]{display:none}#ckCard #mfR{margin:12px 0 0}#mfR.med{border:1px solid var(--line)}#mfR.med button{background:transparent;color:var(--ink);border:1px solid var(--gold)}
 @media print{#mfC,#mfR{display:none}}

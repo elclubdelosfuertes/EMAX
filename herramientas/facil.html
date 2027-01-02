@@ -127,4 +127,29 @@ body.avOn #instBox{display:none!important}#finE{min-height:60px;font-size:18px}#
   }catch(x){}return r}},50);
 })();
 </script>
+<style>
+/* la serie de un vistazo: peso y repeticiones en grande; lo demás, debajo */
+#mSer.sv #mSerH,#mSer.sv #mSerH+br{display:none}#mSerE{display:none}#mSer.sv #mSerE{display:grid;gap:4px;margin-top:4px}
+#mSerE .d{display:flex;justify-content:center;align-items:flex-start;gap:22px}#mSerE .d span{display:grid;justify-items:center;font-size:13.5px;line-height:1.2;color:var(--soft,#a39d90)}
+#mSerE .d b{font:400 32px/1.1 Anton,Impact,sans-serif;color:var(--ink);letter-spacing:.3px;white-space:nowrap}#mSerE .d b.l{font:700 19px/1.3 Inter,system-ui,sans-serif;white-space:normal;letter-spacing:0;min-height:35px;display:grid;align-items:center}
+#mSerE p{margin:0;font-size:15px;line-height:1.35}#mSerE .q{color:var(--gold);font-weight:600}
+#mSer.sv.go #mSerE p{display:none}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},M=$('mSer'),H=$('mSerH');if(!M||!H||$('mSerE')||!window._SALA)return;
+  var L=function(a,b){return window.EMAX_EN?b:a},E=document.createElement('div'),u='';E.id='mSerE';E.setAttribute('data-notr','');H.insertAdjacentElement('afterend',E);
+  var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+  // lee la línea de siempre («60 kg · por lado: 25 + 5 · 5–6 reps · …»); si no la entiende, la deja como está
+  function pinta(){try{var o=_SALA(),s=window._seq||[],n=s[o.ari],p=(H.textContent||'').trim().split(' · '),r=p.findIndex(function(x){return /^[\d–-]+\+? reps?$/.test(x)});M.classList.toggle('go',!!o.mRun);
+    if(!n||r<1){M.classList.remove('sv');return}
+    var k=/^[\d.,]+ (kg|lb)$/.test(p[0])&&r>1,g=k?p[0]:p.slice(0,r).join(' · '),d=k?p.slice(1,r).join(' · '):'',c=p[r].replace(/ reps?$/,''),f=p.slice(r+1).join(' '),m=f.match(/\d+(?:–\d+)?/);
+    d=d.replace(/^por lado: /,'Discos en cada lado: ').replace(/^per side: /i,'Plates on each side: ').replace(/^Pin en /,'Pasador en ').replace(/^Pin (at|on|in) /,'Pin at ');
+    var q=!n.e?L('Es para calentar: aún no es la fuerte','Just warming up: not the hard one yet'):m?L('Para cuando te quepan '+m[0]+' más','Stop when you have '+m[0]+' left'):L('Sigue hasta que no te salga otra bien','Go until you can’t do another good one');if(m&&m[0]==='1')q=L('Para cuando te quepa 1 más','Stop when you have 1 left');
+    var h='<div class="d"><span><b'+(k||/^[\d.,]+ (kg|lb)$/.test(g)?'':' class="l"')+'>'+esc(g)+'</b>'+L('peso','weight')+'</span><span><b>'+esc(c)+'</b>'+(c==='1'?L('repetición','rep'):L('repeticiones','reps'))+'</span></div>'+(d?'<p>'+esc(d)+'</p>':'')+'<p class="q">'+(n.e?'🔥 ':'🙂 ')+q+'</p>';
+    if(h!==u){u=h;E.innerHTML=h}M.classList.add('sv')}catch(e){M.classList.remove('sv')}}
+  new MutationObserver(pinta).observe(H,{childList:true,characterData:true,subtree:true});$('mGo')&&document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#mGo,#sgM')){if(!_SALA().mRun&&e.target.closest('#mGo')){M.classList.add('go');
+      // si al empezar la pantalla ha bajado de más, «Parar» vuelve a quedar a la vista
+      setTimeout(function(){var b=$('mGo').getBoundingClientRect();if(_SALA().mRun&&b.height&&b.top<0&&b.top>-160)scrollBy({top:b.top-8,behavior:'smooth'})},750)}setTimeout(pinta,30)}},true);setInterval(pinta,300);pinta();
+})();
+</script>
 <!-- fin de Modo fácil -->

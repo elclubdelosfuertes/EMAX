@@ -1,7 +1,8 @@
-<!-- Peso fácil: «⚖️ ¿Pesa mal? Cámbialo», en la serie y en el descanso. Se contesta con botones, la app propone un peso que existe en tu equipo y se puede deshacer. Después de la primera efectiva solo se baja. -->
+<!-- Peso fácil: «⚖️ ¿Pesa mal? Cámbialo», en la serie y en el descanso. Se contesta con botones, la app propone un peso que existe en tu equipo y se puede deshacer. Después de la primera efectiva solo se baja.
+     «🧭 No sé qué peso poner»: la primera vez en un ejercicio, lo encuentra contigo prueba a prueba. -->
 <style>
 #metBox>#pzGo{order:1}#pzGo,#pzR{display:block;width:100%;min-height:48px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 15.5px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
-#pzGo[hidden],#pzR[hidden],#pzM[hidden]{display:none!important}#pzR{margin:10px 0}
+#pzN{display:block;width:100%;min-height:52px;margin:10px 0 0;border:1px solid var(--gold);border-radius:12px;background:transparent;color:var(--gold);font:700 16px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}#pzN:not([hidden])~#pqP,#pqP:has(~#pzN:not([hidden])){display:none!important}#pzN[hidden],#pzGo[hidden],#pzR[hidden],#pzM[hidden]{display:none!important}#pzR{margin:10px 0}
 #metBox>#pzM{order:1}#pzM{border:1px solid #5fd38a;border-radius:12px;padding:10px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:center;justify-content:space-between;line-height:1.35}#pzM button{flex:none;min-height:44px}
 #pzD{border:2px solid var(--gold);border-radius:18px;background:var(--card,#161616);color:var(--ink);width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;padding:16px;margin:auto;box-sizing:border-box;text-align:center}
 #pzD::backdrop{background:rgba(0,0,0,.72)}#pzD h3{margin:0 0 6px;font-size:22px;line-height:1.2}#pzD p{margin:0 0 12px;font-size:16px;line-height:1.4}
@@ -75,6 +76,41 @@
     [b,r].forEach(function(y){if(y.textContent!==x)y.textContent=x;if(y.hidden===si)y.hidden=!si});var n=$('rsN');if(n&&r.previousElementSibling!==n)n.insertAdjacentElement('afterend',r);if(!n||n.hidden)r.hidden=true;
     var v=!!und&&Date.now()<cerca&&undN===ex()&&!o.mRun;if(!v)und=null;if(m.hidden===v)m.hidden=!v;
     var p=o.rInt&&n&&!n.hidden&&n.getClientRects().length?r:b;if(v&&m.previousElementSibling!==p)p.insertAdjacentElement('afterend',m)}
-  setInterval(function(){if(document.body.dataset.v==='sala')pinta()},400);
+  // ---- primera vez en un ejercicio: lo encuentra contigo, de ligero a más ----
+  var KN='emaxPzN',Z=null,nb=document.createElement('button'),PQ=$('slEdit');nb.type='button';nb.id='pzN';nb.hidden=true;nb.setAttribute('data-notr','');PQ.insertAdjacentElement('afterend',nb);nb.addEventListener('click',busco);
+  try{Z=JSON.parse(sessionStorage.getItem(KN)||'null')}catch(e){}
+  function zg(){try{Z?sessionStorage.setItem(KN,JSON.stringify(Z)):sessionStorage.removeItem(KN)}catch(e){}}
+  // repeticiones de la prueba y cuántas deben sobrar: las de tu fase en Base; en Dosis Máxima, 5–6 al fallo
+  function meta(){var P=w.ph&&w.ph();if(!P)return{lo:5,hi:6,a:0,b:0};var r=String(P.rir).match(/\d+/g).map(Number);return{lo:P.lo,hi:P.hi,a:r[0],b:r[r.length-1]}}
+  function red(v){var s=v<20?1:2.5;return Math.max(s,Math.round(v/s)*s)}
+  function u(){return w.unit()}
+  function busco(){if(Z&&Z.n===ex()&&Z.w)return Z.ok?hallado():prueba();Z=null;
+    cab(L('Lo encontramos juntos','Let\'s find it together'),L('Pon un peso que muevas fácil. Mejor quedarse corto: ya subiremos. ','Set a weight you can move easily. Better too light: we\'ll go up. ')+($('eq').value==='manc'?L('¿Cuánto pesa una mancuerna?','How much does one dumbbell weigh?'):$('eq').value==='pila'?L('¿Qué número marca la máquina?','What number does the machine show?'):L('¿Cuánto es todo junto, con la barra y los discos?','How much is it all together, bar and plates?')));
+    var i=document.createElement('input'),e=document.createElement('p');i.id='pzI';i.type='text';i.inputMode='decimal';i.autocomplete='off';i.setAttribute('aria-label',L('Peso','Weight'));e.id='pzE';e.hidden=true;e.setAttribute('role','alert');d.append(i,e);
+    function ok(){var n=parseFloat(i.value.replace(',','.'));if(!/^\s*\d+([.,]\d+)?\s*(kg|kilos|lb)?\s*$/i.test(i.value)||!(n>0)||n>500){e.textContent=L('Escribe solo el número.','Type just the number.');e.hidden=false;return}Z={n:ex(),w:n,k:1};zg();prueba()}
+    i.addEventListener('keydown',function(y){if(y.key==='Enter'){y.preventDefault();ok()}});bt('pzOk',L('Ya lo tengo puesto','It\'s set'),ok);bt('pzX',L('Cerrar','Close'),fuera);if(!d.open)d.showModal();setTimeout(function(){i.focus()},50)}
+  function prueba(){var m=meta();
+    cab(L('Prueba ','Try ')+Z.k+': '+f(Z.w)+' '+u(),L('Haz '+m.lo+' repeticiones bajando despacio y para. ¿Cuántas más podías hacer bien?','Do '+m.lo+' reps lowering slowly, then stop. How many more good ones could you do?'));
+    bt('',L('❌ No he llegado a '+m.lo,'❌ I didn\'t reach '+m.lo),function(){dijo(-2)});bt('',L('0️⃣ Ninguna más','0️⃣ None'),function(){dijo(0)});bt('',L('✌️ 1 o 2 más','✌️ 1 or 2 more'),function(){dijo(1.5)});bt('',L('🖐️ De 3 a 5 más','🖐️ 3 to 5 more'),function(){dijo(4)});bt('',L('🪶 Muchas más','🪶 Many more'),function(){dijo(8)});bt('',L('🎈 Casi no lo noto','🎈 I barely feel it'),function(){dijo(15)});
+    bt('pzX',L('🤕 Me duele: parar','🤕 It hurts: stop'),duele);bt('pzX',L('Empezar de cero','Start over'),function(){Z=null;zg();busco()});if(!d.open)d.showModal()}
+  function duele(){Z=null;zg();cab(L('Para este ejercicio','Stop this exercise'),L('No sigas probando. Cámbialo por hoy con «🔁 Cambiar» y díselo a tu entrenador.','Don\'t keep trying. Swap it for today with “🔁 Swap” and tell your coach.'));bt('pzOk',L('Vale','OK'),fuera)}
+  function dijo(r){var m=meta(),T=m.hi+m.b;
+    if(r>=m.a&&r<=m.b+m.hi-m.lo+.5){Z.ok=1;zg();return hallado()}
+    var v=red(Z.w*(1+(m.lo+r)/30)/(1+T/30)),s=Z.w<20?1:2.5,sube=r>m.a;if(sube&&v<Z.w+s)v=Z.w+s;if(!sube&&v>Z.w-s)v=Z.w-s;
+    // entre un peso que sobró y otro que no salió no se da vueltas: vale el que sobró
+    if(sube){Z.a=Z.w;if(Z.b&&v>=Z.b)v=red((Z.w+Z.b)/2);if(Z.b&&(v<=Z.w||v>=Z.b)){Z.ok=1;zg();return hallado()}}
+    else{Z.b=Z.w;if(Z.a){if(v<=Z.a)v=red((Z.w+Z.a)/2);if(v<=Z.a||v>=Z.w){Z.w=Z.a;Z.ok=1;zg();return hallado()}}}
+    if(v<=0){cab(L('Este pesa demasiado','This is too heavy'),L('No hay menos peso que poner. Cambia de ejercicio con «🔁 Cambiar».','There is no lighter weight. Swap the exercise with “🔁 Swap”.'));Z=null;zg();bt('pzOk',L('Vale','OK'),fuera);return}
+    if(Z.k>=5){if(!sube)Z.w=v;Z.ok=1;Z.c=1;zg();return hallado()}
+    otro(v,sube)}
+  function otro(v,sube){cab(sube?L('Vamos a subir','Let\'s go up'):L('Vamos a bajar','Let\'s go down'),L('Descansa 2 minutos y pon esto, o lo más parecido que tengas:','Rest 2 minutes and set this, or the closest you have:'));
+    var V=document.createElement('b'),h=document.createElement('span'),g=document.createElement('div');V.id='pzV';V.setAttribute('aria-live','polite');h.id='pzH';h.textContent=L('Antes: ','Before: ')+f(Z.w)+' '+u();g.className='pzF';d.append(V,h,g);
+    function s(k){var x=v+k*(v<20?1:2.5);if(x>0&&x<=500)v=Math.round(x*100)/100;p()}bt('',L('− Menos peso','− Less weight'),function(){s(-1)},g);bt('',L('+ Más peso','+ More weight'),function(){s(1)},g);function p(){V.textContent=f(v)+' '+u()}p();
+    bt('pzOk',L('Ya lo tengo puesto','It\'s set'),function(){Z.w=v;Z.k++;zg();prueba()});bt('pzX',L('Cerrar y seguir luego','Close and go on later'),function(){Z.w=v;Z.k++;zg();fuera()})}
+  function hallado(){cab(L('🎯 ¡Ya lo tienes!','🎯 You\'ve got it!'),Z.c?L('Por hoy ya has probado bastante. Empieza con este y lo afinamos otro día:','Enough tries for today. Start with this one and we\'ll fine-tune another day:'):L('Este es tu peso para este ejercicio:','This is your weight for this exercise:'));
+    var V=document.createElement('b'),h=document.createElement('span');V.id='pzV';V.textContent=f(Z.w)+' '+u();h.id='pzH';h.textContent=L('Pulsa el botón y queda guardado. Luego descansa 3 minutos y empieza.','Tap the button and it\'s saved. Then rest 3 minutes and start.');d.append(V,h);if(!d.open)d.showModal();
+    bt('pzOk',L('✅ Usar ','✅ Use ')+f(Z.w)+' '+u(),function(){var v=Z.w;Z=null;zg();fuera();pon(v)});bt('pzX',L('Probar otra vez','Try again'),function(){Z=null;zg();busco()})}
+  function nuevo(){var q=$('pqP'),v=false;try{v=!!ex()&&!corp()&&!!q&&!q.hidden&&!PQ.hidden&&!(window.EMAX_suave&&EMAX_suave(ex()))}catch(e){}if(nb.hidden===v)nb.hidden=!v;if(!v)return;var x=Z&&Z.n===ex()?L('🧭 Seguir buscando mi peso','🧭 Keep finding my weight'):L('🧭 No sé qué peso poner: ayúdame','🧭 I don\'t know my weight: help me');if(nb.textContent!==x)nb.textContent=x}
+  setInterval(function(){if(document.body.dataset.v==='sala'){pinta();nuevo()}},400);
 })();
 </script>

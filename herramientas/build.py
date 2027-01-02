@@ -24,7 +24,7 @@ INST=r'''
     if(dp){h+='<span>Instálala como app en tu móvil: icono propio, pantalla completa y funciona sin conexión.</span><button type="button" id="instGo" style="min-height:48px;border:0;border-radius:12px;background:#c9a24a;color:#111;font-weight:700;font-size:16px">Instalar la app</button>'}
     else if(ios&&(iab||iosOther)){h+='<span>Para instalarla, ábrela en <b>Safari</b>: toca ⋯ o el icono de la brújula y elige «Abrir en Safari». Allí podrás añadirla a tu pantalla de inicio.</span>'}
     else if(ios){h+='<span>Instálala como app: pulsa el botón <b>Compartir</b> <span style="display:inline-block;border:1px solid #c9a24a;border-radius:6px;padding:0 6px">⬆︎</span> de Safari y elige <b>«Añadir a pantalla de inicio»</b>. Luego entra siempre desde ese icono.</span>'}
-    else{h+='<span>Instálala como app: menú <b>⋮</b> del navegador → <b>«Instalar app»</b> o <b>«Añadir a pantalla de inicio»</b>.</span>'}
+    else{h+='<span>Instálala como app: menú <b>⋮</b> del navegador → <b>«Instalar app» o «Añadir a pantalla de inicio»</b>.</span>'}
     h+='<button type="button" id="instNo" style="min-height:40px;border:1px solid #3a352c;border-radius:12px;background:transparent;color:#a39d90;font-size:14px">Ahora no</button>';
     b.innerHTML=h;var g=document.getElementById('instGo');if(g)g.onclick=function(){dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==='accepted'){var x=document.getElementById('instBox');if(x)x.remove()}dp=null})};
     document.getElementById('instNo').onclick=close}

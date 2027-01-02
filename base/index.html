@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20270102155753">
+<meta name="emax-build" content="20270102161701">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20270102155753';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20270102161701';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -2570,7 +2570,7 @@ function wSet(x){if(!x)return;const corp=$('eq').value==='corp',nv=corp?Math.rou
   try{if(typeof rutDraw==='function')rutDraw()}catch(e){}
   try{beep(dirLast>0?990:660,0.08,0.6)}catch(e){}buzz(30);
   setTimeout(()=>{try{arSync()}catch(e){}qDraw()},130)}
-let dirLast=0;
+let dirLast=0;window.EMAX_w={opts:options,tot:tmTotal,unit}; // puente para herramientas/peso.html
 $('mSer').insertAdjacentHTML('afterend',`<div id="qBar" style="border:1px solid var(--gold);border-radius:12px;padding:10px;margin:0 0 10px;display:grid;gap:10px">
   <div id="qW" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center">
     <button type="button" class="chipb" id="qWm" style="min-width:76px;min-height:52px;font-size:18px;font-weight:800"></button>
@@ -7279,6 +7279,7 @@ body[data-v=sala] #instBox{display:none!important}
   ['e',BASE?'¿Puedo subir el peso entre series?':'¿Puedo subir el peso en la segunda efectiva?','No. '+(BASE?'Todas las series de trabajo van':'Las dos efectivas van')+' con el mismo peso. Si te sobró, no subas: al apuntar marca que te cabían más y la app te lo sube otro día, cuando toque. Solo se baja, si en la primera no llegas al mínimo de repeticiones.',BASE?'Can I go up in weight between sets?':'Can I go up in weight on the second effective set?','No. '+(BASE?'All your working sets':'Both effective sets')+' use the same weight. If it was too easy, don\'t go up: when you log it, mark that you had more in you and the app raises it another day, when it\'s time. You only drop, if you miss the minimum reps on the first one.','subir cambiar peso carga segunda efectiva serie 2 change weight second set',['reg','#btCard']],
   ['e','He salido de la app: ¿se ha borrado lo que apunté?','No. Lo que apuntas se queda en tu móvil aunque salgas: vuelve a «Registrar» y sigue. El número del menú es lo que te falta por guardar. Si se te pasó otro día, ahí mismo te sale «Recuperarlo». Lo que sí lo borra es desinstalar la app sin hacer antes una copia en «Historial».','I left the app: is what I logged gone?','No. What you log stays on your phone even if you leave: go back to “Log” and carry on. The number on the menu is what you still have to save. If you forgot on another day, “Get it back” shows up right there. What does erase it is uninstalling the app without making a backup in “History” first.','borrado borrar perdido guardar guardado salir registrar lost deleted saved',['reg','#btCard']],
   ['e','¿Cuánto descanso entre series?','Lo que marca la app: al terminar la serie, el reloj empieza solo y te avisa. No lo acortes: la siguiente serie te saldrá peor.','How long do I rest between sets?','What the app says: when you end the set the timer starts by itself and warns you. Don\'t cut it short: your next set will be worse.','descansar minutos reloj rest time',['sala','#tabRest']],
+  ['e','He puesto mal el peso. ¿Cómo lo cambio?','En «En sala», pulsa «⚖️ ¿Pesa mal? Cámbialo» y di cómo lo notas: la app te da otro peso y se guarda solo. Si te equivocas, pulsa «Deshacer».','I set the wrong weight. How do I change it?','In “In the gym”, tap “⚖️ Wrong weight? Change it” and say how it feels: the app gives you another weight and saves it. Made a mistake? Tap “Undo”.','peso mal equivocado calibrar cambiar corregir carga pesado ligero facil wrong weight change fix heavy light',['sala','#pzGo']],
   ['e','La máquina está ocupada. ¿Qué hago?','En «En sala», pulsa «🔁 Cambiar», al lado del ejercicio, y elige otro de hoy para hacerlo antes. Mejor eso que esperar 15 minutos.','The machine is taken. What do I do?','In “In the gym”, tap “🔁 Swap” next to the exercise and pick another of today\'s to do first. Better than waiting 15 minutes.','ocupada cogida orden esperar busy taken order',['sala','#saEx']],
   ['e','Mi gimnasio no tiene esa máquina: ¿cómo cambio el ejercicio?','En «En sala», pulsa «🔁 Cambiar», al lado del ejercicio: te propongo otros parecidos. Elige «Solo hoy» si es puntual o «Desde ahora» si tu gimnasio no la tiene. Que trabaje el mismo músculo.','My gym doesn\'t have that machine','In “In the gym”, tap “🔁 Swap” next to the exercise: I suggest similar ones. Choose “Today only” for a one-off or “From now on” if your gym doesn\'t have it. Pick one for the same muscle.','cambiar sustituir otra maquina no hay gimnasio swap replace machine',['sala','#saEx']],
   ['e','Llevo una semana o más sin entrenar. ¿Cómo vuelvo?','Sigue con el entreno que te sale en «Hoy toca»: es el siguiente al último que hiciste. No recuperes los días perdidos. Tus pesos siguen guardados: mídete con las aproximaciones y, si pesan de más, baja la carga. Si paraste por lesión o enfermedad, habla antes con tu entrenador.','I haven\'t trained for a week or more. How do I come back?','Do the workout shown in “Today”: it is the one after the last you did. Don\'t make up missed days. Your weights are still saved: gauge yourself with the warm-ups and, if they feel heavy, lower the load. If you stopped because of injury or illness, talk to your coach first.','volver vuelta vuelvo paron parado vacaciones semanas sin entrenar viaje lesion enfermo comeback break holiday return',['calc','#sesCard']],
@@ -8541,6 +8542,86 @@ body.frP:not(.frA) :is(#ckNag,#remind,#bkRem){display:none!important}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)todo()});setInterval(function(){aparta();aviso()},30000);
   new MutationObserver(todo).observe(document.body,{attributes:true,attributeFilter:['data-v']});
   new MutationObserver(todo).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});todo();
+})();
+</script>
+<!-- Peso fácil: «⚖️ ¿Pesa mal? Cámbialo», en la serie y en el descanso. Se contesta con botones, la app propone un peso que existe en tu equipo y se puede deshacer. Después de la primera efectiva solo se baja. -->
+<style>
+#metBox>#pzGo{order:1}#pzGo,#pzR{display:block;width:100%;min-height:48px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 15.5px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
+#pzGo[hidden],#pzR[hidden],#pzM[hidden]{display:none!important}#pzR{margin:10px 0}
+#metBox>#pzM{order:1}#pzM{border:1px solid #5fd38a;border-radius:12px;padding:10px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:center;justify-content:space-between;line-height:1.35}#pzM button{flex:none;min-height:44px}
+#pzD{border:2px solid var(--gold);border-radius:18px;background:var(--card,#161616);color:var(--ink);width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;padding:16px;margin:auto;box-sizing:border-box;text-align:center}
+#pzD::backdrop{background:rgba(0,0,0,.72)}#pzD h3{margin:0 0 6px;font-size:22px;line-height:1.2}#pzD p{margin:0 0 12px;font-size:16px;line-height:1.4}
+#pzD button{display:block;width:100%;min-height:56px;margin:0 0 8px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:700 17px/1.25 Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
+#pzD .pzOk{background:var(--gold);color:#121212;border:0;min-height:64px;font-size:19px}#pzD .pzX{border:0;color:var(--soft);min-height:48px;font-size:16px;margin:0}
+#pzV{display:block;font:400 46px/1.1 Anton,Impact,sans-serif;color:var(--gold)}#pzH{display:block;font-size:15px;color:var(--soft);margin:4px 0 12px;min-height:1.3em}
+#pzD .pzF{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pzD button:disabled{opacity:.35}
+#pzI{width:100%;box-sizing:border-box;text-align:center;font-size:30px;min-height:64px;margin:0 0 10px}#pzE{color:var(--red,#ff6b5e);font-weight:700}
+@media print{#pzGo,#pzR,#pzM,#pzD{display:none!important}}
+</style>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},w=window.EMAX_w,mS=$('mSer'),BASE=window._CM&&!_CM.dm;if(!w||!mS||$('pzGo')||!$('salaTm')||!window._CM)return;
+  var f=function(v){v=String(Math.round(v*100)/100);return window.EMAX_EN?v:v.replace('.',',')},RX=/^(Efectiva 2 con|Bajé a) /,und=null,undN='',cerca=0;
+  function corp(){return $('eq').value==='corp'}function ex(){return $('name').value.trim()}function asi(){return /asistid/i.test(ex())}
+  function bw(){return w.tot()-tm()}function tm(){return parseFloat(String($('tm').value).replace(',','.'))}
+  function seq(){return window._seq||[]}
+  function hecha(){var q=seq(),i=q.findIndex(function(x){return x.e});return i>=0&&_CM.AR.i>i}   // ya ha hecho alguna efectiva
+  function quedan(){return seq().slice(_CM.AR.i).some(function(x){return x.e})}
+  function act(){var q=seq(),h=hecha(),n=h?q[_CM.AR.i]:null;n=n&&n.e?n:q.find(function(x){return x.e});return n&&isFinite(n.v)?n.v:w.tot()}
+  // un peso total dicho como lo ve el cliente: kilos, pila, lastre o ayuda
+  function lab(v,es){var F=es?function(n){return String(Math.round(n*100)/100).replace('.',',')}:f,T=es?function(a){return a}:L;if(!corp())return F(v)+' '+w.unit();var x=Math.round((v-bw())*100)/100;return x>0?'+'+F(x)+T(' kg lastre',' kg added'):x<0?F(-x)+T(' kg de ayuda',' kg assistance'):T('solo tu peso','bodyweight')}
+  function ops(t){try{return w.opts(Math.max(t,1)*1.6+40).slice().sort(function(a,b){return a.v-b.v})}catch(e){return[]}}
+  function paso(v,d){var o=ops(v);if(d>0)return o.find(function(x){return x.v>v+1e-6})||null;return o.filter(function(x){return x.v<v-1e-6}).pop()||null}
+  function busca(v,k){var t=v*(1+k),o=ops(v).filter(function(x){return k>0?x.v>v+1e-6:x.v<v-1e-6});if(!o.length)return null;return o.reduce(function(a,b){return Math.abs(b.v-t)<Math.abs(a.v-t)?b:a})}
+  function pon(v){var t=$('salaTm');t.value=String(Math.round(v*100)/100);$('salaTmGo').click()}
+  function notas(){return($('lNotes').value||'').split(' · ').filter(function(x){return x&&!RX.test(x)})}
+  function dicho(t,u){und=u;undN=ex();cerca=Date.now()+45000;$('pzMt').textContent=t;$('pzU').textContent=L('↩ Deshacer','↩ Undo');pinta()}
+  function sube(){var b=$('metBox');if(b&&b.getClientRects().length)$('pzM').scrollIntoView({block:'nearest'})}
+  // desde ahora: el peso queda puesto en el ejercicio
+  function fijo(v){var a=tm();pon(v);setTimeout(function(){var c=act(),z=w.tot();dicho(L('✅ Cambiado a ','✅ Changed to ')+lab(z)+(Math.abs(c-z)>.01?L('. En tu equipo, lo más cercano: ','. Closest on your equipment: ')+lab(c)+'.':L('. Queda guardado.','. Saved.')),function(){pon(a)});sube()},260)}
+  // con una efectiva hecha: solo lo que queda de hoy, y siempre a menos
+  function resto(x){var q=seq(),a0=act(),i0=_CM.AR.i,v0=q.map(function(y){return{how:y.how,v:y.v,lastre:y.lastre}}),n0=$('lNotes').value,T=(q.find(function(y){return y.e})||{}).v;
+    q.forEach(function(y,i){if(y.e&&i>=i0)Object.assign(y,{how:x.how,v:x.v,lastre:x.lastre})});
+    $('lNotes').value=notas().concat((BASE?'Bajé a ':'Efectiva 2 con ')+lab(x.v,1)+' (−'+String(Math.round((T-x.v)*100)/100).replace('.',',')+' '+(corp()?'kg':w.unit())+')').join(' · ');
+    _CM.arDraw();dicho(L('✅ Lo que te queda de hoy, con ','✅ What\'s left today, with ')+lab(x.v)+'.',function(){if(seq()===q){q.forEach(function(y,i){Object.assign(y,v0[i])});$('lNotes').value=n0;_CM.arDraw()}});sube()}
+  // ---- la ventanita ----
+  var d=document.createElement('dialog');d.id='pzD';d.setAttribute('data-notr','');document.body.appendChild(d);
+  d.addEventListener('click',function(e){if(e.target===d){var r=d.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)d.close()}});
+  function bt(c,t,fn,p){var b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',fn);(p||d).appendChild(b);return b}
+  function cab(h,p){d.innerHTML='<h3></h3><p></p>';d.firstChild.textContent=h;d.lastChild.textContent=p;d.scrollTop=0}
+  function fuera(){d.close()}
+  function uno(){var h=hecha(),sv=false;try{sv=!!(window.EMAX_suave&&EMAX_suave(ex()))}catch(e){}
+    if(h&&!quedan()){cab(L('Ya has terminado este ejercicio','You\'ve finished this exercise'),L('Si el peso está mal escrito, corrígelo en «Registrar», en la casilla «Peso».','If the weight is wrong, fix it in “Log”, in the “Weight” box.'));bt('pzOk',L('Ir a Registrar','Go to Log'),function(){fuera();document.querySelector('.nav [data-go="reg"]').click()});bt('pzX',L('Cerrar','Close'),fuera);return}
+    cab(L('¿Cómo notas el peso?','How does the weight feel?'),(function(){var n=seq()[_CM.AR.i],k=lab(act());return n&&!n.e?L('Ahora estás calentando: es normal que vaya fácil. Piensa en tu peso de verdad, ','You\'re warming up now: it should feel easy. Think of your real weight, ')+k+'.':L('Ahora tienes puesto: ','Now set to: ')+k})());
+    bt('',L('🪶 Muy fácil','🪶 Very easy'),function(){sv?blando():h?no():dos(.1)});bt('',L('🙂 Un poco fácil','🙂 A bit easy'),function(){sv?blando():h?no():dos(.05)});
+    bt('',L('😬 Un poco pesado','😬 A bit heavy'),function(){dos(-.05)});bt('',L('🧱 Demasiado pesado','🧱 Too heavy'),function(){dos(-.1)});
+    bt('',L('✏️ Lo escribí mal','✏️ I typed it wrong'),mal);bt('pzX',L('Está bien, cerrar','It\'s fine, close'),fuera)}
+  function blando(){cab(L('Aquí tiene que ir fácil','This one should feel easy'),L('Tu entrenador te ha puesto este ejercicio en suave. No subas hasta que te lo diga.','Your coach set this exercise to easy. Don\'t go up until they tell you.'));bt('pzOk',L('Vale','OK'),fuera);bt('pzX',L('◀ Volver','◀ Back'),uno)}
+  function no(){cab(L('Hoy no subas más','Don\'t go up today'),L('Ya has hecho una serie de las que cuentan: acaba con el mismo peso. Cuando la app te pregunte si te cabían más, di que sí y te lo sube ella otro día.','You\'ve already done one set that counts: finish with the same weight. When the app asks if you had more in you, say yes and it will raise it another day.'));bt('pzOk',L('Vale','OK'),fuera);bt('pzX',L('◀ Volver','◀ Back'),uno)}
+  function dos(k){var h=hecha(),a=act(),x=busca(a,k);
+    if(!x){cab(L('No hay otro peso','There is no other weight'),k<0?L('Con este equipo no se puede bajar más. Haz menos repeticiones, pero bien hechas, o cambia de ejercicio con «🔁 Cambiar».','This equipment can\'t go lower. Do fewer good reps, or swap the exercise with “🔁 Swap”.'):L('Con este equipo no se puede subir más.','This equipment can\'t go higher.'));bt('pzOk',L('Vale','OK'),fuera);bt('pzX',L('◀ Volver','◀ Back'),uno);return}
+    cab(L('Ponle este peso','Use this weight'),L('Antes: ','Before: ')+lab(a));
+    var v=document.createElement('b'),s=document.createElement('span'),g=document.createElement('div');v.id='pzV';v.setAttribute('aria-live','polite');s.id='pzH';g.className='pzF';d.append(v,s,g);
+    var m=bt('',asi()?L('+ ayuda','+ assistance'):L('− Menos peso','− Less weight'),function(){x=paso(x.v,-1)||x;p()},g),M=bt('',asi()?L('− ayuda','− assistance'):L('+ Más peso','+ More weight'),function(){x=paso(x.v,1)||x;p()},g);m.id='pzMe';M.id='pzMa';
+    var ok=bt('pzOk','',function(){if(Math.abs(x.v-a)<1e-6)return fuera();fuera();h?resto(x):fijo(corp()?x.v-bw():x.v)});bt('pzX',L('◀ Volver','◀ Back'),uno);
+    function p(){v.textContent=lab(x.v);var z=String(x.how||'');z=/por lado/.test(z)?z:'';s.textContent=window.EMAX_EN&&window.EMAX_tr?EMAX_tr(z).replace('barra +','bar +').replace('máquina +','machine +'):z;var y=paso(x.v,1);m.disabled=!paso(x.v,-1);M.disabled=!y||(h&&y.v>a-1e-6);ok.textContent=L('✅ Usar ','✅ Use ')+lab(x.v)}p()}
+  function mal(){cab(L('¿Qué peso llevas de verdad?','What weight are you really using?'),asi()?L('Escribe los kilos de ayuda de la máquina.','Type the machine\'s assistance in kg.'):corp()?L('Escribe solo los kilos que te cuelgas. Sin nada, 0.','Type only the kilos you hang. Nothing: 0.'):$('eq').value==='manc'?L('Lo que pesa una sola mancuerna.','What a single dumbbell weighs.'):$('eq').value!=='pila'?L('Todo junto: la barra y los discos de los dos lados.','All together: the bar and the plates on both sides.'):L('El número que marca la máquina.','The number on the machine.'));
+    var i=document.createElement('input'),e=document.createElement('p');i.id='pzI';i.type='text';i.inputMode='decimal';i.autocomplete='off';i.placeholder=f(Math.abs(tm()));i.setAttribute('aria-label',L('Peso','Weight'));e.id='pzE';e.setAttribute('role','alert');e.hidden=true;d.append(i,e);var vis=0;
+    function ok(){var t=i.value.trim().replace(/\s*(kg|kilos|lb)\s*$/i,'').replace(',','.'),n=t===''?NaN:+t,a=Math.abs(tm());function di(x){e.textContent=x;e.hidden=false}
+      if(!isFinite(n)||n<0||(!corp()&&n===0))return di(L('Escribe solo el número.','Type just the number.'));
+      if(vis!==n&&!corp()&&a>0&&(n>a*2||n<a/2)){vis=n;return di(L('¿Seguro? Antes ponía ','Sure? It said ')+f(a)+L('. Si está bien, pulsa otra vez.',' before. If it\'s right, tap again.'))}
+      fuera();if(asi())n=-n;fijo(n)}
+    i.addEventListener('keydown',function(y){if(y.key==='Enter'){y.preventDefault();ok()}});bt('pzOk',L('✅ Guardar este peso','✅ Save this weight'),ok);bt('pzX',L('◀ Volver','◀ Back'),uno);setTimeout(function(){i.focus()},50)}
+  function abre(){uno();if(!d.open)d.showModal()}
+  // ---- el botón: en la serie y mientras descansas ----
+  var b=document.createElement('button'),r=document.createElement('button'),m=document.createElement('div');b.id='pzGo';r.id='pzR';[b,r].forEach(function(x){x.type='button';x.hidden=true;x.setAttribute('data-notr','');x.addEventListener('click',abre)});
+  m.id='pzM';m.hidden=true;m.setAttribute('role','status');m.setAttribute('data-notr','');m.innerHTML='<span id="pzMt"></span><button type="button" class="chipb" id="pzU"></button>';mS.insertAdjacentElement('afterend',b);b.insertAdjacentElement('afterend',m);
+  $('pzU').addEventListener('click',function(){var u=und;und=null;cerca=0;if(u&&undN===ex())u();pinta()});
+  function pinta(){var o=window._SALA?_SALA():{},c=$('efBox'),t=tm(),si=!!ex()&&seq().length>0&&isFinite(t)&&(corp()||t>0)&&isFinite(w.tot())&&!o.mRun&&!(c&&c.querySelector('#efRir')),x=L('⚖️ ¿Pesa mal? Cámbialo','⚖️ Wrong weight? Change it');
+    [b,r].forEach(function(y){if(y.textContent!==x)y.textContent=x;if(y.hidden===si)y.hidden=!si});var n=$('rsN');if(n&&r.previousElementSibling!==n)n.insertAdjacentElement('afterend',r);if(!n||n.hidden)r.hidden=true;
+    var v=!!und&&Date.now()<cerca&&undN===ex()&&!o.mRun;if(!v)und=null;if(m.hidden===v)m.hidden=!v;
+    var p=o.rInt&&n&&!n.hidden&&n.getClientRects().length?r:b;if(v&&m.previousElementSibling!==p)p.insertAdjacentElement('afterend',m)}
+  setInterval(function(){if(document.body.dataset.v==='sala')pinta()},400);
 })();
 </script>
 <!-- Modo fácil: «Cargas» se abre con una sola cosa, el paso que toca ahora, en un botón grande. Lo demás está entero en «Ver todo». No decide nada: pulsa los botones de siempre. -->

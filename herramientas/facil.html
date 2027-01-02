@@ -1,4 +1,4 @@
-<!-- Modo fácil: «Cargas» se abre con una sola cosa, el paso que toca ahora, en un botón grande. Lo demás está entero en «Ver todo». No decide nada: pulsa los botones de siempre. -->
+<!-- Modo fácil: «Cargas» se abre con el día de hoy (ejercicios y pesos) y un botón grande, el paso que toca. Lo demás está debajo, en «Más opciones». No decide nada: pulsa los botones de siempre. -->
 <style>
 body.mf:is([data-v=calc],:not([data-v])) .band>:not(header.top,.grid,#hcMsg,#wkBar:has(#wkOk)){display:none!important}
 body.mf:is([data-v=calc],:not([data-v])) .grid>:not(#mfC,#sesCard,#dbTrae,#rcvCard){display:none!important}
@@ -14,8 +14,15 @@ body.mf[data-v=calc] .grid{grid-template-columns:minmax(0,1fr);max-width:560px;m
 #mfC .mfL{min-height:48px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 15.5px/1.3 Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
 #mfD{display:grid;gap:8px}#mfC [hidden],#mfT[hidden]{display:none!important}#mfD .on{border-color:var(--gold);color:var(--gold)}
 #mfC #mfT{border:0;color:var(--soft);font-weight:700}#mfC label{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14.5px;min-height:44px}#mfC label input{width:22px;height:22px;min-height:0;margin:0;flex:none}
-body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(.mf) #mfC>:not(#mfT,label){display:none!important}
-/* que el aviso de instalar no tape «Ver todo» */body.mf:has(#instBox) #mfC{margin-bottom:190px}
+/* con «Más opciones» abierto sigue la misma tarjeta; debajo, solo lo que no está ya en ella */
+body.mfA[data-v=calc] #hcRow.hcP,body.mfA #sesCard>:is(:first-child:not(#vuB,#dlB,.restDay,button),.stepBar,ol,b,b+div,#sesGo,#sesGo+.hq){display:none!important}
+#mfC.ls h2{font-size:25px}#mfK{display:block;color:var(--gold);font-weight:700;font-size:15px}#mfK:empty{display:none}
+#mfC #mfO{justify-self:center;min-height:44px;border:0;padding:0 10px;margin:-6px 0 -4px;color:var(--soft);font-size:15px}
+#mfC.ls #mfB{min-height:68px;font-size:20px}#mfC #mfX.lk{border:0;min-height:44px;margin:-8px 0 -4px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+#mfL{display:grid;border-top:1px solid var(--line)}#mfL button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;padding:5px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 15.5px/1.25 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+#mfL i{font-style:normal;color:var(--soft);text-align:center}#mfL span:last-child{font-size:14.5px;font-weight:700;white-space:nowrap}#mfL .no{color:var(--gold);font-weight:600!important}#mfL .ah{font-weight:700}#mfL .ah i{color:var(--gold)}#mfL .he{color:var(--soft)}#mfL .he i{color:#5fd38a}
+#mfM{display:grid;gap:8px}
+/* que el aviso de instalar no tape «Más opciones» */body.mf:has(#instBox) #mfC{margin-bottom:190px}
 /* mientras trae sus datos de Base, el aviso de instalar no tapa el botón */body:has(#dbP1:not([hidden])) #instBox{display:none!important}
 /* sin peso puesto: solo se pide el peso; lo demás sale al guardarlo */body.sinP #metBox :is(#mGoRow,#sndChip,#camArm,.dial,#rtNx,#brCue,.cmFila,#cpSala,#fo_peso,#fo_uni){display:none!important}#spT{order:3;display:none;width:100%;min-height:44px;margin:0 0 10px;background:none;border:0;color:var(--mut,#a39d90);font:600 14px Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}body.sinP #spT{display:block}
 /* ejercicio terminado: solo queda «Hecho · Siguiente»; con «Atrás» vuelve todo */body.exFin #metBox :is(#mGoRow,#brRow,#pzGo,#camArm,#sndChip){display:none!important}
@@ -33,22 +40,30 @@ body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(
   function nav(v){cl('.nav [data-go="'+v+'"]')}
   function baja(i){setTimeout(function(){var c=$(i);if(c)scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-10)})},180)}
   var c=document.createElement('div');c.className='card';c.id='mfC';c.setAttribute('data-notr','');
-  c.innerHTML='<div id="mfP"><span></span><span></span><span></span></div><h2></h2><p id="mfS"></p><button type="button" id="mfB"></button><button type="button" class="mfL" id="mfX"></button><button type="button" class="mfL" id="mfW"></button><button type="button" class="mfL" id="mfO"></button><div id="mfD" hidden></div><button type="button" class="mfL" id="mfV"></button><button type="button" class="mfL" id="mfT"></button><label hidden><input type="checkbox"><span></span></label>';
+  c.innerHTML='<div id="mfP"><span></span><span></span><span></span></div><div><span id="mfK"></span><h2></h2></div><button type="button" class="mfL" id="mfO"></button><div id="mfD" hidden></div><p id="mfS"></p><button type="button" id="mfB"></button><button type="button" class="mfL" id="mfX"></button><div id="mfL"></div><button type="button" class="mfL" id="mfT"></button><div id="mfM" hidden><button type="button" class="mfL" id="mfW"></button><button type="button" class="mfL" id="mfN"></button><button type="button" class="mfL" id="mfV"></button><button type="button" class="mfL" id="mfQ"></button><label><input type="checkbox"><span></span></label></div>';
   G.insertBefore(c,C);
-  var H=c.querySelector('h2'),S=$('mfS'),B=$('mfB'),X=$('mfX'),W=$('mfW'),O=$('mfO'),D=$('mfD'),V=$('mfV'),T=$('mfT'),P=c.querySelectorAll('#mfP span'),la=c.querySelector('label'),ck=la.firstChild;
+  var H=c.querySelector('h2'),S=$('mfS'),B=$('mfB'),X=$('mfX'),W=$('mfW'),O=$('mfO'),D=$('mfD'),V=$('mfV'),T=$('mfT'),M=$('mfM'),N=$('mfN'),Q=$('mfQ'),U=$('mfL'),KK=$('mfK'),P=c.querySelectorAll('#mfP span'),la=c.querySelector('label'),ck=la.firstChild;
   var A={check:function(){cl('#ckGo')},sesion:function(){try{sesDraw()}catch(e){}cl('#sesGo')},
     guarda:function(){nav('reg');baja('btCard')},ayer:function(){nav('reg');baja('cgAy')},semana:function(){cl('#remCopy')},copia:function(){cl('#bkRemGo')},resumen:function(){try{sumShow(sesDayIdx())}catch(e){}}};
+  function fa(s){return (!s||s.tm===''||s.tm==null||!isFinite(+s.tm)||+s.tm===0)&&!(s&&s.eq==='corp')}
+  function kg(s){if(fa(s))return '';var v=String(s.tm==null?'':s.tm).replace('.',window.EMAX_EN?'.':',');if(s.eq==='corp')return +s.tm<0?v.slice(1)+L(' kg de ayuda',' kg assist'):+s.tm>0?'+'+v+' kg':L('tu peso','bodyweight');return v+(s.eq==='pila'&&s.unitS==='lb'?' lb':' kg')}
+  // la lista de hoy: qué ejercicios y con cuánto peso. Tocar uno lleva a hacerlo
+  function lista(e){U.hidden=!e.li;c.classList.toggle('ls',!!e.li);if(!e.li)return;var i=sesDayIdx(),J={};EMAX_ejs().forEach(function(x){J[x.name]=x});
+    var R=e.li.map(function(n){return{n:n,h:e.he.indexOf(n)>=0,a:n===e.ah,k:kg(J[n]),f:fa(J[n])}}),k=i+JSON.stringify(R)+!!window.EMAX_EN;if(U.dataset.k===k)return;U.dataset.k=k;U.textContent='';
+    R.forEach(function(r,j){var b=document.createElement('button');b.type='button';b.className=r.h?'he':r.a?'ah':'';b.innerHTML='<i></i><span></span><span></span>';b.children[0].textContent=r.h?'✓':j+1;b.children[1].textContent=sh(r.n);b.children[2].textContent=r.h&&r.f?'':r.f?L('poner peso','set weight'):r.k;if(r.f&&!r.h)b.children[2].className='no';
+      b.onclick=function(){EMAX_pick(i,r.n);nav('sala');scrollTo(0,0)};U.appendChild(b)})}
   // ¿qué toca ahora?
   function estado(){var R=rutGet(),i=sesDayIdx(),d=R&&i!=null&&R.days[i];if(!d)return null;
     var td=_CM.today(),hoyCk=checks().some(function(x){return x.date===td}),lg={},hd=BT_doneSet(),ex=d.ex||[];logs().forEach(function(e){if(e.date===td)lg[e.ex]=1});
     var sin=[];hd.forEach(function(n){if(!lg[n])sin.push(n)});var h=ex.filter(function(n){return lg[n]||hd.has(n)}),f=ex.filter(function(n){return h.indexOf(n)<0}),n=ex.length;
     var ay=$('cgAy'),otra=$('btDate')&&$('btDate').value&&$('btDate').value<td&&sin.length,sem=$('remind')&&!$('remind').hidden,bk=$('bkRem')&&!$('bkRem').hidden,corta=!!C.querySelector('.restDay');
-    var nom='<b></b>',r={p:[hoyCk?'ok':'','',''],t:'',s:'',n:'',b:'',a:null,x:'',ax:null,dia:!h.length};
+    function hoy(r){var q=tr(d.n),z=q.indexOf(' · ');r.li=ex;r.he=h;r.ah=f[0];r.k=(h.length?L('Llevas '+h.length+' de '+n,h.length+' of '+n+' done'):L('Hoy toca','Today'))+(z>0?' · '+q.slice(0,z):'');r.t=z>0?q.slice(z+3):q;r.s=r.n=''}
+    var r={p:[hoyCk?'ok':'','',''],t:'',s:'',n:'',b:'',a:null,x:'',ax:null,dia:!h.length};
     if(ay&&!ay.hidden||otra){r.p=null;r.t=L('Te falta guardar','You still have to save');r.s=L('Apuntaste un entreno otro día y no lo guardaste. Está todo ahí.','You logged a workout on another day and didn\'t save it. It\'s all there.');r.b=L('💾 Guardar ese entreno','💾 Save that workout');r.a=otra?'guarda':'ayer';r.x=f.length&&!d.rest?L('▶ Empezar sesión de hoy','▶ Start today\'s session'):'';r.ax='sesion';return r}
-    if(!hoyCk&&(!h.length||!f.length&&sin.length)){r.p[0]='ya';if(h.length)r.p[1]='ok';r.t=h.length?L('¡Entreno hecho!','Workout done!'):L('Empieza por aquí','Start here');r.s=h.length?L('Contesta el check-in y justo debajo guardas el entreno.','Answer the check-in and save your workout right below.'):L('5 preguntas: cómo has dormido y cómo estás. 20 segundos.','5 questions: how you slept and how you feel. 20 seconds.');r.b=L('📝 Hacer check-in','📝 Do the check-in');r.a='check';if(!h.length&&!d.rest&&!corta){r.x=L('▶ Empezar sesión sin check-in','▶ Start session, skip check-in');r.ax='sesion'}if(d.rest)r.p=null;return r}
+    if(!hoyCk&&(!h.length||!f.length&&sin.length)){r.p[0]='ya';if(h.length)r.p[1]='ok';r.t=h.length?L('¡Entreno hecho!','Workout done!'):L('Empieza por aquí','Start here');r.s=h.length?L('Contesta el check-in y justo debajo guardas el entreno.','Answer the check-in and save your workout right below.'):L('5 preguntas: cómo has dormido y cómo estás. 20 segundos.','5 questions: how you slept and how you feel. 20 seconds.');r.b=L('📝 Hacer check-in','📝 Do the check-in');r.a='check';if(!h.length&&!d.rest&&!corta){r.x=L('Empezar sin check-in','Start without the check-in');r.lk=1;r.ax='sesion';hoy(r);r.s=L('Antes, 5 preguntas rápidas.','First, 5 quick questions.')}if(d.rest)r.p=null;return r}
     if(d.rest){var D0=R.days,y=D0.slice(i+1).concat(D0.slice(0,i)).filter(function(z){return !z.rest})[0];r.p=null;r.t='😴 '+L('Hoy toca descansar','Rest day today');r.s=(d.note?tr(d.note):L('Descanso o 30–45 min de cardio suave','Rest or 30–45 min of easy cardio'))+(y?'. '+L('Próximo entreno: ','Next workout: '):'');r.n=y?tr(y.n):''}
     else if(!h.length&&corta){r.p=null;r.t='😴 '+L('Hoy, descanso','Rest today');r.s=L('Mañana sigues con: ','Tomorrow you carry on with: ');r.n=tr(d.n);r.x=L('▶ Empezar sesión igualmente','▶ Start session anyway');r.ax='sesion'}
-    else if(f.length){r.p[1]='ya';r.t=h.length?L('Sigue entrenando','Keep training'):L('A entrenar','Time to train');r.s=(h.length?L('Llevas '+h.length+' de '+n+'. Ahora: ',h.length+' of '+n+' done. Now: '):'');r.n=h.length?sh(f[0]):tr(d.n);r.b=h.length?L('▶ Seguir','▶ Carry on'):L('▶ Empezar sesión','▶ Start session');r.a='sesion';if(sin.length){r.x=L('💾 Hoy no hago más: guardar','💾 I\'m done for today: save');r.ax='guarda'}return r}
+    else if(f.length){r.p[1]='ya';hoy(r);r.b=(h.length?L('▶ Seguir: ','▶ Next: '):L('▶ Empezar: ','▶ Start: '))+sh(f[0]);r.a='sesion';if(sin.length){r.x=L('💾 Hoy no hago más: guardar','💾 I\'m done for today: save');r.ax='guarda'}return r}
     else if(sin.length){r.p=['ok','ok','ya'];r.t=L('¡Entreno hecho!','Workout done!');r.s=L('Solo falta guardarlo. Revisa los números y dale a guardar.','You just have to save it. Check the numbers and hit save.');r.b=L('💾 Guardar mi entreno','💾 Save my workout');r.a='guarda';return r}
     else{r.p=['ok','ok','ok'];r.t='✅ '+L('Hoy ya está todo','All done for today');r.s=L('Entreno guardado. Come, bebe agua y duerme.','Workout saved. Eat, drink water and sleep.');r.x=L('🏁 Ver el resumen de hoy','🏁 See today\'s summary');r.ax='resumen'}
     // con el día resuelto, lo pendiente pasa a ser el botón grande
@@ -56,18 +71,19 @@ body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(
     if(sem){mas(L('Ahora manda la semana a tu entrenador.','Now send your week to your coach.'));r.b=L('📤 Mandar mi semana','📤 Send my week');r.a='semana'}else if(bk){mas(L('Haz una copia: así no pierdes tus datos si cambias de móvil.','Make a backup so you don\'t lose your data if you change phones.'));r.b=L('💾 Hacer una copia','💾 Make a backup');r.a='copia'}
     return r}
   function pinta(){var sr=document.body.classList.contains('sinRut'),e=null;try{e=estado()}catch(x){}
-    var on=!!e&&!todo&&!sr;document.body.classList.toggle('mf',on);c.hidden=!e||sr;if(!e||sr)return;
-    put(T,on?L('Ver todo ▾','See everything ▾'):L('▴ Ver solo lo que toca','▴ Only show what\'s next'));T.setAttribute('aria-expanded',!on);
-    la.hidden=on;if(!on){ck.checked=siempre;put(la.lastChild,L('Dejarlo siempre abierto','Always keep it open'));return}
+    var on=!!e&&!todo&&!sr;document.body.classList.toggle('mf',on);document.body.classList.toggle('mfA',!!e&&todo&&!sr);c.hidden=!e||sr;if(!e||sr)return;
+    var ws=$('remind')&&!$('remind').hidden&&e.a!=='semana',bs=$('bkRem')&&!$('bkRem').hidden&&e.a!=='copia',cp=$('hcCop');
+    put(T,on?L('Más opciones','More options')+(ws?L(' · manda tu semana',' · send your week'):'')+' ▾':L('▴ Cerrar más opciones','▴ Close more options'));T.setAttribute('aria-expanded',!on);
+    M.hidden=on;ck.checked=siempre;put(la.lastChild,L('Dejarlo siempre abierto','Always keep it open'));
     c.firstChild.hidden=!e.p;if(e.p)[L('Check-in','Check-in'),L('Entrenar','Train'),L('Guardar','Save')].forEach(function(t,i){var k=e.p[i];put(P[i],(k==='ok'?'✓ ':(i+1)+'. ')+t);if(P[i].className!==k)P[i].className=k});
-    put(H,e.t);if(S.dataset.k!==e.s+'|'+e.n){S.dataset.k=e.s+'|'+e.n;S.textContent=e.s;var b=document.createElement('b');b.textContent=e.n;S.appendChild(b)}
-    act=e.a;B.hidden=!e.b;put(B,e.b);act2=e.ax;X.hidden=!e.x;put(X,e.x);
-    var ws=$('remind')&&!$('remind').hidden&&e.a!=='semana';W.hidden=!ws;put(W,L('📤 Mandar mi semana','📤 Send my week'));
-    var R=rutGet().days,i=sesDayIdx(),vd=e.dia&&R.length>1;if(!vd)dias=false;O.hidden=!vd;put(O,L('🔄 Hoy hago otro día','🔄 I\'m doing another day today')+(dias?' ▴':' ▾'));O.setAttribute('aria-expanded',dias);D.hidden=!dias;
+    put(H,e.t);put(KK,e.k||'');lista(e);S.hidden=!(e.s||e.n);if(S.dataset.k!==e.s+'|'+e.n){S.dataset.k=e.s+'|'+e.n;S.textContent=e.s;var b=document.createElement('b');b.textContent=e.n;S.appendChild(b)}
+    act=e.a;B.hidden=!e.b;put(B,e.b);act2=e.ax;X.hidden=!e.x;put(X,e.x);X.classList.toggle('lk',!!e.lk);
+    N.hidden=!bs;put(N,L('💾 Hacer una copia','💾 Make a backup'));Q.hidden=!cp||cp.hidden;if(cp)put(Q,cp.textContent.trim());W.hidden=!ws;put(W,L('📤 Mandar mi semana','📤 Send my week'));
+    var R=rutGet().days,i=sesDayIdx(),vd=e.dia&&R.length>1;if(!vd)dias=false;O.hidden=!vd;put(O,L('🔄 Hoy hago otro día','🔄 Doing another day')+(dias?' ▴':' ▾'));O.setAttribute('aria-expanded',dias);D.hidden=!dias;
     if(dias){var k=i+'|'+!!window.EMAX_EN+R.map(function(d){return d.n}).join();if(D.dataset.k!==k){D.dataset.k=k;D.textContent='';R.forEach(function(d,j){var b=document.createElement('button');b.type='button';b.className='mfL'+(j===i?' on':'');b.textContent=(d.rest?'😴 ':'')+tr(d.n);b.onclick=function(){dias=false;cl('#rutDays [data-d="'+j+'"]');try{sesDraw()}catch(e){}pinta()};D.appendChild(b)})}}
-    V.hidden=document.body.classList.contains('vet')||!$('hcVid');put(V,L('🎬 Mira cómo va (1 minuto)','🎬 See how it works (1 minute)'))}
-  B.onclick=function(){if(A[act])A[act]();setTimeout(pinta,80)};X.onclick=function(){if(A[act2])A[act2]();setTimeout(pinta,80)};W.onclick=A.semana;V.onclick=function(){cl($('vgGo')?'#vgGo':'#hcVid')};O.onclick=function(){dias=!dias;pinta()};
-  T.onclick=function(){todo=!todo;if(!todo&&siempre){siempre=false;try{localStorage.removeItem(K)}catch(e){}}pinta();scrollTo(0,0)};
+    V.hidden=!$('hcVid');put(V,L('🎬 Mira cómo va (1 minuto)','🎬 See how it works (1 minute)'))}
+  B.onclick=function(){if(A[act])A[act]();setTimeout(pinta,80)};X.onclick=function(){if(A[act2])A[act2]();setTimeout(pinta,80)};W.onclick=A.semana;N.onclick=A.copia;Q.onclick=function(){cl('#hcCop');setTimeout(pinta,80)};V.onclick=function(){cl($('vgGo')?'#vgGo':'#hcVid')};O.onclick=function(){dias=!dias;pinta()};
+  T.onclick=function(){todo=!todo;if(!todo&&siempre){siempre=false;try{localStorage.removeItem(K)}catch(e){}}pinta();if(!todo)scrollTo(0,0)};
   ck.onchange=function(){siempre=ck.checked;try{siempre?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(e){}};
   // quien llega por un enlace («Ver el peso», «Dudas»…) ve la pantalla entera; quien toca «Cargas» en el menú, solo lo que toca
   var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(!todo&&e&&C.parentElement.contains(e)&&!c.contains(e)&&!(e.closest&&e.closest('#rcvCard,#dbTrae'))||e&&e.closest&&e.closest('#ckNag,#remind,#bkRem,#hcRow,#wkBar')){todo=true;pinta()}if(a0)a0(e)};

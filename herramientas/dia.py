@@ -65,7 +65,8 @@ def steps(app):
     s('CHECK-IN', 'Guardar check-in', 'Un toque y listo: se pliega y te deja a la vista el consejo del día. Mejor por la mañana, nada más levantarte.', [], '#ckSave', True)
     s('CHECK-IN', 'Y a entrenar', 'Con el check-in guardado te sale ahí mismo «▶ Empezar sesión», con el ejercicio que toca. Si vas más tarde, lo tienes también en «Cargas».', ["document.getElementById('ckSave').click()", 1500], '#ckIr', True)
     if not A: s('TU PROGRAMA', 'En qué semana vas', 'Arriba ves tu mes y tu semana del programa (de 35) y qué toca este mes: repeticiones, reserva y negativa. Las semanas solo avanzan si entrenas.', [nav('calc'), 1200, "EMAX_abreEl(document.getElementById('wkBar'))", 500], '#wkBar', False)
-    s('EN EL GIMNASIO', 'Pulsa el botón grande', 'En «Cargas» hay un solo botón grande: siempre es lo que toca ahora. Hoy: {dia}. ¿Haces otro día? Tócalo debajo.', [nav('calc'), 600, "document.body.classList.contains('mf')||document.getElementById('mfT').click()", 800], '#mfB', True)
+    s('EN EL GIMNASIO', 'Pulsa el botón grande', 'En «Cargas» ves lo de hoy: {dia}. El botón grande es siempre lo siguiente. ¿Haces otro día? Tócalo justo encima.', [nav('calc'), 600, "document.body.classList.contains('mf')||document.getElementById('mfT').click()", 800], '#mfB', True)
+    s('EN EL GIMNASIO', 'Tus ejercicios de hoy', 'Debajo tienes cada ejercicio con su peso. Los hechos salen con ✓. Toca uno y te lleva a hacerlo.', [], '#mfL', False)
     s('EN EL GIMNASIO', 'Lo demás, en «Más opciones»', 'Tu rutina entera, el calentamiento y el resto están ahí guardados. Ábrelo solo si lo necesitas.', [], '#mfT', True)
     s('EN EL GIMNASIO', 'Calentar: 5 min opcionales', 'Si quieres entrar en calor, 5 minutos de cardio suave. Luego directo a las aproximaciones del primer ejercicio.', ["EMAX_abreEl(document.getElementById('wuGo'))", 400], '#wuGo', True)
     s('TUS CARGAS', 'Tu ejercicio con tus pesos', 'Al tocar un ejercicio se carga con tu máquina. Escribe tu carga de trabajo una sola vez: ' + ('es la de tus 2 series efectivas.' if A else 'es la de tus series de trabajo.'), ['@cargas', 2600], '#rutTm', True)
@@ -73,7 +74,7 @@ def steps(app):
     s('TUS CARGAS', 'Series efectivas: 5–6 reps' if A else 'Series de trabajo: 8–10', 'Dos series a tope, entre 5 y 6 repeticiones, con la negativa (bajada) lenta. Descanso largo entre ellas: 3–5 min en los pesados.' if A else 'Este mes, 3 series de 8 a 10 repeticiones dejando 1–2 en reserva, bajando en 3 segundos. Descanso de 1:30 min.', [], '#list .eff', False)
     s('EN SALA', 'Qué ejercicio toca', 'Arriba ves tu ejercicio y cuál va después. Toca «Ver» y salen sus fotos y las claves para hacerlo bien.', [nav('sala'), 1600], '#saEx', True)
     s('EN SALA', '¿Máquina ocupada?', 'Pulsa «🔁 Cambiar». Haz antes otro ejercicio de hoy o, si no la hay, elige uno parecido: solo hoy o desde ahora.', ["document.getElementById('saSw').click()", 700], '#swS > div', False)
-    s('EN SALA', 'El metrónomo de la negativa', 'En «En sala» la app te guía serie a serie: qué serie toca, con qué peso y cuántas repeticiones. Pulsa «Empezar» y colócate.', ["document.querySelector('#swS [data-a=x]').click()", 300, nav('sala'), 1400], '#mGo', True)
+    s('EN SALA', 'El metrónomo de la negativa', 'En «En sala» la app te guía serie a serie: el peso y las repeticiones, en grande, y qué discos poner. Pulsa «Empezar» y colócate.', ["document.querySelector('#swS [data-a=x]').click()", 300, nav('sala'), 1400], '#mGo', True)
     s('EN SALA', '¿Cómo se usa?', 'Pulsa «❓ Cómo se usa» y te lo explica en 4 pasos cortos, con tus segundos.', ["document.getElementById('usP').hidden&&document.getElementById('usBt').click()", 500], '#usP', False)
     s('EN SALA', 'Lo demás, a un toque', 'Peso y repeticiones, cómo colocarte y los ajustes están guardados en cajones. Tócalos solo si los necesitas.', ["document.getElementById('usP').hidden||document.getElementById('usBt').click()", "document.getElementById('fo_peso').getAttribute('aria-expanded')!=='true'&&document.getElementById('fo_peso').click()", 600], '#qBar', False)
     s('EN SALA', 'Practica sin peso', '¿Te lías con el ritmo? Practica unos 30 segundos con el dedo: la app te dice si vas clavado, tarde o adelantado.', ["document.getElementById('fo_peso').getAttribute('aria-expanded')!=='false'&&document.getElementById('fo_peso').click()", 500], '#rtPr', False)
@@ -103,7 +104,7 @@ def steps(app):
     s('UNA VEZ POR SEMANA', 'Así le llega a César', 'Tus entrenos, cargas, repeticiones, sueño y peso de la semana. Tus datos solo salen de tu móvil cuando tú lo mandas.', ['@mensaje'], '', False)
     s('AL DÍA SIGUIENTE', 'Mañana: {man}', 'Al abrir la app, el botón grande ya te lleva a lo que toca. Si un día cambias el orden, pulsa «Hoy hago otro día».' if A else 'Otra vez el botón grande: primero el check-in, y luego te dice si entrenas o descansas. Si un día no puedes, no pierdes nada.', ['@manana', 2600, nav('calc'), 1200], '#mfC', False)
     s('EXTRA', 'Cardio con reloj', 'Si te toca cardio, la app te lo guía con su tiempo. Tu máximo son 50 minutos contando 5 de calentamiento.', [nav('reg'), 900, "document.getElementById('kcMore').click()", 800], '#kcGo', True)
-    s('¿ALGUNA DUDA?', 'El botón «Dudas»', 'Siempre está abajo. Escribe lo que quieras saber y te responde. Si no lo tiene, se lo preguntas a César por WhatsApp.', ["document.getElementById('navQ').click()", 400, "(()=>{const i=document.getElementById('dqI');i.value=window.EMAX_EN?'machine taken':'máquina ocupada';i.dispatchEvent(new Event('input',{bubbles:true}))})()", 500], '', False)
+    s('¿ALGUNA DUDA?', 'El botón «Dudas»', 'Siempre está abajo. Escribe lo que quieras saber o elige un tema: te responde y te lleva al sitio. Si no lo tiene, pregúntale a César por WhatsApp.', ["document.getElementById('navQ').click()", 400, "(()=>{const i=document.getElementById('dqI');i.value=window.EMAX_EN?'machine taken':'máquina ocupada';i.dispatchEvent(new Event('input',{bubbles:true}))})()", 500], '', False)
     return S
 
 # Versión en inglés: {título en español: (título, texto en EMAX App, texto en EMAX Base si cambia)}. Los botones se citan como los enseña la app.
@@ -119,7 +120,8 @@ EN = {
  'Rellénalo con sinceridad': ('Fill it in honestly', 'Tap a number for each question: nothing is filled in for you. This tells César if you’re recovering well. Cardio means yesterday’s, and diet is optional.'),
  'Guardar check-in': ('Save the check-in', 'One tap and it’s done: it folds away and shows you the tip of the day. Best in the morning, as soon as you get up.'),
  'En qué semana vas': ('Which week you’re in', '', 'At the top: your month, your week (out of 35) and this month’s targets: reps, reserve and lowering. Weeks only move forward if you train.'),
- 'Pulsa el botón grande': ('Tap the big button', '“Loads” has one big button: it is always what comes next. Today: {dia}. Doing another day? Tap it underneath.'),
+ 'Pulsa el botón grande': ('Tap the big button', '“Loads” shows today: {dia}. The big button is always what comes next. Doing another day? Tap it just above.'),
+ 'Tus ejercicios de hoy': ('Today’s exercises', 'Below you have each exercise with its weight. Finished ones show ✓. Tap one to go and do it.'),
  'Lo demás, en «Más opciones»': ('The rest is in “More options”', 'Your whole routine, the warm-up and everything else are kept there. Open it only if you need it.'),
  'Calentar: 5 min opcionales': ('Warm up: 5 optional minutes', 'If you want to warm up, 5 minutes of easy cardio. Then straight to the warm-up sets of your first exercise.'),
  'Tu ejercicio con tus pesos': ('Your exercise, your weights', 'Tap an exercise and it loads with your machine. Enter your working load just once: the one for your 2 effective sets.', 'Tap an exercise and it loads with your machine. Enter your working load just once: the one for your working sets.'),
@@ -129,12 +131,12 @@ EN = {
  'Series de trabajo: 8–10': ('Working sets: 8–10', '', 'This month, 3 sets of 8 to 10 reps leaving 1–2 in reserve, lowering in 3 seconds. Rest 1:30 min.'),
  'Qué ejercicio toca': ('Which exercise is next', 'At the top you see your exercise and the one after it. Tap “See” for its photos and the key points to do it well.'),
  '¿Máquina ocupada?': ('Machine taken?', 'Tap “🔁 Swap”. Do another of today’s exercises first or, if your gym doesn’t have it, pick a similar one: today only or from now on.'),
- 'El metrónomo de la negativa': ('The lowering metronome', '“In the gym” guides you set by set: which set is next, the weight and the reps. Tap “Start” and get into position.'),
+ 'El metrónomo de la negativa': ('The lowering metronome', '“In the gym” guides you set by set: the weight and reps, nice and big, and which plates to use. Tap “Start” and get into position.'),
  'BAJA lento: la negativa': ('DOWN slowly', 'A low beep every second: lower for 4 s without dropping the weight. This is what builds the most muscle.', 'A low beep every second: lower for 3 s without dropping the weight. This is what builds the most muscle.'),
  '¿Cómo se usa?': ('How does it work?', 'Tap “❓ How to use it” and it explains it in 4 short steps, with your own seconds.'),
  'Lo demás, a un toque': ('Everything else, one tap away', 'Weight and reps, how to set up and the settings are kept in drawers. Open them only if you need them.'),
  'Practica sin peso': ('Practise with no weight', 'Losing the rhythm? Practise for about 30 seconds with your finger: the app tells you if you are spot on, late or early.'),
- 'El botón «Dudas»': ('The “Help” button', 'It is always at the bottom. Type what you want to know and it answers. If it does not have it, ask César on WhatsApp.'),
+ 'El botón «Dudas»': ('The “Help” button', 'It is always at the bottom. Type your question or pick a topic: it answers and takes you there. If it does not have it, ask César on WhatsApp.'),
  'Pausa corta': ('A short pause', 'Hold still for a moment at the bottom. If it tells you to breathe, breathe there. Under the circle you see the rep and your time under tension.'),
  'SUBE controlado': ('UP under control', 'A rising beep and a green flash. Lift without jerking. If you reach the top early, tap the screen and the app starts the lowering.'),
  'Arriba: un segundo': ('One second at the top', 'One second at the top to squeeze the muscle and get set. If it tells you to breathe, breathe there. Then down again.'),
@@ -159,7 +161,7 @@ EN = {
  'Mandar mi semana a César': ('Send my week to César', 'On Sunday, one tap: WhatsApp opens with your summary already written and you just choose César. Anything to tell him? Write it in the box above.'),
  'Mandar mi mes': ('Send my month', '', 'At the end of the month, this button sends the monthly summary so César can review your diet and loads and prepare next month’s program.'),
  'Así le llega a César': ('What César receives', 'Your training, loads, reps, sleep and weight, in Spanish so César can read it. Your data only leaves your phone when you send it.'),
- 'Mañana: {man}': ('Tomorrow: {man}', 'When you open the app, the big button already takes you to what’s next. To change the order one day, tap “I’m doing another day today”.', 'The big button again: first the check-in, then it tells you whether to train or rest. If you can’t make it one day, you lose nothing.'),
+ 'Mañana: {man}': ('Tomorrow: {man}', 'When you open the app, the big button already takes you to what’s next. To change the order one day, tap “Doing another day”.', 'The big button again: first the check-in, then it tells you whether to train or rest. If you can’t make it one day, you lose nothing.'),
  'Cardio con reloj': ('Cardio with a timer', 'If it’s a cardio day, the app guides you with its timer. Your maximum is 50 minutes, including 5 of warm-up.'),
 }
 

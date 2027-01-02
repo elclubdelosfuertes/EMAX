@@ -31,3 +31,5 @@ Cuando se añadan ejercicios con foto nueva:
 **Historial (`ajustes.html`, último bloque):** cada tarjeta se ve en una línea con su dato y se abre al tocarla. Para llevar a alguien a algo que está dentro, llama antes a `EMAX_abreEl(elemento)`.
 
 **Franja de arriba (`ajustes.html`, último bloque):** `#hcRow` enseña lo pendiente (`hcCk`, `hcWk`, `hcBk`; solo el primero en dorado) y pulsa los botones de siempre; los avisos completos se abren con ▾. Un aviso nuevo se añade a la lista `P`.
+
+**Registrar sin liarse (`carga.html`):** aviso de «mismo peso en todas» (nunca se sube después de la primera), casilla solo para apuntar que se bajó (escribe la misma nota que En sala: `Efectiva 2 con …` o `Bajé a …`), «✓ Guardado», número de ejercicios sin guardar en el menú y «Recuperarlo» para lo que quedó sin guardar otro día (`…BtAy` en el móvil, 7 días). Va suelto justo antes de `</body>`, como `siguiente.html` y `semana.html`: si lo cambias, sustituye ese trozo en las dos apps.

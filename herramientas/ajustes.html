@@ -205,7 +205,7 @@
   function resumen(r){var ld=val(r,'load'),R=reps(r),h=R.filter(function(x){return x!==''}),rr=[].slice.call(r.querySelectorAll('select[data-k^="rir"]')),fr=rr.some(function(s){return s.value===''});
     if(r.classList.contains('ok'))return (r.classList.contains('cer')?'✅ ':'')+ld+' · '+h.join(' + ');
     if(!h.length&&!rr.some(function(s){return s.value!==''}))return r.classList.contains('cer')?ld||L('Sin apuntar','Not logged'):'';
-    var f=[];if(!ld)f.push(L('la carga','the load'));if(R.some(function(x,i){return x===''&&!r.querySelector('[data-k="r'+i+'"]').placeholder}))f.push(L('repeticiones','reps'));if(fr)f.push(L('si te cabía alguna más','whether you had more in you'));
+    var f=[];if(!ld)f.push(L('el peso','the weight'));if(R.some(function(x,i){return x===''&&!r.querySelector('[data-k="r'+i+'"]').placeholder}))f.push(L('repeticiones','reps'));if(fr)f.push(L('si te cabía alguna más','whether you had more in you'));
     return f.length?L('Te falta: ','Still missing: ')+f.join(L(' y ',' and ')):''}
   function botones(r){[].forEach.call(r.querySelectorAll('select[data-k^="rir"]'),function(s){var g=s.nextElementSibling,O=[].filter.call(s.options,function(o){return o.value!==''});
     if(!g||!g.classList.contains('rgO')){g=document.createElement('div');g.className='tqG rgO';g.setAttribute('data-notr','');g.setAttribute('role','group');g.style.setProperty('--n',O.length);

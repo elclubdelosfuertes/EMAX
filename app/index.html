@@ -2,10 +2,10 @@
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20270102185719">
+<meta name="emax-build" content="20270102190529">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20270102185719';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20270102190529';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -9111,6 +9111,27 @@ body[data-v=hist] .hiG>.hiK:not(.hiO)>.hiT{font-size:0}body[data-v=hist] .hiG>.h
   function mira(){if(document.body.dataset.v!=='sala')return;var corp=$('eq').value==='corp'&&!(parseFloat(String($('bw').value).replace(',','.'))>0),si=document.body.classList.contains('sinP')&&!corp&&!M.classList.contains('kgC');S.classList.toggle('p1Z',si);if(!si)return;
     put(q.children[0],L('¿Qué peso usas aquí?','What weight do you use here?'));put(q.children[1],L('El de tus series fuertes, no el de calentar. El resto lo calcula la app.','The one for your hard sets, not the warm-up. The app works out the rest.'))}
   new MutationObserver(mira).observe(document.body,{attributes:true,attributeFilter:['class','data-v']});new MutationObserver(mira).observe(M,{attributes:true,attributeFilter:['class']});setInterval(mira,400);mira();
+})();
+</script>
+<style>
+/* descanso limpio: el reloj con sus dos botones, qué preparar y el resultado en una línea */
+#restBox>.dial{order:-4}#restBox>#efBox{order:-3}#restBox>#rQuick{order:-2}#sala.saC #rStop{display:none!important}
+#rsL{display:flex;width:100%;min-height:52px;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;box-sizing:border-box;max-width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 15.5px/1.35 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}#rsL[hidden]{display:none}#rsL span{flex:1 1 0;min-width:0}#rsL i{flex:none;font-style:normal;color:var(--gold);white-space:nowrap}
+#rSum.rsP{display:none!important}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},R=$('restBox'),P=$('rStop'),L=function(a,b){return window.EMAX_EN?b:a};if(!R||!P||$('rsL'))return;
+  var b=document.createElement('button');b.type='button';b.id='rsL';b.hidden=true;b.setAttribute('data-notr','');b.innerHTML='<span></span><i></i>';var ab=false,reps=0,ob=null,mio=null;P.setAttribute('data-notr','');
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  // lo escriben varias partes de la app: aquí solo se pliega. Con vídeo o un aviso de la cámara sale abierto; sin repeticiones, el aviso de siempre
+  function pinta(){put(P,L('⏹️ Parar el reloj','⏹️ Stop the clock'));var r=$('rSum');if(!r)return;if(mio!==r){mio=r;if(ob)ob.disconnect();ob=new MutationObserver(pinta);ob.observe(r,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}
+    if(r.previousElementSibling!==b)r.insertAdjacentElement('beforebegin',b);
+    var v=(r.innerHTML.split('<br>')[2]||''),si=!r.hidden&&reps>0&&!!v,fijo=!!r.querySelector('.vidGo')||/📷/.test(r.textContent);b.hidden=!si||fijo;r.classList.toggle('rsP',si&&!fijo&&!ab);if(!si||fijo)return;
+    var n=reps+(reps===1?L(' repetición',' rep'):L(' repeticiones',' reps'));var ef=$('efBox');put(b.firstChild,ef&&ef.getClientRects().length?L('🧠 Consejo de esta serie','🧠 Tip for this set'):/✅/.test(v)?'✅ '+n+L('. ¡Bien hecho!','. Well done!'):/⚠️/.test(v)?'⚠️ '+n+L(': te has quedado corto',': you fell short'):'✔️ '+n);
+    put(b.lastChild,ab?L('Cerrar ▴','Close ▴'):/⚠️/.test(v)&&!(ef&&ef.getClientRects().length)?L('Qué hago ▾','What now ▾'):L('Ver ▾','View ▾'));b.setAttribute('aria-expanded',String(ab))}
+  b.onclick=function(){ab=!ab;pinta()};
+  $('mGo').addEventListener('click',function(){ab=false;try{reps=_CM.reps||0}catch(e){reps=0}},true);
+  setInterval(function(){if(document.body.dataset.v==='sala')pinta()},400);pinta();
 })();
 </script>
 <!-- fin de Modo fácil -->

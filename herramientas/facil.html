@@ -252,4 +252,44 @@ body[data-v=hist] .hiG>.hiK:not(.hiO)>.hiT{font-size:0}body[data-v=hist] .hiG>.h
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#hqAgain'))setTimeout(function(){f();var b=document.querySelector('#sala>h2>.cpgB');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()},500)});
 })();
 </script>
+<style>
+/* check-in de una en una: una pregunta grande cada vez; los campos y el guardado son los de siempre */
+#ckP{display:none}#ckCard.p1:not(.plg)>#ckP{display:grid;gap:10px}#ckP i{display:flex;gap:6px}#ckP i b{flex:1;height:5px;border-radius:3px;background:var(--line)}#ckP i b.y{background:var(--gold)}#ckP p{margin:0;font-size:15px;line-height:1.4;color:var(--soft,#a39d90)}#ckP strong{font-size:22px;line-height:1.25;color:var(--ink)}
+#ckN{display:none}#ckCard:not(.plg)>#ckN{display:flex;justify-content:space-between;gap:8px}#ckN button{min-height:48px;padding:4px 8px;border:0;background:none;color:var(--soft,#a39d90);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}#ckN #ckNx{color:var(--gold)}#ckN button[hidden]{visibility:hidden;display:block}#ckCard:not(.p1)>#ckN :is(#ckAt,#ckNx){display:none}
+#ckCard.p1:not(.plg)>:is(.hint,#tqS,label,.row2,#ckSave,#ckSave+.hq,.hqG:has(#ckSave)):not(.ahora){display:none!important}
+#ckCard.p1:not(.plg)>.ahora{display:grid!important}#ckCard.p1:not(.plg)>label.ahora:not(.fin)>:not(.tqG,.tqH){display:none!important}
+#ckCard.p1>.row2.ahora:has(#ckDate){grid-template-columns:1fr!important}#ckCard.p1>.row2.ahora>label:has(#ckDate){display:none!important}
+#ckCard.p1:not(.plg)>#tqS.ahora,#ckCard.p1>label.ahora:not(.fin)>.tqG{grid-template-columns:1fr!important;gap:8px!important;margin:0}
+#ckCard.p1>#tqS button,#ckCard.p1>label.ahora:not(.fin)>.tqG button{min-height:56px;font-size:18px;text-align:left;padding:8px 18px}#ckCard.p1>#tqS button{text-align:center}
+#ckCard.p1>label.ahora:not(.fin)>.tqG button{font-size:0}#ckCard.p1>label.ahora:not(.fin)>.tqG button::after{content:attr(aria-label);font-size:18px}
+#ckCard.p1:not(.plg)>#ckSave.ahora{display:block!important}#ckCard.p1>.row2.ahora:has(#ckDate){order:1}#ckCard.p1>#ckMsg{order:2}#ckCard.p1>#ckN{order:3}#ckN #ckTo{margin-left:auto}#ckP.f p{order:1}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},C=$('ckCard'),L=function(a,b){return window.EMAX_EN?b:a},S=$('ckSleep'),D=$('ckDate'),G=$('ckSave'),T=$('tqS');if(!C||!S||!D||!G||!T||!window._CM||$('ckP'))return;
+  var R=['ckQ','ckE','ckS','ckA'],n=0,todo=false,K='emaxCkTodo',vez=0;try{todo=localStorage.getItem(K)==='1'}catch(e){}
+  var P=document.createElement('div');P.id='ckP';P.setAttribute('data-notr','');P.innerHTML='<i><b></b><b></b><b></b><b></b><b></b></i><p></p><strong></strong>';
+  var N=document.createElement('div');N.id='ckN';N.setAttribute('data-notr','');N.innerHTML='<button type="button" id="ckAt"></button><button type="button" id="ckTo"></button><button type="button" id="ckNx"></button>';
+  var fila=S.closest('.row2'),extra=[$('ckW').closest('.row2')||$('ckW').closest('label'),$('ckD').closest('label')],lab=R.map(function(i){return $(i).closest('label')});
+  C.insertBefore(P,fila);$('ckMsg').insertAdjacentElement('afterend',N);extra.forEach(function(e){if(e.matches('label'))e.classList.add('fin')});
+  function hecho(k){return k===0?parseFloat(String(S.value).replace(',','.'))>=0:k>4||$(R[k-1]).dataset.ok==='1'}
+  function falta(){for(var k=0;k<5;k++)if(!hecho(k))return k;return 5}
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function pinta(){var hoy=!D.value||D.value===_CM.today(),on=!todo&&hoy;if(n>falta())n=falta();C.classList.toggle('p1',on);
+    var Q=[L('¿Cuántas horas has dormido?','How many hours did you sleep?'),L('¿Qué tal has dormido?','How well did you sleep?'),L('¿Cuánta energía tienes?','How much energy do you have?'),L('¿Cuánto estrés tienes?','How stressed are you?'),L('¿Tienes agujetas o fatiga?','Are you sore or tired?'),L('¡Ya está! Solo falta guardar','All done! Just save it')];
+    [].forEach.call(P.firstChild.children,function(b,k){b.classList.toggle('y',k<n||n===5)});P.classList.toggle('f',n===5);put(P.children[1],n<5?L('Pregunta '+(n+1)+' de 5','Question '+(n+1)+' of 5'):L('Si te has pesado, apúntalo. Lo de abajo es opcional.','If you weighed yourself, enter it. Everything below is optional.'));put(P.children[2],Q[n]);
+    [[fila,0],[T,0],[lab[0],1],[lab[1],2],[lab[2],3],[lab[3],4],[extra[0],5],[extra[1],5]].forEach(function(x){x[0].classList.toggle('ahora',on&&x[1]===n)});
+    [G,G.closest('.hqG')].forEach(function(e){if(e)e.classList.toggle('ahora',on&&n===5)});
+    put($('ckAt'),L('◀ Atrás','◀ Back'));$('ckAt').hidden=n===0;put($('ckNx'),L('Siguiente ▶','Next ▶'));$('ckNx').hidden=n>4||!hecho(n);put($('ckTo'),todo?L('Una a una','One at a time'):L('Ver todas','See all'));N.style.display=hoy?'':'none'}
+  function arriba(){var y=C.getBoundingClientRect().top;if(y<0)scrollBy(0,y-8)}
+  function pasa(){clearTimeout(vez);vez=setTimeout(function(){vez=0;n=falta();pinta();arriba()},220)}
+  C.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('button');if(!g||!C.classList.contains('p1')||C.classList.contains('plg'))return;if(g.parentElement===T||lab.some(function(l){return l.contains(g)&&g.closest('.tqG')}))pasa()});
+  // rellenado por la propia app (al abrir un día ya guardado): va directo al final
+  C.addEventListener('input',function(e){if(e.target===S&&document.activeElement===S){pinta();return}setTimeout(function(){if(!vez&&falta()===5)n=5;pinta()},0)});
+  $('ckAt').onclick=function(){if(n>0)n--;pinta()};$('ckNx').onclick=function(){if(hecho(n))n++;pinta()};
+  $('ckTo').onclick=function(){todo=!todo;try{if(todo)localStorage.setItem(K,'1');else localStorage.removeItem(K)}catch(e){}n=falta();pinta();arriba()};
+  // un enlace de «Dudas» a un campo concreto lo enseña
+  var a0=window.EMAX_abreEl;window.EMAX_abreEl=function(e){if(e&&C.contains(e)&&e!==C&&C.classList.contains('p1')&&!C.classList.contains('plg')&&!e.getClientRects().length){var i=[[fila,T],[lab[0]],[lab[1]],[lab[2]],[lab[3]],extra].findIndex(function(x){return x.some(function(y){return y.contains(e)})});if(i<0||i>falta())todo=true;else n=i;pinta()}if(a0)a0(e)};
+  setInterval(function(){if(document.body.dataset.v==='reg')pinta()},500);pinta();
+})();
+</script>
 <!-- fin de Modo fácil -->

@@ -327,4 +327,20 @@ body[data-v=hist] .hiG>.hiK:not(.hiO)>.hiT{font-size:0}body[data-v=hist] .hiG>.h
   new MutationObserver(pinta).observe(B,{attributes:true,attributeFilter:['class']});setInterval(function(){if(document.body.dataset.v==='reg')pinta()},400);pinta();
 })();
 </script>
+<style>
+/* ejercicio sin peso: una sola pregunta y dos salidas (lo escribo / no lo sé); lo demás, en «Más opciones» */
+#p1Q{display:none;order:1;text-align:center;gap:6px;margin:6px 0 12px}#sala.p1Z #p1Q{display:grid}#p1Q strong{font-size:22px;line-height:1.25}#p1Q span{font-size:15px;line-height:1.4;color:var(--soft,#a39d90)}
+#sala.p1Z #metBox>#mSer{display:none!important}#sala.p1Z.saC :is(#usRow,#spT,#usP,#slApR){display:none!important}
+#sala.p1Z #slEdit input{min-height:56px;font-size:20px}#sala.p1Z #salaTmGo{min-height:56px}#sala.p1Z #pzN{min-height:56px}
+</style>
+<script>
+(function(){'use strict';var $=function(i){return document.getElementById(i)},S=$('sala'),M=$('metBox'),L=function(a,b){return window.EMAX_EN?b:a};if(!S||!M||!$('salaLoad')||$('p1Q'))return;
+  var q=document.createElement('div');q.id='p1Q';q.setAttribute('data-notr','');q.innerHTML='<strong></strong><span></span>';M.insertBefore(q,$('salaLoad'));
+  var a=$('slApY');if(a&&a.parentElement&&!a.parentElement.id)a.parentElement.id='slApR';
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function mira(){if(document.body.dataset.v!=='sala')return;var corp=$('eq').value==='corp'&&!(parseFloat(String($('bw').value).replace(',','.'))>0),si=document.body.classList.contains('sinP')&&!corp&&!M.classList.contains('kgC');S.classList.toggle('p1Z',si);if(!si)return;
+    put(q.children[0],L('¿Qué peso usas aquí?','What weight do you use here?'));put(q.children[1],L('El de tus series fuertes, no el de calentar. El resto lo calcula la app.','The one for your hard sets, not the warm-up. The app works out the rest.'))}
+  new MutationObserver(mira).observe(document.body,{attributes:true,attributeFilter:['class','data-v']});new MutationObserver(mira).observe(M,{attributes:true,attributeFilter:['class']});setInterval(mira,400);mira();
+})();
+</script>
 <!-- fin de Modo fácil -->

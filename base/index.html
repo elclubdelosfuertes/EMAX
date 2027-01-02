@@ -7,10 +7,10 @@ clear:function(){ks().forEach(function(k){S.removeItem(P+k)})},key:function(i){v
 try{Object.defineProperty(window,'localStorage',{value:L,configurable:true,enumerable:true})}catch(e){}})();</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="EMAX Base"><meta name="theme-color" content="#121212">
 <script>try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
-<meta name="emax-build" content="20270102162304">
+<meta name="emax-build" content="20270102163249">
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 <script>/* actualización automática: si hay versión nueva publicada, la carga sola */
-(function(){var B='20270102162304';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
+(function(){var B='20270102163249';function chk(){try{fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="emax-build" content="([^"]+)"/);
 if(m&&m[1]!==B){var k='emaxUpd'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URLSearchParams(location.search);u.set('v',m[1]);location.replace(location.pathname+'?'+u.toString())}}).catch(function(){})}catch(e){}}
 window.addEventListener('load',function(){setTimeout(chk,1500)});document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#slApY,#slApN{min-height:38px;padding:0 18px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;margin-left:4px}#slApY[aria-pressed=true],#slApN[aria-pressed=true]{background:var(--gold);color:#151515;border-color:var(--gold)}</style><script>/* aviso si la memoria del navegador se llena: antes fallaba en silencio y no se guardaba nada */(function(){try{const P=Storage.prototype,o=P.setItem;if(P._emaxQ)return;P._emaxQ=1;P.setItem=function(k,v){try{return o.call(this,k,v)}catch(e){if(e&&(e.name==='QuotaExceededError'||e.code===22||e.code===1014||/quota/i.test(e.message||''))){try{const EN=/^en/i.test(o?localStorage.getItem('emaxLang')||'':'');let b=document.getElementById('emaxQuota');if(!b&&document.body){b=document.createElement('div');b.id='emaxQuota';b.setAttribute('role','alert');b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#2a1714;color:#fff;border:2px solid #e07a62;border-radius:14px;padding:12px 14px;font:600 14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';b.innerHTML=(EN?'⚠️ Your phone\u2019s browser memory for this app is full and the last change was NOT saved. Make a backup copy now and delete old data.':'⚠️ La memoria del navegador para esta app está llena y el último cambio NO se ha guardado. Haz ahora una copia de seguridad y borra datos antiguos.')+' <button type="button" style="margin-left:6px;min-height:34px;border-radius:10px;border:1px solid #e07a62;background:transparent;color:#fff;font-weight:700" onclick="this.parentNode.remove()">OK</button>';document.body.appendChild(b)}}catch(x){}/* preferencias y avisos ya vistos: si no caben no pasa nada, que la app siga (antes esto paraba, p. ej., el botón Empezar del metrónomo) */if(/^emax(Hello|Tour|Tip|Guide|Help|CamWarm|CdPulse|RegLater|BkSnooze|CpOn|CalHour|StartSel|Pos|NoAp|BkAt|RecLite|Lang|Voice|AutoRest|Prep|SentW|Who|Socio|Seen|Last|Ui|Open)/.test(String(k)))return}throw e}}}catch(e){}})();</script>
@@ -6219,7 +6219,7 @@ body[data-v=hist] .hcH{display:flex!important;flex-direction:column;align-items:
 <!-- Plegados: en Registrar, el check-in hecho, los ejercicios guardados, el cardio y «Registrar un solo ejercicio»; en Cargas, las aproximaciones y la calculadora de discos. Además: «Mi rutina» se abre en el día que toca, el peso del check-in sale al momento y aviso de Registrar sin rutina. No quita nada: todo sale al tocar. -->
 <style>
 #logCard.plg>*:not(h2):not(#lcMore){display:none!important}
-#ckCard.plg>*:not(h2):not(#ckMore):not(#ckIr):not(#ckAdv):not(#ckMsg){display:none!important}
+#ckCard.plg>*:not(h2):not(#ckMore):not(#ckIr):not(#ckAdv):not(#ckMsg):not(#mfR){display:none!important}
 #ckCard.plg>#ckMsg:empty{display:none}
 #kcCard.plg>*:not(h2):not(#kcMore){display:none!important}
 #btList.plg>.sv{display:none!important}
@@ -8678,7 +8678,9 @@ body.mf[data-v=calc] .grid{grid-template-columns:minmax(0,1fr);max-width:560px;m
 #mfC #mfT{border:0;color:var(--soft);font-weight:700}#mfC label{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14.5px;min-height:44px}#mfC label input{width:22px;height:22px;min-height:0;margin:0;flex:none}
 body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(.mf) #mfC>:not(#mfT,label){display:none!important}
 /* que el aviso de instalar no tape «Ver todo» */body.mf:has(#instBox) #mfC{margin-bottom:190px}
-@media print{#mfC{display:none}}
+/* ejercicio terminado: solo queda «Hecho · Siguiente»; con «Atrás» vuelve todo */body.exFin #metBox>:is(#mGoRow,#brRow,#pzGo,#camArm){display:none!important}
+#mfR{border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:4px;line-height:1.4;font-size:16px}#mfR[hidden],body:not([data-v=reg]) #mfR{display:none}#mfR button{min-height:56px;border:0;border-radius:12px;background:var(--gold);color:#121212;font:700 18px/1.25 Inter,system-ui,sans-serif;cursor:pointer;margin:4px 0 0}#mfR button[hidden]{display:none}#ckCard #mfR{margin:12px 0 0}#mfR.med{border:1px solid var(--line)}#mfR.med button{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+@media print{#mfC,#mfR{display:none}}
 </style>
 <script>
 (function(){
@@ -8734,6 +8736,23 @@ body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(
   new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   new MutationObserver(function(){requestAnimationFrame(pinta)}).observe(C,{childList:true});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)pinta()});setInterval(function(){if((document.body.dataset.v||'calc')==='calc')pinta()},700);pinta();
+})();
+(function(){
+  // ---- «Registrar» con un entreno a medio guardar: dice qué va primero · «En sala»: al acabar un ejercicio no se ofrece «Empezar» ----
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},K=$('ckCard'),B=$('btCard');if(!K||!B||!window._CM)return;
+  var r=document.createElement('div');r.id='mfR';r.hidden=true;r.setAttribute('data-notr','');r.setAttribute('role','status');r.innerHTML='<b></b><span></span><button type="button"></button>';K.insertAdjacentElement('beforebegin',r);
+  var b=r.children[0],s=r.children[1],g=r.children[2];g.onclick=function(){scrollTo({top:Math.max(0,B.getBoundingClientRect().top+scrollY-10)})};
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function mira(){var v=document.body.dataset.v;
+    if(v==='sala'){var q=window._seq||[],o=window._SALA?_SALA():{},u=false;try{u=!!(window.UNI&&UNI.on()&&(UNI.side===2||UNI.wait))}catch(e){}document.body.classList.toggle('exFin',q.length>0&&_CM.AR.i>=q.length&&!o.mRun&&!u&&!$('efRir'))}
+    if(v!=='reg')return;var td=_CM.today(),n=0;try{var lg={};logs().forEach(function(e){if(e.date===td)lg[e.ex]=1});BT_doneSet().forEach(function(x){if(!lg[x])n++})}catch(e){}
+    var ck=false;try{ck=checks().some(function(x){return x.date===td})}catch(e){}r.hidden=!n;if(!n)return;var ej=n+(n>1?L(' ejercicios apuntados',' exercises noted'):L(' ejercicio apuntado',' exercise noted'));
+    // tras el check-in la vista cae en su tarjeta: el paso 2 va ahí dentro, debajo de «Seguir» si aún quedan ejercicios
+    var ir=$('ckIr'),med=ck&&!!ir&&ir.style.display!=='none'&&/^▶ (Seguir|Continue)/.test(ir.textContent),sitio=ck?ir||$('ckMore'):null;if(sitio?r.previousElementSibling!==sitio:r.nextElementSibling!==K)sitio?sitio.insertAdjacentElement('afterend',r):K.insertAdjacentElement('beforebegin',r);r.className=med?'med':'';
+    put(b,med?L('¿No haces más hoy?','Done for today?'):ck?L('Paso 2 de 2: guarda tu entreno','Step 2 of 2: save your workout'):L('Paso 1 de 2: contesta el check-in','Step 1 of 2: answer the check-in'));
+    put(s,ck?L('Tienes '+ej+'.','You have '+ej+'.'):L('Son 20 segundos. Luego guardas tu entreno, que está justo debajo: '+ej+'.','It takes 20 seconds. Then save your workout, right below: '+ej+'.'));
+    g.hidden=!ck;put(g,med?L('💾 Guardar lo que llevo','💾 Save what I\'ve done'):L('💾 Ir a guardar','💾 Go and save'))}
+  setInterval(mira,400);new MutationObserver(mira).observe(document.body,{attributes:true,attributeFilter:['data-v']});
 })();
 </script>
 </body></html>

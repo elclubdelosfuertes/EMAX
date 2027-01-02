@@ -16,7 +16,9 @@ body.mf[data-v=calc] .grid{grid-template-columns:minmax(0,1fr);max-width:560px;m
 #mfC #mfT{border:0;color:var(--soft);font-weight:700}#mfC label{display:flex;gap:10px;align-items:center;justify-content:center;font-size:14.5px;min-height:44px}#mfC label input{width:22px;height:22px;min-height:0;margin:0;flex:none}
 body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(.mf) #mfC>:not(#mfT,label){display:none!important}
 /* que el aviso de instalar no tape «Ver todo» */body.mf:has(#instBox) #mfC{margin-bottom:190px}
-@media print{#mfC{display:none}}
+/* ejercicio terminado: solo queda «Hecho · Siguiente»; con «Atrás» vuelve todo */body.exFin #metBox>:is(#mGoRow,#brRow,#pzGo,#camArm){display:none!important}
+#mfR{border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 12px;display:grid;gap:4px;line-height:1.4;font-size:16px}#mfR[hidden],body:not([data-v=reg]) #mfR{display:none}#mfR button{min-height:56px;border:0;border-radius:12px;background:var(--gold);color:#121212;font:700 18px/1.25 Inter,system-ui,sans-serif;cursor:pointer;margin:4px 0 0}#mfR button[hidden]{display:none}#ckCard #mfR{margin:12px 0 0}#mfR.med{border:1px solid var(--line)}#mfR.med button{background:transparent;color:var(--ink);border:1px solid var(--gold)}
+@media print{#mfC,#mfR{display:none}}
 </style>
 <script>
 (function(){
@@ -72,5 +74,22 @@ body:not(.mf) #mfC{gap:0;padding:4px 12px;border:1px solid var(--line)}body:not(
   new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   new MutationObserver(function(){requestAnimationFrame(pinta)}).observe(C,{childList:true});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)pinta()});setInterval(function(){if((document.body.dataset.v||'calc')==='calc')pinta()},700);pinta();
+})();
+(function(){
+  // ---- «Registrar» con un entreno a medio guardar: dice qué va primero · «En sala»: al acabar un ejercicio no se ofrece «Empezar» ----
+  var $=function(i){return document.getElementById(i)},L=function(a,b){return window.EMAX_EN?b:a},K=$('ckCard'),B=$('btCard');if(!K||!B||!window._CM)return;
+  var r=document.createElement('div');r.id='mfR';r.hidden=true;r.setAttribute('data-notr','');r.setAttribute('role','status');r.innerHTML='<b></b><span></span><button type="button"></button>';K.insertAdjacentElement('beforebegin',r);
+  var b=r.children[0],s=r.children[1],g=r.children[2];g.onclick=function(){scrollTo({top:Math.max(0,B.getBoundingClientRect().top+scrollY-10)})};
+  function put(e,t){if(e.textContent!==t)e.textContent=t}
+  function mira(){var v=document.body.dataset.v;
+    if(v==='sala'){var q=window._seq||[],o=window._SALA?_SALA():{},u=false;try{u=!!(window.UNI&&UNI.on()&&(UNI.side===2||UNI.wait))}catch(e){}document.body.classList.toggle('exFin',q.length>0&&_CM.AR.i>=q.length&&!o.mRun&&!u&&!$('efRir'))}
+    if(v!=='reg')return;var td=_CM.today(),n=0;try{var lg={};logs().forEach(function(e){if(e.date===td)lg[e.ex]=1});BT_doneSet().forEach(function(x){if(!lg[x])n++})}catch(e){}
+    var ck=false;try{ck=checks().some(function(x){return x.date===td})}catch(e){}r.hidden=!n;if(!n)return;var ej=n+(n>1?L(' ejercicios apuntados',' exercises noted'):L(' ejercicio apuntado',' exercise noted'));
+    // tras el check-in la vista cae en su tarjeta: el paso 2 va ahí dentro, debajo de «Seguir» si aún quedan ejercicios
+    var ir=$('ckIr'),med=ck&&!!ir&&ir.style.display!=='none'&&/^▶ (Seguir|Continue)/.test(ir.textContent),sitio=ck?ir||$('ckMore'):null;if(sitio?r.previousElementSibling!==sitio:r.nextElementSibling!==K)sitio?sitio.insertAdjacentElement('afterend',r):K.insertAdjacentElement('beforebegin',r);r.className=med?'med':'';
+    put(b,med?L('¿No haces más hoy?','Done for today?'):ck?L('Paso 2 de 2: guarda tu entreno','Step 2 of 2: save your workout'):L('Paso 1 de 2: contesta el check-in','Step 1 of 2: answer the check-in'));
+    put(s,ck?L('Tienes '+ej+'.','You have '+ej+'.'):L('Son 20 segundos. Luego guardas tu entreno, que está justo debajo: '+ej+'.','It takes 20 seconds. Then save your workout, right below: '+ej+'.'));
+    g.hidden=!ck;put(g,med?L('💾 Guardar lo que llevo','💾 Save what I\'ve done'):L('💾 Ir a guardar','💾 Go and save'))}
+  setInterval(mira,400);new MutationObserver(mira).observe(document.body,{attributes:true,attributeFilter:['data-v']});
 })();
 </script>

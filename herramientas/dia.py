@@ -233,7 +233,7 @@ def record(app, port, work, lang='es', mini=False):
                 elif a == '@libre': pg.evaluate("sessionStorage.vgOK='1'"); pg.reload()
                 elif a == '@demo':
                     pg.evaluate("t=>{rutDo(t);sessionStorage.vgOK='2'}", rut); pg.wait_for_timeout(600); pg.evaluate(SEED, [app == 'app', 'Lucas'])
-                    pg.evaluate("for(const k of ['emaxTour','emaxConsent1','emaxApHelp','emaxUpLibre1'])localStorage.setItem(k,'1');localStorage.setItem('emaxGuideSeen','{\"sala\":1,\"reg\":1,\"hist\":1}');localStorage.setItem('emaxWelT',String(Date.now()));for(const k of ['emaxSent','emaxBaseSent'])localStorage.setItem(k,new Date(Date.now()-3*864e5).toISOString().slice(0,10));localStorage.setItem('emaxBkAt',new Date(Date.now()-864e5).toISOString().slice(0,10))"); pg.reload()
+                    pg.evaluate("for(const k of ['emaxTour','emaxConsent1','emaxApHelp','emaxUpLibre1','emaxSndAsk'])localStorage.setItem(k,'1');localStorage.setItem('emaxGuideSeen','{\"sala\":1,\"reg\":1,\"hist\":1}');localStorage.setItem('emaxWelT',String(Date.now()));for(const k of ['emaxSent','emaxBaseSent'])localStorage.setItem(k,new Date(Date.now()-3*864e5).toISOString().slice(0,10));localStorage.setItem('emaxBkAt',new Date(Date.now()-864e5).toISOString().slice(0,10))"); pg.reload()
                     pg.wait_for_timeout(1500); info['dia'] = pg.evaluate("(window.EMAX_EN&&window.EMAX_tr||String)(rutGet().days[sesDayIdx()].n)")
                 elif a == '@cargas':
                     n = pg.evaluate("document.querySelectorAll('#rutCard .rutH').length")
